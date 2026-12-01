@@ -209,18 +209,21 @@ body>.skip:focus{top:0}
       Native details, so it works with a keyboard and a screen reader. ───── */
 /* capped to a reading measure: full container width throws the open/close
    affordance a thousand pixels away from the question it belongs to */
-.qlist{border-top:1px solid var(--n200);margin-top:clamp(20px,2.4vw,28px);max-width:860px}
-.qa{border-bottom:1px solid var(--n150)}
-.qa summary{display:flex;gap:20px;align-items:flex-start;justify-content:space-between;list-style:none;
-  padding-block:14px;min-height:44px;cursor:pointer}
-.qa summary::-webkit-details-marker{display:none}
-.qa__q{font-size:1.05rem;font-weight:700;color:var(--navy);line-height:1.34}
-.qa__c{display:block;font-size:.875rem;font-weight:600;color:var(--n600);margin-bottom:5px}
-.qa summary:hover .qa__q{color:var(--azure)}
-.qa__s{flex:none;width:24px;height:24px;display:grid;place-items:center;color:var(--azure);
-  font-size:1.25rem;font-weight:700;line-height:1;transition:transform .22s var(--ease)}
-.qa[open] .qa__s{transform:rotate(45deg)}
-.qa__a{font-size:1rem;color:var(--n700);line-height:1.62;max-width:64ch;padding-bottom:22px}
+.qlist{max-width:74ch;margin-top:clamp(20px,2.4vw,28px)}
+.qgroup+.qgroup{margin-top:clamp(24px,3vw,38px)}
+.qgroup h3{font-size:1.06rem;border-bottom:2px solid var(--navy);padding-bottom:11px}
+.qi{border-bottom:1px solid var(--n150)}
+.qi summary{list-style:none;cursor:pointer;display:flex;gap:14px;align-items:center;padding:11px 0;
+  font-size:.98rem;font-weight:600;color:var(--navy);line-height:1.45;min-height:52px}
+.qi summary::-webkit-details-marker{display:none}
+.qi summary::after{content:"+";margin-left:auto;font-size:1.24rem;font-weight:700;color:var(--azure);line-height:1}
+.qi[open] summary::after{content:"\2212"}
+.qi summary:hover{color:var(--azure)}
+.qi summary:focus-visible{outline:2px solid var(--azure);outline-offset:2px;border-radius:var(--r-sm)}
+.qi p{font-size:.96rem;color:var(--n700);line-height:1.62;padding-bottom:17px;max-width:62ch}
+.sibstay{margin-top:18px}
+#questions .head p a{color:var(--azure);font-weight:600}
+@media(min-width:760px){.siblings--near{grid-template-columns:repeat(2,1fr)}}
 .rlist{margin-top:4px}
 
 /* ── siblings ───────────────────────────────────────────────────────────── */
@@ -381,19 +384,33 @@ footer.f{margin-top:clamp(48px,6vw,80px)}
 <section class="sec" style="padding-block:clamp(40px,5vw,72px) 0"><div class="wrap">
   <div class="head">
     <div>
-      <span class="label label--n">Elsewhere</span>
-      <h2 style="margin-top:11px">The rest of Tofino</h2>
-      <p>And the eleven towns of Vancouver Island around it.</p>
+      <span class="label label--n">Keep planning</span>
+      <h2 style="margin-top:11px">Explore more of Tofino</h2>
+      <p>Guides that go with this page and help you plan the rest of the trip.</p>
     </div>
   </div>
-  <nav class="siblings" aria-label="Elsewhere in Tofino">
+  <nav class="siblings" aria-label="Explore more of Tofino">
     <a class="sib" href="/destinations/canada/bc/tofino"><span class="sib__n">Tofino overview</span><span class="sib__m">The town in one page</span></a>
-    <a class="sib" href="/destinations/canada/bc/tofino/long-beach"><span class="sib__n">Long Beach</span><span class="sib__m">Sixteen kilometers of open Pacific sand</span></a>
+    <a class="sib" href="/destinations/canada/bc/tofino/things-to-do/beaches"><span class="sib__n">Beaches in Tofino</span><span class="sib__m">Where to surf, walk and take children</span></a>
     <a class="sib" href="/whale-watching/canada/bc/tofino"><span class="sib__n">Whale watching</span><span class="sib__m">Gray whales from March, humpbacks all summer</span></a>
+    <a class="sib" href="/fishing/canada/bc/tofino"><span class="sib__n">Fishing in Tofino</span><span class="sib__m">Chinook, halibut and coho charters from the harbor</span></a>
     <a class="sib" href="/destinations/canada/bc/tofino/things-to-do/restaurants"><span class="sib__n">Where to eat in Tofino</span><span class="sib__m">The restaurants guide</span></a>
     <a class="sib" href="/travel-guides/canada/bc/tofino"><span class="sib__n">Plan your trip</span><span class="sib__m">Best time to visit, itineraries and guides</span></a>
-    <a class="sib" href="https://arctrips.com/stays/canada/bc/tofino"><span class="sib__n">Stays in Tofino</span><span class="sib__m">Search what is open on ArcTrips Stays</span></a>
-    <a class="sib" href="/destinations/canada/bc/vancouver-island"><span class="sib__n">Vancouver Island</span><span class="sib__m"><b>11</b> towns, Tofino at the far west</span></a>
+  </nav>
+  <p class="sibstay"><a class="btn btn--ghost" href="https://arctrips.com/stays/canada/bc/tofino">Search stays in Tofino</a></p>
+</div></section>
+
+<section class="sec" style="padding-block:clamp(40px,5vw,72px) 0"><div class="wrap">
+  <div class="head">
+    <div>
+      <span class="label label--n">Around Tofino</span>
+      <h2 style="margin-top:11px">Nearby destinations</h2>
+      <p>Places to add to a Tofino trip.</p>
+    </div>
+  </div>
+  <nav class="siblings siblings--near" aria-label="Nearby destinations">
+    <a class="sib" href="/destinations/canada/bc/ucluelet"><span class="sib__n">Ucluelet</span><span class="sib__m">Tofino&rsquo;s quieter neighbor on the Wild Pacific Trail</span></a>
+    <a class="sib" href="/destinations/canada/bc/vancouver-island"><span class="sib__n">Vancouver Island</span><span class="sib__m">Eleven towns, Tofino at the far west</span></a>
   </nav>
 </div></section>
 
@@ -401,11 +418,9 @@ footer.f{margin-top:clamp(48px,6vw,80px)}
 <section class="sec" style="padding-block:clamp(44px,5vw,76px) 0" id="questions"><div class="wrap">
   <div class="head">
     <div>
-      <span class="label label--n">Questions</span>
-      <h2 style="margin-top:11px">What people ask about Tofino</h2>
-      <p>Tap a question to read the answer.</p>
+      <h2>Frequently asked questions</h2>
+      <p>About the activities on this page. Questions about planning the trip are on <a href="/travel-guides/canada/bc/tofino#questions">Plan your trip</a>.</p>
     </div>
-    <a class="btn btn--ghost btn--sm" href="/search?q=&amp;in=tofino">Search the Tofino guides</a>
   </div>
   <div class="qlist" id="qagrid"></div>
 </div></section>
@@ -726,15 +741,18 @@ function readable(a){
 
 /* One column, every question closed until it is asked for, answered in full
    when it is opened. Native details, so a keyboard and a reader both work. */
+const QCAT = {"beaches":"Beaches","surfing":"Surfing","kayaking":"Kayaking","whale-watching":"Whale watching",
+  "birding":"Birding","storm-watching":"Storm watching","hiking":"Hiking","camping":"Camping","restaurants":"Restaurants"};
+/* Activity questions grouped by activity, as on Plan your trip (review 2026-11-26).
+   Ucluelet questions belong on the Ucluelet pages. */
 function paintQuestions() {
-  $("#qagrid").innerHTML = DATA.questions.map((q) => `
-    <details class="qa">
-      <summary>
-        <span class="qa__q"><span class="qa__c">${esc(q.c.replace("-"," "))}</span>${esc(q.q)}</span>
-        <span class="qa__s" aria-hidden="true">+</span>
-      </summary>
-      <p class="qa__a">${esc(readable(q.a))}</p>
-    </details>`).join("");
+  const by = {};
+  DATA.questions.filter((q) => !/ucluelet/i.test(q.q)).forEach((q) => (by[q.c] = by[q.c] || []).push(q));
+  const cats = Object.keys(by).sort((a, b) => by[b].length - by[a].length);
+  $("#qagrid").innerHTML = cats.map((c) => `<div class="qgroup">
+    <h3>${esc(QCAT[c] || c.replace("-", " "))}</h3>
+    ${by[c].map((q) => `<details class="qi"><summary>${esc(q.q.replace(/\s+$/, ""))}</summary><p>${esc(readable(q.a))}</p></details>`).join("")}
+  </div>`).join("");
 }
 
 function paintTownArticles() {
