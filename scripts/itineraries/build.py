@@ -2,7 +2,11 @@
 """Build the Suggested Itineraries pages.
 
 Run:  python3 -I scripts/itineraries/build.py
-      python3 -I scripts/itineraries/build.py --parse <itineraries markdown export>
+      python3 -I scripts/itineraries/build.py --parse-paced <"British Columbia Itineraries" plain-text export>
+
+The paced doc gives each trip a Relaxed and a Fast-paced version; both render on one page at one URL,
+switched by a Pace control (?pace=fast-paced selects the fast version). Trips the paced doc has no body
+for keep their earlier single version from itineraries.json (old --parse <markdown export>).
 
 Reads scripts/itineraries/data/itineraries.json (the parsed Google Doc, 42 trips) and
 scripts/town-page/data/_itineraries.json (existing trips, read only), then writes:
@@ -16,8 +20,13 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from paced import parse_paced  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / 'scripts' / 'itineraries' / 'data' / 'itineraries.json'
+# the paced doc ("British Columbia Itineraries", 2026-11-30): a Relaxed and a Fast-paced version of each trip
+PACED = ROOT / 'scripts' / 'itineraries' / 'data' / 'itineraries-paced.json'
 EXISTING = ROOT / 'scripts' / 'town-page' / 'data' / '_itineraries.json'
 OUT = ROOT / 'design' / 'prototype'
 SITE = 'https://arctrips-destination-pages.vercel.app'
@@ -49,8 +58,12 @@ def clean(text, heading=False):
     """Em dash becomes a colon in headings and a comma in running text; en dash ranges become 'to'."""
     text = text.replace('**', '').strip()
     text = re.sub(r'\s*' + EM + r'\s*', ': ' if heading else ', ', text)
+    text = re.sub(r'(\d+)\s*(min|hr)\s*' + EN + r'\s*(\d+)\s*\2\b', r'\1 to \3 \2', text)
+    text = re.sub(r'(\d)\s*(minutes?|hours?|min|hr|AM|PM)\s*' + EN + r'\s*(\d)', r'\1 \2 to \3', text)
     text = re.sub(r'(\d)\s*' + EN + r'\s*(\d)', r'\1 to \2', text)
+    text = re.sub(r'\s+' + EN + r'\s+', ': ' if heading else ', ', text)
     text = text.replace(EN, '-')
+    text = re.sub(r'\b1 nights\b', '1 night', text)
     text = re.sub(r'[ \t ]+', ' ', text)
     return us(text)
 
@@ -241,12 +254,66 @@ def slugify(t):
     return re.sub(r'[^a-z0-9]+', '-', t.lower()).strip('-')
 
 
+PACES = ('relaxed', 'fast')
+PACE_LABEL = {'relaxed': 'Relaxed', 'fast': 'Fast-paced'}
+PACE_PARAM = {'relaxed': '', 'fast': '?pace=fast-paced'}
+PACE_META = re.compile(r'\s*(Take your time with fewer stops|Cover more sights with shorter stops)\.\s*$')
+PACE_NAME = re.compile(r'\s*[' + EN + EM + r'-]\s*(Relaxed|Fast-paced)\s*$', re.I)
+
+
+def base_slug(slug):
+    return re.sub(r'-(relaxed|fast-paced)$', '', slug)
+
+
+def stop_count(v):
+    return sum(1 for d in v['days'] for sl in d['slots'] for x in sl['items'] if x['type'] == 'stop')
+
+
+def paced_items():
+    raw = json.loads(PACED.read_text(encoding='utf-8'))
+    groups = {}
+    for r in raw:
+        groups.setdefault(base_slug(r['slug']), {})[r['pace']] = r
+    out = []
+    for order, (slug, v) in enumerate(groups.items(), 1):
+        assert set(v) == set(PACES), ('missing pace', slug)
+        r = v['relaxed']
+        title = clean(r['title'], heading=True)
+        text = ' '.join([title] + [d['heading'] for p in PACES for d in v[p]['days']]
+                        + [x['name'] for p in PACES for d in v[p]['days'] for sl in d['slots'] for x in sl['items']
+                           if x['type'] == 'stop'])
+        towns = places_in(clean(text, heading=True))
+        title_towns = places_in(title)
+        key = [slugify(t) for t in title_towns if slugify(t) in STAY_TOWNS]
+        stay = key[0] if key and (len(set(key)) == 1 or len({REGIONS.get(k, k) for k in key}) == 1) else None
+        theme = None
+        for frag, th in THEME_BY_SLUG.items():
+            if frag in slug:
+                theme = th
+        dm = re.match(r'(\d+) days?', r['overview'].get('duration', ''))
+        meta = clean(PACE_META.sub('', r['meta']))
+        out.append({
+            'id': slug, 'slug': slug, 'source': 'paced', 'order': order, 'title': title,
+            'name': clean(PACE_NAME.sub('', r['name'])), 'meta': meta, 'summary': meta, 'intro': [],
+            'days': int(dm.group(1)) if dm else days_of({'days': r['days']}), 'weekend': 'Weekend' in title,
+            'plan': [], 'stops': [], 'tips': [], 'faqs': [], 'towns': towns, 'stay': stay,
+            'hero_town': next((slugify(t) for t in title_towns if slugify(t) in HERO), None), 'theme': theme,
+            'best_for': clean(r['overview'].get('best_for', '')) or best_for({'intro': r['intro']}),
+            'group': None, 'title_days': title_days(title), 'paces': v,
+            'stops_by_pace': {p: stop_count(v[p]) for p in PACES},
+        })
+    return out
+
+
 def build_items():
-    items = []
+    items = paced_items()
+    have = {i['slug'] for i in items}
     doc = json.loads(DATA.read_text(encoding='utf-8'))
     order = 0
     for d in doc:
         order += 1
+        if d['slug'] in have:
+            continue
         title = d['title']
         n = days_of(d)
         weekend = 'Weekend' in title
@@ -262,13 +329,14 @@ def build_items():
             if frag in d['slug']:
                 theme = th
         items.append({
-            'id': d['slug'], 'slug': d['slug'], 'source': 'doc', 'order': order, 'title': title, 'name': d['name'],
+            'id': d['slug'], 'slug': d['slug'], 'source': 'doc', 'order': order - 0.5, 'title': title, 'name': d['name'],
             'meta': d['meta'], 'summary': d['meta'], 'intro': d['intro'], 'days': n, 'weekend': weekend,
             'plan': [{'heading': x['heading'], 'paras': x['paras'], 'stops': []} for x in d['days']],
             'stops': d['stops'], 'tips': d['tips'], 'faqs': d['faqs'], 'towns': towns, 'stay': stay,
             'hero_town': hero_town, 'theme': theme, 'best_for': best_for(d), 'group': None,
             'title_days': title_days(title),
         })
+    order = 1000
     ex = json.loads(EXISTING.read_text(encoding='utf-8'))
     for g in ex['groups']:
         for t in g['trips']:
@@ -296,6 +364,7 @@ def build_items():
                 'tips': [clean(t['season'])] if t.get('season') else [], 'faqs': [], 'towns': towns, 'stay': stay,
                 'hero_town': hero_town, 'theme': theme, 'best_for': '', 'group': g['id'], 'title_days': None,
             })
+    items.sort(key=lambda i: i['order'])
     return items
 
 
@@ -377,12 +446,19 @@ def card(it, tag='h3', id_attr=True, aliases=()):
     idp = f' id="{E(it["id"])}"' if id_attr else ''
     attrs = f' data-days="{bucket(it["days"])}" data-theme="{E(it["theme"] or "")}"'
     towns = towns_text(it, 4)
+    hrefs, pace = '', ''
+    if it.get('paces'):
+        attrs += ' data-paced="1"'
+        hrefs = ''.join(f' data-url-{p}="{route(it)}{PACE_PARAM[p]}"' for p in PACES)
+        n = it['stops_by_pace']
+        pace = (f'<span class="icard__p" data-show="all">Relaxed or fast-paced</span>'
+                + ''.join(f'<span class="icard__p" data-show="{p}" hidden>{PACE_LABEL[p]}, {n[p]} stops</span>' for p in PACES))
     return f'''<li class="icard"{idp}{attrs}>{anchors}
   <span class="icard__n"><b>{it["days"]}</b><small>{"day" if it["days"] == 1 else "days"}</small></span>
   <div class="icard__b">
-    <{tag} class="icard__t"><a href="{route(it)}">{E(it["title"])}</a></{tag}>
+    <{tag} class="icard__t"><a href="{route(it)}"{hrefs}>{E(it["title"])}</a></{tag}>
     <p class="icard__s">{E(it["summary"])}</p>
-    <p class="icard__m"><span>{E(towns)}</span>{themes}</p>
+    <p class="icard__m"><span>{E(towns)}</span>{themes}{pace}</p>
   </div>
 </li>'''
 
@@ -525,10 +601,265 @@ def detail_page(it, items):
 '''
 
 
+# ---------------------------------------------------------------- paced detail page
+
+CLOCK = ('<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">'
+         '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>')
+LEG = ('<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">'
+       '<path d="M12 4v16"/><path d="m7 15 5 5 5-5"/></svg>')
+
+
+def tx(t, heading=False):
+    return E(clean(t, heading))
+
+
+def allow_text(a):
+    return clean(a).rstrip('.')
+
+
+def allow_chip(a):
+    if not a:
+        return ''
+    return f'<span class="st__t">{CLOCK}<span class="vh">Allow </span>{E(allow_text(a))}</span>'
+
+
+def travel_html(t):
+    parts = t.split(' ' + EM + ' ', 1)
+    if len(parts) == 2:
+        route_, mode = parts
+        body = f'<span class="leg__m">{tx(mode).rstrip(".")}</span><span class="leg__r">{tx(route_)}</span>'
+    else:
+        body = f'<span class="leg__m">{tx(t).rstrip(".")}</span>'
+    return f'<li class="leg">{LEG}<span class="leg__b">{body}</span></li>'
+
+
+def stop_html(x):
+    paras = ''.join(f'<p>{tx(p)}</p>' for p in x['text'])
+    notes = ''.join(f'<p class="st__n"><b>{E(k)}:</b> {tx(v)}</p>' for k, v in x['notes'])
+    return f'<li class="st"><div class="st__h"><h5>{tx(x["name"], True)}</h5>{allow_chip(x["allow"])}</div>{paras}{notes}</li>'
+
+
+def slot_item(x):
+    if x['type'] == 'stop':
+        return stop_html(x)
+    if x['type'] == 'travel':
+        return travel_html(x['text'])
+    if x['type'] == 'meal':
+        return f'<li class="meal"><b>{E(x["label"])}:</b> {tx(x["text"])}</li>'
+    return f'<li class="note">{tx(x["text"])}</li>'
+
+
+def plan_html(v):
+    days = []
+    for d in v['days']:
+        extra = ''
+        if d['allowance']:
+            extra += f'<p class="tl__k"><b>Driving:</b> {tx(d["allowance"])}</p>'
+        extra += ''.join(f'<p>{tx(p)}</p>' for p in d['paras'])
+        slots = ''.join(
+            f'<div class="slot"><h4 class="slot__k">{E(sl["slot"])}</h4>'
+            f'<ul class="slot__l">{"".join(slot_item(x) for x in sl["items"])}</ul></div>' for sl in d['slots'])
+        over = f'<p class="tl__k"><b>Overnight:</b> {tx(d["overnight"]).rstrip(".")}</p>' if d['overnight'] else ''
+        days.append(f'<li class="tl__i"><h3>{tx(d["heading"], True)}</h3>{extra}{slots}{over}</li>')
+    return f'<ol class="tl tl--slots">{"".join(days)}</ol>'
+
+
+def alts_html(v):
+    if not v['alts']:
+        return ''
+    lis = ''
+    for a in v['alts']:
+        t = ' '.join(tx(x) for x in a['text'])
+        name = f'<b>{tx(a["name"], True)}</b>' if a['name'] else ''
+        lis += f'<li>{name}<span>{t}</span>{allow_chip(a["allow"])}</li>'
+    lede = f'<p class="isec__d">{tx(v["alts_intro"])}</p>' if v['alts_intro'] else ''
+    return f'<h2>Other places to visit</h2>{lede}<ul class="istops">{lis}</ul>'
+
+
+def tips_html(v):
+    if not v['tips']:
+        return ''
+    return '<h2>Tips for this trip</h2><ul class="itips">' + ''.join(f'<li>{tx(t)}</li>' for t in v['tips']) + '</ul>'
+
+
+def faq_html(v):
+    if not v['faqs']:
+        return ''
+    return '<h2>Frequently asked questions</h2>' + ''.join(
+        f'<details class="faq"><summary>{tx(f["q"], True)}</summary><div class="faq__a">'
+        + ''.join(f'<p>{tx(p)}</p>' for p in f['a']) + '</div></details>' for f in v['faqs'])
+
+
+def pace_blurb(v):
+    last = v['intro'][-1] if v['intro'] else ''
+    return last if last.startswith('This route') else ''
+
+
+def intro_html(v):
+    paras = (v['intro'][:-1] if pace_blurb(v) else v['intro']) + v['overview_notes']
+    return ''.join(f'<p>{tx(p)}</p>' for p in paras)
+
+
+def per_pace(v, fn, wrap=lambda h: h):
+    """One copy when both versions match, else one copy per pace, shown by the switch."""
+    r, f = fn(v['relaxed']), fn(v['fast'])
+    if r == f:
+        return wrap(r) if r else ''
+    return ''.join(
+        f'<div class="ipanel" data-pace="{p}"><p class="ipanel__k">{PACE_LABEL[p]} version</p>{wrap(h)}</div>'
+        for p, h in (('relaxed', r), ('fast', f)) if h)
+
+
+def facts_html(v):
+    o = v['overview']
+    facts = [('Length', o.get('duration', '')), ('Best time', o.get('best_time', '')),
+             ('Base', o.get('base', '')), ('Getting around', o.get('transport', ''))]
+    if o.get('best_for'):
+        facts.append(('Best for', o['best_for']))
+    return ''.join(f'<div><dt>{k}</dt><dd>{tx(val).rstrip(".")}</dd></div>' for k, val in facts if val)
+
+
+def pace_switch(it):
+    v = it['paces']
+    btns = ''.join(
+        f'<button type="button" class="ipace__b" data-pace-set="{p}" data-url="{route(it)}{PACE_PARAM[p]}" '
+        f'aria-pressed="{"true" if p == "relaxed" else "false"}">{PACE_LABEL[p]}'
+        f'<small>{it["stops_by_pace"][p]} stops</small></button>' for p in PACES)
+    blurbs = ''.join(f'<p class="ipace__d" data-pace="{p}">{tx(pace_blurb(v[p]))}</p>'
+                     for p in PACES if pace_blurb(v[p]))
+    return (f'<div class="ipace"><div class="ipace__row" role="group" aria-label="Pace">'
+            f'<span class="ipace__k">Pace</span><div class="ipace__seg">{btns}</div></div>{blurbs}</div>')
+
+
+PACE_HEAD_JS = ("<script>(function(){var d=document.documentElement;d.className+=' js';"
+                "if(new URLSearchParams(location.search).get('pace')==='fast-paced')d.className+=' pace-fast';})();</script>")
+PACE_JS = """<script>
+(function(){
+  var root=document.documentElement, btns=[].slice.call(document.querySelectorAll('[data-pace-set]'));
+  function set(p, push){
+    root.classList.toggle('pace-fast', p==='fast');
+    btns.forEach(function(b){ var on=b.getAttribute('data-pace-set')===p; b.setAttribute('aria-pressed', on?'true':'false');
+      if(on&&push) history.replaceState(null,'',b.getAttribute('data-url')); });
+  }
+  btns.forEach(function(b){ b.addEventListener('click',function(){ set(b.getAttribute('data-pace-set'), true); }); });
+  set(root.classList.contains('pace-fast')?'fast':'relaxed', false);
+})();
+</script>"""
+
+
+def stay_band(it):
+    stay_town = it['stay']
+    if stay_town:
+        nm = stay_town.replace('-', ' ').title()
+        href = f'https://arctrips.com/stays/canada/bc/{stay_town}'
+        band_h, band_p = f'Stay in {nm}', f'Browse places to stay in {nm} for this trip.'
+    else:
+        href = 'https://arctrips.com/stays'
+        band_h, band_p = 'Book your nights', 'Browse places to stay across British Columbia for this trip.'
+    ghost = ''
+    if it['theme'] == 'Fishing':
+        ghost = '<a class="btn btn--ghost" href="https://arctrips.com/fishing">Browse fishing charters</a>'
+    return ('<section class="iband" id="stay"><div class="wrap iband__in">\n'
+            f'  <div><h2>{E(band_h)}</h2><p>{E(band_p)}</p></div>\n'
+            f'  <div class="iband__go"><a class="btn btn--primary" href="{href}">Find a stay</a>{ghost}</div>\n'
+            '</div></section>')
+
+
+def paced_page(it, items):
+    v = it['paces']
+    title = f'{it["title"]} | ArcTrips'
+    url = SITE + route(it)
+    crumbs = [('British Columbia', '/destinations/canada/bc'), ('Itineraries', INDEX_ROUTE), (it['title'], None)]
+    ld = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
+        {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': SITE + (u if u else route(it))}
+        for i, (n, u) in enumerate(crumbs)]}
+    crumb = (f'<a href="/destinations/canada/bc">British Columbia</a><span class="sep" aria-hidden="true">/</span>'
+             f'<a href="{INDEX_ROUTE}">Itineraries</a><span class="sep" aria-hidden="true">/</span>'
+             f'<span aria-current="page">{E(it["title"])}</span>')
+    alts = per_pace(v, alts_html)
+    tips = per_pace(v, tips_html)
+    faq = per_pace(v, faq_html)
+    links = [('#plan', 'The plan')]
+    if alts:
+        links.append(('#alternatives', 'Other places'))
+    if tips:
+        links.append(('#tips', 'Tips'))
+    if faq:
+        links.append(('#faq', 'Questions'))
+    links.append(('#stay', 'Find a stay'))
+    hero = hero_of(it)
+    fig = ''
+    if hero:
+        fig = (f'<figure class="wrap ifig"><div class="ifig__box"><img src="{img_src(hero)}" alt="{E(hero[2])}" '
+               'width="1200" height="675" fetchpriority="high"></div></figure>')
+    names = {p: clean(PACE_NAME.sub('', v[p]['name'])) for p in PACES}
+    if names['relaxed'] == names['fast']:
+        name = f'<p class="iname">{E(names["relaxed"])}</p>'
+    else:
+        name = ''.join(f'<p class="iname" data-pace="{p}">{E(names[p])}</p>' for p in PACES)
+    facts = per_pace(v, facts_html, lambda h: f'<dl class="ifacts">{h}</dl>')
+    intro = per_pace(v, intro_html, lambda h: f'<div class="iintro">{h}</div>')
+    plan = per_pace(v, plan_html)
+    rel = ''.join(card(o, 'h3', id_attr=False) for o in related(it, items))
+    more = (f'<section class="imore"><div class="wrap"><h2>More itineraries</h2><ul class="ilist">{rel}</ul>'
+            f'<p class="imore__all"><a class="btn btn--ghost" href="{INDEX_ROUTE}">All itineraries</a></p></div></section>')
+    alts_sec = f'<section class="isec" id="alternatives">{alts}</section>' if alts else ''
+    tips_sec = f'<section class="isec" id="tips">{tips}</section>' if tips else ''
+    faq_sec = f'<section class="isec" id="faq">{faq}</section>' if faq else ''
+    return f"""<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{E(title)}</title>
+<meta name="description" content="{E(it["meta"])}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="article">
+<meta property="og:title" content="{E(title)}">
+<meta property="og:description" content="{E(it["meta"])}">
+<meta property="og:url" content="{url}">
+{FONTS}
+{PACE_HEAD_JS}
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+</head>
+<body>
+{NAV}
+{placebar(crumb, links)}
+<main id="main">
+<header class="ihead"><div class="wrap">
+  <span class="label">Suggested itinerary</span>
+  <h1>{E(it["title"])}</h1>
+  {name}
+  {pace_switch(it)}
+  {facts}
+</div></header>
+{fig}
+<article class="iart"><div class="wrap iart__in">
+  <div class="iart__main">
+    {intro}
+    <section class="isec" id="plan"><h2>The plan</h2>{plan}</section>
+  </div>
+  <aside class="iart__side" aria-label="Other places and tips">
+    {alts_sec}
+    {tips_sec}
+  </aside>
+  <div class="iart__faq">
+    {faq_sec}
+  </div>
+</div></article>
+{stay_band(it)}
+{more}
+{FOOT}
+{PACE_JS}
+</body>
+</html>
+"""
+
+
 def index_page(items):
     # trips that appear in the length groups; themed doc trips sit in the interest section
-    by_len = [i for i in items if not (i['source'] == 'doc' and i['theme'])]
-    by_int = [i for i in items if i['source'] == 'doc' and i['theme']]
+    by_len = [i for i in items if not (i['source'] in ('doc', 'paced') and i['theme'])]
+    by_int = [i for i in items if i['source'] in ('doc', 'paced') and i['theme']]
     alias = {}
     for g, tid in GROUP_ANCHOR.items():
         alias.setdefault(tid, []).append(g)
@@ -554,6 +885,7 @@ def index_page(items):
 
     len_chips = chip('len', 'all', 'All lengths', True) + ''.join(chip('len', str(b), bucket_label(b)) for b in lens)
     th_chips = chip('theme', 'all', 'All interests', True) + ''.join(chip('theme', t, t) for t in themes)
+    pace_chips = chip('pace', 'all', 'Any pace', True) + ''.join(chip('pace', p, PACE_LABEL[p]) for p in PACES)
     n = len(items)
     crumb = '<a href="/destinations/canada/bc">British Columbia</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Suggested itineraries</span>'
     links = [('#west-coast', 'Tofino and Ucluelet'), ('#whistler', 'Whistler'), ('#squamish', 'Squamish'),
@@ -571,7 +903,9 @@ def index_page(items):
   var cards=[].slice.call(document.querySelectorAll('.icard'));
   var secs=[].slice.call(document.querySelectorAll('[data-sec]'));
   var count=document.getElementById('icount'), empty=document.getElementById('iempty');
-  var state={len:'all',theme:'all'};
+  var state={len:'all',theme:'all',pace:'all'};
+  var links=[].slice.call(document.querySelectorAll('.icard [data-url-relaxed]'));
+  var paceTags=[].slice.call(document.querySelectorAll('.icard__p'));
   function apply(){
     var shown=0;
     cards.forEach(function(c){
@@ -580,17 +914,20 @@ def index_page(items):
     });
     secs.forEach(function(s){ s.hidden=!s.querySelector('.icard:not([hidden])'); });
     chips.forEach(function(b){ b.setAttribute('aria-pressed', state[b.getAttribute('data-group')]===b.getAttribute('data-val')?'true':'false'); });
-    count.textContent='Showing '+shown+' of '+cards.length+' itineraries';
+    var p=state.pace==='all'?'relaxed':state.pace;
+    links.forEach(function(a){ a.setAttribute('href', a.getAttribute('data-url-'+p)); });
+    paceTags.forEach(function(t){ t.hidden=t.getAttribute('data-show')!==state.pace; });
+    count.textContent='Showing '+shown+' of '+cards.length+' itineraries'+(state.pace==='all'?'':', '+(state.pace==='fast'?'fast-paced':'relaxed')+' plans');
     empty.hidden=shown!==0;
   }
   chips.forEach(function(b){ b.addEventListener('click',function(){ state[b.getAttribute('data-group')]=b.getAttribute('data-val'); apply(); }); });
   var reset=document.getElementById('ireset');
-  if(reset) reset.addEventListener('click',function(){ state={len:'all',theme:'all'}; apply(); });
+  if(reset) reset.addEventListener('click',function(){ state={len:'all',theme:'all',pace:'all'}; apply(); });
   function reveal(){
     var id=decodeURIComponent(location.hash.slice(1)); if(!id) return;
     var t=document.getElementById(id); if(!t) return;
     var c=t.closest('.icard');
-    if(c&&c.hidden){ state={len:'all',theme:'all'}; apply(); t.scrollIntoView(); }
+    if(c&&c.hidden){ state={len:'all',theme:'all',pace:state.pace}; apply(); t.scrollIntoView(); }
   }
   window.addEventListener('hashchange',reveal);
   apply(); reveal();
@@ -619,11 +956,12 @@ def index_page(items):
 <header class="ihead"><div class="wrap">
   <span class="label">British Columbia</span>
   <h1>Suggested itineraries</h1>
-  <p class="ilede">Day by day plans for {n} trips, from one day in a single town to two weeks across the coast, the mountains and wine country. Pick a length or an interest, then open a plan for the stops, the tips and the questions people ask.</p>
+  <p class="ilede">Day by day plans for {n} trips, from one day in a single town to two weeks across the coast, the mountains and wine country. Pick a length, an interest and a pace, then open a plan for the stops, the tips and the questions people ask.</p>
 </div></header>
 <section class="ifilters" aria-label="Filter itineraries"><div class="wrap">
   <div class="ifilters__row" role="group" aria-label="Length"><span class="ifilters__k">Length</span><div class="ifilters__c">{len_chips}</div></div>
   <div class="ifilters__row" role="group" aria-label="Interest"><span class="ifilters__k">Interest</span><div class="ifilters__c">{th_chips}</div></div>
+  <div class="ifilters__row" role="group" aria-label="Pace"><span class="ifilters__k">Pace</span><div class="ifilters__c">{pace_chips}</div></div>
   <p class="icount" id="icount" role="status" aria-live="polite">Showing {n} of {n} itineraries</p>
 </div></section>
 <div class="wrap iindex">
@@ -644,6 +982,11 @@ def main():
         DATA.parent.mkdir(parents=True, exist_ok=True)
         DATA.write_text(json.dumps(parsed, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
         print(f'parsed {len(parsed)} itineraries -> {DATA.relative_to(ROOT)}')
+    if args and args[0] == '--parse-paced':
+        parsed = parse_paced(open(args[1], encoding='utf-8').read())
+        assert len(parsed) == 84, len(parsed)
+        PACED.write_text(json.dumps(parsed, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
+        print(f'parsed {len(parsed)} itinerary versions -> {PACED.relative_to(ROOT)}')
     if not DATA.exists():
         sys.exit('missing ' + str(DATA) + '; run with --parse <path>')
     items = build_items()
@@ -654,7 +997,8 @@ def main():
     metas = [i['meta'] for i in items]
     assert len(metas) == len(set(metas)), 'duplicate descriptions'
     for it in items:
-        (OUT / file_of(it)).write_text(detail_page(it, items), encoding='utf-8')
+        page = paced_page(it, items) if it.get('paces') else detail_page(it, items)
+        (OUT / file_of(it)).write_text(page, encoding='utf-8')
     (OUT / 'itineraries.html').write_text(index_page(items), encoding='utf-8')
     print(f'wrote {len(items)} detail pages and the index')
     print('routes = {')
