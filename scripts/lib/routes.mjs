@@ -26,6 +26,7 @@ const ITINERARIES = [
   '7-day-family-road-trip-around-vancouver-island',
   '7-day-vancouver-island-hiking-trip',
   '9-day-british-columbia-outdoor-adventure',
+  'five-day-ucluelet-fishing-adventure',
   'five-days-in-the-okanagan',
   'five-days-of-vancouver-island-mountain-biking',
   'five-days-on-southern-vancouver-island',
