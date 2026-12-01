@@ -1,0 +1,408 @@
+{
+  "slug": "okanagan",
+  "name": "Okanagan",
+  "region": "mainland",
+  "title": "Okanagan travel guide | ArcTrips",
+  "description": "The Okanagan, BC: lake beaches, wineries from Kelowna to Osoyoos, rail trails like Myra Canyon, and skiing at Big White, SilverStar and Apex.",
+  "hero": {
+    "img": "/prototype/media/okanagan/image1.jpg",
+    "alt": "Kelowna waterfront and marina from the air, with Okanagan Lake and hills behind",
+    "caption": "Kelowna waterfront",
+    "standfirst": "The Okanagan is a lake and wine valley in British Columbia's southern interior, with beach towns, vineyards, rail trails and desert hills running south from Vernon to Osoyoos."
+  },
+  "why": {
+    "h2": "Why go to the Okanagan",
+    "paras": [
+      "The Okanagan is a valley of lakes, vineyards and orchards in the southern interior of British Columbia. Kelowna has the busiest waterfront, Penticton sits between two lakes, and the hills get drier and the towns smaller as you travel south to Oliver and Osoyoos. It is one of the province's oldest and largest wine regions, with more than 200 wineries.",
+      "Wine is only part of it. Summer brings beach days, swimming and paddling on warm lakes. Old rail lines cross historic trestles and tunnels, spring brings orchard blossoms, and in winter the ski resorts at Big White, SilverStar and Apex are within reach of the valley towns."
+    ],
+    "facts": [
+      {
+        "k": "Where it is",
+        "v": "Southern interior of British Columbia, a string of towns from Vernon in the north through Kelowna, Penticton and Oliver to Osoyoos in the south."
+      },
+      {
+        "k": "Getting there",
+        "v": "Fly into Kelowna (YLW), or drive from Vancouver or Whistler (allow a full day from Whistler). A car is recommended in the valley."
+      },
+      {
+        "k": "Known for",
+        "v": "Wineries, lake beaches, the Myra Canyon trestles, rail trails, orchards and ski resorts."
+      },
+      {
+        "k": "When to come",
+        "v": "June to September for lakes, September and early October for harvest, April and May for orchard blossoms and quieter tastings."
+      }
+    ]
+  },
+  "when": {
+    "h2": "When to go to the Okanagan",
+    "intro": "The Okanagan is busiest in July and August, when lake days and patios are at their peak. June, spring and late fall are quieter, and every season has a reason to come: beaches, blossoms, harvest or snow.",
+    "rows": [
+      {
+        "name": "Wine tasting",
+        "best": [
+          9,
+          10
+        ],
+        "shoulder": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "note": "Summer suits patios, early fall suits harvest, May and June are quieter."
+      },
+      {
+        "name": "Lake days",
+        "best": [
+          7,
+          8
+        ],
+        "shoulder": [
+          6,
+          9
+        ],
+        "note": "Warm lakes in summer; in spring the water can still be too cold."
+      },
+      {
+        "name": "Rail trails",
+        "best": [
+          6,
+          7,
+          8,
+          9
+        ],
+        "shoulder": [
+          5
+        ],
+        "note": "June to September; walk exposed sections early on hot days."
+      },
+      {
+        "name": "Orchard blossoms",
+        "best": [
+          4,
+          5
+        ],
+        "shoulder": [],
+        "note": "Apricot in April, cherry and peach into early May, apple through May."
+      }
+    ],
+    "crowds": [
+      2,
+      2,
+      2,
+      1,
+      2,
+      2,
+      4,
+      4,
+      3,
+      2,
+      1,
+      2
+    ],
+    "crowdsNote": "Summer lake vacations drive July and August; harvest brings visitors in September; ski season lifts winter.",
+    "seasons": [
+      {
+        "h": "Summer, June to August",
+        "p": "Beach days, swimming, paddling and patio tastings. Summer is the main lake season and can get very hot, so do exposed walks early and bring water. Check wildfire and air quality updates before you travel."
+      },
+      {
+        "h": "Fall, September to November",
+        "p": "Harvest season. Vineyard leaves turn yellow and orange, and September is often warm enough for outdoor dining. October suits quieter winery visits, though some tasting rooms and restaurants have reduced hours, so reserve ahead."
+      },
+      {
+        "h": "Winter, December to February",
+        "p": "Ski season at Big White, SilverStar and Apex. Mountain roads need planning in winter, so check road conditions and winter tire requirements before you drive."
+      },
+      {
+        "h": "Spring, March to May",
+        "p": "Orchards bloom from April into May, and wineries are quieter than in summer. The South Okanagan is warm by late April and May, though lakes may still be too cold for swimming."
+      }
+    ]
+  },
+  "tabs": [
+    {
+      "id": "wineries",
+      "label": "Wineries",
+      "intro": "Four wine areas, from West Kelowna to Oliver. Book tastings ahead and arrange a designated driver or a tour.",
+      "places": [
+        {
+          "name": "West Kelowna wineries",
+          "img": "/prototype/media/okanagan/image7.jpg",
+          "alt": "Dark grapes ripening on the vine in a vineyard",
+          "text": "West Kelowna sits across the lake from downtown Kelowna and makes an easy wine day. Book a tasting or a lunch, allow about two hours, and arrange a designated driver or sober ride back. One winery paired with the Kelowna waterfront makes a relaxed day.",
+          "note": "Early fall can suit harvest-season visits. Ask each winery about hours and bookings."
+        },
+        {
+          "name": "Lake Country",
+          "img": null,
+          "alt": "",
+          "text": "Lake Country is set among freshwater lakes, and it works as a waterfront stop or a booked tasting. Allow about an hour and a half on the way into Kelowna. If you taste, book sober transport first.",
+          "note": null
+        },
+        {
+          "name": "Naramata Bench",
+          "img": "/prototype/media/okanagan/image4.jpg",
+          "alt": "Sprinklers misting rows of vines on a vineyard slope",
+          "text": "The Naramata Bench has vineyard-covered hills and lake views near Penticton. Choose one winery for a short stop, reserve the tasting and allow travel time between properties. Without a tasting, explore Naramata village or walk an open section of the rail trail.",
+          "note": "Arrange sober transport for tastings."
+        },
+        {
+          "name": "Oliver",
+          "img": "/prototype/media/okanagan/image5.jpg",
+          "alt": "Vineyard rows below rocky hills with a lake beyond",
+          "text": "Oliver is called the Wine Capital of Canada and anchors South Okanagan wine country. Choose one booked winery or a town stop and allow about an hour and a half. Winery restaurants near Oliver are best by reservation, and it pairs well with Osoyoos for a day.",
+          "note": "Some winery restaurants and tasting rooms have reduced fall hours."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Do you need reservations for Okanagan wineries?",
+          "a": "It depends on the winery and season. Book your priority stops ahead and ask about tasting fees and hours."
+        },
+        {
+          "q": "Can you visit the wineries without driving?",
+          "a": "Yes. Book a tour or private driver and confirm hotel pickup, especially outside the main towns."
+        },
+        {
+          "q": "How many wineries should you visit in one day?",
+          "a": "Two booked stops give you time for lunch and the drive. Add a third only if it is nearby and your ride can fit it in."
+        },
+        {
+          "q": "When is a good season for an Okanagan wine trip?",
+          "a": "Summer works for patio visits. Early fall can suit a harvest-season trip, and May and June can be quieter for tastings. Hours vary by winery."
+        }
+      ]
+    },
+    {
+      "id": "lakes",
+      "label": "Lakes and beaches",
+      "intro": "Beaches and waterfronts from Kelowna to Vernon, with lakes for swimming in summer.",
+      "places": [
+        {
+          "name": "Kelowna Waterfront Park",
+          "img": "/prototype/media/okanagan/image1.jpg",
+          "alt": "Kelowna waterfront park and marina seen from above",
+          "text": "Kelowna Waterfront Park is where downtown meets Okanagan Lake. Follow the lakeside paths, enjoy the marina views and allow about an hour. Cafes and lakeside restaurants sit nearby around Bernard Avenue, which makes it an easy first stop for a day in the city.",
+          "note": "On a hot day, go early."
+        },
+        {
+          "name": "Kelowna City Park",
+          "img": null,
+          "alt": "",
+          "text": "Kelowna City Park has a beach and grassy areas for relaxing by the water. Allow about an hour and a half. It suits families who want a park, a picnic and time at the lake, and it sits close to the downtown cafes around Bernard Avenue.",
+          "note": null
+        },
+        {
+          "name": "Peachland waterfront",
+          "img": "/prototype/media/okanagan/image10.jpg",
+          "alt": "Pebble beach and Okanagan Lake at Peachland under a blue sky",
+          "text": "Peachland is an easy lakeside stop between Kelowna and Penticton. Take a stroll along the waterfront and a coffee break, about an hour in all. Beach Avenue is the place to look for lakeside cafes before you continue south.",
+          "note": null
+        },
+        {
+          "name": "Penticton Okanagan Beach",
+          "img": "/prototype/media/okanagan/image8.jpg",
+          "alt": "Okanagan Lake with Penticton and its hills in the distance",
+          "text": "Penticton sits between Okanagan Lake and Skaha Lake. Okanagan Beach offers sand, lake views and the downtown waterfront, and about two hours is a good visit. Patios and cafes along the waterfront and downtown suit lunch.",
+          "note": "Choose Okanagan Beach to stay near downtown Penticton."
+        },
+        {
+          "name": "Skaha Lake Park",
+          "img": "/prototype/media/okanagan/image9.jpg",
+          "alt": "Skaha Lake from a hillside, with hills on the far shore",
+          "text": "Skaha Lake Park is at the south end of Penticton, with beach and shaded park areas. Allow about two and a half hours. It suits a hot afternoon when you want shade near the water, and it works as a swap for a tasting day.",
+          "note": null
+        },
+        {
+          "name": "Kalamalka Lake public beach",
+          "img": null,
+          "alt": "",
+          "text": "Kalamalka Lake, in Vernon, has a public beach with lake views. Swim only when conditions are suitable, and allow about two hours. Downtown Vernon is close for shops and cafes, so it pairs well with a relaxed day on the north end of the valley.",
+          "note": null
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Is Okanagan Lake or Skaha Lake better for a beach day?",
+          "a": "Choose Okanagan Beach to stay near downtown Penticton. Pick Skaha Lake Park for a day at the south end of town."
+        },
+        {
+          "q": "Can you swim every day on an Okanagan trip?",
+          "a": "You can plan time at several lakes in warm weather. Check beach conditions and have a walk or indoor stop ready if swimming does not suit the day."
+        },
+        {
+          "q": "What can you do on a hot Okanagan afternoon?",
+          "a": "Take a long lunch indoors or choose a shaded stop by the lake. Save sunny trails for the morning."
+        }
+      ]
+    },
+    {
+      "id": "rail-trails",
+      "label": "Rail trails",
+      "intro": "Old railway grades turned into trails, with wooden trestles, rock tunnels and lake views.",
+      "places": [
+        {
+          "name": "Myra Canyon trestles",
+          "img": "/prototype/media/okanagan/image2.jpg",
+          "alt": "A runner crossing a curved wooden trestle in Myra Canyon",
+          "text": "Walk part of the rail trail or cycle a longer section above Kelowna. A short visit covers only part of the route, so allow about three hours, plus extra time for the mountain access road and bike fitting if you rent. Start at Myra Station and walk as far as you like before turning back.",
+          "note": "Go early on hot days and check the access road and trail conditions before you leave. Rentals are offered in warmer months; book ahead for busy weekends."
+        },
+        {
+          "name": "Kettle Valley Rail Trail",
+          "img": "/prototype/media/okanagan/image3.jpg",
+          "alt": "Two cyclists riding through a rock tunnel on a rail trail",
+          "text": "Walk an open out-and-back section, such as near the Little Tunnel where accessible, and allow about two hours. Choose a short out-and-back from a legal trail access rather than aiming for a distant landmark. It fits a Penticton or Naramata day well.",
+          "note": "Check for trail gaps and current smoke or heat advisories before planning longer rides."
+        },
+        {
+          "name": "Okanagan Rail Trail",
+          "img": null,
+          "alt": "",
+          "text": "Walk or cycle an open section starting from Coldstream or Oyama, allowing about three hours. It suits active travelers who like trails they can walk or ride for as long as they please, and it fits a day between Vernon and Kelowna.",
+          "note": "Check for trail gaps and current smoke or heat advisories before planning longer rides."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Is Myra Canyon worth it if you do not bike?",
+          "a": "Yes. Start at Myra Station and walk as far as you like before turning back. Check current road and trail conditions."
+        },
+        {
+          "q": "Can you rent a bike at Myra Canyon?",
+          "a": "Rentals are offered in warmer months. Check opening dates or book in advance for a busy weekend."
+        },
+        {
+          "q": "Is the Naramata Bench worth visiting without a tasting?",
+          "a": "Yes. Walk an open section of the rail trail or head down to Naramata village for a picnic."
+        }
+      ]
+    },
+    {
+      "id": "south-okanagan",
+      "label": "Osoyoos and the desert",
+      "intro": "The far south is drier and quieter, with a warm lake, desert landscape and Indigenous culture.",
+      "places": [
+        {
+          "name": "Osoyoos Lake waterfront",
+          "img": "/prototype/media/okanagan/image6.jpg",
+          "alt": "A lakeside town with vineyards in the foreground, seen from above",
+          "text": "Osoyoos has a dry climate and hot summer weather. Walk near the lake for about an hour and a half and enjoy the dry valley scenery. Main Street in Osoyoos suits casual dining, and families often come for swimming and lakeside stays.",
+          "note": "Plan around the heat, and check wildfire and air quality information before you travel."
+        },
+        {
+          "name": "Nk'Mip Desert Cultural Centre",
+          "img": null,
+          "alt": "",
+          "text": "Learn about the Osoyoos Indian Band and desert ecology when the center is open. Allow about two hours. It is a good stop for families and a good option for a hot afternoon, so check opening dates before you go.",
+          "note": null
+        },
+        {
+          "name": "Osoyoos Desert Centre",
+          "img": "/prototype/media/okanagan/image11.jpg",
+          "alt": "Sagebrush above a lake and farmland in the South Okanagan",
+          "text": "Spring is a good time to explore the area's desert-like ecosystems and hiking trails before the intense summer heat. The Osoyoos Desert Centre is worth a visit when it is open, and birdwatching and nature walks round out a spring day.",
+          "note": "Spring lake water may still be too cold for comfortable swimming."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can you visit Osoyoos as a day trip from Penticton?",
+          "a": "Yes. Leave early enough to stop in Oliver or visit the cultural center if open."
+        },
+        {
+          "q": "Where is the warmest place to visit in the Okanagan?",
+          "a": "The southern interior, including Osoyoos and other Okanagan communities, is among the warmest parts of British Columbia in summer."
+        },
+        {
+          "q": "Where should you base yourself for the southern Okanagan?",
+          "a": "Choose Penticton for Naramata and Skaha Lake, or Osoyoos for the southern lake and nearby Oliver."
+        }
+      ]
+    },
+    {
+      "id": "skiing",
+      "label": "Skiing",
+      "intro": "Three resorts within reach of the valley: a family favorite, a mid-mountain village and a steep local mountain.",
+      "places": [
+        {
+          "name": "Big White",
+          "img": null,
+          "alt": "",
+          "text": "Big White is known for dry powder and for being Canada's largest totally ski-in, ski-out village. It is about 56 km southeast of Kelowna and a 55-minute drive from Kelowna International Airport. It is widely regarded as one of the best-value family resorts in British Columbia.",
+          "note": "Look for kids-ski-free packages bundled with on-mountain stays during shoulder seasons."
+        },
+        {
+          "name": "SilverStar",
+          "img": null,
+          "alt": "",
+          "text": "SilverStar has a colorful Victorian mining town style village at mid-mountain, so you can ski out your door. It is about 22 km from Vernon and roughly an hour from Kelowna International Airport. The lift ticket also covers Nordic trails, tubing, skating and fat biking.",
+          "note": "Good for families: a car-free village and a dedicated beginner area."
+        },
+        {
+          "name": "Apex Mountain",
+          "img": null,
+          "alt": "",
+          "text": "Apex is small in scale but steep, with a north-facing location that keeps its snow dry and cold. It is about a 35-minute drive from Penticton, so you can ski in the morning and be at a winery by late afternoon. The Gunbarrel Saloon is a well-known après-ski stop.",
+          "note": "If you taste wine after skiing, arrange a designated driver."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Which resort is best for families?",
+          "a": "Big White and SilverStar are the family picks: Big White for its ski-in, ski-out village and Tot Town daycare, SilverStar for a car-free village and a dedicated beginner area."
+        },
+        {
+          "q": "Which resort is closest to Penticton?",
+          "a": "Apex, about a 35-minute drive, which makes a ski morning and a winery afternoon possible."
+        },
+        {
+          "q": "How far are the resorts from Kelowna International Airport?",
+          "a": "Big White is about a 55-minute drive and SilverStar roughly 60 minutes. Apex is about 90 minutes from Kelowna."
+        }
+      ]
+    }
+  ],
+  "planning": [
+    {
+      "q": "Do you need a car in the Okanagan?",
+      "a": "A car makes a multi-town route easier. Get a sober driver or book a tour for tasting days."
+    },
+    {
+      "q": "Where should you base yourself?",
+      "a": "Kelowna suits city dining and Myra Canyon, Penticton suits the beach and Naramata, and Osoyoos suits the southern lake and Oliver. Two bases keep the driving down."
+    },
+    {
+      "q": "How many days do you need?",
+      "a": "Three days covers the main towns from Kelowna to Osoyoos. Five days gives more time at the lakes and fewer hotel changes, and a week lets you go from Vernon to Osoyoos."
+    },
+    {
+      "q": "How can you adjust for heat or smoke?",
+      "a": "Start walks early in hot weather. If smoke is an issue, check local air quality and swap outdoor plans for indoor stops."
+    },
+    {
+      "q": "Can you visit without going to wineries?",
+      "a": "Yes. Swap tastings for Penticton's waterfront, a beach afternoon, or a stroll in Naramata village."
+    }
+  ],
+  "nearby": [
+    "whistler",
+    "vancouver"
+  ],
+  "sources": [
+    "British Columbia Itineraries (team Google Doc, Okanagan and wine country trips)",
+    "Best Places to Visit in BC in Summer (team doc)",
+    "Best Places to Visit in BC in Fall (team doc)",
+    "Best Places to Visit in BC in Spring (team doc)",
+    "Top 20 Ski Mountains in BC (team doc: Big White, SilverStar, Apex)",
+    "https://www.supernaturalbc.com/places-to-go/okanagan/",
+    "https://commons.wikimedia.org/wiki/File:Penticton,_British_Columbia.JPG (Public domain)",
+    "https://commons.wikimedia.org/wiki/File:Skaha_Lake.jpg (Public domain)",
+    "https://commons.wikimedia.org/wiki/File:Antlers_Beach_Regional_Park_in_Late_Winter.JPG (CC0)",
+    "https://commons.wikimedia.org/wiki/File:Looking_Eastward_over_the_Southern_Okanagan_Valley_on_a_Spring_Afternoon.JPG (CC0)"
+  ],
+  "inName": "the Okanagan"
+}

@@ -20,7 +20,10 @@ OUT = os.path.join(ROOT, 'design', 'prototype')
 ORIGIN = 'https://arctrips-destination-pages.vercel.app'
 BC = '/destinations/canada/bc'
 # Stays pages verified live for these slugs only; the rest fall back to the stays index.
-NO_STAY_PAGE = {'nanoose', 'shawnigan-lake'}
+# the five priority destinations (D-26): their Stays search pages render the same empty
+# result as any slug, so they send people to the Stays index until listings exist
+NO_STAY_PAGE = {'nanoose', 'shawnigan-lake', 'saanich-oak-bay', 'comox-valley', 'mount-washington', 'port-renfrew',
+                'okanagan'}
 ITIN = '/travel-guides/canada/bc/itineraries'
 
 # The reviewer: feature only the popular, commonly recommended places. A town
@@ -33,8 +36,11 @@ CROWD = {1: 'Quiet', 2: 'Moderate', 3: 'Busy', 4: 'Busiest'}
 NAMES = {'tofino': 'Tofino', 'ucluelet': 'Ucluelet', 'victoria': 'Victoria', 'sooke': 'Sooke', 'sidney': 'Sidney',
          'shawnigan-lake': 'Shawnigan Lake', 'chemainus': 'Chemainus', 'nanaimo': 'Nanaimo', 'nanoose': 'Nanoose Bay',
          'parksville': 'Parksville', 'campbell-river': 'Campbell River', 'vancouver': 'Vancouver',
-         'whistler': 'Whistler', 'squamish': 'Squamish', 'nelson': 'Nelson'}
-ISLAND = {'tofino', 'ucluelet', 'victoria', 'sooke', 'sidney', 'shawnigan-lake', 'chemainus', 'nanaimo', 'nanoose',
+         'whistler': 'Whistler', 'squamish': 'Squamish', 'nelson': 'Nelson', 'saanich-oak-bay': 'Saanich and Oak Bay',
+         'comox-valley': 'Comox Valley', 'mount-washington': 'Mount Washington', 'port-renfrew': 'Port Renfrew',
+         'okanagan': 'Okanagan'}
+ISLAND = {'saanich-oak-bay', 'comox-valley', 'mount-washington', 'port-renfrew',
+          'tofino', 'ucluelet', 'victoria', 'sooke', 'sidney', 'shawnigan-lake', 'chemainus', 'nanaimo', 'nanoose',
           'parksville', 'campbell-river'}
 
 
@@ -143,6 +149,8 @@ JS = open(os.path.join(HERE, 'town.js')).read()
 
 def render(d, itins):
     slug, name = d['slug'], d['name']
+    # how the place reads after 'in' ("in the Okanagan"); defaults to the name
+    in_name = d.get('inName', name)
     island = slug in ISLAND
     route = f'{BC}/{slug}'
     crumbs = [('/', 'British Columbia')] + ([(f'{BC}/vancouver-island', 'Vancouver Island')] if island else [])
@@ -202,7 +210,7 @@ def render(d, itins):
         qblock = f'<div class="hqs"><h4>Frequently asked questions</h4>{qs}</div>' if qs else ''
         intro = f'<p class="hpanel__p">{e(clean(t["intro"]))}</p>' if t.get('intro') else ''
         panels.append(f'<div class="hpanel" role="tabpanel" id="panel-{tid}" aria-labelledby="tab-{tid}" data-g="{tid}"{"" if i == 0 else " hidden"}>'
-                      f'<h3 class="hpanel__h">{e(t["label"])} in {e(name)}</h3>{intro}'
+                      f'<h3 class="hpanel__h">{e(t["label"])} in {e(in_name)}</h3>{intro}'
                       f'<div class="tpls">{"".join(cards)}</div>{qblock}</div>')
         tabs.append(f'<button type="button" role="tab" id="tab-{tid}" aria-controls="panel-{tid}" aria-selected="{"true" if i == 0 else "false"}" tabindex="{0 if i == 0 else -1}" data-g="{tid}">{e(t["label"])}</button>')
 
@@ -215,7 +223,7 @@ def render(d, itins):
                 items.append(f'<li><a href="{ITIN}#{e(tr["id"])}"><span class="trip__d tnum">{tr["days"]}</span><span class="trip__u">{"day" if tr["days"] == 1 else "days"}</span>'
                              f'<span class="trip__t">{e(clean(tr["title"]))}</span><span class="trip__s">{e(clean(tr["summary"]))}</span></a></li>')
         trips = (f'<section class="htrips" id="trips"><div class="wrap"><div class="head"><div><span class="label label--n">Itineraries</span>'
-                 f'<h2 style="margin-top:11px">Suggested days in {e(name)}</h2></div>'
+                 f'<h2 style="margin-top:11px">Suggested days in {e(in_name)}</h2></div>'
                  f'<a class="btn btn--ghost" href="{ITIN}">Every itinerary</a></div>'
                  f'<ul class="trips">{"".join(items)}</ul></div></section>')
 
@@ -302,17 +310,17 @@ def render(d, itins):
 
 <section class="hdo" id="do"><div class="wrap">
   <div class="head"><div><span class="label label--n">Things to do</span>
-    <h2 style="margin-top:11px">What to do in {e(name)}</h2>
+    <h2 style="margin-top:11px">What to do in {e(in_name)}</h2>
     <p>The places people come for, one activity at a time.</p></div></div>
-  <div class="acts" role="tablist" aria-label="Activities in {e(name)}">{"".join(tabs)}</div>
+  <div class="acts" role="tablist" aria-label="Activities in {e(in_name)}">{"".join(tabs)}</div>
   {"".join(panels)}
   {planning}
 </div></section>
 {trips}
 <section class="hstay"><div class="wrap stayband">
-  <div><h2>Where to stay in {e(name)}</h2>
-    <p>Search what is open in {e(name)} for your dates.</p></div>
-  <div class="stay__go"><a class="btn btn--primary" href="{stay_url}">Find a stay in {e(name)}</a></div>
+  <div><h2>Where to stay in {e(in_name)}</h2>
+    <p>Search what is open in {e(in_name)} for your dates.</p></div>
+  <div class="stay__go"><a class="btn btn--primary" href="{stay_url}">Find a stay in {e(in_name)}</a></div>
 </div></section>
 
 {nearby_html}

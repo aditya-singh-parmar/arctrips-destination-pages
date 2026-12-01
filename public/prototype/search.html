@@ -507,9 +507,10 @@ const TIDES = {
 const ROSTER = [
   { n:"Vancouver Island", href:"/destinations/canada/bc/vancouver-island", bc:true,
     towns:["Tofino","Ucluelet","Victoria","Nanaimo","Campbell River","Parksville",
-           "Sooke","Sidney","Chemainus","Nanoose Bay","Shawnigan Lake"] },
+           "Sooke","Sidney","Chemainus","Nanoose Bay","Shawnigan Lake",
+           "Saanich and Oak Bay","Comox Valley","Mount Washington","Port Renfrew"] },
   { n:"Mainland British Columbia", href:"/", bc:true,
-    towns:["Vancouver","Whistler","Squamish","Nelson"] }
+    towns:["Vancouver","Whistler","Squamish","Nelson","Okanagan"] }
 ];
 
 /* The photograph each town's own page opens on. Twenty-four of them are local
@@ -524,6 +525,11 @@ const TOWNPIC = {
   "shawnigan-lake":"/prototype/media/shawnigan-lake/image12.jpg", vancouver:"/prototype/media/vancouver/image18.jpg",
   whistler:"/prototype/media/whistler/image5.jpg", squamish:"/prototype/media/squamish/image1.jpg",
   nelson:"/prototype/media/nelson/image8.jpg",
+  "saanich-oak-bay":"/prototype/media/saanich-oak-bay/image1.jpg",
+  "port-renfrew":"/prototype/media/port-renfrew/image1.jpg",
+  "comox-valley":"/prototype/media/comox-valley/image1.jpg",
+  "mount-washington":"/prototype/media/mount-washington/image1.jpg",
+  "okanagan":"/prototype/media/okanagan/image1.jpg",
 };
 
 /* And the photograph each page in the rail opens on, for the same reason. */
@@ -619,6 +625,11 @@ const TOWN_ROUTE = {
   "squamish": "/destinations/canada/bc/squamish",
   "vancouver": "/destinations/canada/bc/vancouver",
   "nelson": "/destinations/canada/bc/nelson",
+  "saanich-oak-bay": "/destinations/canada/bc/saanich-oak-bay",
+  "port-renfrew": "/destinations/canada/bc/port-renfrew",
+  "comox-valley": "/destinations/canada/bc/comox-valley",
+  "mount-washington": "/destinations/canada/bc/mount-washington",
+  "okanagan": "/destinations/canada/bc/okanagan",
 };
 const townHref = (slug) => TOWN_ROUTE[slug] || "/";
 
@@ -674,8 +685,8 @@ const OPEN = { destinations:"Open the town", guides:"Open the guide", places:"Op
 /* Where each town actually sits, so the trail is the real ancestry rather than
    Tofino's ancestry printed under somebody else's name. */
 const ISLAND = new Set(["tofino","ucluelet","victoria","nanaimo","campbell-river","parksville",
-  "sooke","sidney","chemainus","nanoose","shawnigan-lake"]);
-const BC = new Set(["vancouver","whistler","squamish","nelson"]);
+  "sooke","sidney","chemainus","nanoose","shawnigan-lake","saanich-oak-bay","comox-valley","mount-washington","port-renfrew"]);
+const BC = new Set(["vancouver","whistler","squamish","nelson","okanagan"]);
 /* Inside the published tree, which is British Columbia and nothing above it. */
 const inTree = (t) => ISLAND.has(t) || BC.has(t);
 /* The two towns with a guide behind them. */
@@ -686,7 +697,7 @@ const townKicker = (slug) => ISLAND.has(slug) ? "Town on Vancouver Island"
 
 /* Every town name the search knows, so a record can be labelled with the town
    it is filed under wherever it is built. */
-const TOWN_NAMES = {"whistler": "Whistler", "victoria": "Victoria", "vancouver": "Vancouver", "squamish": "Squamish", "sooke": "Sooke", "parksville": "Parksville", "nanaimo": "Nanaimo", "nanoose": "Nanoose", "sidney": "Sidney", "chemainus": "Chemainus", "campbell-river": "Campbell River", "nelson": "Nelson", "shawnigan-lake": "Shawnigan Lake", "tofino": "Tofino", "ucluelet": "Ucluelet"};
+const TOWN_NAMES = {"saanich-oak-bay": "Saanich and Oak Bay", "port-renfrew": "Port Renfrew", "comox-valley": "Comox Valley", "mount-washington": "Mount Washington", "okanagan": "Okanagan", "whistler": "Whistler", "victoria": "Victoria", "vancouver": "Vancouver", "squamish": "Squamish", "sooke": "Sooke", "parksville": "Parksville", "nanaimo": "Nanaimo", "nanoose": "Nanoose", "sidney": "Sidney", "chemainus": "Chemainus", "campbell-river": "Campbell River", "nelson": "Nelson", "shawnigan-lake": "Shawnigan Lake", "tofino": "Tofino", "ucluelet": "Ucluelet"};
 const ITEMS = [];
 const nGuides = (slug) => RAW.g.filter((g) => g.c === slug).length;
 const nPlaces = (slug) => RAW.p.filter((p) => p.c === slug).length;
@@ -1482,7 +1493,7 @@ function sibRows(town){
   ];
   if (town) return [
     [townHref(town), townName(town), "The town page, with what there is so far"],
-    ["/destinations/canada/bc/vancouver-island", "Vancouver Island", "Eleven towns, end to end"],
+    ["/destinations/canada/bc/vancouver-island", "Vancouver Island", "Every town, end to end"],
     ["/", "British Columbia", NBC + " towns, and where ArcTrips publishes"],
     ["/destinations/canada/bc/tofino", "Tofino", nPlaces("tofino") + " places, " + nGuides("tofino") + " subjects"],
     ["/destinations/canada/bc/ucluelet", "Ucluelet", nPlaces("ucluelet") + " places, " + nGuides("ucluelet") + " subjects"],
@@ -1491,7 +1502,7 @@ function sibRows(town){
   return [
     ["/destinations/canada/bc/tofino", "Tofino", nPlaces("tofino") + " places, " + nGuides("tofino") + " subjects"],
     ["/destinations/canada/bc/ucluelet", "Ucluelet", nPlaces("ucluelet") + " places, " + nGuides("ucluelet") + " subjects"],
-    ["/destinations/canada/bc/vancouver-island", "Vancouver Island", "Eleven towns, end to end"],
+    ["/destinations/canada/bc/vancouver-island", "Vancouver Island", "Every town, end to end"],
     ["/", "British Columbia", NBC + " towns, and where ArcTrips publishes"],
     ["/whale-watching/canada/bc/tofino", "Whale watching in Tofino", "Gray whales from March, humpbacks all summer"],
     ["/travel-guides/canada/bc/tofino", "When should you go?", "What the coast is like in each of the 12 months"]
@@ -1547,7 +1558,7 @@ render();
    The earlier pass only matched a text node equal to one name, so multi-town
    rows never linked. This splits on the separator and links each part. */
 (function() {
-  var M={"Victoria": "/destinations/canada/bc/victoria", "Nanaimo": "/destinations/canada/bc/nanaimo", "Campbell River": "/destinations/canada/bc/campbell-river", "Sooke": "/destinations/canada/bc/sooke", "Sidney": "/destinations/canada/bc/sidney", "Chemainus": "/destinations/canada/bc/chemainus", "Nanoose": "/destinations/canada/bc/nanoose", "Shawnigan Lake": "/destinations/canada/bc/shawnigan-lake", "Whistler": "/destinations/canada/bc/whistler", "Squamish": "/destinations/canada/bc/squamish", "Vancouver": "/destinations/canada/bc/vancouver", "Nelson": "/destinations/canada/bc/nelson", "Parksville": "/destinations/canada/bc/parksville", "Nanoose Bay": "/destinations/canada/bc/nanoose", "Parksville": "/destinations/canada/bc/parksville"}, SKIP=/^(A|BUTTON|INPUT|SCRIPT|STYLE|H1|TITLE)$/;
+  var M={"Oak Bay": "/destinations/canada/bc/saanich-oak-bay", "Comox Valley": "/destinations/canada/bc/comox-valley", "Mount Washington": "/destinations/canada/bc/mount-washington", "Port Renfrew": "/destinations/canada/bc/port-renfrew", "Okanagan": "/destinations/canada/bc/okanagan", "Victoria": "/destinations/canada/bc/victoria", "Nanaimo": "/destinations/canada/bc/nanaimo", "Campbell River": "/destinations/canada/bc/campbell-river", "Sooke": "/destinations/canada/bc/sooke", "Sidney": "/destinations/canada/bc/sidney", "Chemainus": "/destinations/canada/bc/chemainus", "Nanoose": "/destinations/canada/bc/nanoose", "Shawnigan Lake": "/destinations/canada/bc/shawnigan-lake", "Whistler": "/destinations/canada/bc/whistler", "Squamish": "/destinations/canada/bc/squamish", "Vancouver": "/destinations/canada/bc/vancouver", "Nelson": "/destinations/canada/bc/nelson", "Parksville": "/destinations/canada/bc/parksville", "Nanoose Bay": "/destinations/canada/bc/nanoose", "Parksville": "/destinations/canada/bc/parksville"}, SKIP=/^(A|BUTTON|INPUT|SCRIPT|STYLE|H1|TITLE)$/;
   function run() {
     var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT), n, jobs=[];
     while(n=w.nextNode()){

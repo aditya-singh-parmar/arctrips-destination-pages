@@ -12,6 +12,7 @@ Rules for every value:
 {
   "slug": "whistler",
   "name": "Whistler",
+  "inName": "the Okanagan",                 // optional: how the place reads after "in" in headings ("What to do in the Okanagan"); defaults to name
   "region": "mainland",                      // "island" (Vancouver Island) or "mainland"
   "title": "Whistler travel guide | ArcTrips",   // "<Town> travel guide | ArcTrips", unique per town. Brand is spelled ArcTrips.
   "description": "One sentence, under 160 characters, for the meta description.",

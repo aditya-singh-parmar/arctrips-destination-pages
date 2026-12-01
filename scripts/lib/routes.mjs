@@ -127,7 +127,7 @@ export const ROUTES = {
      under the province-level itineraries page (D-20, D-22). */
   ...Object.fromEntries(ITINERARIES.map((slug) => [`itinerary-${slug}.html`, `/travel-guides/canada/bc/itineraries/${slug}`])),
 
-  /* The other thirteen BC towns */
+  /* The other BC towns */
   'victoria.html': `${BC}/victoria`,
   'vancouver.html': `${BC}/vancouver`,
   'whistler.html': `${BC}/whistler`,
@@ -141,6 +141,12 @@ export const ROUTES = {
   'shawnigan-lake.html': `${BC}/shawnigan-lake`,
   'campbell-river.html': `${BC}/campbell-river`,
   'nelson.html': `${BC}/nelson`,
+  /* Destination priority, review comments 2026-11-26 (D-26) */
+  'saanich-oak-bay.html': `${BC}/saanich-oak-bay`,
+  'comox-valley.html': `${BC}/comox-valley`,
+  'mount-washington.html': `${BC}/mount-washington`,
+  'port-renfrew.html': `${BC}/port-renfrew`,
+  'okanagan.html': `${BC}/okanagan`,
 };
 
 /* Extra URLs that serve a page without being its canonical address. Rewrites,
