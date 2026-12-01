@@ -426,7 +426,19 @@ def placebar(crumb_tail, links):
 </div></div><!-- /placebar -->'''
 
 
+# hero photos the itineraries doc suggests, one per trip (alt text written from each photo)
+HEROES = json.loads((ROOT / 'scripts' / 'itineraries' / 'data' / 'heroes.json').read_text(encoding='utf-8'))
+# the doc's photo for this trip was marked "Pick a different photo"; this one is on its route
+HERO_PICK = {'three-days-on-vancouver-island': HERO['nanaimo']}
+# focal point for photos whose subject sits off center (the 4:3 phone crop cuts it)
+HERO_POS = {'7-day-family-road-trip-around-vancouver-island': '15% 50%'}
+
+
 def hero_of(it):
+    if it['slug'] in HEROES:
+        return ('img', f'itineraries/{it["slug"]}.jpg', HEROES[it['slug']])
+    if it['slug'] in HERO_PICK:
+        return HERO_PICK[it['slug']]
     town = it['hero_town']
     if not town:
         return None
@@ -790,8 +802,9 @@ def paced_page(it, items):
     hero = hero_of(it)
     fig = ''
     if hero:
+        pos = f' style="object-position:{HERO_POS[it["slug"]]}"' if it['slug'] in HERO_POS else ''
         fig = (f'<figure class="wrap ifig"><div class="ifig__box"><img src="{img_src(hero)}" alt="{E(hero[2])}" '
-               'width="1200" height="675" fetchpriority="high"></div></figure>')
+               f'width="1200" height="675" fetchpriority="high"{pos}></div></figure>')
     names = {p: clean(PACE_NAME.sub('', v[p]['name'])) for p in PACES}
     if names['relaxed'] == names['fast']:
         name = f'<p class="iname">{E(names["relaxed"])}</p>'
