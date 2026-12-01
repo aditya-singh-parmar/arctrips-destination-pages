@@ -60,7 +60,8 @@ for (const p of pages) {
   }
   say(!/istockphoto\.com/.test(s), `${p}: leaked image credit URL`);
   say(!/w:pBdr|w:rPr|w:bookmarkStart/.test(s), `${p}: raw Word XML in the markup`);
-  say(!/Qualicum Beach/.test(s), `${p}: references Qualicum Beach, which has no page`);
+  // itineraries name Qualicum Beach as a stop (the paced doc); the gate is for phantom town rows
+  say(/^itinerar/.test(p) || !/Qualicum Beach/.test(s), `${p}: references Qualicum Beach, which has no page`);
   say(!/[—–]/.test(s), `${p}: contains an em or en dash`);
   say(!/(?:Meta Description|SEO Title)\s*:/i.test(s.replace(/\/\*[\s\S]*?\*\//g, '')), `${p}: leaked editorial prefix`);
   for (const [, img] of s.matchAll(/(<img(?![^>]*\balt=)[^>]*>)/g))
