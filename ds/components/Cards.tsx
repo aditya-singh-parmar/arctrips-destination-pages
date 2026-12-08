@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, type LucideIcon } from "lucide-react";
+import { ArrowRight, CalendarDays, type LucideIcon } from "lucide-react";
 import { Badge } from "./Button";
 import { cx, type Level, type Photo } from "../cx";
 import { Heading } from "../Heading";
@@ -55,22 +55,42 @@ export function DestinationCard({ photo, title, text, meta, href, cta, level = 3
   );
 }
 
-/** A portrait photo with its name under it: an activity, a season, a wildlife species. */
-export function Tile({ photo, title, text, href, level = 3, aspect = "aspect-4/5", sizes = "(min-width: 1024px) 380px, 50vw" }: { photo: Photo; title: string; text?: string; href?: string; level?: Level; aspect?: string; sizes?: string }) {
+/**
+ * An activity, a season, a wildlife species: a photo, then the name, one line about it, when to go and
+ * "Explore <name>". The last two sit on the tile's floor, so a row lines up. Portrait from 640px, landscape on a
+ * phone. One type size under the name, so the tile adds no style to a section.
+ */
+export function Tile({ photo, title, text, meta, href, cta, level = 3, aspect = "aspect-4/3 sm:aspect-4/5", sizes = "(min-width: 1024px) 380px, 50vw" }: { photo: Photo; title: string; text?: string; meta?: string; href?: string; cta?: string; level?: Level; aspect?: string; sizes?: string }) {
   return (
-    <article className={cx("group relative flex flex-col gap-4", href && focusRing)}>
+    <article className={cx("group relative flex h-full flex-col gap-5", href && focusRing)}>
       <Media photo={photo} aspect={aspect} sizes={sizes} />
-      <div className="flex flex-col gap-1">
+      <div className="flex flex-1 flex-col gap-2">
         <Heading level={level} className="text-subheading">
           {href ? (
-            <Link href={href} className={cx(stretch, "group-hover:underline")}>
+            <Link href={href} className={stretch}>
               {title}
             </Link>
           ) : (
             title
           )}
         </Heading>
-        {text ? <p className="text-body text-neutral-600">{text}</p> : null}
+        {text ? <p className="line-clamp-2 text-body text-neutral-700">{text}</p> : null}
+        <div className="mt-auto flex flex-col gap-2 pt-1">
+          {meta ? (
+            <p className="flex min-w-0 items-center gap-2 text-body text-neutral-600" title={meta}>
+              <CalendarDays aria-hidden size={17} strokeWidth={1.75} className="shrink-0 text-azure-600" />
+              <span className="truncate">{meta}</span>
+            </p>
+          ) : null}
+          {href ? (
+            <p>
+              <span className="inline-flex items-center gap-1.5 text-body text-azure-700 group-hover:text-azure-800 group-hover:underline">
+                {cta ?? `Explore ${title.toLowerCase()}`}
+                <ArrowRight aria-hidden size={17} strokeWidth={1.75} className="transition-transform duration-200 ease-out-expo group-hover:translate-x-0.5" />
+              </span>
+            </p>
+          ) : null}
+        </div>
       </div>
     </article>
   );
