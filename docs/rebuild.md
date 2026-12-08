@@ -1,6 +1,6 @@
 # Rebuild: structure
 
-Scope: the content model, URL map, navigation and page templates for the rebuilt Destination Pages (Next.js, Supabase, `/admin`, as Salmon Eye). Status: draft for owner approval, 2026-12-08. Nothing is built until this is approved (D-28). Design and prototypes come after.
+Scope: the content model, URL map, navigation and page templates for the rebuilt Destination Pages (Next.js, Supabase, `/admin`, as Salmon Eye). Status: approved by the owner 2026-12-08 (D-28). Design prototypes follow.
 
 Sources: owner answers 2026-12-08 (D-28); URL PRD, Confluence ADS 117735426; Herm's "Arc Trips BC Destination Pages Recommendations" (three rounds, 2026-11-12 to 2026-11-26); `docs/decisions.md`.
 
