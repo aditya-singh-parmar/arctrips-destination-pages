@@ -165,7 +165,7 @@ export function DestinationsHub() {
   return (
     <>
       <PageNav label="Destinations" trail={[{ label: "Destinations" }]} />
-      <Section spacing="hero">
+      <Section spacing="compact">
         <SectionIntro level={1} heading="Destinations" lede="British Columbia by region, with the towns in each in the order you travel them." />
       </Section>
       <Section spacing="compact" className="pt-0">

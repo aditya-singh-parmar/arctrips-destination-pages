@@ -17,7 +17,7 @@ export function ItinerariesPage() {
   return (
     <>
       <PageNav label="Itineraries" trail={[bcCrumb(), { label: "Itineraries" }]} />
-      <Section spacing="hero">
+      <Section spacing="compact">
         <SectionIntro level={1} heading="Itineraries" lede="Day by day plans, from one day in a single town to two weeks across the coast, the mountains and wine country. Pick a length, an interest and a pace." />
       </Section>
       <Section spacing="compact" className="pt-0">

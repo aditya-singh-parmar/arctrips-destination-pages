@@ -13,4 +13,4 @@ export type NavOption = (typeof NAV_OPTIONS)[number]["value"];
 
 export const NAV_KEY = "proto-nav";
 
-export const PICK_SCRIPT = `(function(){var d=document.documentElement,v="current";try{var q=new URLSearchParams(location.search).get("nav");if(q&&/^(current|a|b|c)$/.test(q))localStorage.setItem("${NAV_KEY}",q);v=localStorage.getItem("${NAV_KEY}")||"current"}catch(e){}d.dataset.nav=v})();`;
+export const PICK_SCRIPT = `(function(){var d=document.documentElement,v="c";try{var q=new URLSearchParams(location.search).get("nav");if(q&&/^(current|a|b|c)$/.test(q))localStorage.setItem("${NAV_KEY}",q);v=localStorage.getItem("${NAV_KEY}")||"c"}catch(e){v="c"}d.dataset.nav=v})();`;

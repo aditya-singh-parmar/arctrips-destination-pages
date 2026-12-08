@@ -12,7 +12,7 @@ export function GuidesHub() {
   return (
     <>
       <PageNav label="Travel guides" trail={[{ label: "Travel guides" }]} />
-      <Section spacing="hero">
+      <Section spacing="compact">
         <SectionIntro level={1} heading="Travel guides" lede="Wildlife, the seasons and the questions people ask before they go, for the towns of British Columbia." />
       </Section>
       <Section spacing="compact" className="pt-0">
@@ -50,7 +50,7 @@ export function SearchPage() {
   return (
     <>
       <PageNav label="Search" trail={[{ label: "Search" }]} />
-      <Section spacing="hero">
+      <Section spacing="compact">
         <SectionIntro level={1} heading="Search" lede="Towns, guides and itineraries by name." />
       </Section>
       <Section spacing="compact" className="pt-0">

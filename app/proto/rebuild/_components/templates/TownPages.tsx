@@ -182,7 +182,7 @@ export function ThingsToDoPage({ town }: { town: Town }) {
   return (
     <>
       <PageNav label={`Things to do in ${town.name}`} trail={trail(town.id, [{ label: "Things to do" }])} tabs={tabs} current="all" />
-      <Section spacing="hero">
+      <Section spacing="compact">
         <SectionIntro level={1} heading={`Things to do in ${town.name}`} lede={`The places people come to ${town.name} for, one activity at a time.`} />
       </Section>
       {town.activities.map((ta, i) => (
@@ -219,7 +219,7 @@ export function ActivityPage({ town, ta }: { town: Town; ta: TownActivity }) {
         tabs={activityTabs(town.id)}
         current={ta.activity}
       />
-      <Section spacing="hero">
+      <Section spacing="compact">
         <SectionIntro level={1} heading={`${activity.name} in ${town.name}`} lede={ta.intro} />
       </Section>
       <Section spacing="compact" className="pt-0">
@@ -272,7 +272,7 @@ export function PlanPage({ town }: { town: Town }) {
   return (
     <>
       <PageNav label={`Plan a trip to ${town.name}`} trail={trail(town.id, [{ label: "Plan your trip" }])} tabs={planTabs(town.id)} current="plan" />
-      <Section spacing="hero">
+      <Section spacing="compact">
         <SectionIntro level={1} heading={`Plan a trip to ${town.name}`} lede="When to come, how long to stay, and the questions people ask before they book." />
       </Section>
       {town.seasons ? (
@@ -333,7 +333,7 @@ export function BestTimePage({ town }: { town: Town }) {
   return (
     <>
       <PageNav label={`Plan a trip to ${town.name}`} trail={trail(town.id, [{ label: "Plan your trip", href: href(route.plan(town.id)) }, { label: "Best time to visit" }])} tabs={planTabs(town.id)} current="best-time" />
-      <Section spacing="hero">
+      <Section spacing="compact">
         <SectionIntro level={1} heading={`Best time to visit ${town.name}`} lede={s.intro} />
       </Section>
       <Section spacing="compact" className="pt-0">
