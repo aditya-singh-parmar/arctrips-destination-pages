@@ -364,7 +364,7 @@ export default function DesignSystemPage() {
               <Grid cols={3}>
                 {bcTiles.map((t) => (
                   <li key={t.id}>
-                    <Tile photo={t.photo} title={t.name} href={"#pages"} />
+                    <Tile photo={t.photo} title={t.name} meta={t.experience?.glance[0] ? `${t.experience.glance[0].term}: ${t.experience.glance[0].value}` : undefined} text={t.experience?.dek} href={"#pages"} />
                   </li>
                 ))}
               </Grid>

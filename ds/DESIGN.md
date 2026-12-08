@@ -71,7 +71,7 @@ Rules: one h1 per page; every component takes `level` so the outline never skips
 | `SplitHero` | `Hero.tsx` | Destination: words left, photo right, `PhotoStrip` below |
 | `Section`, `SectionHeader`, `Block`, `Grid`, `Wrap` | `Section.tsx` | Grounds `paper`, `sunken`, `mist`, `navy`, `deep`; Hermelie's closing button |
 | `DestinationCard` | `Cards.tsx` | Region, destination, itinerary; "Coming soon" without a link |
-| `Tile` | `Cards.tsx` | Activity, season, species |
+| `Tile` | `Cards.tsx` | Activity, season, species: photo, when to go, name, one line, "Explore" |
 | `GuideRow` | `Cards.tsx` | A guide in a list |
 | `FeatureList` | `Cards.tsx` | Three or four reasons on hairlines |
 | `FactGrid` | `Content.tsx` | At a glance, seasons, getting there |
