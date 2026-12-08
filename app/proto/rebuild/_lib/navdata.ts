@@ -17,7 +17,16 @@ export type TownMenu = {
   stays: string;
 };
 
-export type RegionMenu = { id: string; name: string; href: string; summary?: string; towns: (MenuLink & { summary?: string })[] };
+export type TownLink = MenuLink & { thumb?: string };
+
+export type RegionMenu = { id: string; name: string; href: string; towns: TownLink[] };
+
+/** A 96px square of the town's hero: Cloudinary crops on request, local heroes have a resized copy beside them (thumb-<file>). */
+function thumb(src?: string): string | undefined {
+  if (!src) return undefined;
+  if (src.includes("res.cloudinary.com")) return src.replace(/w_\d+,h_\d+/, "w_96,h_96");
+  return src.replace(/\/([^/]+)$/, "/thumb-$1");
+}
 
 export type NavData = { regions: RegionMenu[]; towns: Record<string, TownMenu> };
 
@@ -56,8 +65,7 @@ export function navData(): NavData {
       id: r.id,
       name: r.name,
       href: href(route.destination(r)),
-      summary: r.summary,
-      towns: townsIn(r.id).map((t) => ({ label: t.name, href: href(route.destination(t)), summary: t.summary })),
+      towns: townsIn(r.id).map((t) => ({ label: t.name, href: href(route.destination(t)), thumb: thumb(t.hero?.src) })),
     })),
     towns,
   };

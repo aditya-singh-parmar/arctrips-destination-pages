@@ -44,7 +44,7 @@ export default function ItineraryIndex({ trips, interests }: { trips: IndexTrip[
         </div>
         <div className="flex flex-col gap-2">
           <p className="text-control font-medium text-neutral-900">Pace</p>
-          <div className="w-fit">
+          <div>
             <SegmentedControl
               label="Pace"
               value={pace}
