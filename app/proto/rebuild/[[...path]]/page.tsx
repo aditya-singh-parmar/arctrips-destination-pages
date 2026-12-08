@@ -7,6 +7,9 @@ import { GuidesHub, SearchPage } from "../_components/templates/Hubs";
 import { ItinerariesPage, ItineraryPage } from "../_components/templates/ItineraryPages";
 import { ActivityPage, AreaPage, BestTimePage, PlanPage, ThingsToDoPage, TownPage } from "../_components/templates/TownPages";
 import { activityById } from "../_lib/catalog";
+import { SCOPE_NAME } from "../_lib/experiences";
+import { ExperiencePage, ExperiencesPage } from "../_components/templates/Experiences";
+import { ProvinceV2, SubregionPage, VancouverIslandV2 } from "../_components/templates/V2";
 
 type Props = { params: Promise<{ path?: string[] }> };
 
@@ -47,6 +50,16 @@ function title(p: Page): string {
       return "Itineraries";
     case "itinerary":
       return p.trip.title;
+    case "subregion":
+      return p.d.name;
+    case "experiences":
+      return `Experiences in ${SCOPE_NAME[p.scope]}`;
+    case "experience":
+      return p.e?.title ?? `${p.name} on ${SCOPE_NAME[p.scope]}`;
+    case "province-v2":
+      return "Discover British Columbia";
+    case "vancouver-island-v2":
+      return "Vancouver Island";
   }
 }
 
@@ -87,5 +100,15 @@ export default async function ProtoPage({ params }: Props) {
       return <ItinerariesPage />;
     case "itinerary":
       return <ItineraryPage trip={page.trip} />;
+    case "subregion":
+      return <SubregionPage region={page.d} />;
+    case "experiences":
+      return <ExperiencesPage scope={page.scope} />;
+    case "experience":
+      return <ExperiencePage scope={page.scope} id={page.id} name={page.name} e={page.e} />;
+    case "province-v2":
+      return <ProvinceV2 />;
+    case "vancouver-island-v2":
+      return <VancouverIslandV2 />;
   }
 }

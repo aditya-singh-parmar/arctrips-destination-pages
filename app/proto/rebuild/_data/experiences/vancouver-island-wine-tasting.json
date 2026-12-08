@@ -1,0 +1,229 @@
+{
+  "id": "wine-tasting",
+  "scope": "vancouver-island",
+  "name": "Wine Tasting",
+  "title": "Wine Tasting and Wineries on Vancouver Island",
+  "dek": "A growing wine industry of small, family-run wineries in peaceful countryside settings.",
+  "source": "https://docs.google.com/document/d/1CiutZwozfic-uxcY7iOdGoeOazwhvEMFyUc9y2yNnLY",
+  "glance": [
+    {
+      "term": "Convenient period",
+      "value": "May through October"
+    },
+    {
+      "term": "Best-known region",
+      "value": "Cowichan Valley"
+    },
+    {
+      "term": "Wineries per day",
+      "value": "Two or three for a relaxed visit"
+    }
+  ],
+  "places": [
+    {
+      "name": "Cowichan Valley",
+      "text": "The island's best-known wine-producing area",
+      "town": null
+    },
+    {
+      "name": "Saanich Peninsula",
+      "text": "Convenient for Victoria, Sidney and North Saanich",
+      "town": "sidney"
+    },
+    {
+      "name": "Comox Valley",
+      "text": "Smaller collection of wineries and local producers",
+      "town": "comox-valley"
+    }
+  ],
+  "seasons": [
+    {
+      "name": "Spring",
+      "text": "Green vineyards, quieter tasting rooms"
+    },
+    {
+      "name": "Summer",
+      "text": "Warm, outdoor tastings, busy weekends"
+    },
+    {
+      "name": "Fall",
+      "text": "Harvest activities and fall colors"
+    },
+    {
+      "name": "Winter",
+      "text": "Limited tasting-room hours"
+    }
+  ],
+  "sections": [
+    {
+      "tab": "overview",
+      "heading": "Discover Vancouver Island's wine country",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Vancouver Island may be better known for its beaches and forests, but it also has a growing wine industry. The island's mild coastal climate supports vineyards that produce fresh, aromatic wines. Many wineries are small, family-run businesses where visitors can enjoy tastings in peaceful countryside settings."
+        },
+        {
+          "type": "paragraph",
+          "text": "Wine touring here is generally more relaxed than in larger wine regions. It is easy to combine a winery visit with local markets, farm shops, coastal walks and countryside accommodation."
+        }
+      ]
+    },
+    {
+      "tab": "where",
+      "heading": "Main wine regions",
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Cowichan Valley"
+        },
+        {
+          "type": "paragraph",
+          "text": "The island's best-known wine-producing area. Located between Victoria and Nanaimo, it has vineyards, farms, orchards and small communities. Many wineries are within a short drive of one another."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Saanich Peninsula"
+        },
+        {
+          "type": "paragraph",
+          "text": "Convenient for visitors staying in Victoria, Sidney or North Saanich. Its rural roads, farms and vineyards make it a good choice for a short wine-tasting trip."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Comox Valley"
+        },
+        {
+          "type": "paragraph",
+          "text": "A smaller collection of wineries and other local beverage producers. Wine tasting can be combined with visits to local farms, markets and coastal communities."
+        }
+      ]
+    },
+    {
+      "tab": "where",
+      "heading": "Wineries to visit",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "These are established winery names to consider. Check current tasting-room operations, reservations and seasonal hours before visiting."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Blue Grouse Estate Winery, Cowichan Valley: Vineyard setting and estate wines.",
+            "Unsworth Vineyards, Mill Bay area: Wine tasting and vineyard dining.",
+            "Averill Creek Vineyard, Duncan area: Estate-grown wines and hillside setting.",
+            "Rocky Creek Winery, Cowichan Valley: Small winery experience.",
+            "Cherry Point Estate Wines, Cobble Hill: Countryside vineyard setting.",
+            "Enrico Winery, Mill Bay area: Vineyard visits and tastings.",
+            "Venturi-Schulze Vineyards, Cobble Hill: Artisan wine and balsamic vinegar.",
+            "Alderlea Vineyards, Cowichan Valley: Small estate vineyard.",
+            "Church & State Wines, Brentwood Bay: Convenient Saanich Peninsula location.",
+            "Deep Cove Winery, North Saanich: Rural vineyard surroundings.",
+            "40 Knots Winery, Comox Valley: Coastal wine-growing setting.",
+            "Beaufort Vineyard & Estate Winery, Comox Valley: Small estate winery."
+          ]
+        }
+      ]
+    },
+    {
+      "tab": "where",
+      "heading": "Visiting wineries from Victoria",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Yes. The Saanich Peninsula is particularly convenient for a short trip. The Cowichan Valley is also accessible from Victoria, although driving over the Malahat adds travel time. A guided tour is useful if you do not want to rent a car."
+        }
+      ]
+    },
+    {
+      "tab": "when",
+      "heading": "Best time to visit",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Spring: Green vineyards and quieter tasting rooms.",
+            "Summer: Warm weather, outdoor tastings and busy weekends.",
+            "September to October: Harvest activities and fall colors.",
+            "Winter: Limited tasting-room hours at some wineries."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "May through October is generally the most convenient period for winery visits."
+        }
+      ]
+    },
+    {
+      "tab": "expect",
+      "heading": "What wines are produced",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Vancouver Island's cooler growing conditions are particularly suitable for varieties such as Pinot Noir, Pinot Gris, Ortega, Siegerrebe and other cool-climate grapes. Visitors can also find sparkling wines, rose and selected red blends. Not every winery produces all these varieties, and wine availability changes with each vintage."
+        }
+      ]
+    },
+    {
+      "tab": "expect",
+      "heading": "Types of tasting experiences",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Tasting room visits: A standard tasting allows you to sample several wines and learn about their flavors and production.",
+            "Vineyard tours: Some wineries offer guided walks through their vineyards or production areas.",
+            "Wine and food experiences: Selected wineries offer restaurants, cheese boards, seasonal menus or special food-pairing events.",
+            "Private wine tours: A guided wine tour is a convenient option for visitors who want to visit several wineries without driving."
+          ]
+        }
+      ]
+    },
+    {
+      "tab": "tips",
+      "heading": "A suggested Cowichan Valley wine day",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Begin with a morning tasting near Mill Bay or Cobble Hill. Enjoy lunch at a vineyard restaurant or local cafe, then visit one or two wineries around Duncan. Two or three wineries in a day are enough for a relaxed experience. If you are tasting wine, arrange a designated driver or guided transportation."
+        }
+      ]
+    },
+    {
+      "tab": "tips",
+      "heading": "Where to stay",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Stay in the Cowichan Valley if wineries are the main reason for your visit. Cobble Hill, Cowichan Bay and the surrounding countryside offer a peaceful setting. Victoria and Sidney are good alternatives for visitors who want to combine wineries with city attractions and coastal activities."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "What is the best wine region on Vancouver Island?",
+      "answer": "The Cowichan Valley is the island's best-known wine region."
+    },
+    {
+      "question": "Do wineries require reservations?",
+      "answer": "Some accept walk-ins, while others require reservations, especially for groups and special experiences."
+    },
+    {
+      "question": "Are Vancouver Island wineries open in winter?",
+      "answer": "Some remain open throughout the year, but others reduce their hours or close seasonally."
+    },
+    {
+      "question": "Can children visit wineries?",
+      "answer": "Some wineries welcome families, but policies vary. Alcohol tastings are restricted to guests aged 19 and over."
+    },
+    {
+      "question": "Is Vancouver Island wine different from Okanagan wine?",
+      "answer": "Yes. Vancouver Island's cooler coastal climate generally supports different grape varieties and wine styles from the warmer interior."
+    }
+  ]
+}

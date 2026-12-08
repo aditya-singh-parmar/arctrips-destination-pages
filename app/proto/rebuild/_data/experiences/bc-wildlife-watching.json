@@ -1,0 +1,164 @@
+{
+  "id": "wildlife-watching",
+  "scope": "bc",
+  "name": "Wildlife Watching",
+  "title": "Wildlife Watching in British Columbia",
+  "dek": "Coastal waters, ancient forests, mountain ranges and river valleys support hundreds of animal species, from whales and bears to eagles and mountain goats.",
+  "source": "https://docs.google.com/document/d/1yFC8Dy6574NWciCOXlxeVY6cEJCTV9atdDG7rSKKGto",
+  "glance": [
+    { "term": "Best months", "value": "May to September" },
+    { "term": "Bear viewing", "value": "Spring through fall" },
+    { "term": "Salmon runs", "value": "Summer through fall" }
+  ],
+  "places": [
+    { "name": "Tofino and Clayoquot Sound", "text": "Black bears, gray whales, humpbacks, seals, sea otters", "town": "tofino" },
+    { "name": "Ucluelet and Barkley Sound", "text": "Whales, sea lions, seals, eagles, coastal birds", "town": "ucluelet" },
+    { "name": "Campbell River and Discovery Islands", "text": "Orcas, humpbacks, grizzly bear excursions", "town": "campbell-river" },
+    { "name": "Telegraph Cove and Johnstone Strait", "text": "Orcas, humpbacks, dolphins, sea lions", "town": null },
+    { "name": "Victoria and Saanich Peninsula", "text": "Whale tours, coastal parks, herons, shorebirds", "town": "victoria" },
+    { "name": "Parksville and Qualicum Beach", "text": "Shorebirds, waterfowl, eagles, seals", "town": "parksville" },
+    { "name": "Great Bear Rainforest", "text": "Grizzly, black and rare spirit bears, wolves, whales", "town": null },
+    { "name": "Knight Inlet", "text": "Guided grizzly bear viewing", "town": null },
+    { "name": "Bella Coola Valley", "text": "Grizzly and black bears, fall salmon runs", "town": null },
+    { "name": "Prince Rupert and Khutzeymateen", "text": "Grizzly bears and carefully managed viewing", "town": null },
+    { "name": "Whistler and Squamish", "text": "Black bears, winter bald eagles", "town": "whistler" },
+    { "name": "Kootenay Rockies", "text": "Elk, bighorn sheep, mountain goats, marmots", "town": "nelson" },
+    { "name": "Okanagan Valley", "text": "Waterfowl, songbirds, deer, bighorn sheep", "town": "okanagan" },
+    { "name": "Northern BC and Northern Rockies", "text": "Moose, bears, caribou, mountain sheep", "town": null }
+  ],
+  "seasons": [
+    { "name": "Spring", "text": "Gray whales, bears emerging, migrating birds" },
+    { "name": "Summer", "text": "Humpbacks, orcas, mountain animals" },
+    { "name": "Fall", "text": "Salmon runs, bear viewing" },
+    { "name": "Winter", "text": "Bald eagles, wintering waterfowl" }
+  ],
+  "animals": [
+    { "group": "Bears", "items": [
+      { "name": "Black bears", "text": "Found in forests and coastal areas across BC. Spring through fall." },
+      { "name": "Grizzly bears", "text": "Found in suitable mainland and mountain habitats. Spring through fall." },
+      { "name": "Spirit bears", "text": "A rare white form of black bear in parts of the coastal rainforest." }
+    ]},
+    { "group": "Marine wildlife", "items": [
+      { "name": "Orcas", "text": "Bigg's killer whales are possible year-round." },
+      { "name": "Humpback whales", "text": "Seen spring through fall." },
+      { "name": "Gray whales", "text": "Spring migration and coastal summer feeding." },
+      { "name": "Sea otters", "text": "Year-round in areas with local populations." },
+      { "name": "Harbor seals", "text": "Seen along the coast and on marine wildlife tours." },
+      { "name": "Sea lions", "text": "Seen around Ucluelet, Johnstone Strait and Parksville." }
+    ]},
+    { "group": "Land mammals", "items": [
+      { "name": "Elk", "text": "Seen from viewpoints and trails in the Kootenay Rockies." },
+      { "name": "Moose", "text": "Encountered in Northern BC and the Northern Rockies." },
+      { "name": "Mountain goats", "text": "Summer and early fall viewing in suitable areas." },
+      { "name": "Bighorn sheep", "text": "Seen in the Kootenay Rockies and the Okanagan." },
+      { "name": "Deer", "text": "Seen around Whistler, Squamish and the Okanagan." },
+      { "name": "Marmots", "text": "Seen in the mountain parks of the Kootenay Rockies." },
+      { "name": "Wolves and cougars", "text": "Rarely seen. Never approach or pursue them." }
+    ]},
+    { "group": "Birds", "items": [
+      { "name": "Bald eagles", "text": "Year-round, with winter gatherings along Squamish salmon rivers." },
+      { "name": "Great blue herons", "text": "Seen around Victoria and the Saanich Peninsula." },
+      { "name": "Tufted puffins", "text": "" },
+      { "name": "Black oystercatchers", "text": "" },
+      { "name": "Common loons", "text": "" },
+      { "name": "Ospreys", "text": "" }
+    ]}
+  ],
+  "sections": [
+    { "tab": "overview", "heading": "Wildlife watching in British Columbia", "blocks": [
+      { "type": "paragraph", "text": "British Columbia is home to a remarkable variety of wildlife. Its coastal waters, ancient forests, mountain ranges, lakes and river valleys support hundreds of animal species." },
+      { "type": "paragraph", "text": "Along the coast, visitors may see whales, seals, sea otters and bald eagles. In the forests and river valleys, black bears and grizzly bears can sometimes be observed during guided wildlife experiences. The mountains are home to animals such as mountain goats, bighorn sheep, elk and marmots." },
+      { "type": "paragraph", "text": "Wildlife watching is possible throughout the year, but different animals are easier to see in different seasons and locations." }
+    ]},
+    { "tab": "where", "heading": "Best places for wildlife watching", "blocks": [
+      { "type": "heading", "level": 3, "text": "Tofino and Clayoquot Sound" },
+      { "type": "paragraph", "text": "One of the best places on Vancouver Island to combine whale watching, black bear viewing and coastal birdwatching. Guided bear watching tours often explore shorelines where black bears search for food around low tide." },
+      { "type": "heading", "level": 3, "text": "Ucluelet and Barkley Sound" },
+      { "type": "paragraph", "text": "Marine wildlife tours, coastal viewpoints and access to the waters around Barkley Sound. The Wild Pacific Trail is a convenient place to watch for seabirds and marine animals from land." },
+      { "type": "heading", "level": 3, "text": "Campbell River and the Discovery Islands" },
+      { "type": "paragraph", "text": "A gateway to marine wildlife tours and guided grizzly bear viewing in nearby mainland wilderness areas." },
+      { "type": "heading", "level": 3, "text": "Telegraph Cove and Johnstone Strait" },
+      { "type": "paragraph", "text": "Beautiful marine scenery and excellent wildlife watching on northern Vancouver Island. Johnstone Strait is well known for its whale populations and marine research." },
+      { "type": "heading", "level": 3, "text": "Victoria and the Saanich Peninsula" },
+      { "type": "paragraph", "text": "Convenient access to whale watching tours, coastal parks and urban birdwatching areas. The Saanich Peninsula has shorelines, marshes and agricultural landscapes that support different bird species." },
+      { "type": "heading", "level": 3, "text": "Parksville and Qualicum Beach" },
+      { "type": "paragraph", "text": "Beaches, estuaries and wetlands with good birdwatching. Spring herring runs may attract seabirds, eagles and marine mammals." },
+      { "type": "heading", "level": 3, "text": "Great Bear Rainforest" },
+      { "type": "paragraph", "text": "A vast coastal wilderness internationally known for its ancient forests and wildlife. Specialized guided experiences may offer opportunities to see grizzly bears, black bears and occasionally the rare spirit bear. Many areas are remote and located within First Nations territories, so choose responsible operators who work with local communities and respect access requirements." },
+      { "type": "heading", "level": 3, "text": "Knight Inlet" },
+      { "type": "paragraph", "text": "A remote mainland coastal inlet known for guided grizzly bear viewing. Bears may be observed feeding in estuaries, along shorelines and near salmon-bearing rivers during different seasons." },
+      { "type": "heading", "level": 3, "text": "Bella Coola Valley" },
+      { "type": "paragraph", "text": "Guided wildlife viewing surrounded by mountains, rivers and coastal rainforest. Fall salmon runs are particularly important for local bear populations." },
+      { "type": "heading", "level": 3, "text": "Prince Rupert and Khutzeymateen" },
+      { "type": "paragraph", "text": "The northern coast provides access to remote wildlife habitats. The Khutzeymateen area is especially known for grizzly bears and restricted, carefully managed wildlife viewing experiences." },
+      { "type": "heading", "level": 3, "text": "Whistler and Squamish" },
+      { "type": "paragraph", "text": "Black bears live in the forests and mountain environments around Whistler and Squamish, and guided viewing may operate during suitable seasons. Squamish is also known for bald eagles gathering along salmon-bearing rivers during winter." },
+      { "type": "heading", "level": 3, "text": "Kootenay Rockies" },
+      { "type": "paragraph", "text": "The national and provincial parks of southeastern BC support a variety of mountain wildlife, which may be seen from designated viewpoints and established trails." },
+      { "type": "heading", "level": 3, "text": "Okanagan Valley" },
+      { "type": "paragraph", "text": "Lakes, wetlands and grasslands support species that are less common in wetter coastal areas. Birdwatching is particularly popular around wetlands and conservation areas." },
+      { "type": "heading", "level": 3, "text": "Northern BC and the Northern Rockies" },
+      { "type": "paragraph", "text": "Northern communities provide access to extensive wilderness areas, where visitors may encounter moose, caribou, bears, mountain sheep and other forest or mountain species." }
+    ]},
+    { "tab": "when", "heading": "Best time for wildlife watching", "blocks": [
+      { "type": "list", "items": [
+        "Spring: migrating gray whales, black bears emerging from winter dens, migratory birds",
+        "Summer: humpback whales, orcas, coastal wildlife and mountain animals",
+        "Fall: salmon runs, bear viewing in suitable areas, migrating birds",
+        "Winter: bald eagles, wintering waterfowl, selected marine wildlife"
+      ]},
+      { "type": "heading", "level": 3, "text": "Specific animals" },
+      { "type": "list", "items": [
+        "Black bears: spring through fall",
+        "Grizzly bears: spring through fall, depending on location",
+        "Spirit bears: specialized trips often operate in late summer and fall",
+        "Gray whales: spring migration and coastal summer feeding",
+        "Humpback whales: spring through fall",
+        "Bigg's killer whales: possible year-round",
+        "Bald eagles: year-round, with seasonal gatherings in some locations",
+        "Sea otters: year-round in areas with local populations",
+        "Mountain goats: summer and early fall in suitable areas",
+        "Salmon runs: summer through fall, varying by species and river"
+      ]},
+      { "type": "paragraph", "text": "Wildlife sightings are never guaranteed. May through September offers opportunities to see many marine and land animals, and fall is especially interesting for salmon runs and bear viewing." }
+    ]},
+    { "tab": "expect", "heading": "Bear watching, birdwatching and salmon runs", "blocks": [
+      { "type": "heading", "level": 3, "text": "Bear watching" },
+      { "type": "paragraph", "text": "Coastal boat tours around Tofino focus mainly on black bears. Mainland wilderness excursions from Campbell River and northern coastal destinations may provide opportunities to see grizzly bears. Fall is popular where bears feed on returning salmon, and spring can offer viewing around estuaries and coastal grasslands. Choose guided experiences rather than attempting to find and approach bears independently." },
+      { "type": "heading", "level": 3, "text": "Birdwatching" },
+      { "type": "paragraph", "text": "The province's wetlands, forests, beaches and mountain landscapes attract both resident and migratory birds. Popular areas include the Saanich Peninsula, Boundary Bay, Parksville, the Fraser River estuary, the Okanagan Valley and coastal Vancouver Island. Spring and fall migrations are particularly interesting, while winter brings concentrations of waterfowl to some coastal areas." },
+      { "type": "heading", "level": 3, "text": "Salmon runs" },
+      { "type": "paragraph", "text": "Returning salmon provide food for bears, birds and many other animals. Popular viewing destinations include Goldstream Provincial Park, selected rivers near Campbell River, waterways in the Fraser Valley and the Adams River area. Timing depends on the river, salmon species and annual conditions. Use designated viewing areas and avoid disturbing fish or spawning habitat." }
+    ]},
+    { "tab": "expect", "heading": "Responsible wildlife watching", "blocks": [
+      { "type": "paragraph", "text": "Wildlife watching should never place animals or people at risk. Keep a safe distance, follow local regulations and never feed wildlife. Avoid disturbing nesting birds, resting marine mammals, young animals or feeding bears. Do not use food, calls or other methods to attract wildlife closer for photographs." },
+      { "type": "paragraph", "text": "If you see wildlife while driving, continue safely or stop only in an appropriate designated area. Follow guidance from WildSafeBC, BC Parks and Fisheries and Oceans Canada." }
+    ]},
+    { "tab": "tips", "heading": "Guided tours or independent viewing", "blocks": [
+      { "type": "list", "items": [
+        "Guided bear watching: local knowledge and controlled viewing",
+        "Whale watching boat tours: access to coastal marine habitats",
+        "Guided birdwatching: help identifying species and suitable locations",
+        "Independent coastal walks: flexible, low-cost viewing opportunities",
+        "Wildlife photography excursions: more time in suitable viewing areas",
+        "Wilderness lodge excursions: access to remote areas through managed experiences"
+      ]},
+      { "type": "paragraph", "text": "Independent wildlife viewing is best suited to established public areas where animals can be watched safely from a distance." }
+    ]},
+    { "tab": "tips", "heading": "What to bring and where to stay", "blocks": [
+      { "type": "paragraph", "text": "Bring binoculars, a camera with an appropriate zoom lens, warm clothing, waterproof layers, comfortable footwear and drinking water. A field guide or wildlife identification app can help you recognize different species. For guided marine tours, ask the operator about clothing and safety equipment." },
+      { "type": "paragraph", "text": "Tofino, Ucluelet, Victoria and Campbell River are convenient bases for coastal wildlife experiences. Northern Vancouver Island and the mainland coast suit travelers interested in remote wilderness. Whistler and the Kootenay Rockies offer opportunities to combine wildlife watching with mountain holidays." }
+    ]}
+  ],
+  "faqs": [
+    { "question": "Where is the best wildlife watching in BC?", "answer": "Vancouver Island, the Great Bear Rainforest, Campbell River and the Kootenay Rockies offer excellent wildlife experiences." },
+    { "question": "What is the best month to see wildlife in BC?", "answer": "May through September offers opportunities to see many marine and land animals. Fall is especially interesting for salmon runs and bear viewing." },
+    { "question": "Where can you see grizzly bears in BC?", "answer": "Knight Inlet, Bella Coola, the Great Bear Rainforest and the Khutzeymateen area are well-known destinations for guided grizzly bear viewing." },
+    { "question": "Are there grizzly bears on Vancouver Island?", "answer": "Vancouver Island is mainly home to black bears. Grizzly bears occasionally reach the island, but established grizzly bear viewing experiences generally take place on the mainland." },
+    { "question": "Where can you see spirit bears in BC?", "answer": "Spirit bears live in parts of the central and northern coastal rainforest. Specialized guided excursions operate in selected areas." },
+    { "question": "Can you see wildlife in BC without joining a tour?", "answer": "Yes. Established coastal trails, birdwatching areas, wetlands and public parks provide opportunities to observe wildlife independently." },
+    { "question": "Where can you see sea otters in BC?", "answer": "Sea otters live in several coastal areas, including parts of western and northern Vancouver Island." },
+    { "question": "Is wildlife watching suitable for children?", "answer": "Many guided boat tours, birdwatching walks and established wildlife viewing areas are suitable for children. Check age restrictions and safety requirements." },
+    { "question": "Can you see bears in BC in winter?", "answer": "Most bear viewing opportunities occur from spring through fall. Bears generally spend much of winter in dens, although activity varies." }
+  ]
+}

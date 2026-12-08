@@ -1,7 +1,11 @@
 import { href, route } from "../../_lib/urls";
 
+/* The experience pages: the province and island things-to-do lists, and the three activities with their own section. */
+const EXPERIENCE = /^\/(?:destinations\/canada\/bc(?:\/vancouver-island)?\/things-to-do(?:\/|$)|(?:whale-watching|kayaking|fishing)\/canada\/bc(?:\/vancouver-island)?$)/;
+
 /** Which line 1 link a page sits under. A town, region or area page sits under Destinations. */
 export function sectionOf(path: string): string {
+  if (EXPERIENCE.test(path.replace(href(""), "/").replace(/^\/\//, "/"))) return href(route.experiences("bc"));
   if (path.includes("/itineraries")) return href(route.itineraries());
   if (path.startsWith(href("/travel-guides")) || path.startsWith(href("/blog")) || path.startsWith(href("/fishing/blog"))) return href(route.guidesHub());
   if (path.startsWith(href("/search"))) return "";

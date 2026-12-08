@@ -1,0 +1,279 @@
+{
+  "id": "hiking",
+  "scope": "vancouver-island",
+  "name": "Hiking",
+  "title": "Hiking on Vancouver Island",
+  "dek": "Coastal trails, old-growth forests, waterfalls and mountain hikes across the island.",
+  "source": "https://docs.google.com/document/d/1lm6DEnNH3kzJUxrTuxsqhntPYzNwvDdhQ1kfhwbWGRs",
+  "glance": [
+    {
+      "term": "Reliable for high elevation",
+      "value": "July through September"
+    },
+    {
+      "term": "Lower-elevation hikes",
+      "value": "May through October"
+    }
+  ],
+  "places": [
+    {
+      "name": "Ucluelet",
+      "text": "Wild Pacific Trail, easy coastal walking with ocean views",
+      "town": "ucluelet"
+    },
+    {
+      "name": "Sooke",
+      "text": "East Sooke Regional Park coastal trails and quiet beaches",
+      "town": "sooke"
+    },
+    {
+      "name": "Pacific Rim",
+      "text": "Rainforest Trail, short walks through old-growth rainforest",
+      "town": null
+    },
+    {
+      "name": "Strathcona Provincial Park",
+      "text": "Mountain lakes, waterfalls and challenging alpine hikes",
+      "town": null
+    },
+    {
+      "name": "Juan de Fuca Marine Trail",
+      "text": "Roughly 47 km of forest trail and beach sections",
+      "town": null
+    },
+    {
+      "name": "West Coast Trail",
+      "text": "75 km multi-day coastal backpacking route",
+      "town": null
+    }
+  ],
+  "seasons": [
+    {
+      "name": "Spring",
+      "text": "Waterfalls, coastal trails, lower forest"
+    },
+    {
+      "name": "Summer",
+      "text": "Alpine lakes and longer hikes"
+    },
+    {
+      "name": "Fall",
+      "text": "Forest colors, quieter, cooler"
+    },
+    {
+      "name": "Winter",
+      "text": "Lower-elevation walks, snowshoeing"
+    }
+  ],
+  "sections": [
+    {
+      "tab": "overview",
+      "heading": "Hiking on Vancouver Island",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Vancouver Island offers coastal trails, old-growth forests, waterfalls and mountain hikes. You do not have to climb a mountain to enjoy hiking here. Many communities have short walking trails with beautiful ocean, lake or forest views, and experienced hikers can find challenging mountain routes and multi-day wilderness adventures."
+        },
+        {
+          "type": "paragraph",
+          "text": "The key is choosing a trail that suits your fitness, experience, available time and the season."
+        }
+      ]
+    },
+    {
+      "tab": "where",
+      "heading": "Best hiking areas",
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Wild Pacific Trail, Ucluelet"
+        },
+        {
+          "type": "paragraph",
+          "text": "Easy coastal walking with dramatic ocean views."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "East Sooke Regional Park"
+        },
+        {
+          "type": "paragraph",
+          "text": "Coastal trails, rocky viewpoints and quiet beaches."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Rainforest Trail, Pacific Rim"
+        },
+        {
+          "type": "paragraph",
+          "text": "Short forest walks through lush old-growth rainforest."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Strathcona Provincial Park"
+        },
+        {
+          "type": "paragraph",
+          "text": "Mountain lakes, waterfalls and challenging alpine hikes."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Other popular areas"
+        },
+        {
+          "type": "paragraph",
+          "text": "Cathedral Grove, Mount Finlayson, Gowlland Tod Provincial Park, Little Qualicum Falls and the Juan de Fuca Marine Trail."
+        }
+      ]
+    },
+    {
+      "tab": "where",
+      "heading": "Popular hikes",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Lighthouse Loop, Ucluelet: 2.6 km loop, easy.",
+            "Rainforest Trail, Pacific Rim: two loops, about 1 km each, easy with stairs.",
+            "Little Qualicum Falls: various short routes, easy to moderate.",
+            "West Coast Trail: 75 km, multi-day, difficult."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Distances depend on starting points and route choices. Trail difficulty also changes with weather and seasonal conditions."
+        }
+      ]
+    },
+    {
+      "tab": "where",
+      "heading": "Easy hikes",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Visitors looking for short walks can consider the Wild Pacific Trail and Cathedral Grove. These routes are suitable for travelers who prefer scenic walks without long or steep mountain climbs."
+        },
+        {
+          "type": "paragraph",
+          "text": "Easy does not always mean wheelchair accessible. Check surfaces, stairs, elevation changes and available facilities."
+        }
+      ]
+    },
+    {
+      "tab": "where",
+      "heading": "Multi-day hikes",
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "West Coast Trail"
+        },
+        {
+          "type": "paragraph",
+          "text": "A challenging 75-kilometer coastal backpacking route with beaches, forests, ladders, bridges and tide-dependent sections. Reservations and permits are required."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Juan de Fuca Marine Trail"
+        },
+        {
+          "type": "paragraph",
+          "text": "A roughly 47-kilometer coastal route with forest trails and beach sections. Check for closures before visiting."
+        },
+        {
+          "type": "paragraph",
+          "text": "The West Coast Trail and other Pacific Rim hiking experiences are managed by Parks Canada."
+        }
+      ]
+    },
+    {
+      "tab": "when",
+      "heading": "Best time to go hiking",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Spring: Waterfalls, coastal trails and lower forest walks.",
+            "Summer: Alpine lakes, mountain trails and longer hikes.",
+            "Fall: Forest colors, quieter trails and cooler temperatures.",
+            "Winter: Lower-elevation walks and suitable snowshoeing routes."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "July through September is generally the most reliable time for high-elevation hiking. Snow may remain on some mountain trails throughout much of summer. May through October is good for many lower-elevation hikes."
+        }
+      ]
+    },
+    {
+      "tab": "expect",
+      "heading": "Hiking safety",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Weather in British Columbia can change quickly, especially in mountain areas. Check trail conditions, wildfire restrictions, snow levels and daylight hours before leaving."
+        },
+        {
+          "type": "paragraph",
+          "text": "Do not rely entirely on mobile phone coverage. Download offline maps and leave your route and expected return time with someone you trust. Turn around if conditions become unsafe. Winter mountain travel may require avalanche training and specialized equipment."
+        }
+      ]
+    },
+    {
+      "tab": "tips",
+      "heading": "Permits and what to bring",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Many public hiking trails are free to access. However, some parks require day-use reservations, entrance fees, overnight camping permits or backcountry reservations. Requirements vary by park and season. Check official information from BC Parks or Parks Canada before traveling."
+        },
+        {
+          "type": "paragraph",
+          "text": "Carry suitable hiking shoes, water, food, a waterproof layer, extra clothing, navigation tools, a headlamp, first aid supplies, emergency shelter and a communication device. For bear country, carry bear spray where appropriate and know how to use it. Choose equipment based on the trail, weather and distance."
+        }
+      ]
+    },
+    {
+      "tab": "tips",
+      "heading": "Where to stay",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Victoria and Ucluelet are good bases for coastal walking."
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Are there easy hikes on Vancouver Island?",
+      "answer": "Yes. There are many short coastal walks, forest trails and waterfall walks suitable for beginners, such as the Wild Pacific Trail and Cathedral Grove."
+    },
+    {
+      "question": "What is the most famous hike on Vancouver Island?",
+      "answer": "The West Coast Trail is among the province's best-known hiking routes."
+    },
+    {
+      "question": "What months are best for hiking?",
+      "answer": "May through October is good for many lower-elevation hikes. July through September is generally better for alpine trails."
+    },
+    {
+      "question": "Can you hike in winter?",
+      "answer": "Yes, but choose suitable routes and prepare for ice, snow and possible avalanche hazards."
+    },
+    {
+      "question": "Are dogs allowed on hiking trails?",
+      "answer": "Dogs are allowed on many trails, usually under leash requirements. Some parks and sensitive wildlife areas restrict pets."
+    },
+    {
+      "question": "Is bear spray necessary?",
+      "answer": "Bear spray is recommended for many trails in bear country. Learn how to carry and use it properly and follow local wildlife safety guidance."
+    }
+  ]
+}

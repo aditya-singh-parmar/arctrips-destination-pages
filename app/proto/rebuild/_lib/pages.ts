@@ -2,6 +2,7 @@
 import { activityById } from "./catalog";
 import { allArticles, allDestinations, allItineraries, allTowns, getTown } from "./content";
 import type { Destination, Itinerary, Town, TownActivity } from "./model";
+import { scopes, tiles, type Experience } from "./experiences";
 import type { ArticleWithBody } from "./content";
 import { route } from "./urls";
 
@@ -19,7 +20,12 @@ export type Page =
   | { t: "best-time"; town: Town }
   | { t: "article"; article: ArticleWithBody }
   | { t: "itineraries" }
-  | { t: "itinerary"; trip: Itinerary };
+  | { t: "itinerary"; trip: Itinerary }
+  | { t: "subregion"; d: Destination }
+  | { t: "experiences"; scope: Experience["scope"] }
+  | { t: "experience"; scope: Experience["scope"]; id: string; name: string; e?: Experience }
+  | { t: "province-v2" }
+  | { t: "vancouver-island-v2" };
 
 let table: Map<string, Page> | null = null;
 
@@ -33,6 +39,7 @@ export function pages(): Map<string, Page> {
   for (const d of allDestinations()) {
     if (d.kind === "region") m.set(route.destination(d), { t: "region", d });
     if (d.kind === "area") m.set(route.destination(d), { t: "area", d });
+    if (d.kind === "subregion") m.set(route.destination(d), { t: "subregion", d });
   }
   for (const town of allTowns()) {
     m.set(route.destination(town), { t: "town", town });
@@ -44,6 +51,12 @@ export function pages(): Map<string, Page> {
   for (const article of allArticles()) m.set(route.article(article), { t: "article", article });
   m.set(route.itineraries(), { t: "itineraries" });
   for (const trip of allItineraries()) m.set(route.itinerary(trip.slug), { t: "itinerary", trip });
+  m.set(route.homeV2(), { t: "province-v2" });
+  m.set(route.vancouverIslandV2(), { t: "vancouver-island-v2" });
+  for (const scope of scopes) {
+    m.set(route.experiences(scope), { t: "experiences", scope });
+    for (const tile of tiles(scope)) m.set(route.experience(scope, tile.id), { t: "experience", scope, id: tile.id, name: tile.name, e: tile.experience });
+  }
   table = m;
   return m;
 }

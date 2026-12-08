@@ -1,0 +1,392 @@
+[
+ {
+  "title": "Wild West Coast Journey",
+  "pace": "relaxed",
+  "name": "Wild West Coast Journey – Relaxed",
+  "slug": "wild-west-coast-journey-relaxed",
+  "meta": "Explore Tofino and Ucluelet in seven days with beaches, wildlife tours, rainforest walks, fishing and the scenic Wild Pacific Trail.",
+  "intro": [
+   "If you have a week to spend on Vancouver Island's west coast, it is worth staying in both Tofino and Ucluelet. Although they are close to each other, the two towns offer quite different experiences.",
+   "Tofino is a good base for beaches, surfing and exploring Clayoquot Sound. Ucluelet is better suited to spending time along the rocky coast and planning a fishing trip.",
+   "This itinerary is best for couples, families and groups who want a mix of outdoor activities and comfortable stays. Splitting your accommodation between the towns reduces unnecessary driving and lets you enjoy the evenings in each place."
+  ],
+  "overview": {
+   "duration": "7 days / 6 nights",
+   "best_time": "May to September",
+   "pace": "Moderate",
+   "base": "Tofino and Ucluelet, 3 nights in each town",
+   "transport": ""
+  },
+  "overview_notes": [
+   "Tofino: three nights near Chesterman Beach, Cox Bay or downtown.",
+   "Ucluelet: three nights in a coastal cabin, oceanfront rental or resort."
+  ],
+  "days": [
+   {
+    "heading": "Day 1: Welcome to Tofino",
+    "allowance": "",
+    "overnight": "Tofino.",
+    "paras": [
+     "Start your holiday with a relaxed afternoon in Tofino.",
+     "Spend some time walking around town before heading to Chesterman Beach for the evening."
+    ],
+    "slots": [
+     {
+      "slot": "Morning",
+      "items": [
+       {
+        "type": "travel",
+        "text": "Travel to the west coast."
+       }
+      ]
+     },
+     {
+      "slot": "Afternoon",
+      "items": [
+       {
+        "type": "stop",
+        "name": "Downtown Tofino",
+        "text": [
+         "Check in and explore downtown."
+        ],
+        "allow": "",
+        "notes": []
+       }
+      ]
+     },
+     {
+      "slot": "Evening",
+      "items": [
+       {
+        "type": "stop",
+        "name": "Chesterman Beach",
+        "text": [
+         "Spend the evening on the beach."
+        ],
+        "allow": "",
+        "notes": []
+       },
+       {
+        "type": "meal",
+        "label": "Dinner",
+        "text": "Dinner in Tofino."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "heading": "Day 2: Wildlife and Clayoquot Sound",
+    "allowance": "",
+    "overnight": "Tofino.",
+    "paras": [
+     "The second day introduces you to both the waters and forests surrounding Tofino.",
+     "After your wildlife tour, visit Tonquin Beach, where you can enjoy a quieter coastal setting close to town."
+    ],
+    "slots": [
+     {
+      "slot": "Morning",
+      "items": [
+       {
+        "type": "stop",
+        "name": "Whale watching tour",
+        "text": [
+         "Start the day on a whale watching tour."
+        ],
+        "allow": "",
+        "notes": []
+       }
+      ]
+     },
+     {
+      "slot": "Midday",
+      "items": [
+       {
+        "type": "meal",
+        "label": "Lunch",
+        "text": "Lunch in town."
+       }
+      ]
+     },
+     {
+      "slot": "Afternoon",
+      "items": [
+       {
+        "type": "stop",
+        "name": "Tonquin Trail and Tonquin Beach",
+        "text": [
+         "A quieter coastal setting close to town."
+        ],
+        "allow": "",
+        "notes": []
+       }
+      ]
+     },
+     {
+      "slot": "Evening",
+      "items": [
+       {
+        "type": "meal",
+        "label": "Dinner",
+        "text": "Local dining."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "heading": "Day 3: Choose Your Tofino Adventure",
+    "allowance": "",
+    "overnight": "Tofino.",
+    "paras": [
+     "Choose one main experience based on your interests.",
+     "Hot Springs Cove suits travelers who enjoy nature and longer boat trips. Surfing is a better choice for visitors who prefer a more active day close to town."
+    ],
+    "slots": [
+     {
+      "slot": "Choose one",
+      "items": [
+       {
+        "type": "stop",
+        "name": "Option A: Hot Springs Cove",
+        "text": [
+         "Spend most of the day exploring Clayoquot Sound and visiting the natural hot springs."
+        ],
+        "allow": "",
+        "notes": []
+       },
+       {
+        "type": "stop",
+        "name": "Option B: Surf and Beach Day",
+        "text": [
+         "Take a surf lesson and spend the rest of the day enjoying the beaches."
+        ],
+        "allow": "",
+        "notes": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "heading": "Day 4: Pacific Rim National Park and Ucluelet",
+    "allowance": "",
+    "overnight": "Ucluelet.",
+    "paras": [
+     "The drive between Tofino and Ucluelet is short, so there is no need to rush.",
+     "Visit the national park along the way before settling into your accommodation in Ucluelet."
+    ],
+    "slots": [
+     {
+      "slot": "Morning",
+      "items": [
+       {
+        "type": "stop",
+        "name": "Long Beach",
+        "text": [
+         "Check out of your Tofino accommodation and visit Long Beach."
+        ],
+        "allow": "",
+        "notes": []
+       },
+       {
+        "type": "stop",
+        "name": "Rainforest Trail",
+        "text": [
+         "Walk the Rainforest Trail in the late morning."
+        ],
+        "allow": "",
+        "notes": []
+       }
+      ]
+     },
+     {
+      "slot": "Midday",
+      "items": [
+       {
+        "type": "meal",
+        "label": "Lunch",
+        "text": "Lunch along the way."
+       }
+      ]
+     },
+     {
+      "slot": "Afternoon",
+      "items": [
+       {
+        "type": "travel",
+        "text": "Travel to Ucluelet and check in."
+       }
+      ]
+     },
+     {
+      "slot": "Evening",
+      "items": [
+       {
+        "type": "stop",
+        "name": "Ucluelet harbor",
+        "text": [
+         "Explore the harbor."
+        ],
+        "allow": "",
+        "notes": []
+       },
+       {
+        "type": "meal",
+        "label": "Dinner",
+        "text": "Dinner in Ucluelet."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "heading": "Day 5: Fishing or Marine Wildlife Adventure",
+    "allowance": "",
+    "overnight": "Ucluelet.",
+    "paras": [
+     "A guided fishing trip is a great way to experience Ucluelet's coastal waters.",
+     "Choose a charter duration that suits your group. If fishing is not your main interest, replace it with a guided wildlife tour.",
+     "Confirm fishing licenses, equipment requirements and fish processing arrangements before your trip."
+    ],
+    "slots": [
+     {
+      "slot": "Morning",
+      "items": [
+       {
+        "type": "stop",
+        "name": "Guided fishing charter or wildlife tour",
+        "text": [
+         "Go out on a guided fishing charter or wildlife tour."
+        ],
+        "allow": "",
+        "notes": []
+       }
+      ]
+     },
+     {
+      "slot": "Afternoon",
+      "items": [
+       {
+        "type": "stop",
+        "name": "Continue your selected experience",
+        "text": [
+         "Continue your selected experience or relax."
+        ],
+        "allow": "",
+        "notes": []
+       }
+      ]
+     },
+     {
+      "slot": "Evening",
+      "items": [
+       {
+        "type": "meal",
+        "label": "Dinner",
+        "text": "Dinner and free time."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "heading": "Day 6: Explore the Wild Pacific Trail",
+    "allowance": "",
+    "overnight": "Ucluelet.",
+    "paras": [
+     "Spend a full day enjoying Ucluelet's scenery without booking a major tour.",
+     "The Wild Pacific Trail offers several places to stop and enjoy coastal views.",
+     "Allow extra time for photographs and choose trail sections that suit your walking ability.",
+     "Weather permitting, finish the day at a local beach or return to your accommodation."
+    ],
+    "slots": [
+     {
+      "slot": "Morning",
+      "items": [
+       {
+        "type": "stop",
+        "name": "Wild Pacific Trail Lighthouse Loop",
+        "text": [
+         "Walk the Lighthouse Loop."
+        ],
+        "allow": "",
+        "notes": []
+       },
+       {
+        "type": "meal",
+        "label": "Lunch",
+        "text": "Lunch in Ucluelet."
+       }
+      ]
+     },
+     {
+      "slot": "Afternoon",
+      "items": [
+       {
+        "type": "stop",
+        "name": "Big Beach or another open trail section",
+        "text": [
+         "Spend the afternoon at Big Beach or another open trail section."
+        ],
+        "allow": "",
+        "notes": []
+       }
+      ]
+     },
+     {
+      "slot": "Evening",
+      "items": [
+       {
+        "type": "stop",
+        "name": "Oceanfront relaxation",
+        "text": [
+         "Relax by the ocean."
+        ],
+        "allow": "",
+        "notes": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "heading": "Day 7: Departure from the West Coast",
+    "allowance": "",
+    "overnight": "",
+    "paras": [
+     "Enjoy breakfast before checking out.",
+     "If you have time, take one last walk around Ucluelet before starting your journey home.",
+     "Leave plenty of time for the drive and any ferry connections."
+    ],
+    "slots": []
+   }
+  ],
+  "alts_intro": "",
+  "alts": [],
+  "tips": [
+   "The trip separates Tofino's beach and marine experiences from Ucluelet's fishing and coastal walks.",
+   "You only change accommodation once, and the national park visit fits naturally into the transfer between the towns."
+  ],
+  "faqs": [
+   {
+    "q": "Should you spend a week in Tofino or split your stay?",
+    "a": [
+     "If you have seven days, splitting your stay is a good option. It gives you more time to enjoy both towns."
+    ]
+   },
+   {
+    "q": "Can this itinerary be done from one accommodation?",
+    "a": [
+     "Yes. You can stay in either town for six nights and take day trips, although this involves more driving."
+    ]
+   },
+   {
+    "q": "Can you add another fishing day?",
+    "a": [
+     "Yes. Replace part of Day 6 or extend the holiday by one or two nights."
+    ]
+   }
+  ]
+ }
+]
