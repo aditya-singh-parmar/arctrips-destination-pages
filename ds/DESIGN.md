@@ -1,6 +1,6 @@
 # ArcTrips Destinations design system
 
-Scope: every rebuild page of this repo (`app/proto/...`). One system. Tokens in `ds/styles.css`, components in `ds/components/`, the map in `ds/map/`, the specimen at `/proto/design-system`. Nothing here imports `@arctrips/ui`; after owner approval it replaces `@arctrips/ui` and the brand `DESIGN.md` copy in this repo (D-33).
+Scope: every rebuild page of this repo (`app/proto/...`). One system. Tokens in `ds/styles.css`, components in `ds/components/`, the map in `ds/map/`, the specimen at `/design-system`. Nothing here imports `@arctrips/ui`; after owner approval it replaces `@arctrips/ui` and the brand `DESIGN.md` copy in this repo (D-33).
 
 ## 1. Principles
 

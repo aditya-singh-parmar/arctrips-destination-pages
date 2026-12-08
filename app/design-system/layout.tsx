@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { inter } from "../../../ds/font";
-import "../../../ds/styles.css";
+import { inter } from "../../ds/font";
+import "../../ds/styles.css";
 
 export const metadata: Metadata = {
   title: "Design system | ArcTrips Destinations",

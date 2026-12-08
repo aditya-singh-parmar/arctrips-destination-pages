@@ -5,6 +5,7 @@
 @source not "./proto";
 /* The design system carries its own stylesheet (ds/styles.css). */
 @source not "../ds";
+@source not "./design-system";
 
 @theme {
   /* ── Typography ── */
