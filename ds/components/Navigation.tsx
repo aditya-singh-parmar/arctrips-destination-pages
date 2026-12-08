@@ -9,7 +9,7 @@ export type NavLink = { label: string; href: string; current?: boolean };
  * The global header (D-29, Hermelie's order): the lockup, the four sections, search. Sticky, 64px. Below 768px
  * the sections fold into a disclosure that works without JavaScript.
  */
-export function Header({ links, home = "/", searchHref }: { links: NavLink[]; home?: string; searchHref: string }) {
+export function Header({ links, home = "/", searchHref }: { links: NavLink[]; home?: string; searchHref?: string }) {
   return (
     <header className="sticky top-0 z-40 border-b border-neutral-150 bg-paper/95 backdrop-blur-md">
       <div className="mx-auto flex h-header max-w-wrap items-center justify-between gap-6 px-gutter">
@@ -37,10 +37,12 @@ export function Header({ links, home = "/", searchHref }: { links: NavLink[]; ho
           </ul>
         </nav>
         <div className="flex items-center gap-2">
+          {searchHref ? (
           <Link href={searchHref} className="inline-flex min-h-11 items-center gap-2 rounded-control px-3 text-label font-medium text-neutral-800 ring-1 ring-neutral-200 ring-inset transition-colors hover:bg-neutral-50 hover:ring-neutral-400">
             <Search aria-hidden size={18} strokeWidth={1.75} />
             <span className="max-sm:sr-only">Search</span>
           </Link>
+          ) : null}
           <details className="group/menu relative md:hidden">
             <summary className="flex size-11 cursor-pointer list-none items-center justify-center rounded-control text-neutral-900 ring-1 ring-neutral-200 ring-inset [&::-webkit-details-marker]:hidden">
               <Menu aria-hidden size={20} strokeWidth={1.75} className="group-open/menu:hidden" />

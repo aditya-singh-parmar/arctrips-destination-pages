@@ -3,37 +3,32 @@
 import fs from "node:fs";
 import path from "node:path";
 import { BookOpen, CalendarDays, Car, Clock, Compass, Map as MapIcon, MapPin, Mountain, Plane, Sparkles, Sun } from "lucide-react";
-import { Badge, Button, ButtonLink, ArrowLink } from "../../../ds/components/Button";
-import { Block, Grid, Section, SectionHeader, Wrap } from "../../../ds/components/Section";
-import { DestinationCard, FeatureList, GuideRow, PhotoStrip, Tile } from "../../../ds/components/Cards";
-import { PhotoHero, SplitHero } from "../../../ds/components/Hero";
-import { Breadcrumb, Header } from "../../../ds/components/Navigation";
-import { SectionTabs } from "../../../ds/components/SectionTabs";
-import { Directory, EmptyState, Faq, FactGrid, Footer, Prose, StayBand } from "../../../ds/components/Content";
-import { EmailCapture } from "../../../ds/components/EmailCapture";
-import { IslandMap, Locator } from "../../../ds/map/IslandMap";
-import { cloudinary, getDestination, getGuide, getTown, local } from "../rebuild/_lib/content";
-import { tiles } from "../rebuild/_lib/experiences";
-import { STAYS_URL, href, route } from "../rebuild/_lib/urls";
+import { Badge, Button, ButtonLink, ArrowLink } from "../../ds/components/Button";
+import { Block, Grid, Section, SectionHeader, Wrap } from "../../ds/components/Section";
+import { DestinationCard, FeatureList, GuideRow, PhotoStrip, Tile } from "../../ds/components/Cards";
+import { PhotoHero, SplitHero } from "../../ds/components/Hero";
+import { Breadcrumb, Header } from "../../ds/components/Navigation";
+import { SectionTabs } from "../../ds/components/SectionTabs";
+import { Directory, EmptyState, Faq, FactGrid, Footer, Prose, StayBand } from "../../ds/components/Content";
+import { EmailCapture } from "../../ds/components/EmailCapture";
+import { IslandMap, Locator } from "../../ds/map/IslandMap";
+import { cloudinary, getDestination, getTown, local } from "../proto/rebuild/_lib/content";
+import { tiles } from "../proto/rebuild/_lib/experiences";
 
 const ORIGIN = "https://arctrips-destination-pages.vercel.app";
 const town = (id: string) => getTown(id)!;
-const to = (id: string) => href(route.destination(getDestination(id)!));
-const guide = (slug: string) => {
-  const g = getGuide(slug);
-  return g ? href(route.article(g)) : undefined;
-};
 type Faq = { question: string; answer: string };
 const FAQS = JSON.parse(fs.readFileSync(path.join(process.cwd(), "app/proto/rebuild/_data/v2-faqs.json"), "utf8")) as Record<"bc" | "vancouver-island", Faq[]>;
 
 const AERIAL = cloudinary("arcstudio/wnrrcrf4lnalgzbjvsz8", "The islands and inlets of Clayoquot Sound seen from the air above Tofino", 2400, 1350);
 const ISLAND_HERO = cloudinary("guides/tofino/beaches/long-beach-2", "One walker alone on the wet sand at Long Beach in low mist", 1200, 1500);
 
+/* This page is self-contained: every link goes to a section of it, never into the site (owner, 2026-12-09). */
 const NAV = [
-  { label: "Destinations", href: href(route.homeV2()), current: true },
-  { label: "Experiences", href: href(route.experiences("bc")) },
-  { label: "Itineraries", href: href(route.itineraries()) },
-  { label: "Travel guides", href: href(route.guidesHub()) },
+  { label: "Foundations", href: "#colour" },
+  { label: "Components", href: "#components" },
+  { label: "Map", href: "#map" },
+  { label: "Pages", href: "#pages" },
 ];
 
 const TABS = [
@@ -130,24 +125,23 @@ function PageFrame({ id, name, note, children }: { id?: string; name: string; no
 export default function DesignSystemPage() {
   const bcTiles = tiles("bc").slice(0, 6);
   const islandRegions = [
-    { zone: "north" as const, name: "North Vancouver Island", short: "North", text: "Remote beaches, coastal wilderness and wildlife.", href: to("north-vancouver-island") },
-    { zone: "north-central" as const, name: "North Central Vancouver Island", short: "North Central", text: "Mountain trails, fishing and marine adventures.", href: to("north-central-vancouver-island") },
-    { zone: "central" as const, name: "Central Vancouver Island", short: "Central", text: "Sandy beaches, vineyards and countryside.", href: to("central-vancouver-island") },
-    { zone: "west-coast" as const, name: "West Coast", short: "West Coast", text: "Wild beaches, surfing and ancient rainforests.", href: to("west-coast") },
-    { zone: "south" as const, name: "South Vancouver Island", short: "South", text: "Historic cities, gardens and seaside communities.", href: to("south-vancouver-island") },
+    { zone: "north" as const, name: "North Vancouver Island", short: "North", text: "Remote beaches, coastal wilderness and wildlife.", href: "#map" },
+    { zone: "north-central" as const, name: "North Central Vancouver Island", short: "North Central", text: "Mountain trails, fishing and marine adventures.", href: "#map" },
+    { zone: "central" as const, name: "Central Vancouver Island", short: "Central", text: "Sandy beaches, vineyards and countryside.", href: "#map" },
+    { zone: "west-coast" as const, name: "West Coast", short: "West Coast", text: "Wild beaches, surfing and ancient rainforests.", href: "#map" },
+    { zone: "south" as const, name: "South Vancouver Island", short: "South", text: "Historic cities, gardens and seaside communities.", href: "#map" },
   ];
   const islandCrumbs = [
-    { label: "British Columbia", href: href(route.homeV2()) },
-    { label: "Vancouver Island", href: href(route.vancouverIslandV2()) },
+    { label: "British Columbia", href: "#pages" },
+    { label: "Vancouver Island", href: "#pages" },
   ];
 
   return (
     <>
-      <Header links={NAV} home={href(route.homeV2())} searchHref={href(route.search())} />
+      <Header links={NAV} home="#main" />
       <main id="main">
         <section className="bg-paper pt-12 pb-10 md:pt-20 md:pb-14">
           <Wrap className="flex flex-col gap-6">
-            <Breadcrumb items={[{ label: "British Columbia", href: href(route.homeV2()) }, { label: "Design system" }]} />
             <h1 className="max-w-4xl text-title">One design system for every destination page</h1>
             <p className="max-w-lede text-lede text-neutral-700">
               Photography is the stage, the type is quiet and exact, and every page offers a way forward. This page is the whole system: its colours, its type, its components, the island map, and Hermelie&apos;s two page designs built from them.
@@ -157,6 +151,7 @@ export default function DesignSystemPage() {
               <span>Locked brand colours</span>
               <span>Square corners (D-30)</span>
               <span>Replaces @arctrips/ui in this repo</span>
+              <span>Links stay on this page</span>
             </div>
           </Wrap>
         </section>
@@ -221,7 +216,7 @@ export default function DesignSystemPage() {
                   <li>June to September for humpbacks and orcas, and the calmest water</li>
                 </ul>
                 <p>
-                  Book a licensed operator that follows the <a href={guide("best-places-for-whale-watching-on-vancouver-island") ?? "#"}>whale watching guidelines</a>, and bring a warm layer: it is colder on the water than on shore.
+                  Book a licensed operator that follows the <a href={"#components"}>whale watching guidelines</a>, and bring a warm layer: it is colder on the water than on shore.
                 </p>
               </Prose>
             </div>
@@ -272,13 +267,13 @@ export default function DesignSystemPage() {
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
               <Demo label="Buttons on paper: primary, secondary, quiet, disabled, loading">
                 <div className="flex flex-wrap items-center gap-3">
-                  <ButtonLink href={STAYS_URL} variant="primary" size="lg">
+                  <ButtonLink href="#components" variant="primary" size="lg">
                     Search Accommodation
                   </ButtonLink>
-                  <ButtonLink href={href(route.experiences("bc"))} icon="arrow">
+                  <ButtonLink href={"#components"} icon="arrow">
                     All experiences
                   </ButtonLink>
-                  <ButtonLink href={href(route.guidesHub())} variant="quiet">
+                  <ButtonLink href={"#components"} variant="quiet">
                     Travel guides
                   </ButtonLink>
                   <ButtonLink href="#" disabled>
@@ -291,19 +286,19 @@ export default function DesignSystemPage() {
               </Demo>
               <Demo label="Buttons on navy and deep azure" ground="navy">
                 <div className="flex flex-wrap items-center gap-3">
-                  <ButtonLink href={href(route.homeV2())} variant="inverse" size="lg">
+                  <ButtonLink href="#components" variant="inverse" size="lg">
                     Explore Destinations
                   </ButtonLink>
-                  <ButtonLink href={href(route.experiences("bc"))} variant="inverseOutline" size="lg">
+                  <ButtonLink href={"#components"} variant="inverseOutline" size="lg">
                     Discover Experiences
                   </ButtonLink>
                 </div>
               </Demo>
               <Demo label="Links and badges">
                 <div className="flex flex-col items-start gap-4">
-                  <ArrowLink href={to("tofino")}>Explore Tofino</ArrowLink>
+                  <ArrowLink href={"#components"}>Explore Tofino</ArrowLink>
                   <p className="text-body text-neutral-800">
-                    Inline links read as <a href={to("ucluelet")} className="text-azure-700 underline decoration-azure-300 hover:decoration-azure-700">underlined azure text</a> inside copy.
+                    Inline links read as <a href={"#components"} className="text-azure-700 underline decoration-azure-300 hover:decoration-azure-700">underlined azure text</a> inside copy.
                   </p>
                   <div className="flex flex-wrap gap-2">
                     <Badge>Coming soon</Badge>
@@ -313,7 +308,7 @@ export default function DesignSystemPage() {
                 </div>
               </Demo>
               <Demo label="Breadcrumb: the last item is the page">
-                <Breadcrumb items={[...islandCrumbs, { label: "West Coast", href: to("west-coast") }, { label: "Ucluelet" }]} />
+                <Breadcrumb items={[...islandCrumbs, { label: "West Coast", href: "#components" }, { label: "Ucluelet" }]} />
               </Demo>
               <Demo label="Email capture: empty, invalid, sending, done" className="flex flex-col gap-8">
                 <EmailCapture label="Get an email when kayaking tours open" hint="One email when it opens. Nothing else." />
@@ -322,7 +317,7 @@ export default function DesignSystemPage() {
                 <EmailCapture label="Get an email when kayaking tours open" status="success" />
               </Demo>
               <Demo label="Empty: a guide that is still being written">
-                <EmptyState icon={BookOpen} level={3} heading="This guide is being written" body="Our guide to birdwatching on Vancouver Island is on its way. Our British Columbia guide covers it in the meantime." action={{ label: "Wildlife watching in BC", href: href(route.experience("bc", "wildlife-watching")) }} />
+                <EmptyState icon={BookOpen} level={3} heading="This guide is being written" body="Our guide to birdwatching on Vancouver Island is on its way. Our British Columbia guide covers it in the meantime." action={{ label: "Wildlife watching in BC", href: "#components" }} />
               </Demo>
             </div>
             <div className="flex flex-col gap-6">
@@ -360,14 +355,14 @@ export default function DesignSystemPage() {
         {/* ── Pages ── */}
         <div id="pages">
           <PageFrame name="Page: British Columbia" note="Hermelie's province design, top half, built from the system.">
-            <PhotoHero photo={AERIAL} level={2} heading="Discover British Columbia" lede="Wild coastlines, beautiful lakes, mountain adventures and unforgettable experiences." primary={{ label: "Explore Destinations", href: "#bc-regions" }} secondary={{ label: "Discover Experiences", href: href(route.experiences("bc")) }} />
+            <PhotoHero photo={AERIAL} level={2} heading="Discover British Columbia" lede="Wild coastlines, beautiful lakes, mountain adventures and unforgettable experiences." primary={{ label: "Explore Destinations", href: "#bc-regions" }} secondary={{ label: "Discover Experiences", href: "#pages" }} />
             <Block id="bc-regions" heading="Explore British Columbia by Region" lede="From wild coastlines and lively cities to mountain villages, discover the different sides of British Columbia.">
               <Grid cols={2}>
                 {[
-                  { photo: cloudinary("guides/tofino/beaches/long-beach-2", "One walker alone on the wet sand at Long Beach in low mist"), name: "Vancouver Island", text: "Wild coastlines, ancient rainforests, seaside communities and marine wildlife.", href: href(route.vancouverIslandV2()) },
-                  { photo: town("vancouver").hero!, name: "Vancouver", text: "Waterfront walks, city attractions, diverse food and nearby outdoor adventures.", href: to("vancouver") },
-                  { photo: town("whistler").hero!, name: "Whistler", text: "Alpine lakes, mountain biking, skiing and year-round mountain adventures.", href: to("whistler") },
-                  { photo: getDestination("kootenay-rockies")!.hero!, name: "Kootenay Rockies", text: "Mountain towns, natural hot springs, beautiful lakes and outdoor adventures.", href: to("kootenay-rockies") },
+                  { photo: cloudinary("guides/tofino/beaches/long-beach-2", "One walker alone on the wet sand at Long Beach in low mist"), name: "Vancouver Island", text: "Wild coastlines, ancient rainforests, seaside communities and marine wildlife.", href: "#pages" },
+                  { photo: town("vancouver").hero!, name: "Vancouver", text: "Waterfront walks, city attractions, diverse food and nearby outdoor adventures.", href: "#pages" },
+                  { photo: town("whistler").hero!, name: "Whistler", text: "Alpine lakes, mountain biking, skiing and year-round mountain adventures.", href: "#pages" },
+                  { photo: getDestination("kootenay-rockies")!.hero!, name: "Kootenay Rockies", text: "Mountain towns, natural hot springs, beautiful lakes and outdoor adventures.", href: "#pages" },
                 ].map((r) => (
                   <li key={r.name}>
                     <DestinationCard photo={r.photo} title={r.name} text={r.text} href={r.href} />
@@ -375,11 +370,11 @@ export default function DesignSystemPage() {
                 ))}
               </Grid>
             </Block>
-            <Block heading="What Do You Love to Do?" lede="Discover exciting activities and experiences across British Columbia." ground="sunken" more={{ label: "Explore All Experiences", href: href(route.experiences("bc")) }}>
+            <Block heading="What Do You Love to Do?" lede="Discover exciting activities and experiences across British Columbia." ground="sunken" more={{ label: "Explore All Experiences", href: "#pages" }}>
               <Grid cols={3}>
                 {bcTiles.map((t) => (
                   <li key={t.id}>
-                    <Tile photo={t.photo} title={t.name} href={href(route.experience("bc", t.id))} />
+                    <Tile photo={t.photo} title={t.name} href={"#pages"} />
                   </li>
                 ))}
               </Grid>
@@ -393,18 +388,18 @@ export default function DesignSystemPage() {
                 ]}
               />
             </Block>
-            <Block heading="Travel Guides for British Columbia" lede="Plan the trip with guides written from the places themselves." align="start" more={{ label: "All travel guides", href: href(route.guidesHub()) }}>
+            <Block heading="Travel Guides for British Columbia" lede="Plan the trip with guides written from the places themselves." align="start" more={{ label: "All travel guides", href: "#pages" }}>
               <ul>
                 {[
                   { slug: "best-places-to-visit-in-british-columbia", kind: "Destination guide", title: "Best Places to Visit in British Columbia", text: "Discover coastal towns, mountain villages and beautiful natural landscapes.", photo: AERIAL },
                   { slug: "best-time-to-visit-vancouver-island", kind: "Seasonal guide", title: "Best Time to Visit Vancouver Island", text: "Find out what to expect during each season.", photo: local("/prototype/media/victoria/image47.jpg", "The Inner Harbour in Victoria with flower baskets, floating docks and the Parliament Buildings") },
                   { slug: "visiting-bc-without-a-car", kind: "Travel guide", title: "Exploring British Columbia Without a Car", text: "Learn how to travel around BC using ferries, buses, trains, shuttles and public transportation.", photo: local("/prototype/media/victoria/image61.jpg", "A floatplane taking off from Victoria's harbor") },
                 ].map((g) => (
-                  <GuideRow key={g.slug} photo={g.photo} kind={g.kind} title={g.title} text={g.text} href={guide(g.slug)} />
+                  <GuideRow key={g.slug} photo={g.photo} kind={g.kind} title={g.title} text={g.text} href="#pages" />
                 ))}
               </ul>
             </Block>
-            <StayBand heading="Looking for Somewhere to Stay?" lede="Discover vacation rentals, cabins and beautiful places to stay across British Columbia with ArcTrips Stays." photo={town("ucluelet").hero!} href={`${STAYS_URL}/canada/bc`} />
+            <StayBand heading="Looking for Somewhere to Stay?" lede="Discover vacation rentals, cabins and beautiful places to stay across British Columbia with ArcTrips Stays." photo={town("ucluelet").hero!} href={"#pages"} />
             <Faq id="bc-faqs" items={FAQS.bc.slice(0, 4)} schema />
           </PageFrame>
 
@@ -446,9 +441,9 @@ export default function DesignSystemPage() {
             <Block heading="Find Your Next Destination" lede="Explore more cities, small towns and outdoor destinations across Vancouver Island." ground="mist">
               <Directory
                 groups={[
-                  { heading: "South Vancouver Island", href: to("south-vancouver-island"), links: [{ label: "Victoria", href: to("victoria") }, { label: "Saanich & Oak Bay", href: to("saanich-oak-bay") }, { label: "Sidney & North Saanich", href: to("sidney") }, { label: "Sooke & Southwest Coast", href: to("sooke") }] },
-                  { heading: "West Coast", href: to("west-coast"), links: [{ label: "Tofino", href: to("tofino") }, { label: "Ucluelet", href: to("ucluelet") }, { label: "Port Renfrew", href: to("port-renfrew") }] },
-                  { heading: "Central Vancouver Island", href: to("central-vancouver-island"), links: [{ label: "Cowichan Valley & Cowichan Lake", href: to("cowichan-valley") }, { label: "Parksville, Qualicum & Nanoose", href: to("parksville") }] },
+                  { heading: "South Vancouver Island", href: "#pages", links: [{ label: "Victoria", href: "#pages" }, { label: "Saanich & Oak Bay", href: "#pages" }, { label: "Sidney & North Saanich", href: "#pages" }, { label: "Sooke & Southwest Coast", href: "#pages" }] },
+                  { heading: "West Coast", href: "#pages", links: [{ label: "Tofino", href: "#pages" }, { label: "Ucluelet", href: "#pages" }, { label: "Port Renfrew", href: "#pages" }] },
+                  { heading: "Central Vancouver Island", href: "#pages", links: [{ label: "Cowichan Valley & Cowichan Lake", href: "#pages" }, { label: "Parksville, Qualicum & Nanoose", href: "#pages" }] },
                 ]}
               />
             </Block>
@@ -474,12 +469,12 @@ export default function DesignSystemPage() {
         </Section>
       </main>
       <Footer
-        home={href(route.homeV2())}
-        note="Discover British Columbia, one destination at a time."
+        home="#main"
+        note="The ArcTrips Destinations design system. Every link on this page stays on this page."
         columns={[
-          { heading: "Destinations", links: [{ label: "Vancouver Island", href: href(route.vancouverIslandV2()) }, { label: "Vancouver", href: to("vancouver") }, { label: "Whistler", href: to("whistler") }, { label: "Kootenay Rockies", href: to("kootenay-rockies") }] },
-          { heading: "Explore BC", links: [{ label: "Experiences", href: href(route.experiences("bc")) }, { label: "Itineraries", href: href(route.itineraries()) }, { label: "Travel Guides", href: href(route.guidesHub()) }] },
-          { heading: "ArcTrips", links: [{ label: "About Us", href: "https://arctrips.com/about", external: true }, { label: "Contact Us", href: "https://arctrips.com/help/guest", external: true }, { label: "ArcTrips Stays", href: STAYS_URL, external: true }, { label: "Privacy Policy", href: "https://arctrips.com/policies/privacy-policy", external: true }] },
+          { heading: "Foundations", links: [{ label: "Colour", href: "#colour" }, { label: "Type", href: "#type" }, { label: "Shape and space", href: "#shape" }] },
+          { heading: "Building blocks", links: [{ label: "Components", href: "#components" }, { label: "Map", href: "#map" }] },
+          { heading: "In use", links: [{ label: "Pages", href: "#pages" }, { label: "Search", href: "#seo" }] },
         ]}
       />
     </>

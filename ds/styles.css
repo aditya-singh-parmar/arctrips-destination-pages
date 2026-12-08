@@ -8,7 +8,7 @@
  */
 @import "tailwindcss" source(none);
 @source "./";
-@source "../app/proto/design-system";
+@source "../app/design-system";
 
 /* static: every token is emitted, so a page or a swatch can read any of them as a variable. */
 @theme static {
