@@ -7,7 +7,7 @@ Scope: every rebuild page of this repo (`app/proto/...`). One system. Tokens in 
 | Principle | Rule |
 |---|---|
 | Photography is the stage | Real photos of the place, large, at 12px corners. No grey boxes, no illustration. |
-| Quiet, exact type | Inter at 600 for headings, display cut above 32px. Never 800. |
+| Quiet, exact type | Inter, five sizes, 600 for headings. Never 800. |
 | Three styles a section | A section uses at most three type styles. Controls (buttons, tabs, nav, breadcrumb, badges) are chrome and do not count. |
 | One primary action a screen | Everything else is secondary, quiet or a link. |
 | Never a dead end | Every page ends on a way forward: the stay band, a fishing link, or email capture. |
@@ -35,18 +35,17 @@ The locked brand hues only. Utility names are the token names (`bg-azure-600`).
 
 Inter, variable (weight and optical size), loaded by `ds/font.ts`. A page shell applies it with `inter.variable` and `inter.className`.
 
-| Utility | Size | Weight | Line height | Tracking | Use |
-|---|---|---|---|---|---|
-| `text-display` | 40 to 72px | 600 | 1.02 | -3.2% | The landing h1 |
-| `text-title` | 36 to 56px | 600 | 1.05 | -3% | Every other h1 |
-| `text-heading` | 28 to 40px | 600 | 1.1 | -2.6% | Section h2 |
-| `text-subheading` | 19 to 22px | 600 | 1.3 | -1.4% | Card, tile, panel h3 |
-| `text-lede` | 18 to 21px | 400 | 1.55 | -0.8% | The sentence under a page h1 |
-| `text-body` | 17px | 400, 600 | 1.65 | -0.4% | Copy, section ledes, card lines, links |
-| `text-label` | 15px | 500 | 1.4 | 0 | Buttons, tabs, nav, breadcrumb, field labels |
-| `text-caption` | 13px | 400, 500 | 1.5 | 0 | Badges, hints, the legal line |
+Five sizes, each a clear step from the next. Nothing else compiles.
 
-Rules: one h1 per page; every component takes `level` so the outline never skips. Section ledes are `text-body`, not `text-lede`. Data uses `tabular-nums`. Measure 68ch, ledes 56ch.
+| Utility | 1440px | 375px | Weight | Use |
+|---|---|---|---|---|
+| `text-display` | 64px | 44px | 600 | Every h1, one per page |
+| `text-heading` | 40px | 30px | 600 | Section h2 |
+| `text-subheading` | 22px | 22px | 600 | Card, tile, panel h3 |
+| `text-body` | 17px | 17px | 400, 600 | Copy, ledes, links, buttons, nav, tabs, fields |
+| `text-small` | 14px | 14px | 400, 500 | Badges, breadcrumb, hints, map labels, legal line |
+
+Rules: one h1 per page; every component takes `level` so the outline never skips. Ledes are `text-body`; a control never adds a size. Data uses `tabular-nums`. Measure 68ch, ledes 56ch.
 
 ## 4. Shape, depth, space
 
@@ -54,7 +53,7 @@ Rules: one h1 per page; every component takes `level` so the outline never skips
 |---|---|
 | `rounded-control` | 6px: buttons, inputs, badges, icon wells (D-30) |
 | `rounded-card` | 12px: photos, panels, the map |
-| `shadow-lift` / `shadow-raise` | Navy tinted. A surface takes a hairline or a shadow, never both. |
+| `shadow-raise` | The one shadow, navy tinted, for what floats: the mobile menu, the map card. Everything else is flat. |
 | `max-w-wrap` / `px-gutter` | 1200px / 20 to 40px |
 | `py-section` | 48 to 72px (D-30) |
 | `h-header` / `h-tabs` | 64px / 52px, both sticky |
@@ -82,13 +81,23 @@ Rules: one h1 per page; every component takes `level` so the outline never skips
 | `Prose` | `Content.tsx` | Guide copy at reading measure |
 | `EmptyState` | `Content.tsx` | Nothing yet, with the nearest way on |
 | `EmailCapture` | `EmailCapture.tsx` | Coming soon: idle, invalid, submitting, success |
-| `ButtonLink`, `Button`, `ArrowLink`, `Badge` | `Button.tsx` | Variants `primary`, `secondary`, `quiet`, `inverse`, `inverseOutline` |
+| `ButtonLink`, `Button`, `ArrowLink`, `Badge` | `Button.tsx` | One size (48px, body 600). Variants `primary`, `secondary`, `inverse`; a second action on dark is an `ArrowLink` in paper |
 | `Footer` | `Content.tsx` | Hermelie's footer |
-| `IslandMap`, `Locator` | `map/IslandMap.tsx` | Regions of the island; one place on the island |
+| `IslandMap` | `map/IslandMap.tsx` | The Discover Vancouver Island map |
+| `Locator` | `map/Locator.tsx` | One place on the island |
 
 ## 6. Map
 
-The coastline is the Discover Vancouver Island outline (Website-Builder `survey/island.ts`), copied verbatim to `ds/map/island.ts`. Hermelie's five regions are polygons clipped to it: the coast is exact, and the inland borders are drawn by hand for reading, not navigation. Towns place with `TOWN_MARKERS` or `projectLatLon`.
+The Discover Vancouver Island map (Website-Builder `feat/dvi-closeout`, `survey/sections/islandmap.ts`), ported to React on these tokens.
+
+| Part | Source |
+|---|---|
+| `map/island.ts` | Copied verbatim: the OpenStreetMap coastline, places at real coordinates, firs. Must show the attribution. |
+| `map/imap.ts` | The behaviour: drag and pinch, Ctrl or Cmd and scroll to zoom, buttons and keys, region chips, search, clusters, label decluttering, the place card, the place in the URL hash. |
+| `map/regions.ts` | Hermelie's five regions. DVI files places under seven; Cowichan joins South, each Gulf Island joins the region it lies in. |
+| `map/island-map.css` | The look: azure water, white land, pale firs, azure pins, navy clusters. |
+
+A place with a guide is a filled pin and a link; a place without one is an open pin, shown once zoomed in. The place list beside the map is the accessible route.
 
 ## 7. Search
 

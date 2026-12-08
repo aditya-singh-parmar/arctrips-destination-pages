@@ -48,7 +48,7 @@ export function SectionTabs({ label, tabs }: { label: string; tabs: { id: string
                 href={`#${t.id}`}
                 aria-current={on ? "location" : undefined}
                 className={cx(
-                  "relative flex items-center text-label font-medium whitespace-nowrap transition-colors duration-200",
+                  "relative flex items-center text-body font-medium whitespace-nowrap transition-colors duration-200",
                   "after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:transition-colors",
                   on ? "text-neutral-900 after:bg-azure-600" : "text-neutral-600 after:bg-transparent hover:text-neutral-900 hover:after:bg-neutral-300",
                 )}

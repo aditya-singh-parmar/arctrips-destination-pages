@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { MapPin } from "lucide-react";
-import { ButtonLink } from "./Button";
+import { ArrowLink, ButtonLink } from "./Button";
 import { Wrap } from "./Section";
 import { cx, type Level, type Photo } from "../cx";
 import { Heading } from "../Heading";
@@ -11,7 +11,7 @@ type Action = { label: string; href: string };
 /**
  * The landing hero (Hermelie's province page): a full-bleed photograph, then the navy panel with the h1, one
  * line and two actions. The panel rises into the photograph so the two read as one piece, not two bands.
- * Three type styles: display, lede, the button label.
+ * Two type sizes: display and body.
  */
 export function PhotoHero({ photo, heading, lede, primary, secondary, level = 1 }: { photo: Photo; heading: string; lede: string; primary: Action; secondary?: Action; level?: Level }) {
   return (
@@ -20,17 +20,17 @@ export function PhotoHero({ photo, heading, lede, primary, secondary, level = 1 
         <Image src={photo.src} alt={photo.alt} fill priority sizes="100vw" className="object-cover" />
       </div>
       <Wrap className="relative -mt-20 md:-mt-32">
-        <div className="on-dark mx-auto flex max-w-5xl flex-col items-center gap-5 rounded-card bg-navy px-6 py-10 text-center shadow-raise sm:px-12 md:py-14">
+        <div className="on-dark mx-auto flex max-w-5xl flex-col items-center gap-5 rounded-card bg-navy px-6 py-10 text-center sm:px-12 md:py-14">
           <Heading level={level} className="text-display text-paper">{heading}</Heading>
-          <p className="max-w-lede text-lede text-azure-200">{lede}</p>
-          <div className="flex w-full flex-col justify-center gap-3 pt-3 sm:w-auto sm:flex-row">
-            <ButtonLink href={primary.href} variant="inverse" size="lg">
+          <p className="max-w-lede text-body text-azure-200">{lede}</p>
+          <div className="flex w-full flex-col items-center justify-center gap-3 pt-3 sm:w-auto sm:flex-row">
+            <ButtonLink href={primary.href} variant="inverse">
               {primary.label}
             </ButtonLink>
             {secondary ? (
-              <ButtonLink href={secondary.href} variant="inverseOutline" size="lg">
+              <ArrowLink href={secondary.href} tone="paper" className="justify-center px-3 py-2.5">
                 {secondary.label}
-              </ButtonLink>
+              </ArrowLink>
             ) : null}
           </div>
         </div>
@@ -41,7 +41,7 @@ export function PhotoHero({ photo, heading, lede, primary, secondary, level = 1 
 
 /**
  * The destination hero (Hermelie's Vancouver Island page): words at the left, the photograph at the right,
- * the breadcrumb above. Three type styles: title, lede, body.
+ * the breadcrumb above. Two type sizes: display and body; the lede is body in ink.
  */
 export function SplitHero({ crumbs, heading, lede, body, place, more, photo, level = 1, below }: { crumbs?: ReactNode; heading: string; lede: string; body?: string; place?: string; more?: Action; photo: Photo; level?: Level; below?: ReactNode }) {
   return (
@@ -50,8 +50,8 @@ export function SplitHero({ crumbs, heading, lede, body, place, more, photo, lev
         {crumbs}
         <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:gap-12 lg:gap-16">
           <div className="flex flex-col gap-5">
-            <Heading level={level} className="text-title">{heading}</Heading>
-            <p className="text-lede text-neutral-900">{lede}</p>
+            <Heading level={level} className="text-display">{heading}</Heading>
+            <p className="text-body text-neutral-900">{lede}</p>
             {body ? <p className="max-w-measure text-body text-neutral-700">{body}</p> : null}
             {place || more ? (
               <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-1">
@@ -69,7 +69,7 @@ export function SplitHero({ crumbs, heading, lede, body, place, more, photo, lev
               </div>
             ) : null}
           </div>
-          <div className={cx("relative aspect-4/3 overflow-hidden rounded-card bg-neutral-100 shadow-raise md:aspect-1/1 lg:aspect-5/4")}>
+          <div className={cx("relative aspect-4/3 overflow-hidden rounded-card bg-neutral-100 md:aspect-1/1 lg:aspect-5/4")}>
             <Image src={photo.src} alt={photo.alt} fill priority sizes="(min-width: 768px) 55vw, 100vw" className="object-cover" />
           </div>
         </div>

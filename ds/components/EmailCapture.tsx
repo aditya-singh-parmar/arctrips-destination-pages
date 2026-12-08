@@ -41,7 +41,7 @@ export function EmailCapture({ label, hint, action = "", status: forced, message
       }}
       className="flex w-full max-w-lg flex-col gap-2"
     >
-      <label htmlFor={id} className="text-label font-medium text-neutral-900">
+      <label htmlFor={id} className="text-body font-medium text-neutral-900">
         {label}
       </label>
       <div className="flex flex-col gap-2 sm:flex-row">
@@ -56,7 +56,7 @@ export function EmailCapture({ label, hint, action = "", status: forced, message
           aria-invalid={status === "error" || undefined}
           aria-describedby={`${id}-note`}
           className={cx(
-            "min-h-11 flex-1 rounded-control bg-paper px-4 text-body text-neutral-900 ring-1 ring-inset placeholder:text-neutral-400 transition-shadow duration-200 focus:ring-2 focus:outline-none disabled:bg-neutral-50 disabled:text-neutral-600",
+            "min-h-12 flex-1 rounded-control bg-paper px-4 text-body text-neutral-900 ring-1 ring-inset placeholder:text-neutral-400 transition-shadow duration-200 focus:ring-2 focus:outline-none disabled:bg-neutral-50 disabled:text-neutral-600",
             status === "error" ? "ring-error-600 focus:ring-error-600" : "ring-neutral-300 hover:ring-neutral-400 focus:ring-azure-600",
           )}
         />
@@ -64,7 +64,7 @@ export function EmailCapture({ label, hint, action = "", status: forced, message
           {status === "submitting" ? "Adding you" : "Notify me"}
         </Button>
       </div>
-      <p id={`${id}-note`} aria-live="polite" className={cx("flex items-start gap-2 text-caption", status === "error" ? "text-error-700" : "text-neutral-600")}>
+      <p id={`${id}-note`} aria-live="polite" className={cx("flex items-start gap-2 text-small", status === "error" ? "text-error-700" : "text-neutral-600")}>
         {status === "error" ? <CircleAlert aria-hidden size={16} strokeWidth={2} className="mt-px shrink-0" /> : null}
         {status === "error" ? msg : hint}
       </p>

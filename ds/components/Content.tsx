@@ -50,7 +50,7 @@ export function Directory({ groups, level = 3 }: { groups: { heading: string; hr
                 ) : (
                   <span className="flex min-h-12 items-center justify-between gap-4 py-2 text-body text-neutral-600">
                     {l.label}
-                    <span className="text-caption">Coming soon</span>
+                    <span className="text-small">Coming soon</span>
                   </span>
                 )}
               </li>
@@ -78,7 +78,7 @@ export function StayBand({ heading, lede, photo, href, extra, level = 2 }: { hea
             <Heading level={level} className="text-heading text-paper">{heading}</Heading>
             <p className="max-w-lede text-body text-azure-200">{lede}</p>
             <div className="flex flex-wrap gap-3 pt-3">
-              <ButtonLink href={href} variant="inverse" size="lg" external>
+              <ButtonLink href={href} variant="inverse" external>
                 Search Accommodation
               </ButtonLink>
               {extra}
@@ -147,7 +147,7 @@ export function Prose({ children, className }: { children: ReactNode; className?
 /** A page or block with nothing to show yet: says what is coming and offers the nearest way on. */
 export function EmptyState({ icon: Icon, heading, body, action, level = 2 }: { icon: LucideIcon; heading: string; body: string; action?: { label: string; href: string }; level?: Level }) {
   return (
-    <div className="flex flex-col items-center gap-4 rounded-card border border-dashed border-neutral-300 px-6 py-14 text-center">
+    <div className="flex flex-col items-center gap-4 rounded-card border border-dashed border-neutral-300 px-4 py-14 sm:px-6 text-center">
       <Icon aria-hidden size={28} strokeWidth={1.5} className="text-azure-600" />
       <Heading level={level} className="text-subheading">{heading}</Heading>
       <p className="max-w-lede text-body text-neutral-600">{body}</p>
@@ -190,7 +190,7 @@ export function Footer({ note, columns, home = "/" }: { note: string; columns: {
             ))}
           </nav>
         </div>
-        <p className="border-t border-paper/15 pt-6 text-caption text-azure-200">© {new Date().getFullYear()} ArcTrips. All rights reserved.</p>
+        <p className="border-t border-paper/15 pt-6 text-small text-azure-200">© {new Date().getFullYear()} ArcTrips. All rights reserved.</p>
       </Wrap>
     </footer>
   );
