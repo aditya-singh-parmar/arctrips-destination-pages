@@ -3,6 +3,8 @@
 @import "tailwindcss";
 /* The rebuild prototypes carry their own stylesheet (app/proto/rebuild/proto.css). */
 @source not "./proto";
+/* The design system carries its own stylesheet (ds/styles.css). */
+@source not "../ds";
 
 @theme {
   /* ── Typography ── */
