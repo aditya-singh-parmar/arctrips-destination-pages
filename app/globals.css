@@ -1,6 +1,8 @@
 /* Satoshi (ArcTrips wordmark only), Fontshare. Must precede the Tailwind import. */
 @import url("https://api.fontshare.com/v2/css?f[]=satoshi@700&display=swap");
 @import "tailwindcss";
+/* The rebuild prototypes carry their own stylesheet (app/proto/rebuild/proto.css). */
+@source not "./proto";
 
 @theme {
   /* ── Typography ── */
