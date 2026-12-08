@@ -1,4 +1,4 @@
-/* Writes <link rel="canonical"> into every routed page in design/prototype,
+/* Writes <link rel="canonical"> into every routed page in public/prototype,
    from ROUTES and SITE_ORIGIN. Idempotent: it replaces its own tag in place.
 
    Why: /Tofino, /tofino?x=1 and /tofino all answer 200 with the same page.
@@ -6,11 +6,11 @@
    one real URL for each page.
 
    Run: node scripts/canonical-rebuild.mjs [--check]
-   Then: node scripts/sync-prototype.mjs */
+*/
 import { readFileSync, writeFileSync } from 'fs';
 import { ROUTES, canonicalFor, NOINDEX_ROUTES } from './lib/routes.mjs';
 
-const DIR = 'design/prototype';
+const DIR = 'public/prototype';
 const CHECK = process.argv.includes('--check');
 const TAG = /<link rel="canonical" href="[^"]*">\n?/;
 let stale = 0;

@@ -8,11 +8,11 @@ The paced doc gives each trip a Relaxed and a Fast-paced version; both render on
 switched by a Pace control (?pace=fast-paced selects the fast version). Trips the paced doc has no body
 for keep their earlier single version from itineraries.json (old --parse <markdown export>).
 
-Reads scripts/itineraries/data/itineraries.json (the parsed Google Doc, 42 trips) and
-scripts/town-page/data/_itineraries.json (existing trips, read only), then writes:
-  design/prototype/itinerary-<slug>.html   one page per trip
-  design/prototype/itineraries.html        the index
-Styles live in design/prototype/_itinerary.css (hand edited, not generated).
+Reads content/itineraries/itineraries.json (the parsed Google Doc, 42 trips) and
+content/itineraries/town-trips.json (earlier town trips, read only), then writes:
+  public/prototype/itinerary-<slug>.html   one page per trip
+  public/prototype/itineraries.html        the index
+Styles live in public/prototype/_itinerary.css (hand edited, not generated).
 """
 import html
 import json
@@ -24,11 +24,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from paced import parse_paced  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
-DATA = ROOT / 'scripts' / 'itineraries' / 'data' / 'itineraries.json'
+DATA = ROOT / 'content' / 'itineraries' / 'itineraries.json'
 # the paced doc ("British Columbia Itineraries", 2026-11-30): a Relaxed and a Fast-paced version of each trip
-PACED = ROOT / 'scripts' / 'itineraries' / 'data' / 'itineraries-paced.json'
-EXISTING = ROOT / 'scripts' / 'town-page' / 'data' / '_itineraries.json'
-OUT = ROOT / 'design' / 'prototype'
+PACED = ROOT / 'content' / 'itineraries' / 'itineraries-paced.json'
+EXISTING = ROOT / 'content' / 'itineraries' / 'town-trips.json'
+OUT = ROOT / 'public' / 'prototype'
 SITE = 'https://arctrips-destination-pages.vercel.app'
 INDEX_ROUTE = '/travel-guides/canada/bc/itineraries'
 EM = chr(0x2014)
@@ -427,7 +427,7 @@ def placebar(crumb_tail, links):
 
 
 # hero photos the itineraries doc suggests, one per trip (alt text written from each photo)
-HEROES = json.loads((ROOT / 'scripts' / 'itineraries' / 'data' / 'heroes.json').read_text(encoding='utf-8'))
+HEROES = json.loads((ROOT / 'content' / 'itineraries' / 'heroes.json').read_text(encoding='utf-8'))
 # the doc's photo for this trip was marked "Pick a different photo"; this one is on its route
 HERO_PICK = {'three-days-on-vancouver-island': HERO['nanaimo']}
 # focal point for photos whose subject sits off center (the 4:3 phone crop cuts it)
