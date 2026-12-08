@@ -14,7 +14,7 @@ export const route = {
   search: () => "/search",
   destination(d: Destination): string {
     if (d.kind === "province") return `/destinations${BC}`;
-    if (d.kind === "area") return `/destinations${BC}/${d.parent}/${d.slug}`;
+    if (d.kind === "area" || d.kind === "subregion") return `/destinations${BC}/${d.parent}/${d.slug}`;
     return `/destinations${BC}/${d.slug}`;
   },
   thingsToDo: (town: string) => `/destinations${BC}/${town}/things-to-do`,
@@ -32,6 +32,17 @@ export const route = {
     return `/blog/${a.section}${BC}${where}/${a.slug}`;
   },
   itineraries: () => `/travel-guides${BC}/itineraries`,
+  /** Experiences for the province or a region: the things-to-do pattern of a town, one level up. */
+  experiences: (scope: string) => (scope === "bc" ? `/destinations${BC}/things-to-do` : `/destinations${BC}/${scope}/things-to-do`),
+  /** Whale watching, kayaking and fishing keep their PRD sections; everything else sits under things-to-do. */
+  experience(scope: string, id: string): string {
+    const where = scope === "bc" ? "" : `/${scope}`;
+    if (id === "whale-watching" || id === "kayaking" || id === "fishing") return `/${id}${BC}${where}`;
+    return `${route.experiences(scope)}/${id}`;
+  },
+  /** Version 2 of the province and Vancouver Island pages (Hermelie's designs, 2026-12-04), beside the approved version 1. */
+  homeV2: () => `/v2/destinations${BC}`,
+  vancouverIslandV2: () => `/v2/destinations${BC}/vancouver-island`,
   itinerary: (slug: string) => `/travel-guides${BC}/itineraries/${slug}`,
 };
 

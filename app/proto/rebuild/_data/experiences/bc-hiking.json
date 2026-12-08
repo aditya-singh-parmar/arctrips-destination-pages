@@ -1,0 +1,125 @@
+{
+  "id": "hiking",
+  "scope": "bc",
+  "name": "Hiking",
+  "title": "Hiking in British Columbia",
+  "dek": "Thousands of trails through ancient forests, along rugged coastlines, beside waterfalls and high into the mountains.",
+  "source": "https://docs.google.com/document/d/1lm6DEnNH3kzJUxrTuxsqhntPYzNwvDdhQ1kfhwbWGRs",
+  "glance": [
+    { "term": "Alpine season", "value": "July to September" },
+    { "term": "Lower-elevation hikes", "value": "May to October" },
+    { "term": "Trail types", "value": "Coastal, rainforest, waterfall, lake, mountain, multi-day" }
+  ],
+  "places": [
+    { "name": "Vancouver Island", "text": "Coastal trails, old-growth forests, waterfalls, mountain hikes", "town": null },
+    { "name": "Vancouver and the North Shore", "text": "Forest trails and mountain parks close to the city", "town": "vancouver" },
+    { "name": "Squamish", "text": "Forest trails, waterfalls, granite mountains, Howe Sound views", "town": "squamish" },
+    { "name": "Whistler", "text": "Valley walks to alpine hiking", "town": "whistler" },
+    { "name": "Okanagan Valley", "text": "Dry grasslands, lake viewpoints, warmer hiking", "town": "okanagan" },
+    { "name": "Kootenay Rockies", "text": "Some of BC's most dramatic mountain scenery", "town": "nelson" },
+    { "name": "Northern British Columbia", "text": "Remote wilderness trails and fewer crowds", "town": null }
+  ],
+  "seasons": [
+    { "name": "Spring", "text": "Waterfalls, coastal trails, lower forests" },
+    { "name": "Summer", "text": "Alpine lakes and longer hikes" },
+    { "name": "Fall", "text": "Forest colors, quieter trails" },
+    { "name": "Winter", "text": "Low-elevation walks, snowshoeing" }
+  ],
+  "sections": [
+    { "tab": "overview", "heading": "Hiking in British Columbia", "blocks": [
+      { "type": "paragraph", "text": "Hiking is one of the best ways to experience British Columbia's natural beauty. The province has thousands of trails passing through ancient forests, along rugged coastlines, beside waterfalls and high into the mountains." },
+      { "type": "paragraph", "text": "You do not have to climb a mountain to enjoy hiking in BC. Many communities have short walking trails with beautiful ocean, lake or forest views. For experienced hikers, BC also offers challenging mountain routes and multi-day wilderness adventures. The key is choosing a trail that suits your fitness, experience, available time and the season." },
+      { "type": "heading", "level": 3, "text": "Types of hiking" },
+      { "type": "list", "items": [
+        "Coastal walks: ocean views, rocky shorelines and beaches",
+        "Rainforest hikes: giant trees, moss-covered forests and shaded paths",
+        "Waterfall hikes: rivers, streams and scenic waterfalls",
+        "Lake hikes: forest lakes and alpine scenery",
+        "Mountain hikes: steep climbs and panoramic views",
+        "Multi-day hikes: overnight camping and remote wilderness",
+        "Winter hikes: snow-covered trails requiring suitable preparation"
+      ]}
+    ]},
+    { "tab": "where", "heading": "Best hiking destinations in BC", "blocks": [
+      { "type": "heading", "level": 3, "text": "Vancouver Island" },
+      { "type": "list", "items": [
+        "Wild Pacific Trail, Ucluelet: easy coastal walking with dramatic ocean views",
+        "East Sooke Regional Park: coastal trails, rocky viewpoints and quiet beaches",
+        "Rainforest Trail, Pacific Rim: short forest walks through lush old-growth rainforest",
+        "Strathcona Provincial Park: mountain lakes, waterfalls and challenging alpine hikes"
+      ]},
+      { "type": "paragraph", "text": "Other popular areas include Cathedral Grove, Mount Finlayson, Gowlland Tod Provincial Park, Little Qualicum Falls and the Juan de Fuca Marine Trail." },
+      { "type": "heading", "level": 3, "text": "Vancouver and the North Shore" },
+      { "type": "paragraph", "text": "Easy access to forest trails and mountain parks. Popular areas include Lighthouse Park, Lynn Canyon, Capilano Regional Park, Cypress Provincial Park and Grouse Mountain. Some routes are accessible throughout much of the year, while higher trails can remain snowy well into spring." },
+      { "type": "heading", "level": 3, "text": "Squamish" },
+      { "type": "paragraph", "text": "Forest trails, waterfalls, granite mountains and panoramic views of Howe Sound. The Stawamus Chief is one of its most famous hikes, but it involves steep climbs and challenging sections. Easier options are available around lakes and lower-elevation parks." },
+      { "type": "heading", "level": 3, "text": "Whistler" },
+      { "type": "paragraph", "text": "Everything from valley walks to alpine hiking. Popular areas include Lost Lake, Train Wreck Trail, Brandywine Falls and the trails of Garibaldi Provincial Park. Lift-accessed alpine hiking is available during parts of the summer." },
+      { "type": "heading", "level": 3, "text": "Okanagan Valley" },
+      { "type": "paragraph", "text": "Dry grasslands, forested hills, lake viewpoints and warmer hiking conditions during much of the year. Popular areas include Knox Mountain Park, Myra-Bellevue Provincial Park, Giant's Head Mountain and Okanagan Mountain Provincial Park. Summer hikes can be very hot, particularly on exposed trails." },
+      { "type": "heading", "level": 3, "text": "Kootenay Rockies" },
+      { "type": "paragraph", "text": "Some of BC's most dramatic mountain scenery, with trails around Fernie, Nelson, Golden, Revelstoke and the Columbia Valley. Popular destinations include Kokanee Glacier Provincial Park, Mount Revelstoke National Park, Yoho National Park and Kootenay National Park." },
+      { "type": "heading", "level": 3, "text": "Northern British Columbia" },
+      { "type": "paragraph", "text": "Remote wilderness trails, mountain landscapes and fewer crowds. Areas around Smithers, Wells Gray Provincial Park and the northern Rockies offer excellent outdoor experiences. Remote trails require extra preparation because services and emergency assistance may be limited." }
+    ]},
+    { "tab": "where", "heading": "Popular hikes", "blocks": [
+      { "type": "list", "items": [
+        "Lighthouse Loop, Ucluelet: 2.6 km loop, easy",
+        "Rainforest Trail, Pacific Rim: two loops, about 1 km each, easy with stairs",
+        "Brandywine Falls, near Whistler: 1 to 2 km return, easy",
+        "Stanley Park Seawall, Vancouver: about 9 km around the park, easy",
+        "Little Qualicum Falls, Vancouver Island: various short routes, easy to moderate",
+        "Train Wreck Trail, Whistler: about 2 to 3 km return, easy to moderate",
+        "Myra Canyon Trestles, Kelowna: up to 24 km return, easy terrain, long distance",
+        "Grouse Grind, North Vancouver: about 2.5 km uphill, difficult",
+        "Stawamus Chief, Squamish: varies by summit, difficult",
+        "Garibaldi Lake, near Squamish: about 18 km return, difficult",
+        "Panorama Ridge, Garibaldi Provincial Park: about 30 km return, very difficult",
+        "West Coast Trail, Vancouver Island: 75 km, multi-day, difficult"
+      ]},
+      { "type": "paragraph", "text": "Distances depend on starting points and route choices. Trail difficulty also changes with weather and seasonal conditions." },
+      { "type": "heading", "level": 3, "text": "Easy hikes" },
+      { "type": "paragraph", "text": "Visitors looking for short walks can consider the Wild Pacific Trail, Cathedral Grove, Brandywine Falls, Lighthouse Park and accessible sections of urban waterfront trails. Easy does not always mean wheelchair accessible. Check surfaces, stairs, elevation changes and available facilities." },
+      { "type": "heading", "level": 3, "text": "Multi-day hikes" },
+      { "type": "list", "items": [
+        "West Coast Trail: a challenging 75-kilometer coastal backpacking route with beaches, forests, ladders, bridges and tide-dependent sections. Reservations and permits are required.",
+        "Juan de Fuca Marine Trail: a roughly 47-kilometer coastal route with forest trails and beach sections. Check for closures before visiting.",
+        "Sunshine Coast Trail: a long-distance trail of about 180 kilometers that can also be explored in shorter sections.",
+        "Mount Assiniboine Provincial Park: remote alpine hiking surrounded by mountain peaks and lakes. Overnight trips require careful transportation and accommodation arrangements."
+      ]},
+      { "type": "paragraph", "text": "The West Coast Trail and other Pacific Rim hiking experiences are managed by Parks Canada." }
+    ]},
+    { "tab": "when", "heading": "Best time to go hiking in BC", "blocks": [
+      { "type": "list", "items": [
+        "Spring: waterfalls, coastal trails and lower forest walks",
+        "Summer: alpine lakes, mountain trails and longer hikes",
+        "Fall: forest colors, quieter trails and cooler temperatures",
+        "Winter: lower-elevation walks and suitable snowshoeing routes"
+      ]},
+      { "type": "paragraph", "text": "July through September is generally the most reliable time for high-elevation hiking. Snow may remain on some mountain trails throughout much of summer." }
+    ]},
+    { "tab": "expect", "heading": "Hiking safety", "blocks": [
+      { "type": "paragraph", "text": "Weather in British Columbia can change quickly, especially in mountain areas. Check trail conditions, wildfire restrictions, snow levels and daylight hours before leaving." },
+      { "type": "paragraph", "text": "Do not rely entirely on mobile phone coverage. Download offline maps and leave your route and expected return time with someone you trust. Turn around if conditions become unsafe. Winter mountain travel may require avalanche training and specialized equipment." }
+    ]},
+    { "tab": "expect", "heading": "Permits and park rules", "blocks": [
+      { "type": "paragraph", "text": "Many public hiking trails are free to access. However, some parks require day-use reservations, entrance fees, overnight camping permits or backcountry reservations. Requirements vary by park and season. Check official information from BC Parks or Parks Canada before traveling." }
+    ]},
+    { "tab": "tips", "heading": "What to bring", "blocks": [
+      { "type": "paragraph", "text": "Carry suitable hiking shoes, water, food, a waterproof layer, extra clothing, navigation tools, a headlamp, first aid supplies, emergency shelter and a communication device. For bear country, carry bear spray where appropriate and know how to use it. Choose equipment based on the trail, weather and distance." }
+    ]},
+    { "tab": "tips", "heading": "Hiking without a car and where to stay", "blocks": [
+      { "type": "paragraph", "text": "Vancouver, Victoria and Whistler are good starting points for visitors without a vehicle. Urban parks, local buses and seasonal shuttles can provide access to certain trails. More remote hikes often require a rental car, guided excursion or arranged transportation." },
+      { "type": "paragraph", "text": "Victoria and Ucluelet are good bases for coastal walking. Whistler, Fernie, Golden and Revelstoke provide access to mountain hikes. The Okanagan is ideal for combining hiking with lakeside activities and vineyard visits." }
+    ]}
+  ],
+  "faqs": [
+    { "question": "What is the best place to hike in BC?", "answer": "Vancouver Island, Whistler, Squamish and the Kootenay Rockies are excellent destinations. Each offers different landscapes and hiking experiences." },
+    { "question": "What is the most famous hike in BC?", "answer": "The West Coast Trail and Garibaldi Lake are among the province's best-known hiking routes." },
+    { "question": "Are there easy hikes in British Columbia?", "answer": "Yes. BC has many short coastal walks, forest trails and waterfall walks suitable for beginners." },
+    { "question": "What months are best for hiking in BC?", "answer": "May through October is good for many lower-elevation hikes. July through September is generally better for alpine trails." },
+    { "question": "Can you hike in BC in winter?", "answer": "Yes, but choose suitable routes and prepare for ice, snow and possible avalanche hazards." },
+    { "question": "Are dogs allowed on hiking trails in BC?", "answer": "Dogs are allowed on many trails, usually under leash requirements. Some parks and sensitive wildlife areas restrict pets." },
+    { "question": "Is bear spray necessary when hiking in BC?", "answer": "Bear spray is recommended for many trails in bear country. Learn how to carry and use it properly and follow local wildlife safety guidance." }
+  ]
+}

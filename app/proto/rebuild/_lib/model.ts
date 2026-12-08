@@ -3,7 +3,7 @@
    templates read only these types, never page files. */
 import type { Photo } from "@arctrips/ui/lib/types";
 
-export type DestinationKind = "province" | "region" | "town" | "area";
+export type DestinationKind = "province" | "region" | "town" | "area" | "subregion";
 
 export type Fact = { term: string; value: string };
 
@@ -23,6 +23,10 @@ export type Destination = {
   summary?: string;
   nearby: string[];
   order: number;
+  /** Subregions only: the destinations listed under it, each with the name the region page uses (Hermelie, 2026-12-04). */
+  members?: { id: string; label: string }[];
+  /** Subregions only: the member town whose hero stands for the subregion. */
+  heroTown?: string;
 };
 
 export type BookingPath = "stays" | "coming-soon" | "sister-brand";
@@ -120,4 +124,6 @@ export type Article = {
   hero: Photo;
   publishedAt: string;
   readingMinutes: number;
+  /** The guide type shown above the title on lists, such as "Seasonal guide". */
+  kind?: string;
 };

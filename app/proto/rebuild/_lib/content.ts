@@ -41,7 +41,7 @@ export function cloudinary(id: string, alt: string, w = 1600, h = 1067): Photo {
   return { src: `https://res.cloudinary.com/du9doarye/image/upload/f_auto,q_auto,c_fill,w_${w},h_${h}/${id}`, alt, width: w, height: h };
 }
 
-function local(src: string, alt: string): Photo {
+export function local(src: string, alt: string): Photo {
   return { src: `${BASE}${src}`, alt, width: 1600, height: 1200 };
 }
 
@@ -99,7 +99,23 @@ const REGIONS: Destination[] = [
     nearby: [],
     order: 2,
   },
+  {
+    id: "kootenay-rockies",
+    kind: "region",
+    slug: "kootenay-rockies",
+    name: "Kootenay Rockies",
+    parent: "bc",
+    inBreadcrumb: true,
+    hero: local("/prototype/media/nelson/image7.jpg", "Riders resting on a lookout above Nelson and the West Arm of Kootenay Lake"),
+    standfirst: "Mountain towns, natural hot springs, beautiful lakes and outdoor adventures.",
+    summary: "Mountain towns, natural hot springs, beautiful lakes and outdoor adventures.",
+    nearby: [],
+    order: 3,
+  },
 ];
+
+/* Towns whose region is not the island or the mainland default (D-32). */
+const TOWN_REGION: Record<string, string> = { nelson: "kootenay-rockies" };
 
 /* Town order and card lines from the live region page (D-25, D-26). Counts removed (D-20). */
 const TOWN_ORDER: Record<string, string> = {
@@ -191,7 +207,7 @@ function townFromJson(d: TownJson, order: number): Town {
     kind: "town",
     slug: d.slug,
     name: d.name,
-    parent: d.region === "island" ? "vancouver-island" : "mainland",
+    parent: TOWN_REGION[d.slug] ?? (d.region === "island" ? "vancouver-island" : "mainland"),
     hero: local(d.hero.img, d.hero.alt),
     standfirst: clean(d.hero.standfirst),
     summary: TOWN_ORDER[d.slug],
@@ -274,12 +290,38 @@ const AREAS: Destination[] = [
   },
 ];
 
+/* Vancouver Island by region, as Hermelie's Vancouver Island page draws it (2026-12-04, D-32). Each lists the
+   destinations she places in it, under her names; North has none yet. Cowichan Valley groups the two
+   Cowichan towns that have pages (D-25). */
+const sub = (id: string, name: string, summary: string, heroTown: string, members: [string, string][], order: number): Destination => ({
+  id,
+  kind: "subregion",
+  slug: id,
+  name,
+  parent: "vancouver-island",
+  summary,
+  standfirst: summary,
+  members: members.map(([m, label]) => ({ id: m, label })),
+  nearby: [],
+  order,
+  heroTown,
+});
+const SUBREGIONS: Destination[] = [
+  sub("north-vancouver-island", "North Vancouver Island", "Remote beaches, coastal wilderness and wildlife.", "campbell-river", [], 0),
+  sub("north-central-vancouver-island", "North Central Vancouver Island", "Mountain trails, fishing and marine adventures.", "comox-valley", [["comox-valley", "Comox Valley"], ["mount-washington", "Mount Washington"], ["campbell-river", "Campbell River & Discovery Islands"]], 1),
+  sub("central-vancouver-island", "Central Vancouver Island", "Sandy beaches, vineyards and countryside.", "parksville", [["cowichan-valley", "Cowichan Valley & Cowichan Lake"], ["parksville", "Parksville, Qualicum & Nanoose"]], 2),
+  sub("west-coast", "West Coast", "Wild beaches, surfing and ancient rainforests.", "tofino", [["tofino", "Tofino"], ["ucluelet", "Ucluelet"], ["port-renfrew", "Port Renfrew"]], 3),
+  sub("south-vancouver-island", "South Vancouver Island", "Historic cities, gardens and seaside communities.", "victoria", [["victoria", "Victoria"], ["saanich-oak-bay", "Saanich & Oak Bay"], ["sidney", "Sidney & North Saanich"], ["sooke", "Sooke & Southwest Coast"]], 4),
+  sub("cowichan-valley", "Cowichan Valley", "Vineyards, local food and beautiful countryside.", "chemainus", [["shawnigan-lake", "Shawnigan Lake"], ["chemainus", "Chemainus"]], 5),
+];
+
 let cache: { towns: Town[]; all: Destination[]; byId: Map<string, Destination> } | null = null;
 
 function tree() {
   if (!cache) {
     const towns = loadTowns();
-    const all: Destination[] = [PROVINCE, ...REGIONS, ...towns, ...AREAS];
+    for (const r of SUBREGIONS) r.hero ??= towns.find((t) => t.id === r.heroTown)?.hero;
+    const all: Destination[] = [PROVINCE, ...REGIONS, ...towns, ...AREAS, ...SUBREGIONS];
     cache = { towns, all, byId: new Map(all.map((d) => [d.id, d])) };
   }
   return cache;
@@ -293,6 +335,7 @@ export const regions = () => REGIONS;
 export const province = () => PROVINCE;
 export const townsIn = (regionId: string) => tree().towns.filter((t) => t.parent === regionId);
 export const areasIn = (townId: string) => AREAS.filter((a) => a.parent === townId);
+export const subregions = () => SUBREGIONS;
 
 /** The chain from the province down to this destination. */
 export function ancestry(id: string): Destination[] {
@@ -318,6 +361,30 @@ type ArticleJson = {
 
 export type ArticleWithBody = Article & { json: ArticleJson };
 
+type GuideJson = ArticleJson & { location: string; kind: string; source: string };
+
+/* A photo for each imported guide: Hermelie's own images sit in Drive, so these come from the site's library (D-32). */
+const GUIDE_HERO: Record<string, Photo> = {
+  "best-places-to-visit-in-bc-in-spring": local("/prototype/media/victoria/image36.jpg", "A cherry tree in blossom beside a duck pond in Beacon Hill Park"),
+  "best-places-to-visit-in-bc-in-summer": local("/prototype/media/whistler/image32.jpg", "A glassy turquoise lake with snowy peaks behind"),
+  "best-places-to-visit-in-bc-in-fall": local("/prototype/media/comox-valley/image3.jpg", "Brooklyn Creek flowing beneath maples in autumn colors in Mack Laing Nature Park"),
+  "best-places-to-visit-in-bc-in-winter": local("/prototype/media/whistler/image26.jpg", "A skier in powder beside snow-covered trees"),
+  "best-places-to-visit-in-british-columbia": cloudinary("arcstudio/wnrrcrf4lnalgzbjvsz8", "The islands and inlets of Clayoquot Sound seen from the air above Tofino"),
+  "top-20-ski-mountains-in-bc": local("/prototype/media/mount-washington/image1.jpg", "A chairlift climbing a snow-covered ridge with frosted trees under a blue sky"),
+  "visiting-bc-without-a-car": local("/prototype/media/victoria/image61.jpg", "A floatplane taking off from Victoria's harbor"),
+  "best-time-to-visit-vancouver-island": local("/prototype/media/victoria/image47.jpg", "The Inner Harbour in Victoria with flower baskets, floating docks and the British Columbia Parliament Buildings"),
+  "where-to-stay-on-vancouver-island": local("/prototype/media/parksville/image11.jpg", "Wide sandy tidal flats at low tide stretching toward the mainland mountains"),
+  "vancouver-island-in-spring": local("/prototype/media/victoria/image36.jpg", "A cherry tree in blossom beside a duck pond in Beacon Hill Park"),
+  "vancouver-island-in-summer": cloudinary("guides/tofino/surfing/_category-1", "Surfers on a Tofino beach in summer"),
+  "vancouver-island-in-fall": local("/prototype/media/comox-valley/image3.jpg", "Brooklyn Creek flowing beneath maples in autumn colors in Mack Laing Nature Park"),
+  "vancouver-island-in-winter": cloudinary("guides/tofino/storm-watching/_category-3", "Winter waves breaking on the rocks near Tofino"),
+  "vancouver-to-vancouver-island-how-to-get-there": local("/prototype/media/victoria/image61.jpg", "A floatplane taking off from Victoria's harbor"),
+  "how-to-get-around-vancouver-island": cloudinary("arcstudio/wnrrcrf4lnalgzbjvsz8", "The islands and inlets of Clayoquot Sound seen from the air above Tofino"),
+  "best-beaches-on-vancouver-island": cloudinary("guides/tofino/beaches/long-beach-2", "One walker alone on the wet sand at Long Beach in low mist"),
+  "storm-watching-on-vancouver-island": cloudinary("guides/tofino/storm-watching/_category-3", "Winter waves breaking on the rocks near Tofino"),
+  "best-places-for-whale-watching-on-vancouver-island": cloudinary("guides/tofino/whale-watching/_category-1", "A whale surfacing off the coast near Tofino"),
+};
+
 let articles: ArticleWithBody[] | null = null;
 export function allArticles(): ArticleWithBody[] {
   if (!articles) {
@@ -336,9 +403,28 @@ export function allArticles(): ArticleWithBody[] {
         json: j,
       },
     ];
+    const dir = path.join(ROOT, "app/proto/rebuild/_data/guides");
+    for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".json")).sort()) {
+      const g = readJson<GuideJson>(`app/proto/rebuild/_data/guides/${f}`);
+      const words = g.blocks.reduce((n, b) => n + ("text" in b ? b.text.split(" ").length : "items" in b ? b.items.join(" ").split(" ").length : 0), 0);
+      articles.push({
+        slug: g.slug,
+        title: clean(g.title, true),
+        location: g.location,
+        section: "travel-guides",
+        kind: g.kind,
+        dek: clean(g.dek),
+        hero: GUIDE_HERO[g.slug] ?? PROVINCE.hero!,
+        publishedAt: "2026-12-04",
+        readingMinutes: Math.max(1, Math.round(words / 230)),
+        json: g,
+      });
+    }
   }
   return articles;
 }
+export const guidesFor = (location: string) => allArticles().filter((a) => a.section === "travel-guides" && a.location === location);
+export const getGuide = (slug: string) => allArticles().find((a) => a.slug === slug);
 
 /* ── Itineraries ──────────────────────────────────────────────────────────── */
 
@@ -397,7 +483,7 @@ function paceFrom(r: PacedJson): ItineraryPace {
     name: clean(r.name.replace(PACE_NAME, ""), true),
     meta: clean(r.meta.replace(PACE_META, "")),
     intro: r.intro.map((p) => clean(p)),
-    overview: Object.entries(r.overview).map(([k, v]) => ({ term: OVERVIEW_LABEL[k] ?? k, value: clean(v) })),
+    overview: Object.entries(r.overview).filter(([, v]) => v).map(([k, v]) => ({ term: OVERVIEW_LABEL[k] ?? k, value: clean(v) })),
     days,
     alts: (r.alts ?? []).map((a) => ({ name: clean(a.name, true), text: clean(a.text.join(" ")), allow: a.allow ? clean(a.allow) : undefined })),
     tips: r.tips.map((t) => clean(t)),
@@ -408,7 +494,7 @@ function paceFrom(r: PacedJson): ItineraryPace {
 let itineraries: Itinerary[] | null = null;
 export function allItineraries(): Itinerary[] {
   if (!itineraries) {
-    const rows = readJson<PacedJson[]>("content/itineraries/itineraries-paced.json");
+    const rows = [...readJson<PacedJson[]>("content/itineraries/itineraries-paced.json"), ...readJson<PacedJson[]>("content/itineraries/hermelie.json")];
     const alts = readJson<Record<string, string>>("content/itineraries/heroes.json");
     const heroes = new Set(fs.readdirSync(path.join(ROOT, "public/prototype/media/itineraries")).map((f) => f.replace(/\.jpg$/, "")));
     const townNames = allTowns().map((t) => [t.id, t.name] as const);

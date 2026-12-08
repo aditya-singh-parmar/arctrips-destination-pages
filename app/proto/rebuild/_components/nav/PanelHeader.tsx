@@ -3,12 +3,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, type MouseEvent } from "react";
-import { ArrowRight, BookOpen, ChevronDown, Map, Menu, Route, Search, type LucideIcon } from "lucide-react";
+import { ArrowRight, BookOpen, ChevronDown, Compass, Map, Menu, Route, Search, type LucideIcon } from "lucide-react";
 import { Button, IconButton } from "@arctrips/ui/buttons-and-links";
 import { Logo } from "@arctrips/ui/foundations";
 import { Drawer } from "@arctrips/ui/overlays";
 import type { RegionMenu, TownLink } from "../../_lib/navdata";
-import { STAYS_URL, href, route } from "../../_lib/urls";
+import { href, route } from "../../_lib/urls";
 import { barRow, barShell } from "./shared";
 
 /* Option C, in the ArcTrips Stays guest look: 6px controls, dark links with an azure tint on the current one.
@@ -21,6 +21,7 @@ const navRest = "text-neutral-800 hover:bg-neutral-50 active:bg-neutral-100";
 const navCurrent = "bg-azure-100 text-azure-800";
 
 const PLAN: { label: string; text: string; href: string; icon: LucideIcon }[] = [
+  { label: "Experiences", text: "Things to do across BC", href: href(route.experiences("bc")), icon: Compass },
   { label: "Itineraries", text: "Day-by-day plans", href: href(route.itineraries()), icon: Route },
   { label: "Travel guides", text: "Wildlife, seasons, food", href: href(route.guidesHub()), icon: BookOpen },
   { label: "All destinations", text: "Every town by region", href: href(route.destinationsHub()), icon: Map },
@@ -100,9 +101,6 @@ function MobileNav({ regions, path, id }: { regions: RegionMenu[]; path: string;
             </h2>
             <PlanList />
           </section>
-          <a href={STAYS_URL} className={`${navLink} justify-center border border-neutral-300 font-semibold text-neutral-900 hover:bg-neutral-50`}>
-            Find a stay
-          </a>
         </div>
       </Drawer>
     </>
@@ -136,9 +134,12 @@ export default function PanelHeader({ regions, path, active }: { regions: Region
 
   const destActive = active === href(route.destinationsHub());
   const [lead, ...rest] = regions;
+  /* Hermelie's order (2026-12-04, D-32): Destinations, Experiences, Itineraries, Travel guides. Stays sits in the
+     stay bands and the footer. */
   const links = [
-    { label: "Travel guides", href: href(route.guidesHub()) },
+    { label: "Experiences", href: href(route.experiences("bc")) },
     { label: "Itineraries", href: href(route.itineraries()) },
+    { label: "Travel guides", href: href(route.guidesHub()) },
   ];
   return (
     <header ref={shell} className={barShell}>
@@ -165,18 +166,20 @@ export default function PanelHeader({ regions, path, active }: { regions: Region
                       ))}
                     </ul>
                   </section>
-                  {rest.map((r) => (
-                    <section key={r.id} aria-labelledby={`${panelId}-${r.id}`} className="col-span-2">
-                      <RegionHead id={`${panelId}-${r.id}`} region={r} />
-                      <ul>
-                        {r.towns.map((t) => (
-                          <li key={t.href}>
-                            <TownRow town={t} current={path === t.href} />
-                          </li>
-                        ))}
-                      </ul>
-                    </section>
-                  ))}
+                  <div className="col-span-2 flex flex-col gap-6">
+                    {rest.map((r) => (
+                      <section key={r.id} aria-labelledby={`${panelId}-${r.id}`}>
+                        <RegionHead id={`${panelId}-${r.id}`} region={r} />
+                        <ul>
+                          {r.towns.map((t) => (
+                            <li key={t.href}>
+                              <TownRow town={t} current={path === t.href} />
+                            </li>
+                          ))}
+                        </ul>
+                      </section>
+                    ))}
+                  </div>
                   <section aria-labelledby={`${panelId}-plan`} className="col-span-3 border-l border-neutral-150 pl-10">
                     <h2 id={`${panelId}-plan`} className="mb-2 flex border-b border-neutral-150 pb-2 text-control font-semibold text-neutral-900">
                       Plan your trip
@@ -193,11 +196,6 @@ export default function PanelHeader({ regions, path, active }: { regions: Region
                 </Link>
               </li>
             ))}
-            <li>
-              <a href={STAYS_URL} className={`${navLink} ${navRest}`}>
-                Stays
-              </a>
-            </li>
           </ul>
         </nav>
         <div className="flex shrink-0 items-center gap-2">
