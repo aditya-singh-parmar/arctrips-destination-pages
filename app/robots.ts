@@ -1,11 +1,10 @@
 import type { MetadataRoute } from "next";
-import { SITE_ORIGIN } from "../scripts/lib/routes.mjs";
+import { SITE_ORIGIN } from "./(site)/_lib/urls";
 
-/* /not-found is left crawlable on purpose: it carries its own noindex, which a
-   crawler can only honour if it is allowed to fetch the page. */
+/* The design system specimen carries its own noindex. */
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: [{ userAgent: "*", allow: "/", disallow: ["/prototype/_", "/proto/"] }],
+    rules: [{ userAgent: "*", allow: "/" }],
     sitemap: `${SITE_ORIGIN}/sitemap.xml`,
   };
 }

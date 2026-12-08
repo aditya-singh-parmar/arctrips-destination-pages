@@ -4,7 +4,7 @@ import { inter } from "../../ds/font";
 import "../../ds/styles.css";
 
 export const metadata: Metadata = {
-  title: "Design system | ArcTrips Destinations",
+  title: { absolute: "Design system | ArcTrips Destinations" },
   description: "The one design system for the ArcTrips destination pages: colour, type, components, the island map and the page sections they make.",
   robots: { index: false, follow: false },
 };

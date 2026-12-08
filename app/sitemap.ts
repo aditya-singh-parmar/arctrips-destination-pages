@@ -1,9 +1,8 @@
 import type { MetadataRoute } from "next";
-import { ROUTES, canonicalFor, NOINDEX_ROUTES } from "../scripts/lib/routes.mjs";
+import { pages } from "./(site)/_lib/pages";
+import { SITE_ORIGIN } from "./(site)/_lib/urls";
 
-/* Every routed page except the noindex ones, from the one URL map. */
+/* Every page of the site, from the records (D-36). */
 export default function sitemap(): MetadataRoute.Sitemap {
-  return Object.values(ROUTES as Record<string, string>)
-    .filter((route) => !NOINDEX_ROUTES.includes(route))
-    .map((route) => ({ url: canonicalFor(route) }));
+  return [...pages().keys()].sort().map((path) => ({ url: `${SITE_ORIGIN}${path}` }));
 }

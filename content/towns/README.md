@@ -1,6 +1,6 @@
 # Town page data (content/towns/<slug>.json)
 
-One file per town. `build.py` renders every town page from these files with one template
+One file per town. The site renders every town page from these files with one set of templates (`app/(site)/_components/templates/TownPages.tsx`)
 (modelled on the Ucluelet hub: Why go with a facts table, When to go calendar, things to do by activity, questions under each activity).
 
 Rules for every value:

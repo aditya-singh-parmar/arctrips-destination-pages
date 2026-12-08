@@ -1,47 +1,24 @@
 import type { NextConfig } from "next";
-import { ROUTES, ALIASES, fileToPath } from "./scripts/lib/routes.mjs";
-
-const entries = Object.entries(ROUTES as Record<string, string>);
+import { LEGACY } from "./scripts/lib/legacy-urls.mjs";
 
 const nextConfig: NextConfig = {
   allowedDevOrigins: ["192.168.0.3", "localhost"],
 
-  /* Only for serving the rebuild prototypes under a path on the tailnet; production leaves it unset. */
+  /* Only for serving the site under a path on the tailnet; production leaves it unset. */
   basePath: process.env.PROTO_BASE_PATH || undefined,
 
   /**
-   * The pages are static files in public/prototype; the URLs are the nested
-   * tree in scripts/lib/routes.mjs. Rewrites (not redirects) serve them, so the
-   * clean route is the URL the visitor keeps. Every page now references its
-   * CSS, JS and images as `/prototype/...`, which is what makes this safe: the
-   * old `/` redirect existed only because relative asset paths 404'd when a
-   * page was served from a different depth.
+   * The static site is retired (D-36): every page is now rendered from the records in app/(site), at the same
+   * URL it had. Old /prototype/<file>.html links, and the rebuild's old /proto/rebuild prefix, go to the one URL.
    */
-  async rewrites() {
+  async redirects() {
     return [
-      ...entries.map(([file, route]) => ({ source: route, destination: fileToPath(file) })),
-      /* Non-canonical addresses that serve a page. Rewrites, never redirects: the
-         URL PRD forbids redirects. The page's canonical tag names the real route. */
-      ...Object.entries(ALIASES as Record<string, string>).map(([source, file]) => ({
-        source,
-        destination: fileToPath(file),
-      })),
+      ...Object.entries(LEGACY as Record<string, string>).map(([file, route]) => ({ source: `/prototype/${file}`, destination: route, permanent: true })),
+      { source: "/proto/rebuild", destination: "/destinations/canada/bc", permanent: true },
+      { source: "/proto/rebuild/:path*", destination: "/:path*", permanent: true },
     ];
   },
 
-  /**
-   * The static files are also reachable at /prototype/<file>.html because they
-   * live in public/. Send those to the route so a page has one address. The old
-   * flat routes (/tofino, /tofino/hiking, ...) are deliberately NOT redirected:
-   * the owner ruled on 2026-10-20 that prototype URLs may break.
-   */
-  async redirects() {
-    return entries.map(([file, route]) => ({
-      source: fileToPath(file),
-      destination: route,
-      permanent: true,
-    }));
-  },
   images: {
     // Cloudinary already applies f_auto/q_auto/resize/dpr, so Next's optimizer
     // is redundant here and only adds a slow re-optimization pass. Serve the
