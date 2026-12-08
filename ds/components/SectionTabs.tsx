@@ -25,8 +25,16 @@ export function SectionTabs({ label, tabs }: { label: string; tabs: { id: string
   }, [tabs]);
 
   useEffect(() => {
-    const el = row.current?.querySelector<HTMLElement>(`[data-tab="${active}"]`);
-    el?.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
+    /* Scroll the tab row sideways only. scrollIntoView on a sticky element also scrolls the page back
+       toward the element's resting place, which made the page jump on every section change. */
+    const ul = row.current;
+    const el = ul?.querySelector<HTMLElement>(`[data-tab="${active}"]`);
+    if (!ul || !el) return;
+    const pad = 20;
+    const left = el.offsetLeft - ul.offsetLeft;
+    const right = left + el.offsetWidth;
+    if (left - pad < ul.scrollLeft) ul.scrollTo({ left: left - pad, behavior: "smooth" });
+    else if (right + pad > ul.scrollLeft + ul.clientWidth) ul.scrollTo({ left: right + pad - ul.clientWidth, behavior: "smooth" });
   }, [active]);
 
   return (
