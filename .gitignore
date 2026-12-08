@@ -65,3 +65,6 @@ next-env.d.ts
 .playwright-mcp/
 .superpowers/
 .ucl-shot*.tmp.mjs
+
+# python bytecode from the generators
+__pycache__/
