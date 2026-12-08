@@ -3,13 +3,11 @@
  * Spec: DESIGN.md (repo root). Every value a page may use is declared here; Tailwind's default colours, type sizes,
  * radii and shadows are switched off, so a value that is not a token does not compile into a class.
  *
- * Scanning is explicit (source(none)), so only the system and the pages built on it (the specimen and the
- * rebuild) generate classes.
+ * Scanning is explicit (source(none)): the system and the site built on it (app/) generate classes.
  */
 @import "tailwindcss" source(none);
 @source "./";
-@source "../app/design-system";
-@source "../app/proto";
+@source "../app";
 
 /* static: every token is emitted, so a page or a swatch can read any of them as a variable. */
 @theme static {

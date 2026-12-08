@@ -1,46 +1,52 @@
-import {chromium} from '@playwright/test';
-import {ROUTES, ALIASES} from './lib/routes.mjs';
-/* Clean URLs are served by next.config.ts rewrites, so this needs a Next server
-   (npm run dev / npm start) or the deployed origin, not a static file server.
-   QA_BASE points it at the deployed site: the owner reviews that, not localhost. */
-const BASE=(process.env.QA_BASE||'http://localhost:3000').replace(/\/$/,'');
-/* /search renders its links from the query, so a few queries stand in for the
-   states a visitor reaches: towns, places, guides, questions. */
-const SEARCH_STATES=['/search?q=a','/search?q=e','/search?q=whale','/search?q=beach&in=tofino','/search?q=where&show=questions'];
-const pages=[...Object.values(ROUTES),...Object.keys(ALIASES),...SEARCH_STATES].sort();
-/* every internal path an anchor may point at: a route, an alias, or a static asset */
-const VALID=new Set([...Object.values(ROUTES),...Object.keys(ALIASES)]);
-const b=await chromium.launch();
-let bad=0;
-for(const p of pages){
-  const ctx=await b.newContext({viewport:{width:1440,height:900}});
-  const pg=await ctx.newPage();
-  const errs=[];
-  pg.on('console',m=>{if(m.type()==='error')errs.push(m.text().slice(0,120));});
-  pg.on('pageerror',e=>errs.push('PAGEERROR '+String(e.message).slice(0,120)));
-  await pg.goto(BASE+p,{waitUntil:"load",timeout:20000}).catch(e=>errs.push('NAV '+e.message));
-  const empty=await pg.evaluate(()=>{
-    const out=[];
-    document.querySelectorAll('[id]').forEach(el=>{
-      if(el.tagName==='SCRIPT'||el.tagName==='SPAN')return;
-      if(el.children.length===0&&!el.textContent.trim()&&!el.hasAttribute('hidden')&&el.offsetParent!==null&&['DIV','UL','TBODY','NAV','DL','P','H3','H2','SECTION'].includes(el.tagName))out.push(el.tagName.toLowerCase()+'#'+el.id);
-    });
-    return out;
-  }).catch(()=>['<eval failed>']);
-  /* Every rendered anchor must be a route, an alias or an asset. This is what
-     catches links assembled in JavaScript, which no static scan can see (a
-     relative "banff.html" shipped to production this way). */
-  const hrefs=await pg.evaluate(()=>[...document.querySelectorAll('a[href]')].map(a=>a.getAttribute('href'))).catch(()=>[]);
-  const broken=[...new Set(hrefs.filter(h=>{
-    if(!h||h[0]==='#'||/^(https?:|mailto:|tel:|\/\/)/.test(h))return false;
-    const path=h.split(/[?#]/)[0];
-    return !path.startsWith('/prototype/')&&!VALID.has(path);
-  }))];
-  if(errs.length||empty.length||broken.length){bad++;console.log('### '+p);
-    if(broken.length)console.log('   BROKEN LINKS '+broken.slice(0,6).join(', '));
-    errs.slice(0,4).forEach(e=>console.log('   ERR  '+e));
-    if(empty.length)console.log('   EMPTY '+empty.join(', '));}
+import { chromium } from "@playwright/test";
+import { LEGACY } from "./lib/legacy-urls.mjs";
+
+/* Loads every page of the site in Chromium, at 375 and 1440, from the running server's own sitemap.xml (the
+   pages the records produce, D-36). A page fails on a console or page error, a failed request, sideways scroll,
+   or a link to an internal path that is not a page. Then every URL the retired static site served must still
+   answer: 200, or a redirect that ends on a 200. QA_BASE points it at a server (npm start) or the live site. */
+const BASE = (process.env.QA_BASE || "http://127.0.0.1:3000").replace(/\/$/, "");
+const xml = await (await fetch(`${BASE}/sitemap.xml`)).text();
+const pages = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
+const VALID = new Set([...pages, "/", "/design-system"]);
+const SEARCH_STATES = ["/search?q=tofino", "/search?q=whale", "/search?q=zzzz"];
+
+const b = await chromium.launch();
+let bad = 0;
+for (const width of [375, 1440]) {
+  const ctx = await b.newContext({ viewport: { width, height: 900 } });
+  const pg = await ctx.newPage();
+  let errs = [];
+  pg.on("console", (m) => m.type() === "error" && errs.push(m.text().slice(0, 140)));
+  pg.on("pageerror", (e) => errs.push("PAGEERROR " + String(e.message).slice(0, 140)));
+  pg.on("requestfailed", (r) => errs.push("FAILED " + r.url().slice(0, 140)));
+  pg.on("response", (r) => r.status() >= 400 && errs.push(`${r.status()} ${r.url().slice(0, 140)}`));
+  for (const p of [...pages, ...SEARCH_STATES]) {
+    errs = [];
+    await pg.goto(BASE + p, { waitUntil: "load", timeout: 30000 }).catch((e) => errs.push("NAV " + e.message));
+    const overflow = await pg.evaluate(() => document.documentElement.scrollWidth - innerWidth).catch(() => 0);
+    const hrefs = await pg.evaluate(() => [...document.querySelectorAll("a[href]")].map((a) => a.getAttribute("href"))).catch(() => []);
+    const broken = [...new Set(hrefs.filter((h) => h && h[0] === "/" && !h.startsWith("//") && !VALID.has(h.split(/[?#]/)[0])))];
+    if (errs.length || overflow > 0 || broken.length) {
+      bad++;
+      console.log(`### ${width} ${p}`);
+      if (overflow > 0) console.log(`   OVERFLOW ${overflow}px`);
+      if (broken.length) console.log(`   BROKEN LINKS ${broken.slice(0, 6).join(", ")}`);
+      errs.slice(0, 4).forEach((e) => console.log(`   ERR ${e}`));
+    }
+  }
   await ctx.close();
 }
 await b.close();
-console.log('\n'+bad+' of '+pages.length+' pages with errors or empty containers');
+
+let lost = 0;
+for (const url of Object.values(LEGACY)) {
+  const r = await fetch(BASE + url, { redirect: "follow" });
+  if (r.status !== 200) {
+    lost++;
+    console.log(`### OLD URL ${url} -> ${r.status}`);
+  }
+}
+const total = (pages.length + SEARCH_STATES.length) * 2;
+console.log(`\n${bad} of ${total} page loads with problems; ${lost} of ${Object.keys(LEGACY).length} old URLs not answering`);
+process.exit(bad || lost ? 1 : 0);

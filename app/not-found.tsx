@@ -1,18 +1,21 @@
-export const metadata = { title: "Page not found | Arc Trips", robots: { index: false, follow: true } };
+import type { Metadata } from "next";
+import { Compass } from "lucide-react";
+import { EmptyState } from "../ds/components/Content";
+import Footer from "./(site)/_components/Footer";
+import Header from "./(site)/_components/Header";
+import { navRegions } from "./(site)/_lib/navdata";
 
-/**
- * The site itself lives in public/prototype and is served as static HTML, so
- * this only catches URLs Next handles directly. It must never dead-end: the
- * prototype home is the one route that always exists.
- */
+export const metadata: Metadata = { title: "Page not found", robots: { index: false, follow: true } };
+
+/* A dead link never dead-ends: the header still works, and the way on is British Columbia. */
 export default function NotFound() {
   return (
-    <main className="mx-auto flex max-w-xl flex-col gap-4 px-6 py-24">
-      <h1 className="text-4xl font-semibold tracking-tight">We could not find that page</h1>
-      <p className="text-lg">The link may be out of date, or the page may not be published yet.</p>
-      <p>
-        <a href="/">Back to Arc Trips</a>
-      </p>
-    </main>
+    <div className="flex min-h-dvh flex-col">
+      <Header regions={navRegions()} />
+      <main id="main" className="flex-1 py-section">
+        <EmptyState icon={Compass} level={1} heading="We could not find that page" body="The link may be out of date, or the page may not be published yet." action={{ label: "Discover British Columbia", href: "/destinations/canada/bc" }} />
+      </main>
+      <Footer />
+    </div>
   );
 }

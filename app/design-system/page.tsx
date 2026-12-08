@@ -14,13 +14,13 @@ import { EmailCapture } from "../../ds/components/EmailCapture";
 import { IslandMap } from "../../ds/map/IslandMap";
 import { Locator } from "../../ds/map/Locator";
 import { islandPlaces } from "../../ds/map/regions";
-import { cloudinary, getDestination, getTown, local } from "../proto/rebuild/_lib/content";
-import { tiles } from "../proto/rebuild/_lib/experiences";
+import { cloudinary, getDestination, getTown, local } from "../(site)/_lib/content";
+import { tiles } from "../(site)/_lib/experiences";
 
 const ORIGIN = "https://arctrips-destination-pages.vercel.app";
 const town = (id: string) => getTown(id)!;
 type Faq = { question: string; answer: string };
-const FAQS = JSON.parse(fs.readFileSync(path.join(process.cwd(), "app/proto/rebuild/_data/v2-faqs.json"), "utf8")) as Record<"bc" | "vancouver-island", Faq[]>;
+const FAQS = JSON.parse(fs.readFileSync(path.join(process.cwd(), "app/(site)/_data/faqs.json"), "utf8")) as Record<"bc" | "vancouver-island", Faq[]>;
 
 const AERIAL = cloudinary("arcstudio/wnrrcrf4lnalgzbjvsz8", "The islands and inlets of Clayoquot Sound seen from the air above Tofino", 2400, 1350);
 const ISLAND_HERO = cloudinary("guides/tofino/beaches/long-beach-2", "One walker alone on the wet sand at Long Beach in low mist", 1200, 1500);
