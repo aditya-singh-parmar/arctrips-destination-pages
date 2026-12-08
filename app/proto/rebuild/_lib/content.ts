@@ -3,7 +3,7 @@
    with the same return types; nothing else changes. Server only. */
 import fs from "node:fs";
 import path from "node:path";
-import type { Photo } from "@arctrips/ui/lib/types";
+import type { Photo } from "../../../../ds/cx";
 import { TAB_TO_ACTIVITY, TOWN_TAB_OVERRIDES } from "./catalog";
 import type {
   Article,

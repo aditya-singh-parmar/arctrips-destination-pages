@@ -23,9 +23,7 @@ export type Page =
   | { t: "itinerary"; trip: Itinerary }
   | { t: "subregion"; d: Destination }
   | { t: "experiences"; scope: Experience["scope"] }
-  | { t: "experience"; scope: Experience["scope"]; id: string; name: string; e?: Experience }
-  | { t: "province-v2" }
-  | { t: "vancouver-island-v2" };
+  | { t: "experience"; scope: Experience["scope"]; id: string; name: string; e?: Experience };
 
 let table: Map<string, Page> | null = null;
 
@@ -51,8 +49,6 @@ export function pages(): Map<string, Page> {
   for (const article of allArticles()) m.set(route.article(article), { t: "article", article });
   m.set(route.itineraries(), { t: "itineraries" });
   for (const trip of allItineraries()) m.set(route.itinerary(trip.slug), { t: "itinerary", trip });
-  m.set(route.homeV2(), { t: "province-v2" });
-  m.set(route.vancouverIslandV2(), { t: "vancouver-island-v2" });
   for (const scope of scopes) {
     m.set(route.experiences(scope), { t: "experiences", scope });
     for (const tile of tiles(scope)) m.set(route.experience(scope, tile.id), { t: "experience", scope, id: tile.id, name: tile.name, e: tile.experience });

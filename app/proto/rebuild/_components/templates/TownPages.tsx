@@ -1,10 +1,10 @@
 /* Town, area, Things to do, activity, Plan your trip and Best time: one layout each, every town through the same code. */
-import { ArrowLink, Button } from "@arctrips/ui/buttons-and-links";
-import { Accordion, DefinitionList } from "@arctrips/ui/data-display";
-import { EmptyState } from "@arctrips/ui/feedback-and-status";
-import { Section } from "@arctrips/ui/layout-and-surfaces";
-import { DestinationCard, FaqSection, HeroBlock } from "@arctrips/ui/marketing-sections";
-import { SectionIntro } from "@arctrips/ui/typography";
+import { BookOpen, Route } from "lucide-react";
+import { ArrowLink, ButtonLink } from "../../../../../ds/components/Button";
+import { DestinationCard } from "../../../../../ds/components/Cards";
+import { Accordion, EmptyState, FactGrid, Faq } from "../../../../../ds/components/Content";
+import { PageIntro, SplitHero } from "../../../../../ds/components/Hero";
+import { Grid, Section, SectionHeader } from "../../../../../ds/components/Section";
 import { activityById } from "../../_lib/catalog";
 import { allArticles, getDestination, getTown, itinerariesFor } from "../../_lib/content";
 import type { Destination, Town, TownActivity } from "../../_lib/model";
@@ -12,7 +12,6 @@ import { activityTabs, planTabs, trail, townTabs } from "../../_lib/nav";
 import { pageFor } from "../../_lib/pages";
 import { href, route, staysIn } from "../../_lib/urls";
 import BookingPath from "../BookingPath";
-import { PhotoCard } from "../Cards";
 import PageNav from "../PageNav";
 import { PlaceCard, PlaceRow } from "../Places";
 import SeasonCalendar from "../SeasonCalendar";
@@ -26,16 +25,16 @@ function Nearby({ ids }: { ids: string[] }) {
   const towns = ids.map((id) => getDestination(id)).filter((d): d is Destination => Boolean(d?.hero));
   if (!towns.length) return null;
   return (
-    <Section divider>
+    <Section className="border-t border-neutral-150">
       <div className="flex flex-col gap-8">
-        <SectionIntro heading="Nearby" />
-        <ul className="grid grid-cols-1 gap-6 md:grid-cols-3">
+        <SectionHeader heading="Nearby" align="start" />
+        <Grid cols={3}>
           {towns.map((t) => (
             <li key={t.id}>
-              <DestinationCard destination={{ name: t.name, region: "", photo: t.hero!, listingsCount: 0, href: href(route.destination(t)), blurb: t.summary ?? t.standfirst }} countLabel={null} aspect="4/3" />
+              <DestinationCard photo={t.hero!} title={t.name} text={t.summary ?? t.standfirst} href={href(route.destination(t))} aspect="aspect-4/3" />
             </li>
           ))}
-        </ul>
+        </Grid>
       </div>
     </Section>
   );
@@ -48,36 +47,35 @@ export function TownPage({ town }: { town: Town }) {
   return (
     <>
       <PageNav label={town.name} trail={trail(town.id)} tabs={townTabs(town.id)} current="overview" />
-      <HeroBlock
-        layout="split"
-        title={town.name}
+      <SplitHero
+        heading={town.name}
         lede={town.standfirst!}
         photo={town.hero!}
-        actions={
+        below={
           <div className="flex flex-wrap gap-3">
-            <Button href={staysIn(town.id)} variant="primary" size="lg">
+            <ButtonLink href={staysIn(town.id)} variant="primary" external>
               {`Find a stay in ${town.name}`}
-            </Button>
+            </ButtonLink>
             {town.activities.length ? (
-              <Button href={href(route.thingsToDo(town.id))} variant="outline" size="lg">
+              <ButtonLink href={href(route.thingsToDo(town.id))} variant="secondary">
                 Things to do
-              </Button>
+              </ButtonLink>
             ) : null}
           </div>
         }
       />
       {town.why ? (
-        <Section divider>
+        <Section className="border-t border-neutral-150">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
             <div className="flex max-w-measure flex-col gap-6">
-              <SectionIntro heading={town.why.heading} />
+              <SectionHeader heading={town.why.heading} align="start" />
               {town.why.paras.map((p, i) => (
                 <p key={i} className="text-body text-neutral-800">
                   {p}
                 </p>
               ))}
             </div>
-            <DefinitionList items={town.why.facts.map((f) => ({ term: f.term, description: f.value }))} dividers valueWeight="regular" />
+            <FactGrid items={town.why.facts} cols={2} />
           </div>
         </Section>
       ) : null}
@@ -85,7 +83,7 @@ export function TownPage({ town }: { town: Town }) {
         <Section ground="sunken">
           <div className="flex flex-col gap-8">
             <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-              <SectionIntro heading="When to go" lede={town.seasons.intro} />
+              <SectionHeader heading="When to go" lede={town.seasons.intro} align="start" />
               <ArrowLink href={href(route.bestTime(town.id))}>{`Best time to visit ${town.name}`}</ArrowLink>
             </div>
             <SeasonCalendar seasons={town.seasons} />
@@ -96,19 +94,19 @@ export function TownPage({ town }: { town: Town }) {
         <Section>
           <div className="flex flex-col gap-8">
             <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-              <SectionIntro heading={`Things to do in ${town.name}`} />
+              <SectionHeader heading={`Things to do in ${town.name}`} align="start" />
               <ArrowLink href={href(route.thingsToDo(town.id))}>All things to do</ArrowLink>
             </div>
-            <ul className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+            <Grid cols={3}>
               {town.activities.map((ta) => {
                 const lead = ta.places.find((p) => p.photo) ?? ta.places[0];
                 return lead?.photo ? (
                   <li key={ta.activity}>
-                    <PhotoCard photo={lead.photo} title={activityName(ta.activity)} text={ta.intro} href={href(route.activity(town.id, ta.activity))} />
+                    <DestinationCard photo={lead.photo} title={activityName(ta.activity)} text={ta.intro} href={href(route.activity(town.id, ta.activity))} aspect="aspect-4/3" />
                   </li>
                 ) : null;
               })}
-            </ul>
+            </Grid>
           </div>
         </Section>
       ) : null}
@@ -116,16 +114,16 @@ export function TownPage({ town }: { town: Town }) {
         <Section ground="sunken">
           <div className="flex flex-col gap-8">
             <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-              <SectionIntro heading="Itineraries" lede={`Day by day plans that include ${town.name}.`} />
+              <SectionHeader heading="Itineraries" lede={`Day by day plans that include ${town.name}.`} align="start" />
               {pageFor(route.plan(town.id)) ? <ArrowLink href={href(route.plan(town.id))}>{`Plan a trip to ${town.name}`}</ArrowLink> : <ArrowLink href={href(route.itineraries())}>All itineraries</ArrowLink>}
             </div>
-            <ul className="grid grid-cols-1 gap-8 md:grid-cols-3">
+            <Grid cols={3}>
               {trips.map((i) => (
                 <li key={i.slug}>
-                  <PhotoCard photo={i.hero} title={i.title} meta={`${i.days} ${i.days === 1 ? "day" : "days"}`} href={href(route.itinerary(i.slug))} />
+                  <DestinationCard photo={i.hero} title={i.title} meta={`${i.days} ${i.days === 1 ? "day" : "days"}`} href={href(route.itinerary(i.slug))} cta="View itinerary" aspect="aspect-4/3" />
                 </li>
               ))}
-            </ul>
+            </Grid>
           </div>
         </Section>
       ) : null}
@@ -141,15 +139,16 @@ export function AreaPage({ area }: { area: Destination }) {
   return (
     <>
       <PageNav label={area.name} trail={trail(area.id)} />
-      <HeroBlock
-        layout="split"
-        title={area.name}
+      <SplitHero
+        heading={area.name}
         lede={area.standfirst!}
         photo={area.hero!}
-        actions={
-          <Button href={staysIn(parent.id)} variant="primary" size="lg">
-            {`Find a stay in ${parent.name}`}
-          </Button>
+        below={
+          <div className="flex flex-wrap gap-3">
+            <ButtonLink href={staysIn(parent.id)} variant="primary" external>
+              {`Find a stay in ${parent.name}`}
+            </ButtonLink>
+          </div>
         }
       />
       <Nearby ids={area.nearby} />
@@ -163,13 +162,13 @@ function ActivityFaqs({ town, activities }: { town: Town; activities: TownActivi
   const groups = activities.filter((ta) => ta.faqs.length);
   if (!groups.length) return null;
   return (
-    <Section ground="sunken" id="questions" className="scroll-mt-48">
+    <Section ground="sunken" id="questions">
       <div className="flex flex-col gap-12">
-        <SectionIntro heading="Frequently asked questions" lede={`What people ask about ${town.name}, by activity.`} />
+        <SectionHeader heading="Frequently asked questions" lede={`What people ask about ${town.name}, by activity.`} align="start" />
         {groups.map((ta) => (
           <div key={ta.activity} className="grid grid-cols-1 gap-4 border-t border-neutral-150 pt-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-12">
-            <h3 className="text-panel text-neutral-900">{activityName(ta.activity)}</h3>
-            <Accordion headingLevel={4} items={ta.faqs.map((f) => ({ id: f.id, title: f.question, content: <p className="text-body text-neutral-800">{f.answer}</p> }))} />
+            <h3 className="text-subheading text-neutral-900">{activityName(ta.activity)}</h3>
+            <Accordion level={4} items={ta.faqs.map((f) => ({ id: f.id, title: f.question, content: <p className="text-body text-neutral-800">{f.answer}</p> }))} />
           </div>
         ))}
       </div>
@@ -182,23 +181,21 @@ export function ThingsToDoPage({ town }: { town: Town }) {
   return (
     <>
       <PageNav label={`Things to do in ${town.name}`} trail={trail(town.id, [{ label: "Things to do" }])} tabs={tabs} current="all" />
-      <Section spacing="compact">
-        <SectionIntro level={1} heading={`Things to do in ${town.name}`} lede={`The places people come to ${town.name} for, one activity at a time.`} />
-      </Section>
+      <PageIntro heading={`Things to do in ${town.name}`} lede={`The places people come to ${town.name} for, one activity at a time.`} />
       {town.activities.map((ta, i) => (
-        <Section key={ta.activity} id={ta.activity} spacing={i === 0 ? "compact" : "section"} divider={i > 0} className={i === 0 ? "scroll-mt-48 pt-0" : "scroll-mt-48"}>
+        <Section key={ta.activity} id={ta.activity} flush={i === 0 ? "top" : undefined} className={i > 0 ? "border-t border-neutral-150" : undefined}>
           <div className="flex flex-col gap-8">
             <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-              <SectionIntro heading={activityName(ta.activity)} lede={ta.intro} />
+              <SectionHeader heading={activityName(ta.activity)} lede={ta.intro} align="start" />
               <ArrowLink href={href(route.activity(town.id, ta.activity))}>{`All ${lower(activityName(ta.activity))} in ${town.name}`}</ArrowLink>
             </div>
-            <ul className="grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
+            <Grid cols={3}>
               {ta.places.slice(0, TOP).map((p) => (
                 <li key={p.id}>
                   <PlaceCard place={p} href={`${href(route.activity(town.id, ta.activity))}#${p.id}`} />
                 </li>
               ))}
-            </ul>
+            </Grid>
           </div>
         </Section>
       ))}
@@ -219,10 +216,8 @@ export function ActivityPage({ town, ta }: { town: Town; ta: TownActivity }) {
         tabs={activityTabs(town.id)}
         current={ta.activity}
       />
-      <Section spacing="compact">
-        <SectionIntro level={1} heading={`${activity.name} in ${town.name}`} lede={ta.intro} />
-      </Section>
-      <Section spacing="compact" className="pt-0">
+      <PageIntro heading={`${activity.name} in ${town.name}`} lede={ta.intro} />
+      <Section flush="top">
         <div className="flex flex-col">
           {ta.places.map((p, i) => (
             <PlaceRow key={p.id} place={p} priority={i === 0} />
@@ -233,7 +228,7 @@ export function ActivityPage({ town, ta }: { town: Town; ta: TownActivity }) {
         <Section ground="sunken">
           <div className="flex flex-col gap-8">
             <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-              <SectionIntro heading="When to go" lede={town.seasons.crowdsNote} />
+              <SectionHeader heading="When to go" lede={town.seasons.crowdsNote} align="start" />
               <ArrowLink href={href(route.bestTime(town.id))}>{`Best time to visit ${town.name}`}</ArrowLink>
             </div>
             <SeasonCalendar seasons={town.seasons} rows={false} />
@@ -243,22 +238,18 @@ export function ActivityPage({ town, ta }: { town: Town; ta: TownActivity }) {
       {guides.length ? (
         <Section>
           <div className="flex flex-col gap-8">
-            <SectionIntro heading="Guides" />
-            <ul className="grid grid-cols-1 gap-8 md:grid-cols-3">
+            <SectionHeader heading="Guides" align="start" />
+            <Grid cols={3}>
               {guides.map((a) => (
                 <li key={a.slug}>
-                  <PhotoCard photo={a.hero} title={a.title} text={a.dek} href={href(route.article(a))} />
+                  <DestinationCard photo={a.hero} title={a.title} text={a.dek} href={href(route.article(a))} cta="Read the guide" aspect="aspect-4/3" />
                 </li>
               ))}
-            </ul>
+            </Grid>
           </div>
         </Section>
       ) : null}
-      {ta.faqs.length ? (
-        <Section>
-          <FaqSection heading={`${activity.name} in ${town.name}: questions`} items={ta.faqs} />
-        </Section>
-      ) : null}
+      {ta.faqs.length ? <Faq heading={`${activity.name} in ${town.name}: questions`} items={ta.faqs} ground="paper" /> : null}
       <BookingPath town={town} activity={activity} />
     </>
   );
@@ -272,57 +263,57 @@ export function PlanPage({ town }: { town: Town }) {
   return (
     <>
       <PageNav label={`Plan a trip to ${town.name}`} trail={trail(town.id, [{ label: "Plan your trip" }])} tabs={planTabs(town.id)} current="plan" />
-      <Section spacing="compact">
-        <SectionIntro level={1} heading={`Plan a trip to ${town.name}`} lede="When to come, how long to stay, and the questions people ask before they book." />
-      </Section>
+      <PageIntro heading={`Plan a trip to ${town.name}`} lede="When to come, how long to stay, and the questions people ask before they book." />
       {town.seasons ? (
-        <Section spacing="compact" className="pt-0">
+        <Section flush="top">
           <div className="flex flex-col gap-8">
             <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-              <SectionIntro heading="Best time to visit" lede={town.seasons.crowdsNote} />
+              <SectionHeader heading="Best time to visit" lede={town.seasons.crowdsNote} align="start" />
               <ArrowLink href={href(route.bestTime(town.id))}>Month by month</ArrowLink>
             </div>
             <SeasonCalendar seasons={town.seasons} rows={false} />
           </div>
         </Section>
       ) : null}
-      <Section id="itineraries" divider className="scroll-mt-48">
+      <Section id="itineraries" className="border-t border-neutral-150">
         <div className="flex flex-col gap-8">
-          <SectionIntro heading="Itineraries" lede={trips.length ? `Day by day plans that include ${town.name}.` : undefined} />
+          <SectionHeader heading="Itineraries" lede={trips.length ? `Day by day plans that include ${town.name}.` : undefined} align="start" />
           {trips.length ? (
-            <ul className="grid grid-cols-1 gap-8 md:grid-cols-3">
+            <Grid cols={3}>
               {trips.map((i) => (
                 <li key={i.slug}>
-                  <PhotoCard photo={i.hero} title={i.title} meta={`${i.days} ${i.days === 1 ? "day" : "days"}`} href={href(route.itinerary(i.slug))} />
+                  <DestinationCard photo={i.hero} title={i.title} meta={`${i.days} ${i.days === 1 ? "day" : "days"}`} href={href(route.itinerary(i.slug))} cta="View itinerary" aspect="aspect-4/3" />
                 </li>
               ))}
-            </ul>
+            </Grid>
           ) : (
-            <EmptyState title={`No itinerary includes ${town.name} yet`} body="The province-wide trips may still pass close by." action={<Button href={href(route.itineraries())} variant="secondary">All itineraries</Button>} />
+            <EmptyState icon={Route} level={3} heading={`No itinerary includes ${town.name} yet`} body="The province-wide trips may still pass close by." action={{ label: "All itineraries", href: href(route.itineraries()) }} />
           )}
         </div>
       </Section>
-      <Section id="guides" divider className="scroll-mt-48">
+      <Section id="guides" className="border-t border-neutral-150">
         <div className="flex flex-col gap-8">
-          <SectionIntro heading="Guides" />
+          <SectionHeader heading="Guides" align="start" />
           {guides.length ? (
-            <ul className="grid grid-cols-1 gap-8 md:grid-cols-3">
+            <Grid cols={3}>
               {guides.map((a) => (
                 <li key={a.slug}>
-                  <PhotoCard photo={a.hero} title={a.title} text={a.dek} href={href(route.article(a))} />
+                  <DestinationCard photo={a.hero} title={a.title} text={a.dek} href={href(route.article(a))} cta="Read the guide" aspect="aspect-4/3" />
                 </li>
               ))}
-            </ul>
+            </Grid>
           ) : (
-            <EmptyState title={`No guides for ${town.name} yet`} body="Things to do covers every activity here, with the places and the questions people ask." action={<Button href={town.activities.length ? href(route.thingsToDo(town.id)) : href(route.guidesHub())} variant="secondary">{town.activities.length ? "Things to do" : "All travel guides"}</Button>} />
+            <EmptyState
+              icon={BookOpen}
+              level={3}
+              heading={`No guides for ${town.name} yet`}
+              body="Things to do covers every activity here, with the places and the questions people ask."
+              action={town.activities.length ? { label: "Things to do", href: href(route.thingsToDo(town.id)) } : { label: "All travel guides", href: href(route.guidesHub()) }}
+            />
           )}
         </div>
       </Section>
-      {town.planning.length ? (
-        <Section ground="sunken">
-          <FaqSection heading={`Planning questions about ${town.name}`} items={town.planning} />
-        </Section>
-      ) : null}
+      {town.planning.length ? <Faq heading={`Planning questions about ${town.name}`} items={town.planning} ground="sunken" /> : null}
       <BookingPath town={town} />
     </>
   );
@@ -333,19 +324,17 @@ export function BestTimePage({ town }: { town: Town }) {
   return (
     <>
       <PageNav label={`Plan a trip to ${town.name}`} trail={trail(town.id, [{ label: "Plan your trip", href: href(route.plan(town.id)) }, { label: "Best time to visit" }])} tabs={planTabs(town.id)} current="best-time" />
-      <Section spacing="compact">
-        <SectionIntro level={1} heading={`Best time to visit ${town.name}`} lede={s.intro} />
-      </Section>
-      <Section spacing="compact" className="pt-0">
+      <PageIntro heading={`Best time to visit ${town.name}`} lede={s.intro} />
+      <Section flush="top">
         <SeasonCalendar seasons={s} />
       </Section>
-      <Section divider>
+      <Section className="border-t border-neutral-150">
         <div className="flex flex-col gap-8">
-          <SectionIntro heading={s.heading} />
+          <SectionHeader heading={s.heading} align="start" />
           <div className="grid grid-cols-1 gap-x-12 gap-y-8 md:grid-cols-2">
             {s.periods.map((p) => (
               <div key={p.heading} className="flex max-w-measure flex-col gap-2 border-t border-neutral-150 pt-6">
-                <h3 className="text-panel text-neutral-900">{p.heading}</h3>
+                <h3 className="text-subheading text-neutral-900">{p.heading}</h3>
                 <p className="text-body text-neutral-800">{p.text}</p>
               </div>
             ))}

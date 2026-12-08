@@ -12,5 +12,5 @@ export function sectionOf(path: string): string {
   return href(route.destinationsHub());
 }
 
-export const barRow = "mx-auto flex h-header-bar w-full max-w-header-row items-center justify-between gap-4 px-header-x md:gap-6 md:px-header-md-x lg:px-header-lg-x";
-export const barShell = "@container sticky top-0 z-40 border-b border-neutral-150 bg-paper/95 backdrop-blur-sm";
+export const barRow = "mx-auto flex h-header w-full max-w-wrap items-center justify-between gap-4 px-gutter md:gap-6";
+export const barShell = "@container sticky top-0 z-40 border-b border-neutral-150 bg-paper/95 backdrop-blur-md";

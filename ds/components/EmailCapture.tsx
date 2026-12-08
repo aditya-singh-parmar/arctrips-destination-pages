@@ -13,7 +13,7 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
  * `action`; `status` and `message` let a page drive it from its own submit handler, and let the specimen show
  * every state.
  */
-export function EmailCapture({ label, hint, action = "", status: forced, message }: { label: string; hint?: string; action?: string; status?: CaptureStatus; message?: string }) {
+export function EmailCapture({ label, hint, action, success, status: forced, message }: { label: string; hint?: string; action?: string; success?: string; status?: CaptureStatus; message?: string }) {
   const id = useId();
   const [own, setOwn] = useState<{ status: CaptureStatus; message?: string }>({ status: "idle" });
   const status = forced ?? own.status;
@@ -37,6 +37,13 @@ export function EmailCapture({ label, hint, action = "", status: forced, message
         if (!EMAIL.test(value)) {
           e.preventDefault();
           setOwn({ status: "error", message: value ? "That email address is missing something. Check it and try again." : "Enter your email address." });
+          return;
+        }
+        /* No endpoint yet (a static prototype): show the submit and the confirmation without leaving the page. */
+        if (!action) {
+          e.preventDefault();
+          setOwn({ status: "submitting" });
+          window.setTimeout(() => setOwn({ status: "success", message: success }), 700);
         }
       }}
       className="flex w-full max-w-lg flex-col gap-2"

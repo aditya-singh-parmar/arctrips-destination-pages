@@ -40,9 +40,6 @@ export const route = {
     if (id === "whale-watching" || id === "kayaking" || id === "fishing") return `/${id}${BC}${where}`;
     return `${route.experiences(scope)}/${id}`;
   },
-  /** Version 2 of the province and Vancouver Island pages (Hermelie's designs, 2026-12-04), beside the approved version 1. */
-  homeV2: () => `/v2/destinations${BC}`,
-  vancouverIslandV2: () => `/v2/destinations${BC}/vancouver-island`,
   itinerary: (slug: string) => `/travel-guides${BC}/itineraries/${slug}`,
 };
 

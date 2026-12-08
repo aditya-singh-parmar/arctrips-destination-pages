@@ -3,7 +3,7 @@
    without a doc keeps its tile and gets a page that says the guide is being written. Server only. */
 import fs from "node:fs";
 import path from "node:path";
-import type { Photo } from "@arctrips/ui/lib/types";
+import type { Photo } from "../../../../ds/cx";
 import { cloudinary, local } from "./content";
 
 export type Block = { type: "paragraph"; text: string } | { type: "list"; items: string[] } | { type: "heading"; level: 2 | 3; text: string };

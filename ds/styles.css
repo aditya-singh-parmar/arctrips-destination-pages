@@ -1,14 +1,15 @@
 /*
  * ArcTrips Destinations design system: the one stylesheet. Tokens and the base layer.
- * Spec: ds/DESIGN.md. Every value a page may use is declared here; Tailwind's default colours, type sizes,
+ * Spec: DESIGN.md (repo root). Every value a page may use is declared here; Tailwind's default colours, type sizes,
  * radii and shadows are switched off, so a value that is not a token does not compile into a class.
  *
- * Nothing here imports @arctrips/ui. Scanning is explicit (source(none)), so only the system and the
- * pages built on it generate classes.
+ * Scanning is explicit (source(none)), so only the system and the pages built on it (the specimen and the
+ * rebuild) generate classes.
  */
 @import "tailwindcss" source(none);
 @source "./";
 @source "../app/design-system";
+@source "../app/proto";
 
 /* static: every token is emitted, so a page or a swatch can read any of them as a variable. */
 @theme static {

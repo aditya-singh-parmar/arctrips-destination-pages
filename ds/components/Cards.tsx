@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, CalendarDays, type LucideIcon } from "lucide-react";
+import { ArrowRight, CalendarDays, ChevronRight, type LucideIcon } from "lucide-react";
 import { Badge } from "./Button";
 import { cx, type Level, type Photo } from "../cx";
 import { Heading } from "../Heading";
@@ -160,5 +160,29 @@ export function PhotoStrip({ items }: { items: { photo: Photo; caption: string }
         </li>
       ))}
     </ul>
+  );
+}
+
+/**
+ * A dense list row: a thumbnail, the name, one line. For long lists (fifteen towns, every guide) where a grid of
+ * cards would be noise. The whole row is the link.
+ */
+export function ListRow({ photo, title, text, meta, href }: { photo?: Photo; title: string; text?: string; meta?: string; href: string }) {
+  return (
+    <li className="border-b border-neutral-150 last:border-0">
+      <Link href={href} className="group flex min-h-tap items-center gap-4 py-3">
+        {photo ? (
+          <span className="relative aspect-4/3 w-20 shrink-0 overflow-hidden rounded-control bg-neutral-100 sm:w-24">
+            <Image src={photo.src} alt="" fill sizes="96px" className="object-cover" />
+          </span>
+        ) : null}
+        <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+          {meta ? <span className="text-small text-neutral-600">{meta}</span> : null}
+          <span className="text-body font-semibold text-neutral-900 group-hover:text-azure-700 group-hover:underline">{title}</span>
+          {text ? <span className="line-clamp-2 text-body text-neutral-600">{text}</span> : null}
+        </span>
+        <ChevronRight aria-hidden size={18} strokeWidth={1.75} className="shrink-0 text-neutral-400 transition-transform duration-200 ease-out-expo group-hover:translate-x-0.5 group-hover:text-azure-600" />
+      </Link>
+    </li>
   );
 }

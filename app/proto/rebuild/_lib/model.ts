@@ -1,7 +1,7 @@
 /* The content model from docs/rebuild.md section 2. In the rebuild these are Supabase rows;
    in the prototype they are loaded from content/ (see content.ts). Navigation, URLs and
    templates read only these types, never page files. */
-import type { Photo } from "@arctrips/ui/lib/types";
+import type { Photo } from "../../../../ds/cx";
 
 export type DestinationKind = "province" | "region" | "town" | "area" | "subregion";
 

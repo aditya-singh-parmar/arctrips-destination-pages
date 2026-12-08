@@ -1,11 +1,13 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Button, SegmentedControl } from "@arctrips/ui/buttons-and-links";
-import { ChipGroup } from "@arctrips/ui/feedback-and-status";
-import { EmptyState } from "@arctrips/ui/feedback-and-status";
-import type { Photo } from "@arctrips/ui/lib/types";
-import { PhotoCard } from "../Cards";
+import { SearchX } from "lucide-react";
+import { Button } from "../../../../../ds/components/Button";
+import { DestinationCard } from "../../../../../ds/components/Cards";
+import { EmptyState } from "../../../../../ds/components/Content";
+import { Chips, Segmented } from "../../../../../ds/components/Controls";
+import { Grid } from "../../../../../ds/components/Section";
+import type { Photo } from "../../../../../ds/cx";
 
 export type IndexTrip = { slug: string; title: string; days: number; interest?: string; towns: string; hero: Photo; href: string };
 
@@ -33,19 +35,19 @@ export default function ItineraryIndex({ trips, interests }: { trips: IndexTrip[
     <div className="flex flex-col gap-8">
       <div className="flex flex-col gap-6 border-b border-neutral-150 pb-8">
         <div className="flex flex-col gap-2">
-          <p id="f-length" className="text-control font-medium text-neutral-900">
+          <p id="f-length" className="text-small font-medium text-neutral-900">
             Length
           </p>
-          <ChipGroup label="Length" options={LENGTHS} value={len} onChange={setLen} />
+          <Chips label="Length" options={LENGTHS} value={len} onChange={setLen} />
         </div>
         <div className="flex flex-col gap-2">
-          <p className="text-control font-medium text-neutral-900">Interest</p>
-          <ChipGroup label="Interest" options={[{ value: "all", label: "All interests" }, ...interests.map((i) => ({ value: i, label: i }))]} value={interest} onChange={setInterest} />
+          <p className="text-small font-medium text-neutral-900">Interest</p>
+          <Chips label="Interest" options={[{ value: "all", label: "All interests" }, ...interests.map((i) => ({ value: i, label: i }))]} value={interest} onChange={setInterest} />
         </div>
         <div className="flex flex-col gap-2">
-          <p className="text-control font-medium text-neutral-900">Pace</p>
+          <p className="text-small font-medium text-neutral-900">Pace</p>
           <div>
-            <SegmentedControl
+            <Segmented
               label="Pace"
               value={pace}
               onChange={setPace}
@@ -57,27 +59,23 @@ export default function ItineraryIndex({ trips, interests }: { trips: IndexTrip[
           </div>
         </div>
       </div>
-      <p aria-live="polite" className="text-control text-neutral-600 tabular-nums">
+      <p aria-live="polite" className="text-small text-neutral-600 tabular-nums">
         {`Showing ${shown.length} of ${trips.length} itineraries, ${pace === "fast" ? "fast-paced" : "relaxed"} plans`}
       </p>
       {shown.length ? (
-        <ul className="grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
+        <Grid cols={3}>
           {shown.map((t) => (
             <li key={t.slug}>
-              <PhotoCard photo={t.hero} title={t.title} meta={`${t.days} ${t.days === 1 ? "day" : "days"}${t.interest ? `, ${t.interest.toLowerCase()}` : ""}`} text={t.towns} href={pace === "fast" ? `${t.href}?pace=fast-paced` : t.href} />
+              <DestinationCard photo={t.hero} title={t.title} meta={`${t.days} ${t.days === 1 ? "day" : "days"}${t.interest ? `, ${t.interest.toLowerCase()}` : ""}`} text={t.towns} href={pace === "fast" ? `${t.href}?pace=fast-paced` : t.href} cta="View itinerary" />
             </li>
           ))}
-        </ul>
+        </Grid>
       ) : (
-        <EmptyState
-          title="No itineraries match"
-          body="Try a different length or interest."
-          action={
-            <Button variant="secondary" onClick={reset}>
-              Show all itineraries
-            </Button>
-          }
-        />
+        <EmptyState icon={SearchX} heading="No itineraries match" body="Try a different length or interest.">
+          <Button variant="secondary" onClick={reset}>
+            Show all itineraries
+          </Button>
+        </EmptyState>
       )}
     </div>
   );

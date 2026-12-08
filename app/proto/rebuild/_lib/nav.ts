@@ -1,5 +1,5 @@
 /* Navigation lines 2 and 3 (docs/rebuild.md section 5), computed from the tree. No page types its own. */
-import type { BreadcrumbItem } from "@arctrips/ui/navigation";
+import type { Crumb as BreadcrumbItem } from "../../../../ds/components/Navigation";
 import { activityById } from "./catalog";
 import { ancestry, getTown } from "./content";
 import { href, route } from "./urls";
@@ -16,13 +16,6 @@ export function trail(destinationId: string, tail: BreadcrumbItem[] = []): Bread
   const last = items[items.length - 1];
   return [...items.slice(0, -1), { label: last.label }];
 }
-
-export const PROVINCE_TABS: PageTab[] = [
-  { id: "overview", label: "Overview", href: href(route.home()) },
-  { id: "regions", label: "Regions", href: `${href(route.home())}#regions` },
-  { id: "getting-around", label: "Getting around", href: `${href(route.home())}#getting-around` },
-  { id: "plan", label: "Plan your trip", href: `${href(route.home())}#plan` },
-];
 
 export function regionTabs(regionPath: string): PageTab[] {
   const base = href(regionPath);

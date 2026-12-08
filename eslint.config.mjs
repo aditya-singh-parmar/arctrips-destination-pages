@@ -12,8 +12,6 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
-    // The vendored design system is linted in its own repo (brand/).
-    "vendor/**",
   ]),
 ]);
 
