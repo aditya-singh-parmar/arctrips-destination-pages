@@ -1,0 +1,19 @@
+/* The rebuild prototypes: the ArcTrips design system only (vendor/arctrips-ui). */
+@import "tailwindcss";
+@import "@arctrips/ui/styles.css";
+@source "../../../vendor/arctrips-ui/src";
+@source "./";
+
+@layer base {
+  html {
+    scrollbar-gutter: stable;
+  }
+  ::selection {
+    background: var(--color-azure-200);
+    color: var(--color-neutral-900);
+  }
+  [role="tablist"],
+  nav ul.overflow-x-auto {
+    scrollbar-width: none;
+  }
+}
