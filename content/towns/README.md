@@ -1,10 +1,10 @@
-# Town page data (scripts/town-page/data/<slug>.json)
+# Town page data (content/towns/<slug>.json)
 
 One file per town. `build.py` renders every town page from these files with one template
 (modelled on the Ucluelet hub: Why go with a facts table, When to go calendar, things to do by activity, questions under each activity).
 
 Rules for every value:
-- Copy comes from `New Articles - 2026/<doc>.docx` (dump with `python3 -I scripts/town-page/docx_text.py "<doc>"`) or from the town's extracted current page (`scripts/town-page/extracted/<slug>.json`). Light edits for length and plain English are fine. Never invent facts, numbers, prices, distances or events.
+- Copy comes from `sources/New Articles - 2026/<doc>.docx` (dump with `python3 -I scripts/towns/docx_text.py "<doc>"`) or from the town's extracted current page (`content/towns/extracted/<slug>.json`). Light edits for length and plain English are fine. Never invent facts, numbers, prices, distances or events.
 - No em dashes (use comma, colon, parentheses or "to"). No italics. No emoji. No counts used as decoration ("217 places", "63 questions").
 - US English (owner, 2026-11-25), proper names as spelled (Inner Harbour, Harbour Air, Cultural Centre). The builder also converts lowercase Canadian forms at render time.
 

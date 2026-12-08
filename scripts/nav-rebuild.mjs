@@ -26,7 +26,7 @@ import { ROUTES } from './lib/routes.mjs';
    href they emit is the page's public route. */
 const R = (h) => h.replace(/^([a-z0-9-]+\.html)/, (m) => ROUTES[m] || m);
 
-const DIR = 'design/prototype';
+const DIR = 'public/prototype';
 const CHECK = process.argv.includes('--check');
 
 /* Every subject in each town, in the order the index shows them. `page: null`

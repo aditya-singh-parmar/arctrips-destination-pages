@@ -23,9 +23,6 @@ const nextConfig: NextConfig = {
         source,
         destination: fileToPath(file),
       })),
-      /* Design exploration, not a site page: deliberately outside ROUTES so the
-         QA gates and the route sweep do not treat a mockup as a destination. */
-      { source: "/ideation/nav", destination: "/ideation/nav/index.html" },
     ];
   },
 

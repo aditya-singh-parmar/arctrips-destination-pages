@@ -5,7 +5,7 @@ import { SITE_ORIGIN } from "../scripts/lib/routes.mjs";
    crawler can only honour if it is allowed to fetch the page. */
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: [{ userAgent: "*", allow: "/", disallow: ["/prototype/_", "/ideation/"] }],
+    rules: [{ userAgent: "*", allow: "/", disallow: ["/prototype/_"] }],
     sitemap: `${SITE_ORIGIN}/sitemap.xml`,
   };
 }

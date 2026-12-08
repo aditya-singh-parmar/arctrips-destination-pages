@@ -3,19 +3,14 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "node node_modules/next/dist/bin/next dev",
+    "dev": "node node_modules/next/dist/bin/next dev -H 127.0.0.1",
     "build": "node node_modules/next/dist/bin/next build",
-    "start": "node node_modules/next/dist/bin/next start",
+    "start": "node node_modules/next/dist/bin/next start -H 127.0.0.1",
     "lint": "eslint",
-    "concepts": "node scripts/serve-design.mjs",
     "test": "vitest run",
-    "test:watch": "vitest",
-    "qa:prototype": "node scripts/qa-prototype.mjs",
-    "shots": "node /Users/aditya/Projects/arctrips/harness/scripts/shots.mjs",
-    "audit:ui": "node /Users/aditya/Projects/arctrips/harness/scripts/ui-audit.mjs",
-    "qa:runtime": "node scripts/qa-runtime.mjs",
-    "prototype:sync": "node scripts/sync-prototype.mjs",
-    "qa:deployed": "node scripts/qa-prototype.mjs public/prototype"
+    "pages": "python3 -I scripts/towns/build.py && python3 -I scripts/itineraries/build.py && node scripts/nav-rebuild.mjs && node scripts/canonical-rebuild.mjs",
+    "qa": "node scripts/qa-prototype.mjs",
+    "qa:runtime": "node scripts/qa-runtime.mjs"
   },
   "dependencies": {
     "next": "16.2.4",

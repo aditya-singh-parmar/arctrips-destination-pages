@@ -3,7 +3,7 @@
 import { readdirSync, readFileSync, existsSync } from 'fs';
 import { join } from 'path';
 import { FILE_FOR, ALIASES } from './lib/routes.mjs';
-const DIR = process.argv[2] && !process.argv[2].startsWith('-') ? process.argv[2] : 'design/prototype';
+const DIR = process.argv[2] && !process.argv[2].startsWith('-') ? process.argv[2] : 'public/prototype';
 const pages = readdirSync(DIR).filter(f => f.endsWith('.html') && !f.startsWith('_'));
 let fail = 0;
 const say = (t, m) => { if (t) return; fail++; console.log('  FAIL ' + m); };
@@ -19,7 +19,7 @@ for (const p of pages) {
     else if (h === self) say(false, `${p}: self-reload "${txt.trim()}"`);
     else if (h.startsWith('#')) say(ids.has(h.slice(1)), `${p}: missing anchor ${h} ("${txt.trim()}")`);
     else if (h.endsWith('.html')) say(false, `${p}: raw .html link ${h} (routes are clean URLs, see scripts/lib/routes.mjs)`);
-    else if (h.startsWith('/prototype/')) { /* asset, checked below and by sync-prototype */ }
+    else if (h.startsWith('/prototype/')) { /* asset, checked below */ }
     else if (h.startsWith('/')) {
       const route = h.split(/[?#]/)[0];
       const f = FILE_FOR[route] || ALIASES[route];
@@ -31,6 +31,8 @@ for (const p of pages) {
   }
   for (const [, src] of s.matchAll(/src="\/prototype\/(media\/[^"]+)"/g))
     say(existsSync(join(DIR, src)), `${p}: missing image ${src}`);
+  for (const [, src] of s.matchAll(/\b(?:src|href)="\/prototype\/([^":]+\.(?:png|jpe?g|webp|avif|gif|svg|css|js))"/g))
+    say(existsSync(join(DIR, src)), `${p}: missing asset ${src}`);
 
   // Semantic checks: a link's label must agree with where it goes, and a field
   // named as an image must not hold a page filename.
