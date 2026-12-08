@@ -63,23 +63,26 @@ export function Directory({ groups, level = 3 }: { groups: { heading: string; hr
 }
 
 /**
- * Hermelie's stay band: the photograph, the heading, one sentence, Search Accommodation, on deep azure. The
- * way forward on every page (repo rule 5). Stays open on arctrips.com, so the button says it leaves the site.
+ * Hermelie's stay band: the photograph, the heading, one sentence, one action, on deep azure. The way forward on
+ * every page (repo rule 5): Search Accommodation by default, or the sister brand's charters. An action that
+ * leaves the site says so.
  */
-export function StayBand({ heading, lede, photo, href, extra, level = 2 }: { heading: string; lede: string; photo: Photo; href: string; extra?: ReactNode; level?: Level }) {
+export function StayBand({ heading, lede, photo, href, cta = "Search Accommodation", external = true, extra, level = 2 }: { heading: string; lede: string; photo?: Photo; href: string; cta?: string; external?: boolean; extra?: ReactNode; level?: Level }) {
   return (
     <section className="on-dark bg-azure-deep py-section text-paper">
       <Wrap>
-        <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:gap-14">
-          <div className="relative aspect-3/2 overflow-hidden rounded-card bg-navy">
-            <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 768px) 520px, 100vw" className="object-cover" />
-          </div>
+        <div className={cx("grid grid-cols-1 items-center gap-8 md:gap-14", photo && "md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]")}>
+          {photo ? (
+            <div className="relative aspect-3/2 overflow-hidden rounded-card bg-navy">
+              <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 768px) 520px, 100vw" className="object-cover" />
+            </div>
+          ) : null}
           <div className="flex flex-col items-start gap-4">
             <Heading level={level} className="text-heading text-paper">{heading}</Heading>
             <p className="max-w-lede text-body text-azure-200">{lede}</p>
-            <div className="flex flex-wrap gap-3 pt-3">
-              <ButtonLink href={href} variant="inverse" external>
-                Search Accommodation
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-3 pt-3">
+              <ButtonLink href={href} variant="inverse" external={external}>
+                {cta}
               </ButtonLink>
               {extra}
             </div>
@@ -87,6 +90,26 @@ export function StayBand({ heading, lede, photo, href, extra, level = 2 }: { hea
         </div>
       </Wrap>
     </section>
+  );
+}
+
+/**
+ * Disclosures in a list: each title opens its content in place, every answer in the DOM for search engines.
+ * The FAQ uses it; so do long guide sections a reader picks from.
+ */
+export function Accordion({ items, level = 3 }: { items: { id: string; title: string; content: ReactNode }[]; level?: Level }) {
+  return (
+    <div className="border-t border-neutral-200">
+      {items.map((f) => (
+        <details key={f.id} id={f.id} className="group/faq border-b border-neutral-200">
+          <summary className="flex min-h-tap cursor-pointer list-none items-start justify-between gap-6 py-5 [&::-webkit-details-marker]:hidden">
+            <Heading level={level} className="text-body font-semibold text-neutral-900 group-hover/faq:text-azure-700">{f.title}</Heading>
+            <Plus aria-hidden size={20} strokeWidth={1.75} className="mt-1 shrink-0 text-azure-600 transition-transform duration-300 ease-out-expo group-open/faq:rotate-45" />
+          </summary>
+          <div className="max-w-measure pb-6">{f.content}</div>
+        </details>
+      ))}
+    </div>
   );
 }
 
@@ -99,17 +122,7 @@ export function Faq({ id = "faqs", heading = "Frequently Asked Questions", items
     <Section id={id} ground={ground}>
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-16">
         <SectionHeader heading={heading} level={level} align="start" />
-        <div className="border-t border-neutral-200">
-          {items.map((f) => (
-            <details key={f.question} className="group/faq border-b border-neutral-200">
-              <summary className="flex min-h-tap cursor-pointer list-none items-start justify-between gap-6 py-5 [&::-webkit-details-marker]:hidden">
-                <Heading level={Math.min(4, level + 1) as Level} className="text-body font-semibold text-neutral-900 group-hover/faq:text-azure-700">{f.question}</Heading>
-                <Plus aria-hidden size={20} strokeWidth={1.75} className="mt-1 shrink-0 text-azure-600 transition-transform duration-300 ease-out-expo group-open/faq:rotate-45" />
-              </summary>
-              <p className="max-w-measure pb-6 text-body text-neutral-700">{f.answer}</p>
-            </details>
-          ))}
-        </div>
+        <Accordion level={Math.min(4, level + 1) as Level} items={items.map((f, i) => ({ id: `${id}-${i}`, title: f.question, content: <p className="text-body text-neutral-700">{f.answer}</p> }))} />
       </div>
       {schema ? (
         <JsonLd
@@ -145,7 +158,7 @@ export function Prose({ children, className }: { children: ReactNode; className?
 }
 
 /** A page or block with nothing to show yet: says what is coming and offers the nearest way on. */
-export function EmptyState({ icon: Icon, heading, body, action, level = 2 }: { icon: LucideIcon; heading: string; body: string; action?: { label: string; href: string }; level?: Level }) {
+export function EmptyState({ icon: Icon, heading, body, action, children, level = 2 }: { icon: LucideIcon; heading: string; body: string; action?: { label: string; href: string }; children?: ReactNode; level?: Level }) {
   return (
     <div className="flex flex-col items-center gap-4 rounded-card border border-dashed border-neutral-300 px-4 py-14 sm:px-6 text-center">
       <Icon aria-hidden size={28} strokeWidth={1.5} className="text-azure-600" />
@@ -156,6 +169,7 @@ export function EmptyState({ icon: Icon, heading, body, action, level = 2 }: { i
           {action.label}
         </ButtonLink>
       ) : null}
+      {children ? <div className="mt-2">{children}</div> : null}
     </div>
   );
 }

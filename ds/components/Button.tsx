@@ -6,7 +6,7 @@ import { cx } from "../cx";
 export type ButtonVariant = "primary" | "secondary" | "inverse";
 
 const base =
-  "group/btn inline-flex shrink-0 items-center justify-center gap-2 rounded-control text-center text-body font-semibold whitespace-normal select-none transition-[background-color,color,box-shadow,transform] duration-200 ease-out-expo active:translate-y-px aria-disabled:pointer-events-none aria-disabled:opacity-45 disabled:pointer-events-none disabled:opacity-45";
+  "group/btn inline-flex max-w-full shrink-0 items-center justify-center gap-2 rounded-control text-center text-body font-semibold whitespace-normal select-none transition-[background-color,color,box-shadow,transform] duration-200 ease-out-expo active:translate-y-px aria-disabled:pointer-events-none aria-disabled:opacity-45 disabled:pointer-events-none disabled:opacity-45";
 
 /* One size everywhere: 48px tall, body type. */
 const SIZE = "min-h-12 px-5 py-2.5";

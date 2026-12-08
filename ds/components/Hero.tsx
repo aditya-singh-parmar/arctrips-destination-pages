@@ -78,3 +78,19 @@ export function SplitHero({ crumbs, heading, lede, body, place, more, photo, lev
     </section>
   );
 }
+
+/**
+ * The top of a list page (Destinations, Travel guides, Search, Itineraries): the h1 and one line, no photo.
+ * The content follows in the next section without a second gap.
+ */
+export function PageIntro({ heading, lede, children, level = 1 }: { heading: string; lede?: string; children?: ReactNode; level?: Level }) {
+  return (
+    <section className="bg-paper pt-10 pb-8 md:pt-14 md:pb-10">
+      <Wrap className="flex flex-col gap-4">
+        <Heading level={level} className="max-w-4xl text-display">{heading}</Heading>
+        {lede ? <p className="max-w-lede text-body text-neutral-600">{lede}</p> : null}
+        {children}
+      </Wrap>
+    </section>
+  );
+}

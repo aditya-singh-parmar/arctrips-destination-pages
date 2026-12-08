@@ -9,9 +9,6 @@ const nextConfig: NextConfig = {
   /* Only for serving the rebuild prototypes under a path on the tailnet; production leaves it unset. */
   basePath: process.env.PROTO_BASE_PATH || undefined,
 
-  /* @arctrips/ui ships TypeScript source (vendor/arctrips-ui), so Next compiles it with the app. */
-  transpilePackages: ["@arctrips/ui"],
-
   /**
    * The pages are static files in public/prototype; the URLs are the nested
    * tree in scripts/lib/routes.mjs. Rewrites (not redirects) serve them, so the

@@ -2,14 +2,15 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { pageFor, pages, type Page } from "../_lib/pages";
 import ArticlePage from "../_components/templates/ArticlePage";
-import { DestinationsHub, ProvincePage, RegionPage } from "../_components/templates/Geography";
+import { DestinationsHub, RegionPage } from "../_components/templates/Geography";
+import { ProvincePage } from "../_components/templates/Province";
 import { GuidesHub, SearchPage } from "../_components/templates/Hubs";
 import { ItinerariesPage, ItineraryPage } from "../_components/templates/ItineraryPages";
 import { ActivityPage, AreaPage, BestTimePage, PlanPage, ThingsToDoPage, TownPage } from "../_components/templates/TownPages";
 import { activityById } from "../_lib/catalog";
 import { SCOPE_NAME } from "../_lib/experiences";
 import { ExperiencePage, ExperiencesPage } from "../_components/templates/Experiences";
-import { ProvinceV2, SubregionPage, VancouverIslandV2 } from "../_components/templates/V2";
+import { SubregionPage, VancouverIslandPage } from "../_components/templates/VancouverIsland";
 
 type Props = { params: Promise<{ path?: string[] }> };
 
@@ -56,10 +57,6 @@ function title(p: Page): string {
       return `Experiences in ${SCOPE_NAME[p.scope]}`;
     case "experience":
       return p.e?.title ?? `${p.name} on ${SCOPE_NAME[p.scope]}`;
-    case "province-v2":
-      return "Discover British Columbia";
-    case "vancouver-island-v2":
-      return "Vancouver Island";
   }
 }
 
@@ -81,7 +78,7 @@ export default async function ProtoPage({ params }: Props) {
     case "search":
       return <SearchPage />;
     case "region":
-      return <RegionPage region={page.d} />;
+      return page.d.id === "vancouver-island" ? <VancouverIslandPage /> : <RegionPage region={page.d} />;
     case "area":
       return <AreaPage area={page.d} />;
     case "town":
@@ -106,9 +103,5 @@ export default async function ProtoPage({ params }: Props) {
       return <ExperiencesPage scope={page.scope} />;
     case "experience":
       return <ExperiencePage scope={page.scope} id={page.id} name={page.name} e={page.e} />;
-    case "province-v2":
-      return <ProvinceV2 />;
-    case "vancouver-island-v2":
-      return <VancouverIslandV2 />;
   }
 }

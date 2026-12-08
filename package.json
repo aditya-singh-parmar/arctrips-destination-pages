@@ -10,14 +10,12 @@
     "test": "vitest run",
     "pages": "python3 -I scripts/towns/build.py && python3 -I scripts/itineraries/build.py && node scripts/nav-rebuild.mjs && node scripts/canonical-rebuild.mjs",
     "qa": "node scripts/qa-prototype.mjs",
-    "qa:runtime": "node scripts/qa-runtime.mjs",
-    "ds:sync": "bash scripts/sync-ds.sh"
+    "qa:runtime": "node scripts/qa-runtime.mjs"
   },
   "dependencies": {
     "next": "16.2.4",
     "react": "19.2.4",
     "react-dom": "19.2.4",
-    "@arctrips/ui": "file:vendor/arctrips-ui",
     "lucide-react": "^1.49.0"
   },
   "devDependencies": {

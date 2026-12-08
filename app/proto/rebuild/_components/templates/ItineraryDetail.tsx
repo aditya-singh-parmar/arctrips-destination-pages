@@ -2,8 +2,8 @@
 
 import { useState, useSyncExternalStore } from "react";
 import { Clock, Route, Utensils } from "lucide-react";
-import { SegmentedControl } from "@arctrips/ui/buttons-and-links";
-import { DefinitionList } from "@arctrips/ui/data-display";
+import { FactGrid } from "../../../../../ds/components/Content";
+import { Segmented } from "../../../../../ds/components/Controls";
 import type { ItineraryPace } from "../../_lib/model";
 
 const noop = () => () => {};
@@ -31,8 +31,8 @@ export default function ItineraryDetail({ paces }: { paces: { relaxed: Itinerary
       <div className="flex flex-col gap-6 rounded-card p-6 ring-1 ring-neutral-900/10">
         {paces.fast ? (
         <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-          <p className="text-control font-medium text-neutral-900">Pace</p>
-          <SegmentedControl
+          <p className="text-small font-medium text-neutral-900">Pace</p>
+          <Segmented
             label="Pace"
             value={pace}
             onChange={choose}
@@ -44,7 +44,7 @@ export default function ItineraryDetail({ paces }: { paces: { relaxed: Itinerary
         </div>
         ) : null}
         <p className="text-body text-neutral-800">{p.meta}</p>
-        <DefinitionList layout="columns" items={p.overview.map((f) => ({ term: f.term, description: f.value }))} valueWeight="regular" />
+        <FactGrid items={p.overview.map((f) => ({ term: f.term, value: f.value }))} />
       </div>
       {p.intro.length ? (
         <div className="flex max-w-measure flex-col gap-4">
@@ -58,14 +58,14 @@ export default function ItineraryDetail({ paces }: { paces: { relaxed: Itinerary
       {p.days.map((d, di) => (
         <section key={di} aria-labelledby={`day-${di}`} className="flex flex-col gap-8 border-t border-neutral-150 pt-12">
           <div className="flex flex-col gap-2">
-            <h2 id={`day-${di}`} className="text-title-lg font-bold text-neutral-900">
+            <h2 id={`day-${di}`} className="text-heading text-neutral-900">
               {d.heading}
             </h2>
-            {d.overnight ? <p className="text-control text-neutral-600">Overnight: {d.overnight}</p> : null}
+            {d.overnight ? <p className="text-small text-neutral-600">Overnight: {d.overnight}</p> : null}
           </div>
           {d.slots.map((s) => (
             <div key={s.slot} className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,10rem)_minmax(0,1fr)] lg:gap-12">
-              {s.slot ? <h3 className="text-subtitle font-semibold text-neutral-900">{s.slot}</h3> : <span aria-hidden="true" />}
+              {s.slot ? <h3 className="text-body font-semibold text-neutral-900">{s.slot}</h3> : <span aria-hidden="true" />}
               <ol className="flex max-w-measure flex-col gap-6">
                 {s.items.map((it, ii) => (
                   <li key={ii}>
@@ -84,14 +84,14 @@ export default function ItineraryDetail({ paces }: { paces: { relaxed: Itinerary
                           </p>
                         ))}
                         {it.allow ? (
-                          <p className="inline-flex items-center gap-2 text-control text-neutral-600">
+                          <p className="inline-flex items-center gap-2 text-small text-neutral-600">
                             <Clock aria-hidden="true" size={16} strokeWidth={2} />
                             Allow {it.allow.replace(/\.$/, "").toLowerCase()}
                           </p>
                         ) : null}
                       </div>
                     ) : it.type === "travel" ? (
-                      <p className="flex items-start gap-2 text-control text-neutral-600">
+                      <p className="flex items-start gap-2 text-small text-neutral-600">
                         <Route aria-hidden="true" size={16} strokeWidth={2} className="mt-0.5 shrink-0" />
                         {it.text}
                       </p>
@@ -113,7 +113,7 @@ export default function ItineraryDetail({ paces }: { paces: { relaxed: Itinerary
       ))}
       {p.alts.length ? (
         <section aria-labelledby="other-places" className="flex flex-col gap-6 border-t border-neutral-150 pt-12">
-          <h2 id="other-places" className="text-title-lg font-bold text-neutral-900">
+          <h2 id="other-places" className="text-heading text-neutral-900">
             Other places
           </h2>
           <ul className="grid grid-cols-1 gap-6 md:grid-cols-2">
@@ -121,7 +121,7 @@ export default function ItineraryDetail({ paces }: { paces: { relaxed: Itinerary
               <li key={a.name} className="flex flex-col gap-1">
                 <p className="text-body font-semibold text-neutral-900">{a.name}</p>
                 <p className="text-body text-neutral-800">{a.text}</p>
-                {a.allow ? <p className="text-control text-neutral-600">Allow {a.allow.replace(/\.$/, "").toLowerCase()}</p> : null}
+                {a.allow ? <p className="text-small text-neutral-600">Allow {a.allow.replace(/\.$/, "").toLowerCase()}</p> : null}
               </li>
             ))}
           </ul>
@@ -129,7 +129,7 @@ export default function ItineraryDetail({ paces }: { paces: { relaxed: Itinerary
       ) : null}
       {p.tips.length ? (
         <section aria-labelledby="tips" className="flex flex-col gap-6 border-t border-neutral-150 pt-12">
-          <h2 id="tips" className="text-title-lg font-bold text-neutral-900">
+          <h2 id="tips" className="text-heading text-neutral-900">
             Tips
           </h2>
           <ul className="flex max-w-measure list-disc flex-col gap-2 pl-6 text-body text-neutral-800">

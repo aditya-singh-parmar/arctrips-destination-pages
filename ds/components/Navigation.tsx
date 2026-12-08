@@ -109,3 +109,43 @@ export function Breadcrumb({ items, origin }: { items: Crumb[]; origin?: string 
     </nav>
   );
 }
+
+/**
+ * Page tabs: sibling pages, each its own URL (a town's Overview, Things to do, Plan your trip). Sticky under the
+ * header like the section tabs, with the current page marked. Scrolls sideways on a phone.
+ */
+export function TabNav({ label, tabs, current }: { label: string; tabs: { id: string; label: string; href: string }[]; current?: string }) {
+  return (
+    <nav aria-label={label} className="sticky top-header z-30 border-b border-neutral-150 bg-paper/95 backdrop-blur-md">
+      <ul className="scrollbar-none mx-auto flex h-tabs max-w-wrap scroll-px-gutter items-stretch gap-6 overflow-x-auto px-gutter md:gap-8">
+        {tabs.map((t) => {
+          const on = t.id === current;
+          return (
+            <li key={t.id} className="flex shrink-0">
+              <Link
+                href={t.href}
+                aria-current={on ? "page" : undefined}
+                className={cx(
+                  "relative flex items-center text-body font-medium whitespace-nowrap transition-colors duration-200",
+                  "after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:transition-colors",
+                  on ? "text-neutral-900 after:bg-azure-600" : "text-neutral-600 after:bg-transparent hover:text-neutral-900 hover:after:bg-neutral-300",
+                )}
+              >
+                {t.label}
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  );
+}
+
+/** The first focusable thing on a page: jumps past the header to the content. Visible only when focused. */
+export function SkipLink({ target = "#main" }: { target?: string }) {
+  return (
+    <a href={target} className="sr-only z-50 rounded-control bg-paper px-4 py-3 text-body font-medium text-neutral-900 focus:not-sr-only focus:fixed focus:top-3 focus:left-3">
+      Skip to content
+    </a>
+  );
+}
