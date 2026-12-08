@@ -11,7 +11,9 @@ import { Breadcrumb, Header } from "../../ds/components/Navigation";
 import { SectionTabs } from "../../ds/components/SectionTabs";
 import { Directory, EmptyState, Faq, FactGrid, Footer, Prose, StayBand } from "../../ds/components/Content";
 import { EmailCapture } from "../../ds/components/EmailCapture";
-import { IslandMap, Locator } from "../../ds/map/IslandMap";
+import { IslandMap } from "../../ds/map/IslandMap";
+import { Locator } from "../../ds/map/Locator";
+import { islandPlaces } from "../../ds/map/regions";
 import { cloudinary, getDestination, getTown, local } from "../proto/rebuild/_lib/content";
 import { tiles } from "../proto/rebuild/_lib/experiences";
 
@@ -82,14 +84,11 @@ const SWATCHES: { group: string; role: string; items: { token: string; hex: stri
 ];
 
 const TYPE: { name: string; cls: string; spec: string; sample: string; use: string }[] = [
-  { name: "display", cls: "text-display", spec: "40 to 72px, 600, 1.02, -3.2%", sample: "Discover British Columbia", use: "The landing h1, on the hero panel" },
-  { name: "title", cls: "text-title", spec: "36 to 56px, 600, 1.05, -3%", sample: "Vancouver Island", use: "The h1 of every other page" },
-  { name: "heading", cls: "text-heading", spec: "28 to 40px, 600, 1.1, -2.6%", sample: "Explore Vancouver Island by Region", use: "Section headings, h2" },
-  { name: "subheading", cls: "text-subheading", spec: "19 to 22px, 600, 1.3, -1.4%", sample: "Ucluelet and the Wild Pacific Trail", use: "Cards, tiles, panels, h3" },
-  { name: "lede", cls: "text-lede", spec: "18 to 21px, 400, 1.55", sample: "From wild coastlines to charming seaside communities.", use: "The sentence under a page h1" },
-  { name: "body", cls: "text-body", spec: "17px, 400 and 600, 1.65", sample: "Explore ancient rainforests, sandy beaches, coastal towns and some of British Columbia's most remarkable wildlife.", use: "Copy, section ledes, links, card lines" },
-  { name: "label", cls: "text-label font-medium", spec: "15px, 500, 1.4", sample: "Search Accommodation", use: "Buttons, tabs, nav, breadcrumb, field labels" },
-  { name: "caption", cls: "text-caption", spec: "13px, 400 and 500, 1.5", sample: "© 2026 ArcTrips. All rights reserved.", use: "Badges, legal line, hints" },
+  { name: "Display", cls: "text-display", spec: "64px (44 on a phone), 600", sample: "Discover British Columbia", use: "Every h1, one per page" },
+  { name: "Heading", cls: "text-heading", spec: "40px (30 on a phone), 600", sample: "Explore by Region", use: "Section h2" },
+  { name: "Subheading", cls: "text-subheading", spec: "22px, 600", sample: "Ucluelet and the Wild Pacific Trail", use: "Cards, tiles, panels, h3" },
+  { name: "Body", cls: "text-body", spec: "17px, 400 and 600", sample: "Rainforest trails, surf beaches and whale watching on the open Pacific.", use: "Copy, ledes, links, buttons, nav, tabs" },
+  { name: "Small", cls: "text-small", spec: "14px, 400 and 500", sample: "© 2026 ArcTrips. All rights reserved.", use: "Badges, breadcrumb, hints, map labels" },
 ];
 
 function DocHeader({ heading, lede }: { heading: string; lede: string }) {
@@ -101,7 +100,7 @@ function Demo({ label, children, ground = "paper", className = "" }: { label: st
   const g = ground === "navy" ? "on-dark bg-navy" : ground === "deep" ? "on-dark bg-azure-deep" : "bg-paper ring-1 ring-neutral-150 ring-inset";
   return (
     <figure className="flex flex-col gap-3">
-      <figcaption className="text-label font-medium text-neutral-600">{label}</figcaption>
+      <figcaption className="text-body font-medium text-neutral-600">{label}</figcaption>
       <div className={`rounded-card p-6 sm:p-8 ${g} ${className}`}>{children}</div>
     </figure>
   );
@@ -124,13 +123,7 @@ function PageFrame({ id, name, note, children }: { id?: string; name: string; no
 
 export default function DesignSystemPage() {
   const bcTiles = tiles("bc").slice(0, 6);
-  const islandRegions = [
-    { zone: "north" as const, name: "North Vancouver Island", short: "North", text: "Remote beaches, coastal wilderness and wildlife.", href: "#map" },
-    { zone: "north-central" as const, name: "North Central Vancouver Island", short: "North Central", text: "Mountain trails, fishing and marine adventures.", href: "#map" },
-    { zone: "central" as const, name: "Central Vancouver Island", short: "Central", text: "Sandy beaches, vineyards and countryside.", href: "#map" },
-    { zone: "west-coast" as const, name: "West Coast", short: "West Coast", text: "Wild beaches, surfing and ancient rainforests.", href: "#map" },
-    { zone: "south" as const, name: "South Vancouver Island", short: "South", text: "Historic cities, gardens and seaside communities.", href: "#map" },
-  ];
+  const islandPlacesHere = islandPlaces((_name, _region, guided) => (guided ? "#map" : undefined));
   const islandCrumbs = [
     { label: "British Columbia", href: "#pages" },
     { label: "Vancouver Island", href: "#pages" },
@@ -142,8 +135,8 @@ export default function DesignSystemPage() {
       <main id="main">
         <section className="bg-paper pt-12 pb-10 md:pt-20 md:pb-14">
           <Wrap className="flex flex-col gap-6">
-            <h1 className="max-w-4xl text-title">One design system for every destination page</h1>
-            <p className="max-w-lede text-lede text-neutral-700">
+            <h1 className="max-w-4xl text-display">One design system for every destination page</h1>
+            <p className="max-w-lede text-body text-neutral-700">
               Photography is the stage, the type is quiet and exact, and every page offers a way forward. This page is the whole system: its colours, its type, its components, the island map, and Hermelie&apos;s two page designs built from them.
             </p>
             <div className="flex flex-wrap gap-x-8 gap-y-2 text-body text-neutral-600">
@@ -173,8 +166,8 @@ export default function DesignSystemPage() {
                       <span className="block aspect-3/2 rounded-card ring-1 ring-neutral-900/8 ring-inset" style={{ background: `var(--color-${c.token})` }} />
                       <span className="flex flex-col">
                         <span className="text-body font-semibold text-neutral-900">{c.token}</span>
-                        <span className="text-caption text-neutral-600 tabular-nums">{c.hex}</span>
-                        <span className="text-caption text-neutral-600">{c.use}</span>
+                        <span className="text-small text-neutral-600 tabular-nums">{c.hex}</span>
+                        <span className="text-small text-neutral-600">{c.use}</span>
                       </span>
                     </li>
                   ))}
@@ -187,14 +180,14 @@ export default function DesignSystemPage() {
         {/* ── Type ── */}
         <Section id="type" ground="sunken">
           <div className="flex flex-col gap-12">
-            <DocHeader heading="Type" lede="Inter alone, variable. Above 32px it draws in its display cut, finer and tighter, so large headings stop shouting at 800 weight and sit at 600. Eight styles; a section uses three." />
+            <DocHeader heading="Type" lede="Inter alone, variable. Five sizes, each a clear step from the next: 64, 40, 22, 17, 14. Headings are 600, copy 400. Buttons, nav and tabs use body, so a control never adds a size." />
             <ul className="flex flex-col">
               {TYPE.map((t) => (
                 <li key={t.name} className="grid grid-cols-1 gap-3 border-t border-neutral-200 py-7 md:grid-cols-[minmax(0,3fr)_minmax(0,9fr)] md:gap-10">
                   <div className="flex flex-col gap-0.5">
                     <span className="text-body font-semibold text-neutral-900">{t.name}</span>
-                    <span className="text-caption text-neutral-600 tabular-nums">{t.spec}</span>
-                    <span className="text-caption text-neutral-600">{t.use}</span>
+                    <span className="text-small text-neutral-600 tabular-nums">{t.spec}</span>
+                    <span className="text-small text-neutral-600">{t.use}</span>
                   </div>
                   <p className={`${t.cls} text-neutral-900`}>{t.sample}</p>
                 </li>
@@ -226,7 +219,7 @@ export default function DesignSystemPage() {
         {/* ── Shape and space ── */}
         <Section id="shape">
           <div className="flex flex-col gap-12">
-            <DocHeader heading="Shape and space" lede="Square-ish corners from the Stays guest kit: controls 6px, cards and photos 12px. Depth is navy tinted and used once per surface. Spacing runs on 4px." />
+            <DocHeader heading="Shape and space" lede="Square-ish corners from the Stays guest kit: controls 6px, cards and photos 12px. Surfaces are flat; one navy tinted shadow is kept for what floats over the page. Spacing runs on 4px." />
             <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
               <Demo label="Radius: control 6px, card 12px">
                 <div className="flex items-end gap-4">
@@ -234,9 +227,9 @@ export default function DesignSystemPage() {
                   <span className="block h-24 flex-1 rounded-card bg-azure-200" />
                 </div>
               </Demo>
-              <Demo label="Depth: lift for hover, raise for panels">
+              <Demo label="Depth: flat, and one shadow for what floats">
                 <div className="flex gap-4">
-                  <span className="block h-24 flex-1 rounded-card bg-paper shadow-lift" />
+                  <span className="block h-24 flex-1 rounded-card bg-paper" />
                   <span className="block h-24 flex-1 rounded-card bg-paper shadow-raise" />
                 </div>
               </Demo>
@@ -254,7 +247,7 @@ export default function DesignSystemPage() {
                 { term: "Content width", value: "1200px, with a 20 to 40px gutter" },
                 { term: "Section rhythm", value: "48 to 72px above and below" },
                 { term: "Reading measure", value: "68 characters; ledes 56" },
-                { term: "Touch target", value: "44px minimum, 52px for large buttons" },
+                { term: "Touch target", value: "44px minimum; every button is 48px" },
               ]}
             />
           </div>
@@ -265,16 +258,13 @@ export default function DesignSystemPage() {
           <div className="flex flex-col gap-12">
             <DocHeader heading="Components" lede="Each one in its states. One primary button per screen; everything else is secondary or a link." />
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
-              <Demo label="Buttons on paper: primary, secondary, quiet, disabled, loading">
+              <Demo label="Buttons: one size. Primary, secondary, disabled, loading">
                 <div className="flex flex-wrap items-center gap-3">
-                  <ButtonLink href="#components" variant="primary" size="lg">
+                  <ButtonLink href="#components" variant="primary">
                     Search Accommodation
                   </ButtonLink>
                   <ButtonLink href={"#components"} icon="arrow">
                     All experiences
-                  </ButtonLink>
-                  <ButtonLink href={"#components"} variant="quiet">
-                    Travel guides
                   </ButtonLink>
                   <ButtonLink href="#" disabled>
                     Unavailable
@@ -284,14 +274,14 @@ export default function DesignSystemPage() {
                   </Button>
                 </div>
               </Demo>
-              <Demo label="Buttons on navy and deep azure" ground="navy">
+              <Demo label="On navy: inverse, and a paper link for the second action" ground="navy">
                 <div className="flex flex-wrap items-center gap-3">
-                  <ButtonLink href="#components" variant="inverse" size="lg">
+                  <ButtonLink href="#components" variant="inverse">
                     Explore Destinations
                   </ButtonLink>
-                  <ButtonLink href={"#components"} variant="inverseOutline" size="lg">
+                  <ArrowLink href={"#components"} tone="paper">
                     Discover Experiences
-                  </ButtonLink>
+                  </ArrowLink>
                 </div>
               </Demo>
               <Demo label="Links and badges">
@@ -317,7 +307,7 @@ export default function DesignSystemPage() {
                 <EmailCapture label="Get an email when kayaking tours open" status="success" />
               </Demo>
               <Demo label="Empty: a guide that is still being written">
-                <EmptyState icon={BookOpen} level={3} heading="This guide is being written" body="Our guide to birdwatching on Vancouver Island is on its way. Our British Columbia guide covers it in the meantime." action={{ label: "Wildlife watching in BC", href: "#components" }} />
+                <EmptyState icon={BookOpen} level={3} heading="This guide is being written" body="Our guide to birdwatching on Vancouver Island is on its way. Our British Columbia guide covers it in the meantime." action={{ label: "Wildlife in BC", href: "#components" }} />
               </Demo>
             </div>
             <div className="flex flex-col gap-6">
@@ -341,13 +331,13 @@ export default function DesignSystemPage() {
         {/* ── Map ── */}
         <Section id="map">
           <div className="flex flex-col gap-12">
-            <DocHeader heading="Map" lede="The coastline from Discover Vancouver Island, with Hermelie's five regions as zones clipped to it. Point at a region in the list and its zone lights; a zone links to its region page. Town pages take the locator." />
-            <IslandMap regions={islandRegions} />
+            <DocHeader heading="Map" lede="The Discover Vancouver Island map: the OpenStreetMap coastline, every place at its real position, Hermelie's five regions as filters, search, zoom and a place card. Hold Ctrl and scroll, drag, or use the buttons. Town pages take the locator." />
+            <IslandMap places={islandPlacesHere} />
             <div className="grid grid-cols-2 gap-6 md:grid-cols-4">
-              <Locator place="Tofino" at="Tofino" />
-              <Locator place="Ucluelet" at="Ucluelet" />
-              <Locator place="Victoria" at="Victoria" />
-              <Locator place="Campbell River" at="Campbell River" />
+              <Locator place="Tofino" />
+              <Locator place="Ucluelet" />
+              <Locator place="Victoria" />
+              <Locator place="Campbell River" />
             </div>
           </div>
         </Section>
@@ -436,7 +426,7 @@ export default function DesignSystemPage() {
               </div>
             </Section>
             <Block id="island-regions" heading="Explore Vancouver Island by Region" lede="Five regions. Different landscapes. Endless places to discover.">
-              <IslandMap id="island-map-page" regions={islandRegions} />
+              <IslandMap id="imap-page" places={islandPlacesHere} />
             </Block>
             <Block heading="Find Your Next Destination" lede="Explore more cities, small towns and outdoor destinations across Vancouver Island." ground="mist">
               <Directory

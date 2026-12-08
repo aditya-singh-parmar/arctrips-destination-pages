@@ -44,7 +44,7 @@ export function SectionHeader({ heading, lede, level = 2, align = "center", acti
         {lede ? <p className={cx("max-w-lede text-body", paper ? "text-azure-200" : "text-neutral-600")}>{lede}</p> : null}
       </div>
       {action && align === "start" ? (
-        <ButtonLink href={action.href} icon="arrow" variant={paper ? "inverseOutline" : "secondary"} className="self-start md:self-auto">
+        <ButtonLink href={action.href} icon="arrow" variant={paper ? "inverse" : "secondary"} className="self-start md:self-auto">
           {action.label}
         </ButtonLink>
       ) : null}

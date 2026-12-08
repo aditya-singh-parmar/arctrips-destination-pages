@@ -1,0 +1,479 @@
+/*
+ * The island map (IslandMap.tsx), after Discover Vancouver Island's survey map, on this system's tokens.
+ * Sizes inside the SVG are in screen pixels: --k is viewBox units per pixel, set by imap.ts as the map zooms.
+ */
+.imap {
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--color-paper);
+  box-shadow: inset 0 0 0 1px var(--color-neutral-150);
+}
+.imap__main > *,
+.imap__bar > * {
+  min-width: 0;
+}
+
+/* Bar: region chips and the search box. Shown once the script runs. */
+.imap__bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--color-neutral-150);
+}
+.imap__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.imap__chip {
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: var(--radius-control);
+  background: var(--color-paper);
+  box-shadow: inset 0 0 0 1px var(--color-neutral-200);
+  color: var(--color-neutral-800);
+  font-size: var(--text-small);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.16s, color 0.16s, box-shadow 0.16s;
+}
+.imap__chip:hover {
+  box-shadow: inset 0 0 0 1px var(--color-neutral-600);
+}
+.imap__chip.is-on {
+  background: var(--color-navy);
+  box-shadow: none;
+  color: var(--color-paper);
+}
+.imap__find {
+  flex: 1 1 180px;
+  max-width: 260px;
+}
+.imap__find input {
+  width: 100%;
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: var(--radius-control);
+  background: var(--color-paper);
+  box-shadow: inset 0 0 0 1px var(--color-neutral-300);
+  color: var(--color-neutral-900);
+  font-size: var(--text-small);
+}
+.imap__find input::placeholder {
+  color: var(--color-neutral-600);
+}
+.imap__find input:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--color-azure-600);
+}
+.imap:not(.is-live) .imap__bar,
+.imap:not(.is-live) .imap__ctl {
+  display: none;
+}
+
+/* Map and list side by side from 1000px. */
+.imap__main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+}
+@media (max-width: 1000px) {
+  .imap__main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.imap__stage {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
+  min-height: 420px;
+  background: var(--color-azure-100);
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.imap__stage.is-drag {
+  cursor: grabbing;
+}
+.imap__stage:focus-visible {
+  outline: 2px solid var(--color-azure-600);
+  outline-offset: -2px;
+}
+@media (max-width: 640px) {
+  .imap__stage {
+    aspect-ratio: 6 / 5;
+    min-height: 0;
+  }
+  .imap__chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    width: 100%;
+    scrollbar-width: none;
+  }
+  .imap__chips::-webkit-scrollbar {
+    display: none;
+  }
+  .imap__chip {
+    flex: none;
+    white-space: nowrap;
+  }
+  .imap__find {
+    max-width: none;
+    flex-basis: 100%;
+  }
+}
+
+/* The drawing. */
+.imap__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.imap__sea {
+  fill: var(--color-azure-100);
+}
+.imap__shore {
+  fill: var(--color-azure-300);
+  stroke: var(--color-azure-300);
+  stroke-width: 10px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.imap__land {
+  fill: var(--color-paper);
+  stroke: var(--color-azure-800);
+  stroke-width: 1.1px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.imap-tree {
+  fill: var(--color-azure-200);
+  pointer-events: none;
+  transform: scale(calc(var(--k) * var(--s) * 1.15));
+}
+
+/* Pins. Tier 1 links to a guide; tier 2 is a place without one, shown once the map is zoomed in. */
+.imap-pin {
+  cursor: pointer;
+  transition: opacity 0.18s;
+}
+.imap-pin__s {
+  transform: scale(var(--k));
+  transition: transform 0.18s var(--ease-out-expo);
+}
+.imap-pin__hit {
+  fill: transparent;
+}
+.imap-pin__ring {
+  fill: var(--color-paper);
+  opacity: 0.92;
+}
+.imap-pin__dot {
+  fill: var(--color-azure-700);
+  stroke: var(--color-paper);
+  stroke-width: 1.5px;
+}
+.imap-pin--t2 .imap-pin__ring {
+  fill: none;
+}
+.imap-pin--t2 .imap-pin__dot {
+  r: 5px;
+  fill: var(--color-paper);
+  stroke: var(--color-azure-700);
+  stroke-width: 2px;
+}
+.imap-pin__label {
+  font-family: var(--font-sans);
+  font-size: var(--text-small);
+  font-weight: 600;
+  fill: var(--color-navy);
+  paint-order: stroke;
+  stroke: var(--color-paper);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  pointer-events: none;
+  transition: opacity 0.16s;
+}
+.imap-pin--t2 .imap-pin__label {
+  font-weight: 500;
+  fill: var(--color-neutral-700);
+}
+.imap-pin:hover .imap-pin__s,
+.imap-pin.is-hot .imap-pin__s {
+  transform: scale(calc(var(--k) * 1.22));
+}
+.imap-pin:hover .imap-pin__dot,
+.imap-pin.is-hot .imap-pin__dot {
+  fill: var(--color-azure-500);
+}
+.imap-pin.is-sel .imap-pin__s {
+  transform: scale(calc(var(--k) * 1.35));
+}
+.imap-pin.is-sel .imap-pin__dot {
+  fill: var(--color-navy);
+}
+.imap-pin.is-sel .imap-pin__ring {
+  fill: var(--color-azure-300);
+  opacity: 1;
+}
+.imap-pin.is-quiet .imap-pin__label {
+  opacity: 0;
+}
+.imap-pin.is-far {
+  opacity: 0;
+  pointer-events: none;
+}
+.imap-pin.is-clustered {
+  visibility: hidden;
+}
+.imap-pin.is-off {
+  opacity: 0.14;
+  pointer-events: none;
+}
+
+/* Clusters: crowded pins as one numbered dot. */
+.imap-cl {
+  cursor: pointer;
+}
+.imap-cl:focus-visible {
+  outline: none;
+}
+.imap-cl__s {
+  transform: scale(var(--k));
+  transition: transform 0.18s var(--ease-out-expo);
+}
+.imap-cl__hit {
+  fill: transparent;
+}
+.imap-cl__halo {
+  fill: var(--color-azure-300);
+  opacity: 0.75;
+}
+.imap-cl__dot {
+  fill: var(--color-navy);
+  stroke: var(--color-paper);
+  stroke-width: 2px;
+}
+.imap-cl__n {
+  font-family: var(--font-sans);
+  font-size: var(--text-small);
+  font-weight: 600;
+  fill: var(--color-paper);
+  pointer-events: none;
+}
+.imap-cl:hover .imap-cl__s,
+.imap-cl:focus-visible .imap-cl__s {
+  transform: scale(calc(var(--k) * 1.12));
+}
+.imap-cl:focus-visible .imap-cl__dot {
+  stroke: var(--color-azure-500);
+  stroke-width: 3px;
+}
+
+/* Zoom controls, the scroll hint, the attribution. */
+.imap__ctl {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--radius-control);
+  background: var(--color-paper);
+  box-shadow: inset 0 0 0 1px var(--color-neutral-200);
+}
+.imap__ctl button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-bottom: 1px solid var(--color-neutral-150);
+  color: var(--color-navy);
+  font-size: var(--text-subheading);
+  line-height: 1;
+  cursor: pointer;
+}
+.imap__ctl button:last-child {
+  border-bottom: 0;
+}
+.imap__ctl button:hover {
+  background: var(--color-azure-100);
+}
+.imap__ctl button:focus-visible {
+  outline-offset: -2px;
+}
+.imap__hint {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translate(-50%, -8px);
+  padding: 6px 12px;
+  border-radius: var(--radius-control);
+  background: var(--color-navy);
+  color: var(--color-paper);
+  font-size: var(--text-small);
+  font-weight: 500;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s var(--ease-out-expo);
+}
+.imap__hint.is-on {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+.imap__attr {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  padding: 2px 8px;
+  background: rgb(255 255 255 / 0.86);
+  color: var(--color-neutral-700);
+  font-size: var(--text-small);
+}
+.imap__attr a {
+  text-decoration: underline;
+}
+
+/* The place card. */
+.imap__card {
+  position: absolute;
+  left: 12px;
+  bottom: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: min(300px, calc(100% - 24px));
+  padding: 16px 48px 12px 16px;
+  border-radius: var(--radius-card);
+  background: var(--color-paper);
+  box-shadow: var(--shadow-raise);
+  animation: imap-in 0.22s var(--ease-out-expo);
+}
+.imap__card[hidden] {
+  display: none;
+}
+@keyframes imap-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+.imap__reg {
+  color: var(--color-neutral-600);
+  font-size: var(--text-small);
+}
+.imap__name {
+  color: var(--color-neutral-900);
+  font-size: var(--text-subheading);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.014em;
+}
+.imap__go {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  min-height: 44px;
+  color: var(--color-azure-700);
+  font-size: var(--text-body);
+  text-decoration: underline;
+  text-decoration-color: var(--color-azure-300);
+}
+.imap__go:hover {
+  text-decoration-color: var(--color-azure-700);
+}
+.imap__go[hidden] {
+  display: none;
+}
+.imap__x {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 44px;
+  height: 44px;
+  color: var(--color-neutral-700);
+  font-size: var(--text-subheading);
+  line-height: 1;
+  cursor: pointer;
+}
+.imap__x:hover {
+  color: var(--color-neutral-900);
+}
+@media (prefers-reduced-motion: reduce) {
+  .imap__card {
+    animation: none;
+  }
+}
+
+/* The place list: the accessible route, every place a real link. */
+/* From 1000px the list scrolls inside the map's height: the stage alone sets the row. */
+.imap__list {
+  height: 0;
+  min-height: 100%;
+  overflow: auto;
+  padding: 4px 0 12px;
+  border-left: 1px solid var(--color-neutral-150);
+}
+@media (max-width: 1000px) {
+  .imap__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 0 24px;
+    height: auto;
+    min-height: 0;
+    padding: 8px 16px 16px;
+    border-left: 0;
+    border-top: 1px solid var(--color-neutral-150);
+  }
+}
+.imap__grp > :is(h2, h3, h4) {
+  margin: 16px 16px 4px;
+  color: var(--color-neutral-600);
+  font-size: var(--text-small);
+  font-weight: 500;
+}
+.imap__grp ul {
+  list-style: none;
+}
+.imap-li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 6px 16px;
+  color: var(--color-neutral-900);
+  font-size: var(--text-body);
+}
+@media (max-width: 1000px) {
+  .imap__grp > :is(h2, h3, h4) {
+    margin-inline: 0;
+  }
+  .imap-li {
+    padding-inline: 0;
+  }
+}
+a.imap-li:hover,
+.imap-li.is-sel {
+  background: var(--color-azure-100);
+}
+.imap-li--plain {
+  color: var(--color-neutral-600);
+}
+.imap-li__dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-full);
+  background: var(--color-azure-700);
+}
+.imap-li__dot--plain {
+  background: var(--color-paper);
+  box-shadow: inset 0 0 0 2px var(--color-azure-700);
+}
+.imap__none {
+  margin: 16px;
+  color: var(--color-neutral-700);
+}

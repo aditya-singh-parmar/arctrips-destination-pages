@@ -25,7 +25,7 @@ export function Header({ links, home = "/", searchHref }: { links: NavLink[]; ho
                   href={l.href}
                   aria-current={l.current ? "page" : undefined}
                   className={cx(
-                    "relative flex h-full items-center px-3 text-label font-medium transition-colors duration-200",
+                    "relative flex h-full items-center px-3 text-body font-medium transition-colors duration-200",
                     "after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:bg-azure-600 after:opacity-0 after:transition-opacity",
                     l.current ? "text-azure-700 after:opacity-100" : "text-neutral-800 hover:text-neutral-900 hover:after:bg-neutral-300 hover:after:opacity-100",
                   )}
@@ -38,7 +38,7 @@ export function Header({ links, home = "/", searchHref }: { links: NavLink[]; ho
         </nav>
         <div className="flex items-center gap-2">
           {searchHref ? (
-          <Link href={searchHref} className="inline-flex min-h-11 items-center gap-2 rounded-control px-3 text-label font-medium text-neutral-800 ring-1 ring-neutral-200 ring-inset transition-colors hover:bg-neutral-50 hover:ring-neutral-400">
+          <Link href={searchHref} className="inline-flex min-h-11 items-center gap-2 rounded-control px-3 text-body font-medium text-neutral-800 ring-1 ring-neutral-200 ring-inset transition-colors hover:bg-neutral-50 hover:ring-neutral-400">
             <Search aria-hidden size={18} strokeWidth={1.75} />
             <span className="max-sm:sr-only">Search</span>
           </Link>
@@ -78,7 +78,7 @@ export function Breadcrumb({ items, origin }: { items: Crumb[]; origin?: string 
   if (items.length < 2) return null;
   return (
     <nav aria-label="Breadcrumb">
-      <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-label">
+      <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-small">
         {items.map((c, i) => {
           const last = i === items.length - 1;
           return (

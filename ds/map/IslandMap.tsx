@@ -1,126 +1,163 @@
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { ISLAND_PATH, ISLAND_TRANSFORM, ISLAND_VIEWBOX, TOWN_MARKERS, projectLatLon } from "./island";
-import { cx, type Level } from "../cx";
+"use client";
+import { useEffect, useRef } from "react";
+import { ISLAND_ATTRIBUTION, ISLAND_FULL_TRANSFORM, ISLAND_PATH_FULL, ISLAND_VIEWBOX, TREES } from "./island";
+import { mountIslandMap, type ImapPlace } from "./imap";
+import { ISLAND_REGIONS, type MapPlace } from "./regions";
+import type { Level } from "../cx";
 import { Heading } from "../Heading";
+import "./island-map.css";
 
-/* The Discover Vancouver Island coastline (ds/map/island.ts) with Hermelie's five regions as zones. Each zone is
-   a rough polygon clipped to the real coastline, so its edge on the water is exact and only the inland borders
-   are drawn by hand: a reading map, not one to navigate by. */
-export type Zone = "north" | "north-central" | "central" | "west-coast" | "south";
-
-const ZONES: Record<Zone, { points: string; fill: string; ink: string; label: { x: number; y: number; r?: number } }> = {
-  north: { points: "-10,-10 930,-10 640,420 380,820 -10,820", fill: "var(--color-azure-200)", ink: "var(--color-navy)", label: { x: 470, y: 290, r: 32 } },
-  "north-central": { points: "930,-10 1700,-10 1500,300 1100,680 1040,650 800,560 600,500 640,420", fill: "var(--color-azure-300)", ink: "var(--color-navy)", label: { x: 960, y: 500, r: 32 } },
-  "west-coast": { points: "588,500 600,500 800,560 1040,650 1100,680 1230,740 1400,850 1500,1000 1520,1200 150,1200 150,820 380,820", fill: "var(--color-azure-600)", ink: "var(--color-paper)", label: { x: 1080, y: 780, r: 32 } },
-  central: { points: "1100,680 1500,300 1960,300 1960,700 1660,900 1620,975 1530,1040 1500,1000 1400,850 1230,740", fill: "var(--color-azure-400)", ink: "var(--color-navy)", label: { x: 1400, y: 770, r: 32 } },
-  south: { points: "1500,1000 1530,1040 1620,975 1660,900 1960,700 1960,1200 1520,1200", fill: "var(--color-navy)", ink: "var(--color-paper)", label: { x: 1660, y: 1035, r: 0 } },
-};
-/* The island's own bounds, so the drawing fills its panel. */
-const VIEW = "110 70 1760 1050";
-
-export type MapRegion = { zone: Zone; name: string; short: string; text: string; href?: string };
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 /**
- * The island by region (Hermelie's "Explore Vancouver Island by Region"): the map at the left, the regions as a
- * list at the right. Pointing at a zone or a list item lights its partner, with CSS only. The list carries the
- * links for keyboard and screen reader; the zones are a second, pointer-only way in.
+ * The Discover Vancouver Island map: the OpenStreetMap coastline, firs inland, every place at its real
+ * coordinates, region chips, a search box, zoom controls and a place card, with the place list beside it.
+ * Without JavaScript it is still a map and the list still links; the list is the accessible route, so the SVG
+ * pins are hidden from assistive tech.
  */
-export function IslandMap({ regions, level = 3, id = "island-map" }: { regions: MapRegion[]; level?: Level; id?: string }) {
-  const css = regions
-    .map((r) => {
-      const z = `[data-zone="${r.zone}"]`;
-      const i = `[data-item="${r.zone}"]`;
-      return `#${id}:has(${i}:is(:hover,:focus-within)) ${z} polygon,#${id}:has(${z}:hover) ${z} polygon{opacity:1;filter:brightness(1.06)}#${id}:has(${z}:hover) ${i},#${id}:has(${i}:is(:hover,:focus-within)) ${i}{background:var(--color-paper);box-shadow:var(--shadow-lift)}`;
-    })
-    .join("");
+export function IslandMap({ places, id = "imap", level = 3, start = "all" }: { places: MapPlace[]; id?: string; level?: Level; start?: string }) {
+  const root = useRef<HTMLDivElement>(null);
+  const regionName = Object.fromEntries(ISLAND_REGIONS.map((r) => [r.id, r.name]));
+  const data: ImapPlace[] = places.map((p) => ({ k: slug(p.name), n: p.name, r: p.region, rn: regionName[p.region], x: p.x, y: p.y, h: p.href ?? "" }));
+
+  useEffect(() => {
+    if (!root.current) return;
+    const stop = mountIslandMap(root.current, data);
+    if (start !== "all") root.current.querySelector<HTMLButtonElement>(`.imap__chip[data-region="${start}"]`)?.click();
+    return stop;
+    // The places are static for the life of the page.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  /* Paint order is click order: the small islands go first so a town beside one stays on top. */
+  const order = [...places].sort((a, b) => Number(b.name.endsWith("Island")) - Number(a.name.endsWith("Island")));
+
   return (
-    <div id={id} className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-12">
-      <style>{`#${id}:has([data-item]:is(:hover,:focus-within)) polygon,#${id}:has([data-zone]:hover) polygon{opacity:.5}${css}`}</style>
-      <figure className="relative overflow-hidden rounded-card bg-azure-100 p-3 sm:p-6">
-        <svg viewBox={VIEW} role="img" aria-labelledby={`${id}-t`} className="block h-auto w-full">
-          <title id={`${id}-t`}>{`Map of Vancouver Island and its regions: ${regions.map((r) => r.name).join(", ")}`}</title>
-          <defs>
-            <clipPath id={`${id}-clip`}>
-              <path transform={ISLAND_TRANSFORM} d={ISLAND_PATH} />
-            </clipPath>
-          </defs>
-          <text x="330" y="1010" className="fill-azure-600" fontSize="34" fontWeight="500" letterSpacing="1">
-            Pacific Ocean
-          </text>
-          <text x="1480" y="430" className="fill-azure-600" fontSize="34" fontWeight="500" letterSpacing="1">
-            Strait of Georgia
-          </text>
-          <g clipPath={`url(#${id}-clip)`}>
-            {regions.map((r) => {
-              const z = ZONES[r.zone];
-              const poly = <polygon points={z.points} style={{ fill: z.fill }} className="transition-[opacity,filter] duration-300 ease-out-expo" />;
-              return (
-                <g key={r.zone} data-zone={r.zone}>
-                  {r.href ? (
-                    <a href={r.href} tabIndex={-1} aria-hidden className="cursor-pointer">
-                      {poly}
-                    </a>
-                  ) : (
-                    poly
-                  )}
+    <div ref={root} id={id} className="imap">
+      <div className="imap__bar">
+        <div className="imap__chips" role="group" aria-label="Filter by region">
+          <button type="button" className="imap__chip is-on" data-region="all" aria-pressed="true">
+            All
+          </button>
+          {ISLAND_REGIONS.map((r) => (
+            <button key={r.id} type="button" className="imap__chip" data-region={r.id} aria-pressed="false">
+              {r.name}
+            </button>
+          ))}
+        </div>
+        <label className="imap__find">
+          <span className="sr-only">Find a place</span>
+          <input type="search" placeholder="Find a place" autoComplete="off" spellCheck={false} />
+        </label>
+      </div>
+      <div className="imap__main">
+        <div className="imap__stage" tabIndex={0} role="group" aria-label="Map of Vancouver Island. Use the place list for links. Arrow keys pan, plus and minus zoom.">
+          <svg className="imap__svg" viewBox={ISLAND_VIEWBOX} style={{ "--k": 2.2 } as React.CSSProperties} focusable="false" aria-hidden>
+            <defs>
+              <path id={`${id}-coast`} d={ISLAND_PATH_FULL} />
+              <symbol id={`${id}-fir`} overflow="visible">
+                <path d="M0 -9 L4 -3 L2 -3 L5.5 3 L2.5 3 L2.5 6 L-2.5 6 L-2.5 3 L-5.5 3 L-2 -3 L-4 -3 Z" />
+              </symbol>
+            </defs>
+            <rect className="imap__sea" x="-4000" y="-4000" width="9950" height="9140" />
+            <g transform={ISLAND_FULL_TRANSFORM}>
+              <use className="imap__shore" href={`#${id}-coast`} />
+              <use className="imap__land" href={`#${id}-coast`} />
+            </g>
+            <g>
+              {TREES.map(([x, y, k]) => (
+                <g key={`${x}-${y}`} transform={`translate(${x} ${y})`}>
+                  <use className="imap-tree" href={`#${id}-fir`} style={{ "--s": k } as React.CSSProperties} />
+                </g>
+              ))}
+            </g>
+            {order.map((p) => {
+              const g = (
+                <g className={`imap-pin imap-pin--t${p.href ? 1 : 2}`} data-key={slug(p.name)} data-region={p.region} data-tier={p.href ? 1 : 2} data-name={p.name} data-x={p.x} data-y={p.y} transform={`translate(${p.x} ${p.y})`}>
+                  <g className="imap-pin__s">
+                    <circle className="imap-pin__hit" r="22" />
+                    <circle className="imap-pin__ring" r="11" />
+                    <circle className="imap-pin__dot" r="6.5" />
+                    <text className="imap-pin__label" x="12" y="4">
+                      {p.name}
+                    </text>
+                  </g>
                 </g>
               );
+              return p.href ? (
+                <a key={p.name} href={p.href} aria-label={p.name}>
+                  {g}
+                </a>
+              ) : (
+                <g key={p.name}>{g}</g>
+              );
             })}
-          </g>
-          <path transform={ISLAND_TRANSFORM} d={ISLAND_PATH} fill="none" style={{ stroke: "var(--color-paper)" }} strokeWidth="40" strokeLinejoin="round" opacity=".9" />
-          {regions.map((r) => {
-            const z = ZONES[r.zone];
+            <g className="imap__clusters" />
+          </svg>
+          <div className="imap__ctl">
+            <button type="button" data-act="in" aria-label="Zoom in">
+              +
+            </button>
+            <button type="button" data-act="out" aria-label="Zoom out">
+              −
+            </button>
+            <button type="button" data-act="reset" aria-label="Show the whole island">
+              <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden>
+                <path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" strokeWidth="1.6" />
+              </svg>
+            </button>
+          </div>
+          <p className="imap__hint" aria-hidden>
+            Hold Ctrl and scroll to zoom
+          </p>
+          <div className="imap__card" role="dialog" aria-label="Place" hidden>
+            <button type="button" className="imap__x" aria-label="Close">
+              ×
+            </button>
+            <p className="imap__reg" />
+            <p className="imap__name" />
+            <a className="imap__go" href="#">
+              Open the guide
+            </a>
+          </div>
+          <p className="imap__attr">
+            <a href="https://www.openstreetmap.org/copyright" rel="noopener" target="_blank">
+              {ISLAND_ATTRIBUTION}
+            </a>
+          </p>
+        </div>
+        <nav className="imap__list" aria-label="Places on the map">
+          {ISLAND_REGIONS.map((r) => {
+            const items = places.filter((p) => p.region === r.id).sort((a, b) => Number(!!b.href) - Number(!!a.href) || a.name.localeCompare(b.name));
+            if (!items.length) return null;
             return (
-              <text key={r.zone} x={z.label.x} y={z.label.y} textAnchor="middle" style={{ fill: z.ink }} fontSize="44" fontWeight="650" letterSpacing="0.5" transform={z.label.r ? `rotate(${z.label.r} ${z.label.x} ${z.label.y})` : undefined} className="pointer-events-none select-none">
-                {r.short}
-              </text>
+              <section key={r.id} className="imap__grp" data-region={r.id}>
+                <Heading level={level}>{r.name}</Heading>
+                <ul>
+                  {items.map((p) => (
+                    <li key={p.name} data-key={slug(p.name)} data-region={r.id}>
+                      {p.href ? (
+                        <a className="imap-li" href={p.href}>
+                          <span className="imap-li__dot" aria-hidden />
+                          {p.name}
+                        </a>
+                      ) : (
+                        <span className="imap-li imap-li--plain">
+                          <span className="imap-li__dot imap-li__dot--plain" aria-hidden />
+                          {p.name}
+                        </span>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </section>
             );
           })}
-        </svg>
-      </figure>
-      <ul className="flex flex-col gap-1">
-        {regions.map((r) => {
-          const z = ZONES[r.zone];
-          return (
-            <li key={r.zone} data-item={r.zone} className="group relative rounded-card px-4 py-3.5 transition-[background-color,box-shadow] duration-300 ease-out-expo">
-              <div className="flex items-start gap-3.5">
-                <span aria-hidden className="mt-1.5 size-3.5 shrink-0 rounded-full ring-1 ring-navy/10" style={{ background: z.fill }} />
-                <div className="flex flex-col gap-0.5">
-                  <Heading level={level} className="text-body font-semibold text-neutral-900">
-                    {r.href ? (
-                      <Link href={r.href} className="after:absolute after:inset-0 focus-visible:outline-none">
-                        {r.name}
-                      </Link>
-                    ) : (
-                      r.name
-                    )}
-                  </Heading>
-                  <p className="text-body text-neutral-600">{r.text}</p>
-                </div>
-                {r.href ? <ArrowRight aria-hidden size={18} strokeWidth={1.75} className="mt-1 ml-auto shrink-0 text-azure-600 opacity-0 transition-[opacity,transform] duration-300 ease-out-expo group-hover:translate-x-0.5 group-hover:opacity-100 group-focus-within:opacity-100" /> : null}
-              </div>
-            </li>
-          );
-        })}
-      </ul>
-    </div>
-  );
-}
-
-/** Where one place sits on the island: the coastline and a single marker. For town and guide pages. */
-export function Locator({ place, at, caption }: { place: string; at: keyof typeof TOWN_MARKERS | { lat: number; lon: number }; caption?: string }) {
-  const p = typeof at === "string" ? TOWN_MARKERS[at] : projectLatLon(at.lat, at.lon);
-  return (
-    <figure className="flex flex-col gap-3">
-      <div className="rounded-card bg-azure-100 p-4">
-        <svg viewBox={ISLAND_VIEWBOX} role="img" aria-label={`Vancouver Island, with ${place} marked`} className="block h-auto w-full">
-          <path transform={ISLAND_TRANSFORM} d={ISLAND_PATH} style={{ fill: "var(--color-azure-300)" }} />
-          <circle cx={p.x} cy={p.y} r="70" style={{ fill: "var(--color-azure-600)" }} opacity=".18" />
-          <circle cx={p.x} cy={p.y} r="24" style={{ fill: "var(--color-azure-700)", stroke: "var(--color-paper)" }} strokeWidth="9" />
-        </svg>
+          <p className="imap__none" hidden>
+            No place matches that.
+          </p>
+        </nav>
       </div>
-      <figcaption className={cx("text-body text-neutral-700")}>{caption ?? place}</figcaption>
-    </figure>
+    </div>
   );
 }

@@ -3,30 +3,24 @@ import { ArrowRight, ArrowUpRight, LoaderCircle } from "lucide-react";
 import type { ReactNode } from "react";
 import { cx } from "../cx";
 
-export type ButtonVariant = "primary" | "secondary" | "quiet" | "inverse" | "inverseOutline";
+export type ButtonVariant = "primary" | "secondary" | "inverse";
 
 const base =
-  "group/btn inline-flex shrink-0 items-center justify-center gap-2 rounded-control text-center font-medium whitespace-normal select-none transition-[background-color,color,box-shadow,transform] duration-200 ease-out-expo active:translate-y-px aria-disabled:pointer-events-none aria-disabled:opacity-45 disabled:pointer-events-none disabled:opacity-45";
+  "group/btn inline-flex shrink-0 items-center justify-center gap-2 rounded-control text-center text-body font-semibold whitespace-normal select-none transition-[background-color,color,box-shadow,transform] duration-200 ease-out-expo active:translate-y-px aria-disabled:pointer-events-none aria-disabled:opacity-45 disabled:pointer-events-none disabled:opacity-45";
 
-const SIZE = {
-  md: "min-h-11 px-4 py-2 text-label",
-  lg: "min-h-13 px-6 py-3 text-label",
-};
+/* One size everywhere: 48px tall, body type. */
+const SIZE = "min-h-12 px-5 py-2.5";
 
 const VARIANT: Record<ButtonVariant, string> = {
   /* The one action a screen leads with. */
-  primary: "bg-azure-600 text-paper shadow-lift hover:bg-azure-700 active:bg-azure-800",
+  primary: "bg-azure-600 text-paper hover:bg-azure-700 active:bg-azure-800",
   /* Every other action. */
-  secondary: "bg-paper text-neutral-900 ring-1 ring-neutral-200 ring-inset hover:bg-neutral-50 hover:ring-neutral-400",
-  /* Inline, low emphasis. */
-  quiet: "text-azure-700 hover:bg-azure-100 hover:text-azure-800",
-  /* The primary on navy, deep azure or a photograph. */
+  secondary: "bg-paper text-neutral-900 ring-1 ring-neutral-300 ring-inset hover:ring-neutral-600",
+  /* The primary on navy, deep azure or a photograph. A second action there is an ArrowLink in paper. */
   inverse: "bg-paper text-navy hover:bg-azure-100",
-  /* The secondary on navy, deep azure or a photograph. */
-  inverseOutline: "text-paper ring-1 ring-paper/55 ring-inset hover:bg-paper/10 hover:ring-paper",
 };
 
-type Common = { variant?: ButtonVariant; size?: keyof typeof SIZE; icon?: "arrow" | "external" | ReactNode; className?: string; children: ReactNode };
+type Common = { variant?: ButtonVariant; icon?: "arrow" | "external" | ReactNode; className?: string; children: ReactNode };
 
 function Trailing({ icon }: { icon: Common["icon"] }) {
   if (icon === "arrow") return <ArrowRight aria-hidden size={18} strokeWidth={1.75} className="transition-transform duration-200 ease-out-expo group-hover/btn:translate-x-0.5" />;
@@ -35,8 +29,8 @@ function Trailing({ icon }: { icon: Common["icon"] }) {
 }
 
 /** A link styled as a button. `disabled` keeps it in place, unreachable and announced as unavailable. */
-export function ButtonLink({ href, variant = "secondary", size = "md", icon, className, children, disabled, external }: Common & { href: string; disabled?: boolean; external?: boolean }) {
-  const cls = cx(base, SIZE[size], VARIANT[variant], className);
+export function ButtonLink({ href, variant = "secondary", icon, className, children, disabled, external }: Common & { href: string; disabled?: boolean; external?: boolean }) {
+  const cls = cx(base, SIZE, VARIANT[variant], className);
   if (disabled)
     return (
       <a aria-disabled className={cls}>
@@ -54,9 +48,9 @@ export function ButtonLink({ href, variant = "secondary", size = "md", icon, cla
 }
 
 /** A real button: submits or acts. `loading` disables it and says so. */
-export function Button({ variant = "secondary", size = "md", icon, className, children, loading, ...rest }: Common & { loading?: boolean } & Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "className" | "children">) {
+export function Button({ variant = "secondary", icon, className, children, loading, ...rest }: Common & { loading?: boolean } & Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "className" | "children">) {
   return (
-    <button {...rest} disabled={rest.disabled || loading} aria-busy={loading || undefined} className={cx(base, SIZE[size], VARIANT[variant], loading && "disabled:opacity-100", className)}>
+    <button {...rest} disabled={rest.disabled || loading} aria-busy={loading || undefined} className={cx(base, SIZE, VARIANT[variant], loading && "disabled:opacity-100", className)}>
       {loading ? <LoaderCircle aria-hidden size={18} strokeWidth={2} className="animate-spin" /> : null}
       {children}
       {loading ? null : <Trailing icon={icon} />}
@@ -90,5 +84,5 @@ const BADGE: Record<BadgeTone, string> = {
 
 /** A short status word. Never a vertical's colour; wildlife and availability are the only emerald uses. */
 export function Badge({ tone = "neutral", children, className }: { tone?: BadgeTone; children: ReactNode; className?: string }) {
-  return <span className={cx("inline-flex items-center gap-1 rounded-control px-2 py-0.5 text-caption font-medium", BADGE[tone], className)}>{children}</span>;
+  return <span className={cx("inline-flex items-center gap-1 rounded-control px-2 py-0.5 text-small font-medium", BADGE[tone], className)}>{children}</span>;
 }
