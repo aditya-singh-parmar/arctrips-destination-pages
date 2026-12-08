@@ -1,5 +1,6 @@
 import { Breadcrumbs, Tabs, type BreadcrumbItem } from "@arctrips/ui/navigation";
 import type { PageTab } from "../_lib/nav";
+import SectionTabs from "./SectionTabs";
 
 type Props = {
   trail: BreadcrumbItem[];
@@ -19,8 +20,7 @@ const stuck = "sticky top-header-bar z-30 border-b border-neutral-150 bg-paper/9
 
 function TabRow({ tabs, current, sections, label }: Omit<Props, "trail">) {
   if (tabs && tabs.length > 1) return <Tabs label={label} variant="underline" hairline={false} fit="hug" value={current} tabs={tabs.map((t) => ({ id: t.id, label: t.label, href: t.href }))} />;
-  if (sections && sections.length)
-    return <Tabs label={label} variant="underline" hairline={false} fit="hug" value="overview" tabs={[{ id: "overview", label: "Overview", href: "#main" }, ...sections.map((s) => ({ id: s.id, label: s.label, href: `#${s.id}` }))]} />;
+  if (sections && sections.length) return <SectionTabs label={label} sections={sections} />;
   return null;
 }
 
