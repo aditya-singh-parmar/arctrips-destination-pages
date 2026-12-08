@@ -1,0 +1,80 @@
+import Image from "next/image";
+import type { ReactNode } from "react";
+import { MapPin } from "lucide-react";
+import { ButtonLink } from "./Button";
+import { Wrap } from "./Section";
+import { cx, type Level, type Photo } from "../cx";
+import { Heading } from "../Heading";
+
+type Action = { label: string; href: string };
+
+/**
+ * The landing hero (Hermelie's province page): a full-bleed photograph, then the navy panel with the h1, one
+ * line and two actions. The panel rises into the photograph so the two read as one piece, not two bands.
+ * Three type styles: display, lede, the button label.
+ */
+export function PhotoHero({ photo, heading, lede, primary, secondary, level = 1 }: { photo: Photo; heading: string; lede: string; primary: Action; secondary?: Action; level?: Level }) {
+  return (
+    <section className="relative bg-paper pb-section">
+      <div className="relative h-[min(68vh,680px)] min-h-80 w-full overflow-hidden bg-azure-800">
+        <Image src={photo.src} alt={photo.alt} fill priority sizes="100vw" className="object-cover" />
+      </div>
+      <Wrap className="relative -mt-20 md:-mt-32">
+        <div className="on-dark mx-auto flex max-w-5xl flex-col items-center gap-5 rounded-card bg-navy px-6 py-10 text-center shadow-raise sm:px-12 md:py-14">
+          <Heading level={level} className="text-display text-paper">{heading}</Heading>
+          <p className="max-w-lede text-lede text-azure-200">{lede}</p>
+          <div className="flex w-full flex-col justify-center gap-3 pt-3 sm:w-auto sm:flex-row">
+            <ButtonLink href={primary.href} variant="inverse" size="lg">
+              {primary.label}
+            </ButtonLink>
+            {secondary ? (
+              <ButtonLink href={secondary.href} variant="inverseOutline" size="lg">
+                {secondary.label}
+              </ButtonLink>
+            ) : null}
+          </div>
+        </div>
+      </Wrap>
+    </section>
+  );
+}
+
+/**
+ * The destination hero (Hermelie's Vancouver Island page): words at the left, the photograph at the right,
+ * the breadcrumb above. Three type styles: title, lede, body.
+ */
+export function SplitHero({ crumbs, heading, lede, body, place, more, photo, level = 1, below }: { crumbs?: ReactNode; heading: string; lede: string; body?: string; place?: string; more?: Action; photo: Photo; level?: Level; below?: ReactNode }) {
+  return (
+    <section className="bg-paper pt-6 pb-section md:pt-8">
+      <Wrap className="flex flex-col gap-8 md:gap-10">
+        {crumbs}
+        <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:gap-12 lg:gap-16">
+          <div className="flex flex-col gap-5">
+            <Heading level={level} className="text-title">{heading}</Heading>
+            <p className="text-lede text-neutral-900">{lede}</p>
+            {body ? <p className="max-w-measure text-body text-neutral-700">{body}</p> : null}
+            {place || more ? (
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-1">
+                {place ? (
+                  <p className="inline-flex items-center gap-2 text-body text-neutral-600">
+                    <MapPin aria-hidden size={17} strokeWidth={1.75} className="text-azure-600" />
+                    {place}
+                  </p>
+                ) : null}
+                {more ? (
+                  <a href={more.href} className="text-body text-azure-700 underline decoration-azure-300 hover:decoration-azure-700">
+                    {more.label}
+                  </a>
+                ) : null}
+              </div>
+            ) : null}
+          </div>
+          <div className={cx("relative aspect-4/3 overflow-hidden rounded-card bg-neutral-100 shadow-raise md:aspect-1/1 lg:aspect-5/4")}>
+            <Image src={photo.src} alt={photo.alt} fill priority sizes="(min-width: 768px) 55vw, 100vw" className="object-cover" />
+          </div>
+        </div>
+        {below}
+      </Wrap>
+    </section>
+  );
+}

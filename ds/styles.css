@@ -1,0 +1,196 @@
+/*
+ * ArcTrips Destinations design system: the one stylesheet. Tokens and the base layer.
+ * Spec: ds/DESIGN.md. Every value a page may use is declared here; Tailwind's default colours, type sizes,
+ * radii and shadows are switched off, so a value that is not a token does not compile into a class.
+ *
+ * Nothing here imports @arctrips/ui. Scanning is explicit (source(none)), so only the system and the
+ * pages built on it generate classes.
+ */
+@import "tailwindcss" source(none);
+@source "./";
+@source "../app/proto/design-system";
+
+/* static: every token is emitted, so a page or a swatch can read any of them as a variable. */
+@theme static {
+  --color-*: initial;
+  --text-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+
+  /* ── Colour. The locked brand hues, nothing added. ─────────────────────── */
+  /* Azure: the Pacific off Long Beach. Action, links, selection, focus, map water. */
+  --color-azure-100: #eaf2fb;
+  --color-azure-200: #d4e4f6;
+  --color-azure-300: #a9c9ec;
+  --color-azure-400: #7eafdf;
+  --color-azure-500: #5394d3;
+  --color-azure-600: #2874ba;
+  --color-azure-700: #21639e;
+  --color-azure-800: #1a4f7e;
+  --color-azure-deep: #0a4b83;
+  /* Navy: the deep water past the kelp line. Footer and the darkest map zone. */
+  --color-navy: #0b3356;
+  /* Ocean: the ArcTrips emerald. Wildlife and availability only, never navigation. */
+  --color-ocean-100: #e8f4f0;
+  --color-ocean-600: #2f7d64;
+  --color-ocean-800: #1c4d3c;
+  /* Neutrals. 900 is ink, 800 running copy, 600 the quietest readable text, 150 every hairline. */
+  --color-paper: #ffffff;
+  --color-neutral-50: #f9f9f9;
+  --color-neutral-100: #ebebeb;
+  --color-neutral-150: #e5e6e7;
+  --color-neutral-200: #d1d3d5;
+  --color-neutral-300: #babdc1;
+  --color-neutral-400: #a3a7ad;
+  --color-neutral-600: #5f616c;
+  --color-neutral-700: #474b53;
+  --color-neutral-800: #26272e;
+  --color-neutral-900: #181a1e;
+  /* Status. Means status only, always with an icon and a word. */
+  --color-success-100: #e8f4f0;
+  --color-success-700: #1c4d3c;
+  --color-error-100: #faebea;
+  --color-error-600: #c9372c;
+  --color-error-700: #b02f25;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  /* ── Type. Inter only, variable, with its optical-size axis: sizes above 32px draw in Inter's
+     display cut, tighter and finer than the text cut. Nine styles, one utility each. ───────── */
+  /* Pages apply the family with the font's class on their shell (next/font), since the variable is set there. */
+  --font-sans: var(--font-ds-inter), ui-sans-serif, system-ui, sans-serif;
+
+  /* The landing h1: one per page, on a photograph or the hero panel. */
+  --text-display: clamp(2.5rem, 1.55rem + 4vw, 4.5rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.032em;
+  --text-display--font-weight: 600;
+  /* The h1 of every other page: a destination, a region, an experience, a guide. */
+  --text-title: clamp(2.25rem, 1.6rem + 2.6vw, 3.5rem);
+  --text-title--line-height: 1.05;
+  --text-title--letter-spacing: -0.03em;
+  --text-title--font-weight: 600;
+  /* Section headings (h2). */
+  --text-heading: clamp(1.75rem, 1.35rem + 1.6vw, 2.5rem);
+  --text-heading--line-height: 1.1;
+  --text-heading--letter-spacing: -0.026em;
+  --text-heading--font-weight: 600;
+  /* Card, tile, panel and sub-section headings (h3). */
+  --text-subheading: clamp(1.1875rem, 1.12rem + 0.3vw, 1.375rem);
+  --text-subheading--line-height: 1.3;
+  --text-subheading--letter-spacing: -0.014em;
+  --text-subheading--font-weight: 600;
+  /* The sentence under a page h1. Heroes only; section ledes are body. */
+  --text-lede: clamp(1.125rem, 1.06rem + 0.3vw, 1.3125rem);
+  --text-lede--line-height: 1.55;
+  --text-lede--letter-spacing: -0.008em;
+  /* Running copy, card text, section ledes, links. */
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.65;
+  --text-body--letter-spacing: -0.004em;
+  /* Controls: buttons, tabs, nav links, breadcrumb, form labels. */
+  --text-label: 0.9375rem;
+  --text-label--line-height: 1.4;
+  /* Captions, badges, legal lines, the type specimen's measurements. */
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1.5;
+
+  /* ── Shape (D-30): square-ish. Controls 6px, cards and photos 12px. Full only for dots. ── */
+  --radius-control: 6px;
+  --radius-card: 12px;
+  --radius-full: 999px;
+
+  /* ── Depth. Navy tinted, offset and soft. A surface takes a hairline or a shadow, never both. ── */
+  --shadow-lift: 0 1px 2px rgb(11 51 86 / 0.06), 0 10px 24px -14px rgb(11 51 86 / 0.24);
+  --shadow-raise: 0 2px 6px rgb(11 51 86 / 0.06), 0 28px 60px -28px rgb(11 51 86 / 0.42);
+
+  /* ── Layout ── */
+  --container-wrap: 1200px;
+  --container-measure: 68ch;
+  --container-lede: 56ch;
+  --spacing-gutter: clamp(20px, 4vw, 40px);
+  /* Section rhythm (D-30): 48 to 72px a side. */
+  --spacing-section: clamp(48px, 5vw, 72px);
+  --spacing-header: 64px;
+  --spacing-tabs: 52px;
+  --spacing-tap: 44px;
+
+  /* ── Motion. Exponential ease-out from an already visible state. ── */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scrollbar-gutter: stable;
+    scrollbar-color: var(--color-neutral-300) transparent;
+    /* Anchors land below the sticky header and the section tabs. */
+    scroll-padding-top: calc(var(--spacing-header) + var(--spacing-tabs) + 16px);
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-neutral-800);
+    font-family: var(--font-sans);
+    caret-color: var(--color-azure-600);
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--color-neutral-900);
+    text-wrap: balance;
+  }
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+  /* No italics anywhere (owner). Emphasis is weight. */
+  em,
+  i,
+  cite,
+  dfn,
+  address {
+    font-style: normal;
+  }
+  em,
+  i {
+    font-weight: 600;
+  }
+  a {
+    text-underline-offset: 0.22em;
+    text-decoration-thickness: 1px;
+  }
+  ::selection {
+    background: var(--color-azure-200);
+    color: var(--color-neutral-900);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-azure-600);
+    outline-offset: 3px;
+  }
+  .on-dark :focus-visible {
+    outline-color: var(--color-azure-300);
+  }
+  img {
+    color: transparent;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
