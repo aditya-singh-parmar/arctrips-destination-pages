@@ -17,3 +17,16 @@
     scrollbar-width: none;
   }
 }
+
+/* Navigation options under review: every page renders each option, the html data-nav attribute shows one.
+   display: contents keeps each sticky bar a child of the page, so it sticks for the whole scroll. */
+.nav-v {
+  display: none;
+}
+html:not([data-nav]) .nav-v[data-v~="current"],
+html[data-nav="current"] .nav-v[data-v~="current"],
+html[data-nav="a"] .nav-v[data-v~="a"],
+html[data-nav="b"] .nav-v[data-v~="b"],
+html[data-nav="c"] .nav-v[data-v~="c"] {
+  display: contents;
+}
