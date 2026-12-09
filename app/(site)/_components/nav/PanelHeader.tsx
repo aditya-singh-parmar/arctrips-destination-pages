@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useId, useRef, useState, type MouseEvent } from "react";
+import { useEffect, useId, useRef, useState, type MouseEvent, type PointerEvent as ReactPointerEvent } from "react";
 import { ArrowRight, BookOpen, ChevronDown, Compass, Map, Menu, Route, Search, X, type LucideIcon } from "lucide-react";
 import type { RegionMenu, TownLink } from "../../_lib/navdata";
 import { route } from "../../_lib/urls";
@@ -10,7 +10,7 @@ import { barRow, barShell } from "./shared";
 
 /* Option C (D-29, D-31) on the one design system: 6px controls, dark links with an azure tint on the current one.
    Destinations opens a panel with every town by region, so any town is two clicks from any page.
-   The panel closes on Escape, on a click outside it, and when the page changes. */
+   The panel closes on Escape, on a click outside it, when the mouse leaves it, and when the page changes. */
 
 const navLink = "inline-flex min-h-tap items-center gap-1.5 rounded-control px-3.5 text-body font-medium whitespace-nowrap transition-colors duration-150";
 const navRest = "text-neutral-800 hover:bg-neutral-50 active:bg-neutral-100";
@@ -47,9 +47,9 @@ function RegionHead({ id, region }: { id: string; region: RegionMenu }) {
   );
 }
 
-function PlanList() {
+function PlanList({ row = false }: { row?: boolean }) {
   return (
-    <ul className="flex flex-col">
+    <ul className={row ? "grid grid-cols-4 gap-x-10" : "flex flex-col"}>
       {PLAN.map((p) => (
         <li key={p.href}>
           <Link href={p.href} className="group -mx-2 flex items-center gap-3 rounded-control p-2 transition-colors duration-150 hover:bg-neutral-50">
@@ -123,6 +123,15 @@ export default function PanelHeader({ regions, path, active }: { regions: Region
   const panelId = useId();
   const button = useRef<HTMLButtonElement>(null);
   const shell = useRef<HTMLElement>(null);
+  const leaving = useRef<number | undefined>(undefined);
+  /* A mouse that leaves the button and the panel closes it after a short grace, so crossing the gap between
+     them does not. Touch and pen keep the click-to-close behaviour. */
+  const onLeave = (e: ReactPointerEvent) => {
+    if (e.pointerType !== "mouse" || !open) return;
+    leaving.current = window.setTimeout(() => setOpenAt(null), 250);
+  };
+  const onEnter = () => window.clearTimeout(leaving.current);
+  useEffect(() => () => window.clearTimeout(leaving.current), []);
 
   useEffect(() => {
     if (!open) return;
@@ -160,42 +169,41 @@ export default function PanelHeader({ regions, path, active }: { regions: Region
         </Link>
         <nav aria-label="Main" className="hidden @5xl:block">
           <ul className="flex items-center gap-1">
-            <li>
+            <li onPointerLeave={onLeave} onPointerEnter={onEnter}>
               <button ref={button} type="button" aria-expanded={open} aria-controls={panelId} onClick={() => setOpenAt(open ? null : path)} className={`${navLink} ${destActive || open ? navCurrent : navRest}`}>
                 Destinations
                 <ChevronDown aria-hidden size={16} strokeWidth={2} className={`shrink-0 transition-transform duration-200 ease-out-expo ${open ? "rotate-180" : ""}`} />
               </button>
               <div id={panelId} hidden={!open} className="absolute inset-x-0 top-full border-y border-neutral-150 bg-paper shadow-raise">
-                <div className="mx-auto grid w-full max-w-wrap grid-cols-12 gap-x-10 px-gutter py-6">
-                  <section aria-labelledby={`${panelId}-${lead.id}`} className="col-span-7">
-                    <RegionHead id={`${panelId}-${lead.id}`} region={lead} />
-                    <ul className="grid grid-cols-3 gap-x-4">
-                      {lead.towns.map((t) => (
-                        <li key={t.href}>
-                          <TownRow town={t} current={path === t.href} />
-                        </li>
+                <div className="mx-auto flex w-full max-w-wrap flex-col gap-6 px-gutter py-6">
+                  <div className="grid grid-cols-12 gap-x-10">
+                    <section aria-labelledby={`${panelId}-${lead.id}`} className="col-span-8">
+                      <RegionHead id={`${panelId}-${lead.id}`} region={lead} />
+                      <ul className="grid grid-cols-3 gap-x-6">
+                        {lead.towns.map((t) => (
+                          <li key={t.href}>
+                            <TownRow town={t} current={path === t.href} />
+                          </li>
+                        ))}
+                      </ul>
+                    </section>
+                    <div className="col-span-4 flex flex-col gap-6">
+                      {rest.map((r) => (
+                        <section key={r.id} aria-labelledby={`${panelId}-${r.id}`}>
+                          <RegionHead id={`${panelId}-${r.id}`} region={r} />
+                          <ul className="grid grid-cols-2 gap-x-6">
+                            {r.towns.map((t) => (
+                              <li key={t.href}>
+                                <TownRow town={t} current={path === t.href} />
+                              </li>
+                            ))}
+                          </ul>
+                        </section>
                       ))}
-                    </ul>
-                  </section>
-                  <div className="col-span-2 flex flex-col gap-6">
-                    {rest.map((r) => (
-                      <section key={r.id} aria-labelledby={`${panelId}-${r.id}`}>
-                        <RegionHead id={`${panelId}-${r.id}`} region={r} />
-                        <ul>
-                          {r.towns.map((t) => (
-                            <li key={t.href}>
-                              <TownRow town={t} current={path === t.href} />
-                            </li>
-                          ))}
-                        </ul>
-                      </section>
-                    ))}
+                    </div>
                   </div>
-                  <section aria-labelledby={`${panelId}-plan`} className="col-span-3 border-l border-neutral-150 pl-10">
-                    <h2 id={`${panelId}-plan`} className="mb-2 flex border-b border-neutral-150 pb-2 text-body font-semibold text-neutral-900">
-                      Plan your trip
-                    </h2>
-                    <PlanList />
+                  <section aria-label="Plan your trip" className="border-t border-neutral-150 pt-4">
+                    <PlanList row />
                   </section>
                 </div>
               </div>

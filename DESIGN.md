@@ -78,7 +78,7 @@ Rules: one h1 per page; every component takes `level` so the outline never skips
 | `GuideRow` | `Cards.tsx` | A guide in a list |
 | `ListRow` | `Cards.tsx` | A dense row: thumbnail, name, one line; for long lists |
 | `FeatureList` | `Cards.tsx` | Three or four reasons on hairlines |
-| `FactGrid` | `Content.tsx` | At a glance, seasons, getting there |
+| `FactGrid` | `Content.tsx` | At a glance, seasons, getting there. Full width under its words; four facts make one row of four, otherwise rows of three |
 | `Directory` | `Content.tsx` | Every destination by area |
 | `StayBand` | `Content.tsx` | The way forward: ArcTrips Stays, or the sister brand's charters |
 | `Faq`, `Accordion` | `Content.tsx` | Native disclosure; `schema` writes FAQPage data |

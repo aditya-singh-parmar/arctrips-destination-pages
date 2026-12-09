@@ -12,7 +12,10 @@ import { Heading } from "../Heading";
  * Facts in a grid: "at a glance", the seasons of an experience, getting there. A term in semibold and its value,
  * with an optional icon. Two type styles: body 600 and body.
  */
-export function FactGrid({ items, cols = 3 }: { items: { icon?: LucideIcon; term: string; value: string }[]; cols?: 2 | 3 | 4 }) {
+export function FactGrid({ items, cols }: { items: { icon?: LucideIcon; term: string; value: string }[]; cols?: 2 | 3 | 4 }) {
+  /* Full width under the words it belongs to, never squeezed beside them: four facts make one row of four,
+     two or more otherwise rows of three. */
+  cols ??= items.length === 4 ? 4 : items.length <= 2 ? 2 : 3;
   return (
     <dl className={cx("grid grid-cols-1 gap-x-10 sm:grid-cols-2", cols === 3 && "lg:grid-cols-3", cols === 4 && "lg:grid-cols-4")}>
       {items.map((f) => (

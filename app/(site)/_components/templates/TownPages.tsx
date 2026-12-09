@@ -15,6 +15,29 @@ import BookingPath from "../BookingPath";
 import PageNav from "../PageNav";
 import { PlaceCard, PlaceRow } from "../Places";
 import SeasonCalendar from "../SeasonCalendar";
+import { Locator } from "../../../../ds/map/Locator";
+import { placeByName } from "../../../../ds/map/island";
+
+/* Island towns whose name is not a place on the Discover Vancouver Island map: the map's own place, or the town's
+   real position (lat, lon). */
+const ON_MAP: Record<string, string | { lat: number; lon: number }> = {
+  "Comox Valley": "Comox",
+  Nanoose: { lat: 49.27, lon: -124.2 },
+  "Saanich and Oak Bay": { lat: 48.45, lon: -123.33 },
+  "Shawnigan Lake": { lat: 48.65, lon: -123.63 },
+};
+function TownLocator({ town }: { town: Town }) {
+  const alias = ON_MAP[town.name];
+  const name = typeof alias === "string" ? alias : town.name;
+  const at = typeof alias === "object" ? alias : undefined;
+  if (!at && !placeByName(name)) return null;
+  return (
+    <div className="flex flex-col gap-3">
+      <Locator place={name} at={at} caption={`${town.name} on Vancouver Island`} />
+      <ArrowLink href={`${route.destination(getDestination("vancouver-island")!)}#destinations`}>See every place on the island map</ArrowLink>
+    </div>
+  );
+}
 
 const TOP = 6; // D-20: top 6 places per activity on the town's Things to do page
 
@@ -66,16 +89,19 @@ export function TownPage({ town }: { town: Town }) {
       />
       {town.why ? (
         <Section className="border-t border-neutral-150">
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
-            <div className="flex max-w-measure flex-col gap-6">
-              <SectionHeader heading={town.why.heading} align="start" />
-              {town.why.paras.map((p, i) => (
-                <p key={i} className="text-body text-neutral-800">
-                  {p}
-                </p>
-              ))}
+          <div className="flex flex-col gap-12">
+            <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
+              <div className="flex max-w-measure flex-col gap-6">
+                <SectionHeader heading={town.why.heading} align="start" />
+                {town.why.paras.map((p, i) => (
+                  <p key={i} className="text-body text-neutral-800">
+                    {p}
+                  </p>
+                ))}
+              </div>
+              <TownLocator town={town} />
             </div>
-            <FactGrid items={town.why.facts} cols={2} />
+            <FactGrid items={town.why.facts} />
           </div>
         </Section>
       ) : null}
