@@ -166,7 +166,7 @@ export function ExperiencePage({ scope, id, name, e }: { scope: Scope; id: strin
           {e.glance.length ? (
             <div className="flex flex-col gap-6">
               <SectionHeader heading={`${name} at a Glance`} align="start" />
-              <FactGrid cols={2} items={e.glance.map((g, i) => ({ icon: ICONS[i % ICONS.length], term: g.term, value: g.value }))} />
+              <FactGrid items={e.glance.map((g, i) => ({ icon: ICONS[i % ICONS.length], term: g.term, value: g.value }))} />
             </div>
           ) : null}
           {of("overview").length ? (
