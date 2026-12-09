@@ -78,7 +78,7 @@ export function ProvincePage() {
   return (
     <>
       <PhotoHero
-        photo={AERIAL}
+        photo={cloudinary("guides/tofino/beaches/chesterman-beach-1", "Chesterman Beach from the air at sunrise, with Frank Island sitting between its two arms", 2400, 1350)}
         heading="Discover British Columbia"
         lede="Wild coastlines, beautiful lakes, mountain adventures and unforgettable experiences."
         primary={{ label: "Explore Destinations", href: "#regions" }}

@@ -9,26 +9,26 @@ import { Heading } from "../Heading";
 type Action = { label: string; href: string };
 
 /**
- * The landing hero (Hermelie's province page): a full-bleed photograph, then the navy panel with the h1, one
- * line and two actions. The panel rises into the photograph so the two read as one piece, not two bands.
- * Two type sizes: display and body.
+ * The landing hero: one photograph, full bleed, most of the first screen, with the h1, one line and two actions
+ * set on it at the left edge of the content column. A navy fade under the words keeps them readable on any photo
+ * (D-37, replacing the navy panel of D-32). Two type sizes: display and body.
  */
 export function PhotoHero({ photo, heading, lede, primary, secondary, level = 1 }: { photo: Photo; heading: string; lede: string; primary: Action; secondary?: Action; level?: Level }) {
   return (
-    <section className="relative bg-paper pb-section">
-      <div className="relative h-[min(68vh,680px)] min-h-80 w-full overflow-hidden bg-azure-800">
-        <Image src={photo.src} alt={photo.alt} fill priority sizes="100vw" className="object-cover" />
-      </div>
-      <Wrap className="relative -mt-20 md:-mt-32">
-        <div className="on-dark mx-auto flex max-w-5xl flex-col items-center gap-5 rounded-card bg-navy px-6 py-10 text-center sm:px-12 md:py-14">
-          <Heading level={level} className="text-display text-paper">{heading}</Heading>
-          <p className="max-w-lede text-body text-azure-200">{lede}</p>
-          <div className="flex w-full flex-col items-center justify-center gap-3 pt-3 sm:w-auto sm:flex-row">
+    <section className="on-dark relative isolate flex min-h-[min(88svh,820px)] items-end overflow-hidden bg-navy text-paper">
+      <Image src={photo.src} alt={photo.alt} fill priority sizes="100vw" className="-z-10 object-cover" />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-t from-navy/85 via-navy/35 to-transparent" />
+      <div aria-hidden className="absolute inset-y-0 left-0 -z-10 w-full bg-linear-to-r from-navy/45 to-transparent md:w-2/3" />
+      <Wrap className="w-full pt-32 pb-12 md:pb-20">
+        <div className="flex max-w-2xl flex-col items-start gap-5">
+          <Heading level={level} className="text-display text-balance text-paper">{heading}</Heading>
+          <p className="max-w-lede text-body text-paper/90">{lede}</p>
+          <div className="flex w-full flex-col items-stretch gap-3 pt-3 sm:w-auto sm:flex-row sm:items-center sm:gap-6">
             <ButtonLink href={primary.href} variant="inverse">
               {primary.label}
             </ButtonLink>
             {secondary ? (
-              <ArrowLink href={secondary.href} tone="paper" className="justify-center px-3 py-2.5">
+              <ArrowLink href={secondary.href} tone="paper" className="justify-center py-2.5 sm:justify-start">
                 {secondary.label}
               </ArrowLink>
             ) : null}

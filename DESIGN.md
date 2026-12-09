@@ -69,7 +69,7 @@ Rules: one h1 per page; every component takes `level` so the outline never skips
 | `SectionTabs` | `SectionTabs.tsx` | Sticky page sections, marks the one in view |
 | `TabNav` | `Navigation.tsx` | Sticky page tabs, each its own URL, the current one marked |
 | `SkipLink` | `Navigation.tsx` | First focusable element, jumps to the content |
-| `PhotoHero` | `Hero.tsx` | Province landing: photo, navy panel, h1, two actions |
+| `PhotoHero` | `Hero.tsx` | Home: one full-bleed photo with the h1, one line and two actions on it, at the content edge, over a navy fade |
 | `SplitHero` | `Hero.tsx` | Destination: words left, photo right, `PhotoStrip` below |
 | `PageIntro` | `Hero.tsx` | A list page's h1 and one line, no photo |
 | `Section`, `SectionHeader`, `Block`, `Grid`, `Wrap` | `Section.tsx` | Grounds `paper`, `sunken`, `mist`, `navy`, `deep`; Hermelie's closing button |

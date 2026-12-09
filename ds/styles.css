@@ -62,7 +62,7 @@
   /* Every h1, landing or not. One per page. */
   --text-display: clamp(2.75rem, 1.9rem + 3.6vw, 4rem);
   --text-display--line-height: 1.04;
-  --text-display--letter-spacing: -0.03em;
+  --text-display--letter-spacing: -0.022em;
   --text-display--font-weight: 600;
   /* Section headings (h2). */
   --text-heading: clamp(1.875rem, 1.6rem + 1.2vw, 2.5rem);
