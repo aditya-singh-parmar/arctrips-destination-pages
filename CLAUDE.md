@@ -44,7 +44,7 @@ npx tsc --noEmit -p . && npm run lint && npm test && npm run build
 npm start              # then, in another shell:
 QA_BASE=http://127.0.0.1:3000 npm run qa:runtime
 ```
-Then branch, PR, merge to `main`, and check the change on the live URL. Not done until it shows there.
+Then branch, PR, merge to `main`, and check the change on the live URL. Not done until it shows there. The merge is the production deploy and is pre-approved (D-39).
 
 ## Repo rules
 
@@ -54,6 +54,8 @@ Then branch, PR, merge to `main`, and check the change on the live URL. Not done
 4. Every page has a way forward: stays to ArcTrips Stays, fishing to the sister brand, other activities "coming soon" with email capture (D-9, D-22).
 5. Navigation stays as built: sticky header with the Destinations panel (D-29), breadcrumb, sticky tabs. Destination switching only in search (D-3, D-6, D-21).
 6. New images go in `public/prototype/media/<town>/`, resized. Cloudinary IDs (cloud `du9doarye`) must be checked to resolve before use.
+7. No backend: records are JSON in the repo; forms validate but do not save (D-40).
+8. A new page or redesign is approved on a branch served locally on the tailnet URL, recorded in `docs/decisions.md`, then merged. No `/proto` routes (D-41).
 
 ## Gotchas
 
