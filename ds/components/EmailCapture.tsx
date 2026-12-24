@@ -67,7 +67,7 @@ export function EmailCapture({ label, hint, action, success, status: forced, mes
             status === "error" ? "ring-error-600 focus:ring-error-600" : "ring-neutral-300 hover:ring-neutral-400 focus:ring-azure-600",
           )}
         />
-        <Button type="submit" variant="primary" loading={status === "submitting"}>
+        <Button type="submit" variant="secondary" loading={status === "submitting"}>
           {status === "submitting" ? "Adding you" : "Notify me"}
         </Button>
       </div>

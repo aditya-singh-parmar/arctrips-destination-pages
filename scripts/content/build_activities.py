@@ -64,6 +64,13 @@ STORM = [
 ]
 
 
+ALT = json.load(open(f"{ROOT}/content/articles/alt.json"))
+# A place whose own photograph says something else: a cyclist under Surfing
+FIX = {("tofino", "surfing", "Long Beach"): "0828cd37a3"}
+# One beach, one name
+SAME = [("North of Long Beach past Florencia, inside", "At the south end of Long Beach, past Florencia, inside"), ("Tinwis Beach, formerly Mackenzie Beach", "Tinwis Beach (Mackenzie Beach)"), ("Mackenzie Beach / tinwis Beach", "Tinwis Beach (Mackenzie Beach)")]
+
+
 def sections(blocks):
     """The article by level 2 heading: [(title, blocks)], the opening under ''."""
     out = [("", [])]
@@ -127,7 +134,13 @@ def run(town):
         if not faqs: faqs = rec.get("faqs", [])
         tabs.append({"id": act, "label": name or rec.get("label", act), **({"name": name} if name else {}), "intro": INTRO.get((town, act)) or rec.get("intro"), "groups": groups, "sections": rest, "faqs": faqs})
         print(f"{town:9} {act:17} groups {[(g['title'], len(g['places']), sum(bool(p.get('img')) for p in g['places'])) for g in groups]} sections {[b['text'] for b in rest if b['type'] == 'heading' and b['level'] == 2]} faqs {len(faqs)}")
-    d["tabs"] = tabs; json.dump(d, open(base(town), "w"), ensure_ascii=False, indent=1); open(base(town), "a").write("\n")
+    for t in tabs:
+        for p in (p for g in t["groups"] for p in g["places"]):
+            k = FIX.get((town, t["id"], p["name"]))
+            if k: p.update(img=f"/prototype/media/articles/{k}.webp", alt=ALT[k]["alt"])
+    d["tabs"] = tabs; out = json.dumps(d, ensure_ascii=False, indent=1) + "\n"
+    for a, b in SAME: out = out.replace(a, b)
+    open(base(town), "w").write(out)
 
 
 for t in PLAN: run(t)

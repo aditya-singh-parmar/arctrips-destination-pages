@@ -27,9 +27,9 @@ function months(list: number[]): string {
   return runs.map((r) => (r.length === 1 ? MONTH[r[0] - 1] : `${MONTH[r[0] - 1]} to ${MONTH[r[r.length - 1] - 1]}`)).join(", ");
 }
 
-function Row({ name, note, label, children, strong }: { name: string; note?: string; label: string; children: React.ReactNode; strong?: boolean }) {
+function Row({ name, note, label, children }: { name: string; note?: string; label: string; children: React.ReactNode }) {
   return (
-    <div className={`grid grid-cols-1 items-center gap-2 py-4 lg:grid-cols-[minmax(0,13rem)_minmax(0,1.7fr)_minmax(0,1fr)] lg:gap-6 ${strong ? "border-b border-neutral-200" : "border-t border-neutral-150 first:border-t-0"}`}>
+    <div className={`grid grid-cols-1 items-center gap-2 py-4 lg:grid-cols-[minmax(0,13rem)_minmax(0,1.7fr)_minmax(0,1fr)] lg:gap-6 border-t border-neutral-150 first:border-t-0`}>
       <p className="text-body font-semibold text-neutral-900">{name}</p>
       <div role="img" aria-label={label} className="flex gap-1">
         {children}
@@ -44,57 +44,56 @@ export default function SeasonCalendar({ seasons, rows = true }: { seasons: Seas
   const min = Math.min(...seasons.crowds);
   const busiest = seasons.crowds.flatMap((c, i) => (c === max ? [i + 1] : []));
   const quietest = seasons.crowds.flatMap((c, i) => (c === min ? [i + 1] : []));
+  const card = "rounded-card p-4 ring-1 ring-neutral-150 md:p-6", key = "mt-2 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-neutral-150 pt-4 text-small text-neutral-600";
   return (
-    <div className="rounded-card p-4 ring-1 ring-neutral-150 md:p-6">
-      <Row name="Visitors" strong note={seasons.crowdsNote} label={`Visitors by month. Busiest ${months(busiest)}, quietest ${months(quietest)}.`}>
-        {seasons.crowds.map((c, i) => (
-          <span key={i} title={`${MONTH[i]}: ${CROWD[c].toLowerCase()}`} className={`flex h-8 min-w-0 flex-1 items-center justify-center rounded-control text-small font-semibold tabular-nums ${crowdCell[c]}`}>
-            {MON[i]}
-          </span>
-        ))}
-      </Row>
-      {rows
-        ? seasons.rows.map((r) => (
-            <Row key={r.name} name={r.name} note={r.note} label={`${r.name}: best ${months(r.best)}${r.shoulder.length ? `, also ${months(r.shoulder)}` : ""}`}>
-              {MON.map((m, i) => {
-                const on = r.best.includes(i + 1) ? 2 : r.shoulder.includes(i + 1) ? 1 : 0;
-                return (
-                  <span key={i} className={`flex h-8 min-w-0 flex-1 items-center justify-center rounded-control text-small font-semibold ${seasonCell[on]}`}>
-                    {m}
-                  </span>
-                );
-              })}
-            </Row>
-          ))
-        : null}
-      <div className="mt-2 flex flex-col gap-3 border-t border-neutral-150 pt-4 text-small text-neutral-600 md:flex-row md:gap-8">
-        <p className="flex flex-wrap items-center gap-x-3 gap-y-2">
-          <span className="font-semibold text-neutral-900">Visitors</span>
-          {([1, 2, 3, 4] as CrowdLevel[]).map((c) => (
-            <span key={c} className="inline-flex items-center gap-2">
-              <span aria-hidden="true" className={`size-3 rounded-control ${crowdCell[c]}`} />
-              {CROWD[c]}
-            </span>
-          ))}
-        </p>
-        {rows && seasons.rows.length ? (
-          <p className="flex flex-wrap items-center gap-x-3 gap-y-2">
-            <span className="font-semibold text-neutral-900">Activities</span>
-            <span className="inline-flex items-center gap-2">
-              <span aria-hidden="true" className={`size-3 rounded-control ${seasonCell[2]}`} />
-              Best
-            </span>
-            <span className="inline-flex items-center gap-2">
-              <span aria-hidden="true" className={`size-3 rounded-control ${seasonCell[1]}`} />
-              Good
-            </span>
-            <span className="inline-flex items-center gap-2">
-              <span aria-hidden="true" className={`size-3 rounded-control ${seasonCell[0]}`} />
-              Off season
-            </span>
+    <div className="flex flex-col gap-10">
+      <section>
+        <h2 className="mb-4 text-subheading">When it is busy</h2>
+        <div className={card}>
+          <Row name="Visitors" note={seasons.crowdsNote} label={`Visitors by month. Busiest ${months(busiest)}, quietest ${months(quietest)}.`}>
+            {seasons.crowds.map((c, i) => (
+              <span key={i} title={`${MONTH[i]}: ${CROWD[c].toLowerCase()}`} className={`flex h-8 min-w-0 flex-1 items-center justify-center rounded-control text-small font-semibold tabular-nums ${crowdCell[c]}`}>
+                {MON[i]}
+              </span>
+            ))}
+          </Row>
+          <p className={key}>
+            {([1, 2, 3, 4] as CrowdLevel[]).map((c) => (
+              <span key={c} className="inline-flex items-center gap-2">
+                <span aria-hidden="true" className={`size-3 rounded-control ${crowdCell[c]}`} />
+                {CROWD[c]}
+              </span>
+            ))}
           </p>
-        ) : null}
-      </div>
+        </div>
+      </section>
+      {rows && seasons.rows.length ? (
+        <section>
+          <h2 className="mb-4 text-subheading">When each activity is at its best</h2>
+          <div className={card}>
+            {seasons.rows.map((r) => (
+              <Row key={r.name} name={r.name} note={r.note} label={`${r.name}: best ${months(r.best)}${r.shoulder.length ? `, also ${months(r.shoulder)}` : ""}`}>
+                {MON.map((m, i) => {
+                  const on = r.best.includes(i + 1) ? 2 : r.shoulder.includes(i + 1) ? 1 : 0;
+                  return (
+                    <span key={i} className={`flex h-8 min-w-0 flex-1 items-center justify-center rounded-control text-small font-semibold ${seasonCell[on]}`}>
+                      {m}
+                    </span>
+                  );
+                })}
+              </Row>
+            ))}
+            <p className={key}>
+              {([[2, "Best"], [1, "Good"], [0, "Off season"]] as const).map(([k, l]) => (
+                <span key={k} className="inline-flex items-center gap-2">
+                  <span aria-hidden="true" className={`size-3 rounded-control ${seasonCell[k]}`} />
+                  {l}
+                </span>
+              ))}
+            </p>
+          </div>
+        </section>
+      ) : null}
     </div>
   );
 }

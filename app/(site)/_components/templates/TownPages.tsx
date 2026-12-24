@@ -11,13 +11,13 @@ import type { Photo } from "../../../../ds/cx";
 import { Explorer } from "../../../../ds/explore/Explorer";
 import { Opening } from "../../../../ds/explore/Opening";
 import { span } from "../../../../ds/explore/span";
-import { activityById } from "../../_lib/catalog";
+import { activityById, tabName } from "../../_lib/catalog";
 import { activityPhotos, getDestination, getGuide, guidesFor, itinerariesFor } from "../../_lib/content";
 import { activityExplorer, hasMap, spotId, townExplorer, townSections, townSpots } from "../../_lib/explore";
 import type { Destination, Place, Town, TownActivity } from "../../_lib/model";
 import { activityTabs, trail } from "../../_lib/nav";
 import { route } from "../../_lib/urls";
-import { Actions, BookingPath, StayStrip, charter, stay, townActions } from "../Booking";
+import { Actions, BookingPath, StayStrip, charter, stay, townActions, inPlace, placeName } from "../Booking";
 import { Beside, IconList, More, Pair, PhotoTiles, Questions, SeasonCards, TripCards, guideTile } from "../Parts";
 import SeasonCalendar from "../SeasonCalendar";
 import { Crumbs } from "../PageNav";
@@ -123,13 +123,14 @@ export function TownPage({ town }: { town: Town }) {
   const pics = picker(town), { groups, spots } = townExplorer(town);
   const list = townSections(town);
   const tiles = town.activities.flatMap((ta) => {
-    const L = activityPhotos(ta), photo = L[Math.min(1, L.length - 1)];
+    const L = activityPhotos(ta), photo = town.photoOf[ta.activity] ?? L[Math.min(1, L.length - 1)];
     return photo ? [{ id: ta.activity, name: ta.name, best: ta.best, good: ta.good, photo: { src: photo.src, alt: photo.alt } }] : [];
   });
-  pics.use(...tiles.map((t) => t.photo), ...town.activities.flatMap((ta) => ta.places.filter((p) => p.photo).slice(0, 2).map((p) => p.photo)), ...town.seasonCards.map((c) => c.photo));
-  const about = pics.take(4), way = pics.take(1)[0], ask = pics.take(1)[0] ?? town.hero;
-  const trips = itinerariesFor(town.id), shown = trips.slice(0, trips.length >= 3 ? 3 : trips.length);
-  const guides = guidesFor(town.id), mid = Math.min(3, list.length - 1);
+  pics.use(...tiles.map((t) => t.photo), town.photoOf.getting, ...town.activities.flatMap((ta) => (ta.places.some((p) => p.photo) ? ta.places.flatMap((p) => p.photo ?? []) : activityPhotos(ta)).slice(0, 5)), ...town.seasonCards.map((c) => c.photo));
+  const trips = itinerariesFor(town.id), shown = trips.slice(0, 3), guides = guidesFor(town.id).filter((a) => a.slug !== "wildlife-tours-in-tofino");
+  pics.use(...shown.map((t) => t.hero), ...guides.map((g) => g.hero));
+  const about = pics.take(4), way = town.photoOf.getting ?? pics.take(1)[0], ask = pics.take(1)[0] ?? town.hero;
+  const mid = Math.min(3, list.length - 1);
   const near = town.nearby.map((id) => getDestination(id)).filter((d): d is Destination => !!d?.hero);
   const regionHref = town.parent === "vancouver-island" ? { label: "Change region", href: `${route.destination(getDestination("vancouver-island")!)}#map` } : { label: "All destinations", href: route.destinationsHub() };
   const questions = town.faqs.length ? town.faqs : town.planning;
@@ -143,17 +144,17 @@ export function TownPage({ town }: { town: Town }) {
       </Opening>
       <Wrap>
         <div className="grid gap-3 border-t border-neutral-150 pt-section pb-6">
-          <h2 className="text-heading">{`Find your way around ${town.name}`}</h2>
+          <h2 className="text-heading">{`Find your way around ${placeName(town.name)}`}</h2>
           <p className="max-w-lede text-neutral-600">The map follows as you read. Select a place to see where it is.</p>
         </div>
       </Wrap>
-      <Explorer groups={groups} spots={spots} towns={townSpots(town.id)} where={regionHref} tabs={list.map((ta) => ({ id: ta.activity, label: ta.name, href: `#${ta.activity}` }))}>
+      <Explorer groups={groups} spots={spots} towns={townSpots(town.id)} where={regionHref} tabs={list.map((ta) => ({ id: ta.activity, label: tabName(ta.activity, ta.name), href: `#${ta.activity}` }))}>
         {list.flatMap((ta, i) => [i === mid ? <StayStrip key="stay" town={town} /> : null, <ActivityGroup key={ta.activity} town={town} ta={ta} />])}
       </Explorer>
 
       <Section ground="sunken" id="about">
         <Beside photos={about}>
-          <SectionHeader heading={`Discover ${town.name}`} align="start" />
+          <SectionHeader heading={`Discover ${placeName(town.name)}`} align="start" />
           <div className="flex flex-col gap-4 text-neutral-700">{town.why?.paras.map((p, i) => <p key={i}>{p}</p>)}</div>
           <div>
             <h3 className="mb-4 text-subheading">{`${town.name} at a glance`}</h3>
@@ -165,7 +166,7 @@ export function TownPage({ town }: { town: Town }) {
       {town.seasonCards.length ? (
         <Section id="when">
           <div className="mb-9">
-            <SectionHeader heading={`When to go to ${town.name}`} lede={town.seasons?.intro} align="start" />
+            <SectionHeader heading={`When to go to ${placeName(town.name)}`} lede={town.seasons?.intro} align="start" />
           </div>
           <SeasonCards cards={town.seasonCards} />
           <More href={route.bestTime(town.id)}>{`Best time to visit ${town.name}`}</More>
@@ -175,9 +176,9 @@ export function TownPage({ town }: { town: Town }) {
       {town.getting ? (
         <Section ground="sunken" id="getting-there">
           <Beside photos={way ? [way] : []}>
-            <SectionHeader heading={`Getting to ${town.name}`} lede={town.getting.text} align="start" />
+            <SectionHeader heading={`Getting to ${placeName(town.name)}`} lede={town.getting.text} align="start" />
             <IconList items={town.getting.ways} />
-            {town.getting.guide && getGuide(town.getting.guide) ? <ArrowLink href={route.article(getGuide(town.getting.guide)!)}>{`Read the guide to getting to ${town.name}`}</ArrowLink> : null}
+            {town.getting.guide && getGuide(town.getting.guide) ? <ArrowLink href={route.article(getGuide(town.getting.guide)!)}>{`Read the guide to getting to ${placeName(town.name)}`}</ArrowLink> : null}
           </Beside>
         </Section>
       ) : null}
@@ -188,20 +189,20 @@ export function TownPage({ town }: { town: Town }) {
             <SectionHeader heading="Plan your trip" lede="Itineraries we have already worked out, day by day." align="start" />
           </div>
           <TripCards trips={shown} />
-          {trips.length > shown.length ? <More href={`${route.plan(town.id)}#itineraries`}>{`Every itinerary with ${town.name}`}</More> : null}
+          {trips.length > shown.length ? <More href={`${route.plan(town.id)}#itineraries`}>{`Every itinerary with ${placeName(town.name)}`}</More> : null}
         </Section>
       ) : null}
 
       {guides.length ? (
         <Section id="guides" className="border-t border-neutral-150">
           <div className="mb-9">
-            <SectionHeader heading={`${town.name} travel guides`} lede={`Local guides for making the most of your visit to ${town.name}.`} align="start" />
+            <SectionHeader heading={`${town.name} travel guides`} lede={`Local guides for making the most of your visit to ${placeName(town.name)}.`} align="start" />
           </div>
           <PhotoTiles items={guides.map(guideTile)} />
         </Section>
       ) : null}
 
-      <Questions heading={`Questions about visiting ${town.name}`} items={questions} photo={ask} />
+      <Questions heading={`Questions about visiting ${placeName(town.name)}`} items={questions} photo={ask} />
 
       {near.length ? (
         <Section>
@@ -254,20 +255,27 @@ export function AreaPage({ area }: { area: Destination }) {
   );
 }
 
+/** A place's text without a photograph right at its top, where its own already stands. */
+const own = (p: Place) => (p.photo && p.blocks[0]?.type === "figure" ? p.blocks.slice(1) : p.blocks);
+
+/* Which guides belong under an activity, by their titles. */
+const READ: Record<string, RegExp> = { hiking: /trail|hik/i, "whale-watching": /whale|wildlife/i, "bear-watching": /whale|wildlife/i, surfing: /surf|winter/i, "storm-watching": /storm|winter/i, landmarks: /historic|butchart|scenic/i, "arts-and-history": /historic|free things/i, birding: /bird|scenic/i, beaches: /beach|free things/i };
+
 /* ── One activity ─────────────────────────────────────────────────────────── */
 
 export function ActivityPage({ town, ta }: { town: Town; ta: TownActivity }) {
   const activity = activityById.get(ta.activity)!, map = hasMap(ta), all = activityPhotos(ta);
-  const trees = ta.activity === "trees", title = trees ? `Giant trees near ${town.name}` : `${ta.name} in ${town.name}`;
-  /* The opening borrows two photographs from the end of the list, so the first places keep theirs. */
-  const duo = all.length > 4 ? all.slice(-2) : all.slice(0, 2);
+  const trees = ta.activity === "trees", title = trees ? `Giant trees near ${placeName(town.name)}` : `${ta.name} ${inPlace(town.name)}`;
+  /* The opening has photographs of its own; a town without them borrows from the end of the list. */
+  const duo = town.pairs[ta.activity] ?? (all.length > 4 ? all.slice(-2) : all.slice(0, 1));
+  const i = town.activities.indexOf(ta), shown = new Set([...duo, ...all].map((p) => p.src)), ask = town.photos.filter((p) => !shown.has(p.src))[i % Math.max(1, town.photos.length)] ?? (town.photos.length ? undefined : all.at(-3));
   const row = ta.best.length ? `Best ${span(ta.best)}.` : "";
-  const note = town.seasons?.rows.find((r) => r.best.join() === ta.best.join() && ta.best.length)?.note;
-  const i = town.activities.indexOf(ta), next = town.activities[(i + 1) % town.activities.length];
-  const actions = [ta.activity === "fishing" ? charter : stay(town, `Find a stay in ${town.name}`), ...(activity.booking === "coming-soon" ? [{ label: `Book ${lower(ta.name)}`, href: "#book" }] : []), ...(ta.activity === "fishing" ? [stay(town, `Find a stay in ${town.name}`)] : [])];
-  const guides = guidesFor(town.id).filter((g) => new RegExp(ta.activity === "hiking" ? "trail|hik" : ta.activity.split("-")[0], "i").test(g.title));
+  const note = ta.note;
+  const next = town.activities[(i + 1) % town.activities.length];
+  const actions = [ta.activity === "fishing" ? charter : stay(town, `Find a stay ${inPlace(town.name)}`), ...(activity.booking === "coming-soon" ? [{ label: `Book ${lower(ta.name)}`, href: "#book" }] : []), ...(ta.activity === "fishing" ? [stay(town, `Find a stay ${inPlace(town.name)}`)] : [])];
+  const guides = guidesFor(town.id).filter((a) => a.slug !== "wildlife-tours-in-tofino").filter((g) => (READ[ta.activity] ?? new RegExp(ta.activity.split("-")[0], "i")).test(g.title));
   /* Places without a position (a species, a tour) read as the article does. */
-  const loose = map ? [] : ta.groups.flatMap((g) => [...(g.title ? [{ type: "heading" as const, level: 2 as const, text: g.title }] : []), ...g.places.flatMap((p) => [{ type: "heading" as const, level: g.title ? (3 as const) : (2 as const), text: p.name }, ...(p.photo ? [{ type: "figure" as const, photo: p.photo }] : []), ...p.blocks])]);
+  const loose = map ? [] : ta.groups.flatMap((g) => [...(g.title ? [{ type: "heading" as const, level: 2 as const, text: g.title }] : []), ...g.places.flatMap((p) => [{ type: "heading" as const, level: g.title ? (3 as const) : (2 as const), text: p.name }, ...(p.photo ? [{ type: "figure" as const, photo: p.photo }] : []), ...own(p)])]);
   return (
     <>
       <Crumbs items={trail(town.id, [{ label: "Things to do", href: route.thingsToDo(town.id) }, { label: ta.name }])} />
@@ -296,7 +304,7 @@ export function ActivityPage({ town, ta }: { town: Town; ta: TownActivity }) {
                   ) : null}
                   <div>
                     {g.title ? <h3 className="text-subheading">{p.name}</h3> : <h2 className="text-subheading">{p.name}</h2>}
-                    <div className={`${flow} mt-3`}>{renderBlocks(p.blocks, { base: 3 })}</div>
+                    <div className={`${flow} mt-3`}>{renderBlocks(own(p), { base: 3 })}</div>
                   </div>
                 </article>
               )),
@@ -326,11 +334,11 @@ export function ActivityPage({ town, ta }: { town: Town; ta: TownActivity }) {
         </Section>
       ) : null}
       <Wrap className="flex flex-wrap items-center justify-between gap-x-8 gap-y-2 border-t border-neutral-150 py-8">
-        <ArrowLink href={route.destination(town)}>{`Back to ${town.name}`}</ArrowLink>
+        <ArrowLink href={route.destination(town)}>{`Back to ${placeName(town.name)}`}</ArrowLink>
         {next !== ta ? <ArrowLink href={route.activity(town.id, next.activity)}>{`Next: ${lower(next.name)}`}</ArrowLink> : null}
       </Wrap>
-      <Questions heading={`Questions about ${trees ? "the giant trees" : `${lower(ta.name)} in ${town.name}`}`} items={ta.faqs} photo={all.at(-3) ?? all[0]} />
-      <BookingPath town={town} activity={ta.activity} photo={all[2] ?? town.hero} />
+      <Questions heading={`Questions about ${trees ? "the giant trees" : `${lower(ta.name)} ${inPlace(town.name)}`}`} items={ta.faqs} photo={ask} />
+      <BookingPath town={town} activity={ta.activity} />
     </>
   );
 }
@@ -357,22 +365,23 @@ function Explorerless({ tabs, current }: { tabs: { id: string; label: string; hr
 /* ── Things to do ─────────────────────────────────────────────────────────── */
 
 export function ThingsToDoPage({ town }: { town: Town }) {
-  const questions = town.activities.flatMap((ta) => ta.faqs.slice(0, 2));
+  const questions = town.activities.flatMap((ta) => ta.faqs.slice(0, 2)), pics = picker(town), lead = (ta: TownActivity) => town.pairs[ta.activity]?.[0] ?? town.photoOf[ta.activity] ?? activityPhotos(ta)[0];
+  pics.use(town.hero, ...town.activities.map(lead));
   return (
     <>
       <Crumbs items={trail(town.id, [{ label: "Things to do" }])} />
       <Section className="pt-6 pb-10">
         <div className="flex flex-col gap-4">
-          <h1 className="text-display">{`Things to do in ${town.name}`}</h1>
-          <p className="max-w-lede text-neutral-600">{`What people come to ${town.name} for, one activity at a time.`}</p>
+          <h1 className="text-display">{`Things to do ${inPlace(town.name)}`}</h1>
+          <p className="max-w-lede text-neutral-600">{`What people come to ${placeName(town.name)} for, one activity at a time.`}</p>
           <Actions items={townActions(town).filter((a) => a.label !== "Things to do")} />
         </div>
       </Section>
       <Section flush="top">
-        <PhotoTiles tall items={town.activities.flatMap((ta) => (activityPhotos(ta)[0] ? [{ title: ta.name, meta: ta.best.length ? `Best ${span(ta.best)}` : undefined, text: ta.intro, photo: activityPhotos(ta)[0], href: route.activity(town.id, ta.activity) }] : []))} />
-        {town.activities.some((ta) => !activityPhotos(ta)[0]) ? (
+        <PhotoTiles tall items={town.activities.flatMap((ta) => (lead(ta) ? [{ title: ta.name, meta: ta.best.length ? `Best ${span(ta.best)}` : undefined, text: ta.intro, photo: lead(ta), href: route.activity(town.id, ta.activity) }] : []))} />
+        {town.activities.some((ta) => !lead(ta)) ? (
           <ul className="mt-8">
-            {town.activities.filter((ta) => !activityPhotos(ta)[0]).map((ta) => (
+            {town.activities.filter((ta) => !lead(ta)).map((ta) => (
               <li key={ta.activity} className="border-t border-neutral-150 py-4">
                 <ArrowLink href={route.activity(town.id, ta.activity)}>{ta.name}</ArrowLink>
                 {ta.intro ? <p className="text-neutral-600">{ta.intro}</p> : null}
@@ -381,7 +390,7 @@ export function ThingsToDoPage({ town }: { town: Town }) {
           </ul>
         ) : null}
       </Section>
-      <Questions heading={`Questions about things to do in ${town.name}`} items={questions} photo={town.hero} schema={false} />
+      <Questions heading={`Questions about things to do ${inPlace(town.name)}`} items={questions} photo={pics.take(1)[0]} schema={false} />
       <BookingPath town={town} />
     </>
   );
@@ -390,18 +399,19 @@ export function ThingsToDoPage({ town }: { town: Town }) {
 /* ── Plan and best time ───────────────────────────────────────────────────── */
 
 export function PlanPage({ town }: { town: Town }) {
-  const trips = itinerariesFor(town.id), guides = guidesFor(town.id);
+  const trips = itinerariesFor(town.id), guides = guidesFor(town.id).filter((a) => a.slug !== "wildlife-tours-in-tofino"), pics = picker(town);
+  pics.use(town.hero, ...trips.map((t) => t.hero), ...guides.map((g) => g.hero));
   return (
     <>
       <Crumbs items={trail(town.id, [{ label: "Plan your trip" }])} />
       <Section className="pt-6">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-14">
           <div className="flex flex-col justify-center gap-4">
-            <h1 className="text-display">{`Plan a trip to ${town.name}`}</h1>
+            <h1 className="text-display">{`Plan a trip to ${placeName(town.name)}`}</h1>
             <p className="max-w-lede text-neutral-600">When to come, how long to stay, and the questions people ask before they book.</p>
-            <Actions items={[stay(town, `Find a stay in ${town.name}`), { label: "Best time to visit", href: route.bestTime(town.id) }]} />
+            <Actions items={[stay(town, `Find a stay ${inPlace(town.name)}`), { label: "Best time to visit", href: route.bestTime(town.id) }]} />
           </div>
-          <Pair photos={[town.hero!, ...town.activities.flatMap(activityPhotos).slice(0, 1)]} />
+          <Pair photos={pics.take(2)} />
         </div>
       </Section>
       <Section id="itineraries" className="border-t border-neutral-150">
@@ -418,7 +428,7 @@ export function PlanPage({ town }: { town: Town }) {
           <PhotoTiles items={guides.map(guideTile)} />
         </Section>
       ) : null}
-      <Questions heading={`Planning questions about ${town.name}`} items={town.planning} photo={town.activities.flatMap(activityPhotos)[3] ?? town.hero} />
+      <Questions heading={`Planning questions about ${placeName(town.name)}`} items={town.planning} photo={pics.take(1)[0]} />
       <BookingPath town={town} />
     </>
   );
@@ -431,9 +441,9 @@ export function BestTimePage({ town }: { town: Town }) {
       <Crumbs items={trail(town.id, [{ label: "Plan your trip", href: route.plan(town.id) }, { label: "Best time to visit" }])} />
       <Section className="pt-6 pb-10">
         <div className="flex flex-col gap-4">
-          <h1 className="text-display">{`Best time to visit ${town.name}`}</h1>
+          <h1 className="text-display">{`Best time to visit ${placeName(town.name)}`}</h1>
           <p className="max-w-lede text-neutral-600">{s.intro}</p>
-          <Actions items={[stay(town, `Find a stay in ${town.name}`)]} />
+          <Actions items={[stay(town, `Find a stay ${inPlace(town.name)}`)]} />
         </div>
       </Section>
       <Section flush="top">

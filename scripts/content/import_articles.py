@@ -16,7 +16,7 @@ W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 R = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}"
 A = "{http://schemas.openxmlformats.org/drawingml/2006/main}"
 
-US = [("harbour", "harbor"), ("colour", "color"), ("favourite", "favorite"), ("neighbour", "neighbor"), ("flavour", "flavor"), ("kilometre", "kilometer"), ("centimetre", "centimeter"), ("metre", "meter"), ("centre", "center"), ("theatre", "theater"), ("travelling", "traveling"), ("traveller", "traveler"), ("travelled", "traveled"), ("grey", "gray"), ("cosy", "cozy"), ("cosier", "cozier"), ("organis", "organiz"), ("recognis", "recogniz"), ("specialis", "specializ"), ("licence", "license"), ("catalogue", "catalog"), ("moulded", "molded"), ("jewellery", "jewelry"), ("storey", "story"), ("sheltered harbour", "sheltered harbor"), ("litre", "liter"), ("programme", "program"), ("behaviour", "behavior"), ("honour", "honor"), ("savour", "savor"), ("mould", "mold"), ("ageing", "aging"), ("fulfil ", "fulfill "), ("enrol ", "enroll ")]
+US = [("harbour", "harbor"), ("colour", "color"), ("favourite", "favorite"), ("neighbour", "neighbor"), ("flavour", "flavor"), ("kilometre", "kilometer"), ("centimetre", "centimeter"), ("metre", "meter"), ("centre", "center"), ("theatre", "theater"), ("travelling", "traveling"), ("traveller", "traveler"), ("travelled", "traveled"), ("grey", "gray"), ("cosy", "cozy"), ("cosier", "cozier"), ("organis(?!m)", "organiz"), ("recognis", "recogniz"), ("specialis(?!t)", "specializ"), ("licence", "license"), ("catalogue", "catalog"), ("moulded", "molded"), ("jewellery", "jewelry"), ("storey", "story"), ("sheltered harbour", "sheltered harbor"), ("litre", "liter"), ("programme", "program"), ("behaviour", "behavior"), ("honour", "honor"), ("savour", "savor"), ("mould", "mold"), ("ageing", "aging"), ("fulfil ", "fulfill "), ("enrol ", "enroll ")]
 TEAM = re.compile(r"^(seo title|meta ?title|meta ?description|suggested url|url slug|slug|primary keywords?|secondary keywords?|focus keywords?|keywords?|photo credits?|image credits?|photo source|image source|alt text|read more|related destination|internal links?|suggested internal links?)\s*:?", re.I)
 PROMO = re.compile(r"coming soon|book a stay|arctrips stays|^(search|find|explore|browse|view) (accommodation|a stay|stays|available stays)|^book (whale|a fishing|your)", re.I)
 
@@ -25,13 +25,17 @@ def clean(t):
     t = t.replace("\u00a0", " ").replace("\ufeff", "").replace("\u200b", "")
     t = re.sub(r"https?://\S+", "", t); t = re.sub(r"\bttps://\S+", "", t)
     t = re.sub(r"\s*\u2014\s*", ", ", t)
-    t = re.sub(r"(\d)\s*\u2013\s*(\d)", r"\1 to \2", t)
+    t = re.sub(r"(\d\+?)\s*\u2013\s*(\$?\d)", r"\1 to \2", t); t = re.sub(r"(\$\d[\d,.]*\+?)\s*-\s*(\$?\d)", r"\1 to \2", t)
+    t = re.sub(r"^([A-Z0-9][^.,:\u2013]{3,60}?)\s+\u2013\s+(?=[A-Z])", r"\1: ", t)
     t = re.sub(r"(?<=[a-z])\s*\u2013\s*(?=[A-Z][a-z]+\b)", " to ", t) if re.search(r"(January|February|March|April|May|June|July|August|September|October|November|December)\s*\u2013", t) else t
     t = re.sub(r"\s+\u2013\s+", ", ", t).replace("\u2013", "-")
     t = t.replace("\u2019", "'").replace("\u2018", "'").replace("\u201c", '"').replace("\u201d", '"')
     for a, b in US: t = re.sub(rf"\b{a}" if a[0] != "m" else rf"(?<![A-Z]){a}", b, t)
     t = re.sub(r"\bArc Trips\b", "ArcTrips", t)
+    t = re.sub(r"\bGrey\b(?! Nuns)", "Gray", t); t = re.sub(r"(?<=[A-Za-z])\+\d$", "", t)  # "Views+2": a citation mark
     t = t.replace("an remarkable", "a remarkable")
+    # Hullo sails to Nanaimo, not Victoria (the team's own ferry guide)
+    t = t.replace("Connector bus or the Hullo Fast Ferry from downtown Vancouver", "Connector bus from downtown Vancouver")
     return re.sub(r"\s+", " ", t).strip()
 
 
@@ -128,6 +132,60 @@ def text(path):
 LABEL = re.compile(r"^([A-Z][A-Za-z0-9 ,'/&()-]{1,38}?)\s*:\s+(\S.*)$")
 
 
+def tidy(blocks, id_):
+    """What a reader should not see, or could not read, in the documents."""
+    out = []; skip = 0
+    for b in blocks:
+        if b["type"] == "heading":
+            if skip and b["level"] <= skip: skip = 0
+            if re.match(r"^related ([\w ]+ )?(guides|articles|destinations)", b["text"], re.I) or re.search(r" - replace with ", b["text"]): skip = b["level"]
+        if skip or re.match(r"Related guides?:", b.get("text", "")): continue
+        if b["type"] == "table":
+            b["head"] = [h.rstrip("*") for h in b["head"]]
+            notes = [r[0] for r in b["rows"] if len([c for c in r if c]) == 1 and len(r[0]) > 40]
+            b["rows"] = [r for r in b["rows"] if r[0] not in notes]
+            out += [b] + [{"type": "paragraph", "text": n} for n in notes]; continue
+        # "Best time to visit:" as a bullet above its own bullets is a small label
+        if b["type"] == "list" and any(re.match(r"^\**[^.*:]{3,48}:\**$", i) for i in b["items"]):
+            for i in b["items"]:
+                if re.match(r"^\**[^.*:]{3,48}:\**$", i): out.append({"type": "heading", "level": 4, "text": i.strip("*:")})
+                elif out and out[-1]["type"] == "list" and out[-1].get("own"): out[-1]["items"].append(i)
+                else: out.append({"type": "list", "items": [i], "own": True})
+            continue
+        # "Terrace Beach Trail is good for:" and its bullets are one fact
+        prev = out[-1] if out else None
+        if b["type"] == "list" and prev and prev["type"] in ("paragraph", "heading") and re.search(r"\b(good|best|great|ideal) for:?$", prev["text"], re.I) and len(b["items"]) < 10 and all(len(i) < 60 for i in b["items"]):
+            L = [i.rstrip(".") for i in b["items"]]; L = [L[0]] + [i if re.match(r"^[A-Z]{2}|^(Pacific|Tofino|Ucluelet|Vancouver|BC)", i) else i[0].lower() + i[1:] for i in L[1:]]
+            out[-1] = {"type": "fact", "label": "Best for" if re.search(r"best for", prev["text"], re.I) else "Good for", "text": ", ".join(L)}; continue
+        out.append(b)
+    for b in out: b.pop("own", None)
+    return PATCH.get(id_, lambda x: x)(out)
+
+
+def no_roar(blocks):
+    """The restaurant is replaced by Shelter, which the guide already has; the note to add The Schooner came without a text."""
+    B = []
+    for b in blocks:
+        if b["type"] == "paragraph" and b["text"].startswith("Add The "): continue
+        if b["type"] == "list": b["items"] = [i for i in b["items"] if not i.startswith("ROAR")]
+        if b["type"] == "table": b["rows"] = [r for r in b["rows"] if not r[0].startswith("ROAR")]
+        if "text" in b: b["text"] = re.sub(r"ROAR( Tofino)?, ", "", b["text"])
+        B.append(b)
+    return B
+
+
+def budget(blocks):
+    """The document sets the three budgets as loose figures; they are a table."""
+    i = next(i for i, b in enumerate(blocks) if b.get("text") == "Budget vacation")
+    blocks[i:i + 3] = [{"type": "table", "head": ["Trip", "Canadian dollars"], "rows": [["Budget vacation", "$1,800 to $2,800"], ["Mid-range vacation", "$3,000 to $4,500"], ["Premium vacation", "$5,000 to $8,000+"]]}]
+    return blocks
+
+
+PATCH = {"best-restaurants-in-tofino": no_roar, "how-to-plan-a-bc-trip-from-the-us": budget}
+# Photographs of something else than the text beside them: a cormorant for flying to BC, a crop field for wildlife
+MISFIT = {("how-to-plan-a-bc-trip-from-the-us", "a9e656506b"), ("wildlife-watching", "786fdabbe7")}
+
+
 def build(name, path, photos):
     kind, id_, loc, label, title = DOCS[name]; blocks = []; faqs = []; related = []; dek = ""; h1 = ""; want = ""; infaq = False; hero = None; q = None
     level = lambda st: int(st[7]) if re.match(r"Heading[1-6]", st) else 0
@@ -137,6 +195,7 @@ def build(name, path, photos):
             rec = photos.add(v, f"{name}: {near}")
             if not rec: continue
             f = {"type": "figure", **rec}
+            if (id_, os.path.basename(f["src"])[:10]) in MISFIT: continue
             if hero is None and not any(b["type"] == "heading" for b in blocks): hero = f
             elif infaq or (blocks and blocks[-1].get("src") == f["src"]): pass
             else: blocks.append(f)
@@ -214,6 +273,8 @@ def build(name, path, photos):
         if not any(b["type"] == "heading" for b in out[hs[0] + 1:end]): out.pop(hs[0])
     if hero is None: hero = next((b for b in out if b["type"] == "figure"), None)
     if hero in out: out.remove(hero)
+    out = tidy(out, id_)
+    for f in faqs: f["answer"] = re.sub(r"\s*Related guides?:.*$", "", re.sub(r"ROAR, ", "", f["answer"]))
     faqs = [f for f in faqs if f["answer"]]
     first = next((b["text"] for b in out if b["type"] == "paragraph"), "")
     return {"id": id_, "kind": kind, "location": loc, "label": label, "title": title or re.sub(r"\s*\|.*$", "", h1 or clean(name)), "dek": dek or first, "source": name, "hero": {k: v for k, v in (hero or {}).items() if k != "type"} or None, "blocks": out, "faqs": faqs, "related": related}
@@ -282,7 +343,7 @@ def old(path, kind, label):
             B.append({"type": "figure", "src": f"https://res.cloudinary.com/du9doarye/image/upload/f_auto,q_auto,c_fill,w_1200,h_800/{b['id']}", "w": 1200, "h": 800, "alt": b["alt"]})
         else: B.append(b)
     h = j.get("hero"); hero = {"src": f"https://res.cloudinary.com/du9doarye/image/upload/f_auto,q_auto,c_fill,w_1200,h_800/{h['id']}", "w": 1200, "h": 800, "alt": h["alt"]} if h else None
-    return {"id": j["slug"], "kind": kind, "location": j.get("location", "tofino"), "label": label, "title": j["title"], "dek": j["dek"], "source": j.get("source", ""), "hero": hero, "blocks": B, "faqs": j["faqs"], "related": []}
+    return {"id": j["slug"], "kind": kind, "location": j.get("location", "tofino"), "label": label, "title": j["title"], "dek": j["dek"], "source": j.get("source", ""), "hero": hero, "blocks": tidy(B, j["slug"]), "faqs": j["faqs"], "related": []}
 
 
 # The opening photograph where an article came without one, or with one another article already opens with

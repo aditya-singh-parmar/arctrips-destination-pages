@@ -4,7 +4,7 @@
 import type { FilterSpecification, GeoJSONSource, LayerSpecification, LngLatLike, Map as GLMap, Marker, Popup } from "maplibre-gl";
 
 export type LL = [number, number];
-export type Pin = { id: string; name: string; at: LL; icon: string; town?: boolean; quiet?: boolean };
+export type Pin = { id: string; name: string; at: LL; icon: string; town?: boolean; quiet?: boolean; label?: string };
 type Live = Pin & { el: HTMLButtonElement; mk: Marker; hot?: boolean };
 
 const SEA = "#a9c9ec", SHORE = "#5394d3", LAND = "#ffffff", PARK = "#eaf2fb", TOWN = "#ebebeb", SAND = "#f4eddc", EDGE = "#babdc1", INK = "#0b3356", WATER = "#1a4f7e", QUIET = "#5f616c", NAVY = "#0b3356";
@@ -56,7 +56,7 @@ function layers(font: string): LayerSpecification[] {
   label("n-water", "water_name", {}, { "text-size": ["match", ["get", "class"], ["ocean", "sea"], 16, 13] }, WATER, { "text-halo-color": "rgba(169,201,236,.9)", "text-halo-width": 1 });
   add("n-road", "symbol", "transportation_name", { minzoom: 8, filter: ["all", ["has", "ref"], ["<=", ["length", ["get", "ref"]], 3]], layout: { "symbol-placement": "line", "symbol-spacing": 420, "icon-image": "shield", "icon-text-fit": "both", "icon-text-fit-padding": [2, 5, 2, 5], "icon-rotation-alignment": "viewport", "text-rotation-alignment": "viewport", "text-field": ["get", "ref"], "text-font": SB, "text-size": 11.5 }, paint: { "text-color": "#fff" } });
   label("n-isle", "place", { minzoom: 10, filter: ["==", ["get", "class"], "island"] }, {});
-  label("n-place", "place", { filter: ["any", cls("city", "town"), ["all", ["==", ["get", "class"], "village"], [">=", ["zoom"], 8]], ["all", cls("hamlet", "suburb", "locality"), [">=", ["zoom"], 11]]] }, { "text-font": ["match", ["get", "class"], ["city", "town", "village"], ["literal", SB], ["literal", RG]], "text-size": ["interpolate", ["linear"], ["zoom"], 5, ["match", ["get", "class"], "city", 14, "town", 12.5, 12], 12, ["match", ["get", "class"], ["city", "town"], 17, "village", 15, 13]], "text-max-width": 8, "symbol-sort-key": ["match", ["get", "class"], "city", 0, "town", 1, 2] }, INK);
+  label("n-place", "place", { filter: ["any", cls("city", "town"), ["all", ["==", ["get", "class"], "village"], [">=", ["zoom"], 8]], ["all", cls("hamlet", "suburb", "locality"), [">=", ["zoom"], 11]]] }, { "text-font": ["match", ["get", "class"], ["city", "town", "village"], ["literal", SB], ["literal", RG]], "text-size": ["interpolate", ["linear"], ["zoom"], 5, ["match", ["get", "class"], "city", 14, "town", 12.5, 12], 12, ["match", ["get", "class"], ["city", "town"], 17, "village", 15, 13]], "text-max-width": 8, "text-anchor": "top", "text-offset": [0, 0.5], "symbol-sort-key": ["match", ["get", "class"], "city", 0, "town", 1, 2] }, INK);
   L.push({ id: "n-reg", type: "symbol", source: "regn", maxzoom: 7.6, layout: { "text-field": ["get", "n"], "text-font": SB, "text-size": z(5.4, 12, 7.2, 17), "text-max-width": 6, "text-allow-overlap": true }, paint: { "text-color": NAVY, "text-halo-color": "rgba(255,255,255,.9)", "text-halo-width": 2 } });
   return L as LayerSpecification[];
 }
@@ -127,24 +127,34 @@ export async function createMap(box: HTMLElement, o: { font: string; start: LL[]
   map.on("dragstart", user);
   map.on("zoomstart", user);
 
+  const names = map.getFilter("n-place") as FilterSpecification;
+  /* On a phone the pins cover the region names; the list below says them. */
+  if (box.clientWidth < 480) map.setLayoutProperty("n-reg", "visibility", "none");
   /* Pins give way to each other: a crowded one shrinks to a dot, a label hides rather than overlap. */
-  const crowd = () => {
+  let shown = "";
+  const crowd = (still = true) => {
     const used: { x: number; y: number; r: number[] | null }[] = [], W = box.clientWidth, H = box.clientHeight;
     for (const p of pins) {
       const { x, y } = map.project(p.at), out = x < -20 || x > W + 20 || y < -10 || y > H + 44;
       p.el.style.visibility = out ? "hidden" : "";
       if (out) continue;
-      const w = Math.min(p.name.length, 18) * 7.6 + 10, lines = p.name.length > 18 ? 2 : 1;
-      const near = !p.hot && (p.quiet || (p.town && map.getZoom() < 6.4) || used.some((u) => Math.hypot(u.x - x, u.y - y) < 31));
+      const name = p.label ?? p.name, w = Math.min(name.length, 18) * 7.6 + 10, lines = name.length > 18 ? 2 : 1, room = map.getZoom() > 10.5 ? 24 : 31;
+      const near = !p.hot && (p.quiet || (p.town && !o.regions && map.getZoom() < 6.4) || used.some((u) => Math.hypot(u.x - x, u.y - y) < room));
       p.el.classList.toggle("min", !!near);
       const r = [x - w / 2, y + 4, x + w / 2, y + 8 + lines * 17];
       const hide = !p.hot && (near || r[0] < 0 || r[2] > W || used.some((u) => (u.r && r[0] < u.r[2] && r[2] > u.r[0] && r[1] < u.r[3] && r[3] > u.r[1]) || (r[0] < u.x + 17 && r[2] > u.x - 17 && r[1] < u.y + 2 && r[3] > u.y - 38)));
       p.el.classList.toggle("nl", !!hide);
       if (!near) used.push({ x, y, r: hide ? null : r });
     }
+    if (!still) return;
+    /* The map's own label steps aside where a pin says the name, and stays where the pin is only a dot. */
+    const said = pins.filter((p) => !p.el.classList.contains("nl")).map((p) => p.label ?? p.name), key = said.join("|");
+    if (key === shown) return;
+    shown = key;
+    map.setFilter("n-place", ["all", names, ["!", ["in", ["coalesce", ["get", "name:en"], ["get", "name"]], ["literal", said]]]] as unknown as FilterSpecification);
   };
-  map.on("move", crowd);
-  map.on("moveend", crowd);
+  map.on("move", () => crowd(false));
+  map.on("moveend", () => crowd());
 
   const state = (id: number, k: string, v: boolean) => id && map.setFeatureState({ source: "reg", id }, { [k]: v });
   const wide = () => o.regions && map.getZoom() < 8.8;
@@ -169,7 +179,6 @@ export async function createMap(box: HTMLElement, o: { font: string; start: LL[]
     const r = map.queryRenderedFeatures(e.point, { layers: ["reg"] })[0];
     if (r) o.onRegion(String(r.properties.r));
   });
-  const names = map.getFilter("n-place") as FilterSpecification;
   const ro = new ResizeObserver(() => map.resize());
   ro.observe(box);
 
@@ -194,14 +203,12 @@ export async function createMap(box: HTMLElement, o: { font: string; start: LL[]
         el.classList.toggle("quiet", !!p.quiet);
         el.classList.remove("hot");
         el.firstElementChild!.innerHTML = p.icon;
-        el.lastElementChild!.textContent = p.name;
+        el.lastElementChild!.textContent = p.label ?? p.name;
         el.setAttribute("aria-label", p.name);
         return { ...p, el, mk };
       });
       old.forEach((p) => p.mk.remove());
       (map.getSource("dots") as GeoJSONSource).setData(points(dots, (d) => d.at, (d) => ({ id: d.id })));
-      /* The map's own label for a town we pin would print its name twice. */
-      map.setFilter("n-place", ["all", names, ["!", ["in", ["get", "name"], ["literal", list.flatMap((p) => [p.name, p.name.split(" from ").pop()!])]]]] as unknown as FilterSpecification);
       crowd();
     },
     hot(id: string) {
@@ -221,7 +228,7 @@ export async function createMap(box: HTMLElement, o: { font: string; start: LL[]
       if (!at || !node) return;
       pop = new gl.Popup({ offset: 44, maxWidth: "272px", closeButton: true, focusAfterOpen: false }).setLngLat(at).setDOMContent(node).addTo(map);
       if (settle) return;
-      const q = map.project(at), W = box.clientWidth, dy = Math.min(0, q.y - 300), dx = q.x < 150 ? q.x - 150 : q.x > W - 150 ? q.x - W + 150 : 0;
+      const q = map.project(at), W = box.clientWidth, tall = node.querySelector("img")?.offsetHeight ? 300 : 175, dy = Math.min(0, q.y - tall), dx = q.x < 150 ? q.x - 150 : q.x > W - 150 ? q.x - W + 150 : 0;
       if (dx || dy) map.panBy([dx, dy], { duration: calm() ? 0 : 300 });
     },
     zoom(d: number) {

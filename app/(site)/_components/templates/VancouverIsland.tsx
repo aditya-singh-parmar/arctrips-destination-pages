@@ -6,7 +6,7 @@ import { StayBand } from "../../../../ds/components/Content";
 import { Grid, Section, SectionHeader } from "../../../../ds/components/Section";
 import { SectionTabs } from "../../../../ds/components/SectionTabs";
 import { IslandFrame } from "../../../../ds/explore/IslandFrame";
-import { cloudinary, getGuide, getItinerary, local } from "../../_lib/content";
+import { getGuide, getItinerary, local } from "../../_lib/content";
 import { tiles } from "../../_lib/experiences";
 import { ISLAND_BOX, islandFrame } from "../../_lib/island";
 import type { Article, Itinerary } from "../../_lib/model";
@@ -29,7 +29,7 @@ const SEASONS = [
   { name: "Spring", months: "March to May", text: "Garden visits, migrating whales and quiet coastal trails.", slug: "vancouver-island-in-spring", photo: SEASON_PHOTO.Spring },
   { name: "Summer", months: "June to August", text: "Fishing, beaches, kayaking and outdoor adventures.", slug: "vancouver-island-in-summer", photo: local("/prototype/media/parksville/image11.jpg", "Wide sandy tidal flats at low tide stretching toward the mainland mountains") },
   { name: "Fall", months: "September to November", text: "Fall colors, salmon runs and local harvests.", slug: "vancouver-island-in-fall", photo: SEASON_PHOTO.Fall },
-  { name: "Winter", months: "December to February", text: "Storm watching, skiing and cozy coastal escapes.", slug: "vancouver-island-in-winter", photo: local("/prototype/media/mount-washington/image1.jpg", "A chairlift climbing a snow-covered ridge with frosted trees under a blue sky") },
+  { name: "Winter", months: "December to February", text: "Storm watching, skiing and cozy coastal escapes.", slug: "vancouver-island-in-winter", photo: local("/prototype/media/articles/55a5796b91.webp", "White surf crashing on dark headlands below misty evergreens") },
 ];
 
 /* Herm's five itineraries and guides for this page, in order. */
@@ -44,6 +44,7 @@ const TABS = [
   { id: "when", label: "Seasons" },
   { id: "getting-there", label: "Getting there" },
   { id: "guides", label: "Travel guides" },
+  { id: "questions", label: "Questions" },
 ];
 
 export function VancouverIslandPage() {
@@ -66,7 +67,7 @@ export function VancouverIslandPage() {
         <IslandFrame {...frame} island={ISLAND_BOX} />
       </Section>
       <Section id="about" ground="sunken">
-        <Beside photos={[AERIAL, cloudinary("guides/tofino/hiking/_category-1", "A rainforest trail near Tofino"), town("victoria").hero!, cloudinary("guides/tofino/whale-watching/_category-1", "A whale surfacing off the coast near Tofino")]}>
+        <Beside photos={[AERIAL, local("/prototype/media/articles/02227f1423.webp", "A curved boardwalk through a tunnel of mossy evergreens and ferns"), town("victoria").hero!, local("/prototype/media/articles/f67573f3c1.webp", "Amphitrite Point Lighthouse from the air, on rocky cliffs beside the forest")]}>
           <SectionHeader heading="Get to know Vancouver Island" align="start" />
           <div className="flex flex-col gap-4 text-neutral-700">
             <p>Explore ancient rainforests, sandy beaches, coastal towns and some of British Columbia&apos;s most remarkable wildlife. From the streets of Victoria to the rugged shores of Tofino, Vancouver Island offers something different around every corner.</p>
@@ -95,7 +96,7 @@ export function VancouverIslandPage() {
         </div>
         <div className="flex flex-col gap-10">
           {lead ? <DestinationCard photo={lead.hero} meta={`Featured, ${lead.days} days`} title={lead.title} text={first(lead.paces.relaxed.intro[0] ?? "")} href={route.itinerary(lead.slug)} cta="Read the itinerary" aspect="aspect-3/2 md:aspect-5/2" sizes="(min-width: 1024px) 1120px, 100vw" /> : null}
-          <TripCards trips={others} />
+          <TripCards trips={others} titles />
         </div>
         <More href={route.itineraries()}>All itineraries</More>
       </Section>

@@ -17,7 +17,7 @@ export function Opening({ children, crowds, says, tiles }: { children: ReactNode
   const d = p.slice(1).reduce((s, q, i) => `${s}C${(p[i][0] + q[0]) / 2} ${p[i][1]} ${(p[i][0] + q[0]) / 2} ${q[1]} ${q[0]} ${q[1]}`, `M${p[0][0]} ${p[0][1]}`);
   const rank = (t: OpeningTile) => (t.best.includes(m) ? 0 : t.good.includes(m) ? 1 : t.best.length ? 3 : 2);
   const show = tiles.map((t, i) => ({ t, k: rank(t) * 100 + i })).sort((a, b) => a.k - b.k).slice(0, 5).map((o) => o.t);
-  const note = (t: OpeningTile) => (t.best.includes(m) ? "Best now" : t.good.includes(m) ? "Good now" : t.best.length ? `Best ${span(t.best)}` : "");
+  const note = (t: OpeningTile) => (t.best.includes(m) ? `Best in ${MONTHS[m - 1]}` : t.good.includes(m) ? `Good in ${MONTHS[m - 1]}` : t.best.length ? `Best ${span(t.best)}` : "");
   const c = crowds[m - 1];
   return (
     <section className="lm-open mx-auto w-full max-w-wrap px-gutter">

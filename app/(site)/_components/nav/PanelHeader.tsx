@@ -154,7 +154,7 @@ export default function PanelHeader({ regions, path, active }: { regions: Region
 
   /* The page's own town, so "Find a stay" opens its stays. */
   const here = regions.flatMap((r) => r.towns).find((t) => path.split("/").includes(t.id));
-  const stays = here ? staysIn(here.id) : STAYS_URL;
+  const stays = here ? staysIn(here.id) : /\/(bc|vancouver-island)$/.test(path) ? staysIn(path.split("/").pop()!) : STAYS_URL;
   const destActive = active === route.destinationsHub();
   const [lead, ...rest] = regions;
   /* Herm's order (D-32), then the one primary button of every screen (D-50). There is no search. */

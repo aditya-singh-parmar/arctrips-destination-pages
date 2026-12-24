@@ -122,6 +122,7 @@ export function Footer({ note, columns, home = "/" }: { note: string; columns: {
                     <li key={l.label}>
                       <Link href={l.href} className="text-body text-azure-200 transition-colors hover:text-paper hover:underline" {...(l.external ? { target: "_blank", rel: "noopener" } : {})}>
                         {l.label}
+                        {l.external ? <span className="sr-only"> (opens in a new tab)</span> : null}
                       </Link>
                     </li>
                   ))}

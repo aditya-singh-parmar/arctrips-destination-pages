@@ -1,6 +1,7 @@
 /* The breadcrumb and the activity row, computed from the records. No page types its own. */
 import type { Crumb as BreadcrumbItem } from "../../../ds/components/Navigation";
 import { ancestry, getTown } from "./content";
+import { tabName } from "./catalog";
 import { route } from "./urls";
 
 export type PageTab = { id: string; label: string; href: string };
@@ -21,7 +22,7 @@ export function activityTabs(townId: string): PageTab[] {
   const town = getTown(townId);
   return (town?.activities ?? []).map((ta) => ({
     id: ta.activity,
-    label: ta.name,
+    label: tabName(ta.activity, ta.name),
     href: route.activity(townId, ta.activity),
   }));
 }

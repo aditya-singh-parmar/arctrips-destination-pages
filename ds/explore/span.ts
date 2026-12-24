@@ -4,9 +4,10 @@ export const MONTHS = ["January", "February", "March", "April", "May", "June", "
 export const span = (b: number[]) => {
   if (!b.length) return "";
   if (b.length === 12) return "All year";
-  const s = b.find((m) => !b.includes(((m + 10) % 12) + 1)) ?? b[0];
-  let e = s;
-  while (b.includes((e % 12) + 1)) e = (e % 12) + 1;
   const n = (m: number) => MONTHS[m - 1].slice(0, 3);
-  return s === e ? n(s) : `${n(s)} to ${n(e)}`;
+  return b.filter((m) => !b.includes(((m + 10) % 12) + 1)).map((s) => {
+    let e = s;
+    while (b.includes((e % 12) + 1)) e = (e % 12) + 1;
+    return s === e ? n(s) : `${n(s)} to ${n(e)}`;
+  }).join(", ");
 };

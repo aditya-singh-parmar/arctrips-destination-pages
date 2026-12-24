@@ -75,7 +75,7 @@ Rules: one h1 per page; every component takes `level` so the outline never skips
 | `PhotoTiles` | `_components/Parts.tsx` | Photographs that carry their own title: guides, activities. Every row is full |
 | `Beside`, `IconList`, `SeasonCards`, `TripCards` | `_components/Parts.tsx` | Words with photographs next to them, at a glance, four seasons, itineraries |
 | `ArticleBody` | `ds/components/Article.tsx` | An article from its blocks: headings, copy, lists, tables, facts, photographs, photo cards |
-| `Header`, `Breadcrumb`, `SectionTabs`, `SkipLink` | `ds/components/` | The shell. The header holds the one primary button, "Find a stay" |
+| `PanelHeader`, `Breadcrumb`, `SectionTabs`, `SkipLink` | `_components/nav/`, `ds/components/` | The shell. The header holds the one primary button, "Find a stay" |
 | `Section`, `SectionHeader`, `Grid`, `Wrap` | `ds/components/Section.tsx` | Grounds `paper`, `sunken`, `mist`, `navy`, `deep` |
 | `DestinationCard` | `ds/components/Cards.tsx` | Region, destination, itinerary |
 | `ButtonLink`, `Button`, `ArrowLink`, `Badge` | `ds/components/Button.tsx` | Variants `primary`, `secondary`, `inverse` |

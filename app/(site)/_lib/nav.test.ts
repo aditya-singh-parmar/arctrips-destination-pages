@@ -71,7 +71,7 @@ describe("records", () => {
     for (const s of ["best-places-to-visit-on-vancouver-island", "best-beaches-on-vancouver-island", "pacific-rim-whale-festival", "where-to-stay-on-vancouver-island", "best-scenic-drives-on-vancouver-island"]) expect(getGuide(s), s).toBeDefined();
   });
   it("keeps the team's own notes out of what a reader sees", () => {
-    const leaks = allArticles().filter((a) => /SEO (title|element)|URL slug|Primary keyword|Meta description/i.test(JSON.stringify(a.blocks))).map((a) => a.slug);
+    const leaks = allArticles().filter((a) => /SEO (title|element)|URL slug|Primary keyword|Meta description|Related guides?:|replace with [A-Z]|\$\d+, \$\d+ ?\//.test(JSON.stringify([a.blocks, a.faqs]))).map((a) => a.slug);
     expect(leaks).toEqual([]);
   });
 });

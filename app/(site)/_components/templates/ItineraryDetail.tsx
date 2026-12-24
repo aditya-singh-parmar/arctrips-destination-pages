@@ -33,6 +33,9 @@ export default function ItineraryDetail({ paces, photos, children }: { paces: { 
     const f = photos[name];
     return f && !seen.has(f.src) && seen.add(f.src) ? f : undefined;
   };
+  /* Meal advice shows once: the plans repeat one sentence at every lunch and dinner. */
+  const told = new Set<string>();
+  const fresh = (text: string) => !told.has(text) && !!told.add(text);
   const half = Math.ceil(p.days.length / 2);
   return (
     <div className="mx-auto flex max-w-[720px] flex-col gap-12">
@@ -76,7 +79,7 @@ export default function ItineraryDetail({ paces, photos, children }: { paces: { 
               <div key={si} className="flex flex-col gap-5">
                 {s.slot ? <h3 className="text-subheading">{s.slot}</h3> : null}
                 <ol className="flex flex-col gap-6">
-                  {s.items.map((it, ii) => {
+                  {s.items.filter((it) => it.type !== "meal" || fresh(it.text)).map((it, ii) => {
                     const photo = it.type === "stop" ? shot(it.name) : undefined, Name = s.slot ? "h4" : "h3";
                     return (
                       <li key={ii}>

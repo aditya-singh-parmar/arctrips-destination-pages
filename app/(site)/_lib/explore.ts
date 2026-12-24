@@ -34,7 +34,7 @@ export function townExplorer(town: Town): { groups: Group[]; spots: Spot[] } {
   let leading = town.parent === "vancouver-island";
   for (const ta of list) {
     leading &&= AFLOAT.has(ta.activity);
-    const here = distinct(ta.places), whole: Spot = { id: `all-${ta.activity}`, name: `${ta.name} from ${town.name}`, icon: ta.activity, at: town.at, photo: activityPhotos(ta)[0] && { src: activityPhotos(ta)[0].src, alt: activityPhotos(ta)[0].alt }, href: ta.activity === "restaurants" ? undefined : route.activity(town.id, ta.activity), cta: `More ${ta.name.toLowerCase()}` };
+    const here = distinct(ta.places), whole: Spot = { id: `all-${ta.activity}`, name: `${ta.name} from ${town.name}`, label: town.name, icon: ta.activity, at: town.at, photo: activityPhotos(ta)[0] && { src: activityPhotos(ta)[0].src, alt: activityPhotos(ta)[0].alt }, href: ta.activity === "restaurants" ? undefined : route.activity(town.id, ta.activity), cta: `More ${ta.name.toLowerCase()}` };
     if (leading || !here.length) {
       spots.push(whole);
       groups.push({ id: ta.activity, pins: [whole.id], at: leading ? ISLAND : [town.at!], max: leading ? undefined : 11.2, pad: leading ? 24 : undefined });

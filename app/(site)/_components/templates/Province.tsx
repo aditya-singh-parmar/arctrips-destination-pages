@@ -11,7 +11,7 @@ import { cloudinary, getDestination, getGuide, getItinerary, getTown, local } fr
 import { tiles } from "../../_lib/experiences";
 import type { Article, Destination, Itinerary } from "../../_lib/model";
 import { STAYS_URL, route, staysIn } from "../../_lib/urls";
-import { Actions } from "../Booking";
+import { Actions, StayStrip } from "../Booking";
 import { More, PhotoTiles, Questions, SeasonCards, TripCards, guideTile } from "../Parts";
 
 export type Faq = { question: string; answer: string };
@@ -32,7 +32,7 @@ export const SEASON_PHOTO: Record<string, Photo> = {
   Spring: local("/prototype/media/victoria/image36.jpg", "A cherry tree in blossom beside a duck pond in Beacon Hill Park"),
   Summer: local("/prototype/media/whistler/image32.jpg", "A glassy turquoise lake with snowy peaks behind"),
   Fall: local("/prototype/media/comox-valley/image3.jpg", "Brooklyn Creek flowing beneath maples in autumn colors in Mack Laing Nature Park"),
-  Winter: local("/prototype/media/whistler/image26.jpg", "A skier in powder beside snow-covered trees"),
+  Winter: local("/prototype/media/whistler/image13.jpg", "Snowy lanes and lit lodges in Whistler village at dusk"),
 };
 
 const BC_REGIONS: { d: () => Destination; photo: () => Photo; text: string }[] = [
@@ -60,6 +60,7 @@ const SEASONS: [string, string, string, string][] = [
 
 export function ProvincePage() {
   const guides = GUIDES.map(getGuide).filter((g): g is Article => !!g), trips = TRIPS.map(getItinerary).filter((t): t is Itinerary => !!t);
+  const whales = [{ title: "Best Places for Whale Watching on Vancouver Island", photo: tiles("vancouver-island")[0].article?.hero ?? tiles("vancouver-island")[0].photo, href: route.experience("vancouver-island", "whale-watching") }];
   return (
     <>
       <section className="lm-open mx-auto w-full max-w-wrap px-gutter">
@@ -99,6 +100,9 @@ export function ProvincePage() {
           <SectionHeader heading="What do you love to do?" lede="Discover exciting activities and experiences across British Columbia." align="start" />
         </div>
         <PhotoTiles tall items={tiles("bc").map((t) => ({ title: t.name, meta: `Best ${t.when.replace("All year", "all year")}`, text: t.line, photo: t.photo, href: route.experience("bc", t.id) }))} />
+        <div className="mt-10 [&>aside]:mb-0">
+          <StayStrip town={dest("bc")} />
+        </div>
       </Section>
       <Section id="seasons" ground="sunken">
         <div className="mb-9">
@@ -117,10 +121,10 @@ export function ProvincePage() {
         <div className="mb-9">
           <SectionHeader heading="Travel guides" lede="Useful information, local insights and ideas for your next adventure." align="start" />
         </div>
-        <PhotoTiles items={guides.map(guideTile)} />
+        <PhotoTiles items={[...guides.map(guideTile), ...whales]} />
         <More href={route.guidesHub()}>All travel guides</More>
       </Section>
-      <Questions items={FAQS.bc} photo={town("okanagan").hero} />
+      <Questions items={FAQS.bc} photo={local("/prototype/media/vancouver/image17.jpg", "A white and red lighthouse on a rocky point at the edge of the forest near Vancouver")} />
       <StayBand heading="Looking for somewhere to stay?" lede="Discover vacation rentals, cabins and beautiful places to stay across British Columbia with ArcTrips Stays." photo={town("sooke").hero!} href={staysIn("bc")} cta="Find a stay" />
     </>
   );

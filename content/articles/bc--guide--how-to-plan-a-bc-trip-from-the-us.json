@@ -745,16 +745,25 @@
    "text": "Illustrative budget in Canadian dollars, excluding flights"
   },
   {
-   "type": "paragraph",
-   "text": "Budget vacation"
-  },
-  {
-   "type": "paragraph",
-   "text": "Mid-range vacation"
-  },
-  {
-   "type": "paragraph",
-   "text": "Premium vacation"
+   "type": "table",
+   "head": [
+    "Trip",
+    "Canadian dollars"
+   ],
+   "rows": [
+    [
+     "Budget vacation",
+     "$1,800 to $2,800"
+    ],
+    [
+     "Mid-range vacation",
+     "$3,000 to $4,500"
+    ],
+    [
+     "Premium vacation",
+     "$5,000 to $8,000+"
+    ]
+   ]
   },
   {
    "type": "paragraph",

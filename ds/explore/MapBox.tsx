@@ -9,7 +9,7 @@ import type { Spot } from "./types";
 
 export type MapHandle = LiveMap | null;
 
-export const toPin = (s: Spot): Pin => ({ id: s.id, name: s.name, at: s.at!, icon: pinIcon(s.icon), town: s.town, quiet: s.quiet });
+export const toPin = (s: Spot): Pin => ({ id: s.id, name: s.name, at: s.at!, icon: pinIcon(s.icon), town: s.town, quiet: s.quiet, label: s.label });
 
 /** The photo card a pin opens. Built as DOM because the map owns it. */
 export function spotCard(s: Spot): HTMLElement {
@@ -117,7 +117,7 @@ export function MapBox({ map, start, regions = false, lost = false, onFollow, on
             </button>
           </div>
           <small className="lm-osm">
-            <span className="max-sm:hidden">© <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> </span>© <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>
+            © <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>
           </small>
         </>
       ) : null}

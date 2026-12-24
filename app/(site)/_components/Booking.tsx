@@ -16,6 +16,11 @@ const has = (t: Town, id: string) => t.activities.some((a) => a.activity === id)
 export const stay = (t: Destination, label = "Book a stay"): Action => ({ label, href: staysIn(t.id), external: true });
 export const charter: Action = { label: "Find a fishing charter", href: SISTER_BRAND_URL, external: true };
 
+/** "Stay in Tofino", "Stay on Vancouver Island", "Stay in the Okanagan". */
+export const placeName = (name: string) => (/^(Okanagan|Kootenay Rockies|Comox Valley|Cowichan Valley)/.test(name) ? `the ${name}` : name);
+export const inPlace = (name: string) => `${/Vancouver Island|Mainland/.test(name) ? "on" : "in"} ${placeName(name)}`;
+export const stayAt = (name: string) => `Stay ${inPlace(name)}`;
+
 /** The buttons under a town's name. The west coast towns, where people come to go out on the water, get all four. */
 export function townActions(t: Town): Action[] {
   const L: Action[] = [stay(t)];
@@ -45,7 +50,7 @@ export function StayStrip({ town }: { town: Pick<Destination, "id" | "name"> }) 
   return (
     <aside className="lm-strip on-dark">
       <p>
-        <b className="block font-semibold text-paper">{`Stay in ${town.name}`}</b>
+        <b className="block font-semibold text-paper">{stayAt(town.name)}</b>
         Cabins, suites and houses we have checked ourselves.
       </p>
       <ButtonLink href={staysIn(town.id)} variant="inverse" external>
@@ -74,11 +79,11 @@ export function BookingPath({ town, activity, photo }: { town: Destination; acti
     <>
       {a?.booking === "coming-soon" ? <Soon what={a.name.toLowerCase()} where={town.name} /> : null}
       <StayBand
-        heading={`Stay in ${town.name}`}
+        heading={stayAt(town.name)}
         lede="Cabins, suites and houses we have checked ourselves, with the price for your dates before you book."
         photo={photo ?? town.hero}
         href={staysIn(town.id)}
-        cta={`Find a stay in ${town.name}`}
+        cta={`Find a stay ${inPlace(town.name)}`}
         extra={
           a?.booking === "sister-brand" ? (
             <ArrowLink href={SISTER_BRAND_URL} tone="paper">

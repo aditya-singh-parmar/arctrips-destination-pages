@@ -5,13 +5,14 @@ import { DestinationCard } from "../../../../ds/components/Cards";
 import { StayBand } from "../../../../ds/components/Content";
 import { Grid, Section, SectionHeader } from "../../../../ds/components/Section";
 import { SectionTabs } from "../../../../ds/components/SectionTabs";
-import { allItineraries, allTowns, getDestination, guidesFor, regions, townsIn } from "../../_lib/content";
+import { activityPhotos, allItineraries, allTowns, getDestination, getGuide, getTown, guidesFor, regions, townsIn } from "../../_lib/content";
 import type { Destination } from "../../_lib/model";
 import { trail } from "../../_lib/nav";
-import { STAYS_URL, route } from "../../_lib/urls";
-import { Actions, StayStrip } from "../Booking";
+import { STAYS_URL, route, staysIn } from "../../_lib/urls";
+import { Actions, StayStrip, inPlace, placeName, stayAt } from "../Booking";
 import { Crumbs } from "../PageNav";
 import { More, PhotoTiles, TripCards, guideTile } from "../Parts";
+import { AERIAL } from "./Province";
 
 const crumb = (label: string) => [{ label: "British Columbia", href: route.home() }, { label }];
 
@@ -44,7 +45,7 @@ export function GuidesHub() {
 
 function TownCards({ towns }: { towns: Destination[] }) {
   return (
-    <Grid cols={towns.length < 3 ? 2 : 3}>
+    <Grid cols={towns.length < 3 || towns.length === 4 ? 2 : 3}>
       {towns.map((t) => (
         <li key={t.id}>
           <DestinationCard photo={t.hero!} title={t.name} text={t.summary} href={route.destination(t)} />
@@ -61,7 +62,7 @@ export function DestinationsHub() {
       <Section className="pt-6 pb-8">
         <div className="flex flex-col gap-4">
           <h1 className="text-display">Destinations</h1>
-          <p className="max-w-lede text-neutral-600">British Columbia by region, with the towns in each in the order you travel them.</p>
+          <p className="max-w-lede text-neutral-600">British Columbia by region and the towns in each.</p>
         </div>
       </Section>
       <SectionTabs label="Regions" tabs={regions().map((r) => ({ id: r.id, label: r.name }))} />
@@ -71,16 +72,17 @@ export function DestinationsHub() {
             <SectionHeader heading={r.name} lede={r.summary} align="start" />
           </div>
           <TownCards towns={townsIn(r.id)} />
-          <More href={route.destination(r)}>{`Explore ${r.name === "The Mainland" ? "the Mainland" : r.name}`}</More>
+          <More href={route.destination(r)}>{`Explore ${r.name === "The Mainland" ? "the Mainland" : placeName(r.name)}`}</More>
         </Section>
       ))}
+      <StayBand heading="Looking for somewhere to stay?" lede="Vacation rentals, cabins and beautiful places to stay across British Columbia with ArcTrips Stays." photo={AERIAL} href={staysIn("bc")} cta="Find a stay" />
     </>
   );
 }
 
 export function RegionPage({ region }: { region: Destination }) {
   const towns = townsIn(region.id), ids = new Set(towns.map((t) => t.id)), name = region.name === "The Mainland" ? "the Mainland" : region.name;
-  const trips = allItineraries().filter((i) => i.towns.some((t) => ids.has(t))).slice(0, 6), guides = towns.flatMap((t) => guidesFor(t.id)), wide = guides.length ? guides : guidesFor("bc").slice(0, 4);
+  const trips = allItineraries().filter((i) => i.towns.some((t) => ids.has(t))).slice(0, 6), guides = towns.flatMap((t) => guidesFor(t.id)), wide = guides.length ? guides : ["best-places-to-visit-in-british-columbia", "visiting-bc-without-a-car", "renting-a-car-in-bc", "what-to-pack-for-a-bc-road-trip"].flatMap((s) => getGuide(s) ?? []);
   const lead = towns.filter((t) => t.hero).slice(0, 4);
   return (
     <>
@@ -108,7 +110,7 @@ export function RegionPage({ region }: { region: Destination }) {
       </section>
       <Section id="towns" ground="sunken">
         <div className="mb-9">
-          <SectionHeader heading={`Towns in ${name}`} lede={region.summary} align="start" />
+          <SectionHeader heading={`Towns ${inPlace(name)}`} lede={region.summary} align="start" />
         </div>
         <TownCards towns={towns} />
         <div className="mt-12 [&>aside]:mb-0">
@@ -131,7 +133,7 @@ export function RegionPage({ region }: { region: Destination }) {
         <PhotoTiles items={wide.map(guideTile)} />
         <More href={route.guidesHub()}>All travel guides</More>
       </Section>
-      <StayBand heading={`Stay in ${name}`} lede="Vacation rentals, cabins and beautiful places to stay across British Columbia with ArcTrips Stays." photo={towns[1]?.hero ?? region.hero} href={STAYS_URL} cta="Find a stay" />
+      <StayBand heading={stayAt(name)} lede="Vacation rentals, cabins and beautiful places to stay across British Columbia with ArcTrips Stays." photo={region.id === "mainland" ? region.hero : towns.flatMap((t) => activityPhotos(getTown(t.id)!.activities[0]))[2] ?? region.hero} href={STAYS_URL} cta="Find a stay" />
     </>
   );
 }

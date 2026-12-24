@@ -92,7 +92,7 @@ export function PhotoTiles({ items, tall = false }: { items: { title: string; me
         const big = i < wide, odd = n % 2 === 1 && i === 0;
         return (
           <li key={it.href} className={cx(odd && "max-lg:col-span-2", big && "lg:col-span-2")}>
-            <Link href={it.href} className={cx("lm-tile h-full", odd ? "max-lg:aspect-2/1" : "max-lg:aspect-square", n < 3 ? "lg:aspect-2/1" : big ? (tall ? "lg:aspect-3/2" : "lg:aspect-8/5") : n === 3 ? "lg:aspect-4/3" : tall ? "lg:aspect-3/4" : "lg:aspect-4/5")}>
+            <Link href={it.href} className={cx("lm-tile h-full", odd ? "max-lg:aspect-2/1" : "max-sm:aspect-4/5 max-lg:aspect-square", n < 3 ? "lg:aspect-2/1" : big ? (tall ? "lg:aspect-3/2" : "lg:aspect-8/5") : n === 3 ? "lg:aspect-4/3" : tall ? "lg:aspect-3/4" : "lg:aspect-4/5")}>
               <Image src={it.photo.src} alt={it.photo.alt} fill sizes={big ? "(min-width: 1024px) 560px, 100vw" : "(min-width: 1024px) 300px, 50vw"} />
               <span>
                 {it.title}
@@ -108,15 +108,22 @@ export function PhotoTiles({ items, tall = false }: { items: { title: string; me
 }
 
 /** A guide's name without its subtitle: "Best Restaurants in Tofino: Where to Eat..." is a mouthful on a tile. */
-export const shortTitle = (t: string) => t.split(/[:?] /)[0].replace(/^(Do You Need .*Tofino|Tofino vs Ucluelet)$/, "$1") + (/^[^:]*\? /.test(t) ? "?" : "");
+export const shortTitle = (t: string) => t.replace(/^(How to Get to .+?) from .*/, "$1").split(/[:?] /)[0].replace(/^(Do You Need .*Tofino|Tofino vs Ucluelet)$/, "$1") + (/^[^:]*\? /.test(t) ? "?" : "");
 export const guideTile = (a: Article) => ({ title: shortTitle(a.title), photo: a.hero, href: route.article(a) });
 
-export function TripCards({ trips }: { trips: Itinerary[] }) {
+/** The trip's own name ("Highlights of Victoria"). A plan without one, or whose name counts other days than the trip has, uses its title. */
+const COUNT = ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven"];
+export const tripName = (t: Itinerary) => {
+  const name = t.paces.relaxed.name, said = COUNT.indexOf(name.split(" ")[0]);
+  return name && name.length < 64 && (said < 1 || !/ Days? /.test(name) || said === t.days) ? name : t.title;
+};
+
+export function TripCards({ trips, titles = false }: { trips: Itinerary[]; titles?: boolean }) {
   return (
     <ul className={cx("grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2", trips.length % 3 === 0 && "lg:grid-cols-3", trips.length === 4 && "lg:grid-cols-4")}>
       {trips.map((i) => (
         <li key={i.slug}>
-          <DestinationCard photo={i.hero} title={i.title} meta={days(i.days)} href={route.itinerary(i.slug)} cta="Read the itinerary" />
+          <DestinationCard photo={i.hero} title={titles ? i.title : tripName(i)} meta={days(i.days)} href={route.itinerary(i.slug)} cta="Read the itinerary" />
         </li>
       ))}
     </ul>

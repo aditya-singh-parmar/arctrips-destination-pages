@@ -14,13 +14,23 @@ const b = await chromium.launch();
 let bad = 0;
 for (const width of [375, 1440]) {
   const ctx = await b.newContext({ viewport: { width, height: 900 } });
-  const pg = await ctx.newPage();
   let errs = [];
-  pg.on("console", (m) => m.type() === "error" && errs.push(m.text().slice(0, 140)));
-  pg.on("pageerror", (e) => errs.push("PAGEERROR " + String(e.message).slice(0, 140)));
-  pg.on("requestfailed", (r) => errs.push("FAILED " + r.url().slice(0, 140)));
-  pg.on("response", (r) => r.status() >= 400 && errs.push(`${r.status()} ${r.url().slice(0, 140)}`));
+  const open = async () => {
+    const pg = await ctx.newPage();
+    pg.on("console", (m) => m.type() === "error" && errs.push(m.text().slice(0, 140)));
+    pg.on("pageerror", (e) => errs.push("PAGEERROR " + String(e.message).slice(0, 140)));
+    pg.on("requestfailed", (r) => errs.push("FAILED " + r.url().slice(0, 140)));
+    pg.on("response", (r) => r.status() >= 400 && errs.push(`${r.status()} ${r.url().slice(0, 140)}`));
+    return pg;
+  };
+  let pg = await open();
+  let seen = 0;
   for (const p of pages) {
+    /* A fresh tab now and then: the maps of hundreds of pages add up in one. */
+    if (++seen % 40 === 0) {
+      await pg.close();
+      pg = await open();
+    }
     errs = [];
     await pg.goto(BASE + p, { waitUntil: "load", timeout: 30000 }).catch((e) => errs.push("NAV " + e.message));
     const overflow = await pg.evaluate(() => document.documentElement.scrollWidth - innerWidth).catch(() => 0);

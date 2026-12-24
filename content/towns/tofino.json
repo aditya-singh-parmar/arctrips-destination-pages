@@ -388,28 +388,28 @@
      "rows": [
       [
        "Spring",
-       "March to May",
+       "March: May",
        "Gray whales, spring wildlife, calmer travel season",
        "Gray whales (migrating, feeding, and resting)",
        "Weather can be cool and wet; dress warmly."
       ],
       [
        "Summer",
-       "June to August",
+       "June: August",
        "Families, first-time visitors, boat tours, wildlife variety",
        "Humpback whales, gray whales, orcas, sea otters, sea lions, seals, eagles",
        "Busiest season with milder weather; book early as tours fill fast."
       ],
       [
        "Fall",
-       "September to October",
+       "September: October",
        "Fewer crowds, moody coastal views, late-season tours",
        "Humpback whales, gray whales, orcas, sea lions, seabirds",
        "Weather can be mixed (bring layers); tour schedules may be reduced later in the season."
       ],
       [
        "Winter",
-       "November to February",
+       "November: February",
        "Storm watching, eagles, beach birds, quiet travel",
        "Eagles, beach birds (Not main whale season)",
        "Ocean can be rough and most whale tours do not run; pick spring, summer, or fall if whales are your main goal."
@@ -825,7 +825,7 @@
       ],
       [
        "Key Species",
-       "Grey, Humpback, Orca",
+       "Gray, Humpback, Orca",
        "Black Bear",
        "Puffin, Auklet, Eagle"
       ],
@@ -850,17 +850,44 @@
       "Tours are strictly weather-dependent. By booking early in your stay, you allow for buffer days in case your departure is postponed due to high winds or thick fog.",
       "For photography, a lens with a focal length of at least 200mm to 400mm is ideal. Animals are viewed from a respectful distance (typically 100 meters for whales), so a standard phone camera may not capture high-detail shots.",
       "Most tour offices in town have a whiteboard displaying what was seen on the most recent trips. This can help you decide between a whale-focused tour or a bear-focused tour based on current activity.",
-      "Most tours leave from the docks along Campbell Street or Wharf Street in downtown Tofino.",
-      "Seasonality:",
+      "Most tours leave from the docks along Campbell Street or Wharf Street in downtown Tofino."
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 4,
+     "text": "Seasonality"
+    },
+    {
+     "type": "list",
+     "items": [
       "Whales: Peak season is March through October. The Pacific Rim Whale Festival in March marks the start of the gray whale migration.",
-      "Bears: Best viewed from mid-April through October during low tide cycles.",
-      "Pricing:",
+      "Bears: Best viewed from mid-April through October during low tide cycles."
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 4,
+     "text": "Pricing"
+    },
+    {
+     "type": "list",
+     "items": [
       "Whale/Bear Watching: Typically ranges from $110 to $160 per adult for a 2.5 to 3-hour tour.",
-      "Hot Springs/Wildlife Combo: Usually $180 to $230 for a full-day (6+ hour) trip.",
-      "Vessel Types:",
+      "Hot Springs/Wildlife Combo: Usually $180 to $230 for a full-day (6+ hour) trip."
+     ]
+    },
+    {
+     "type": "heading",
+     "level": 4,
+     "text": "Vessel Types"
+    },
+    {
+     "type": "list",
+     "items": [
       "Zodiacs: Open-air, fast, and bouncy; best for adventure seekers and getting closer to the water level. (Note: Often restricted for pregnant individuals or those with back/neck injuries).",
       "Cruisers: Enclosed, heated cabins with washrooms and upper viewing decks; best for families, seniors, and photography.",
-      "Conservation Fees: Many operators include a small Research & Rescue fee (often $1-$5) in the ticket price, which supports local marine mammal rescue and ecosystem research.",
+      "Conservation Fees: Many operators include a small Research & Rescue fee (often $1 to $5) in the ticket price, which supports local marine mammal rescue and ecosystem research.",
       "Do not expect a zoo-like experience. Wildlife moves, dives, hides, and travels."
      ]
     }
@@ -903,7 +930,7 @@
   {
    "id": "fishing",
    "label": "Fishing",
-   "intro": "Salmon and halibut out of a working harbor ten minutes from town. Boats are booked through ArcTrips Fishing, the sister brand.",
+   "intro": "Salmon and halibut out of a working harbor ten minutes from town. Boats are booked through ArcTrips Fishing.",
    "groups": [],
    "sections": [
     {
@@ -998,7 +1025,7 @@
    "faqs": [
     {
      "q": "Can you book a fishing charter on ArcTrips?",
-     "a": "No. Charters out of Tofino are booked through ArcTrips Fishing, the sister brand, which lists guides for salmon and halibut in both Tofino and Ucluelet. ArcTrips books the stay. If you want both, book the stay here and the boat there."
+     "a": "No. Charters out of Tofino are booked through ArcTrips Fishing, which lists guides for salmon and halibut in both Tofino and Ucluelet. ArcTrips books the stay. If you want both, book the stay here and the boat there."
     },
     {
      "q": "What can you catch out of Tofino?",
@@ -1047,8 +1074,8 @@
       },
       {
        "name": "Long Beach",
-       "img": "https://res.cloudinary.com/du9doarye/image/upload/f_auto,q_auto,c_fill,w_1000,h_750/guides/tofino/beaches/long-beach-2",
-       "alt": "A lone figure walking the wet sand of Long Beach in golden morning mist",
+       "img": "/prototype/media/articles/0828cd37a3.webp",
+       "alt": "Silhouetted surfers in wetsuits wading through foamy waves beneath misty coastal conifers",
        "text": "Long Beach runs roughly 16 km inside Pacific Rim National Park Reserve, north from Ucluelet to Grice Bay. It faces due west and gathers swell straight off the open Pacific, so there is nearly always something breaking somewhere along it. On an ordinary day it is the least crowded surf in the area for the simple reason that there is so much of it. Pick a peak, walk to it, and paddle out. Swell arrives from a due westerly direction. Its notorious break, Incinerator Rock, is listed further down: on most days it is not what you are here for. Level: all levels on an ordinary day.",
        "note": "The same open exposure that makes it consistent makes rip currents a real hazard, and if you drift it is a long walk back along the sand. Keep a fixed point on the shore in view and check it often."
       },
@@ -1084,7 +1111,7 @@
        "name": "Wickaninnish Beach",
        "img": "https://res.cloudinary.com/du9doarye/image/upload/f_auto,q_auto,c_fill,w_1000,h_750/website-ecc97676-f115-492a-acf7-c23536b49c0b/photo-wickaninnish-beach-wickanninnishbeach.jpg",
        "alt": "Two surfers waiting on small waves off the wide gray sand at Wickaninnish Beach",
-       "text": "North of Long Beach past Florencia, inside Pacific Rim National Park Reserve. It gets far less attention than Tofino's main breaks and holds both beach breaks and point break opportunities for surfers who already know this coast. It comes alive a few times a season, when an intense northwest Pacific storm track sends swell directly ashore between 280 and 310 degrees. Local surfers Jeremiah Hermann and Gary Young have had 15 to 20 foot walls there, breaking over an unforgiving rocky reef along the beach. Hermann's recipe: a winter day carrying over 10 feet of swell energy at 14 to 16 second intervals, a mid rising tide stage up to 6 feet, and a light easterly offshore breeze. Level: advanced, and rarely.",
+       "text": "At the south end of Long Beach, past Florencia, inside Pacific Rim National Park Reserve. It gets far less attention than Tofino's main breaks and holds both beach breaks and point break opportunities for surfers who already know this coast. It comes alive a few times a season, when an intense northwest Pacific storm track sends swell directly ashore between 280 and 310 degrees. Local surfers Jeremiah Hermann and Gary Young have had 15 to 20 foot walls there, breaking over an unforgiving rocky reef along the beach. Hermann's recipe: a winter day carrying over 10 feet of swell energy at 14 to 16 second intervals, a mid rising tide stage up to 6 feet, and a light easterly offshore breeze. Level: advanced, and rarely.",
        "note": "Some of the point access crosses private and First Nations ground. Respect the signs and the people who live here, and treat any trip out there with care. Very few surfers ever see this place at its full size."
       }
      ]
@@ -1242,22 +1269,22 @@
      "rows": [
       [
        "Gear Rental Only",
-       "$40, $60 / day",
+       "$40 to $60 / day",
        "Includes a surfboard and a full wetsuit package."
       ],
       [
        "Group Lesson",
-       "$90, $130",
+       "$90 to $130",
        "Usually 2.5 to 3 hours; includes all gear rentals."
       ],
       [
        "Private Lesson",
-       "$250, $400+",
+       "$250 to $400+",
        "Ideal for personalized progression or families."
       ],
       [
        "Beach Parking",
-       "$3, $7 / hour",
+       "$3 to $7 / hour",
        "Managed by the District of Tofino or Parks Canada."
       ]
      ]
@@ -1481,7 +1508,7 @@
        ]
       },
       {
-       "name": "Tinwis Beach, formerly Mackenzie Beach",
+       "name": "Tinwis Beach (Mackenzie Beach)",
        "img": "/prototype/media/articles/ec6e8693a8.webp",
        "alt": "Sunset glowing over wet rippled sand and foamy shallows along a quiet bay",
        "blocks": [
@@ -2057,20 +2084,9 @@
          "text": "This trail is a great choice if you want forest and beach in one walk. You will pass old-growth forest, ocean viewpoints, stairs, and small beaches. It is also a popular sunset walk."
         },
         {
-         "type": "paragraph",
-         "text": "The Tonquin Trail is good for:"
-        },
-        {
-         "type": "list",
-         "items": [
-          "Easy hiking",
-          "Families",
-          "Forest views",
-          "Beach access",
-          "Sunset views",
-          "Photography",
-          "A walk close to town"
-         ]
+         "type": "fact",
+         "label": "Good for",
+         "text": "Easy hiking, families, forest views, beach access, sunset views, photography, a walk close to town"
         },
         {
          "type": "fact",
@@ -2093,18 +2109,9 @@
          "text": "The walk is short and scenic. It takes you through forest and down to a sandy beach with views across the water. It is a nice choice if you only have a little time."
         },
         {
-         "type": "paragraph",
-         "text": "Tonquin Beach Trail is good for:"
-        },
-        {
-         "type": "list",
-         "items": [
-          "Short walks",
-          "Sunset views",
-          "Picnics",
-          "Quiet beach time",
-          "A quick nature stop near town"
-         ]
+         "type": "fact",
+         "label": "Good for",
+         "text": "Short walks, sunset views, picnics, quiet beach time, a quick nature stop near town"
         },
         {
          "type": "fact",
@@ -2127,18 +2134,9 @@
          "text": "This part of the trail has rocky viewpoints, forest sections, and a peaceful feel. It is not a big beach day walk. It is better for people who like hidden corners and short nature stops."
         },
         {
-         "type": "paragraph",
-         "text": "Third Beach and Middle Beach are good for:"
-        },
-        {
-         "type": "list",
-         "items": [
-          "Quiet beach stops",
-          "Forest-to-beach scenery",
-          "Photography",
-          "Short hikes",
-          "Less crowded views"
-         ]
+         "type": "fact",
+         "label": "Good for",
+         "text": "Quiet beach stops, forest-to-beach scenery, photography, short hikes, less crowded views"
         },
         {
          "type": "fact",
@@ -2161,19 +2159,9 @@
          "text": "The path connects parts of Tofino and links with the larger route toward Pacific Rim National Park Reserve."
         },
         {
-         "type": "paragraph",
-         "text": "The multi-use path is good for:"
-        },
-        {
-         "type": "list",
-         "items": [
-          "Walking",
-          "Running",
-          "Biking",
-          "Families",
-          "Getting around town",
-          "Easy outdoor time"
-         ]
+         "type": "fact",
+         "label": "Good for",
+         "text": "Walking, running, biking, families, getting around town, easy outdoor time"
         },
         {
          "type": "fact",
@@ -2196,18 +2184,9 @@
          "text": "The reward is a beautiful view over Cox Bay, the beach, the forest, and the coastline. It is one of the most photographed viewpoints in the Tofino area."
         },
         {
-         "type": "paragraph",
-         "text": "Cox Bay Lookout is good for:"
-        },
-        {
-         "type": "list",
-         "items": [
-          "Ocean views",
-          "Photos",
-          "Sunset views",
-          "A short adventure",
-          "Seeing Cox Bay from above"
-         ]
+         "type": "fact",
+         "label": "Good for",
+         "text": "Ocean views, photos, sunset views, a short adventure, seeing Cox Bay from above"
         },
         {
          "type": "fact",
@@ -2230,19 +2209,9 @@
          "text": "The walk is short and simple compared with many other trails. From the top, you can see forest, ocean, islands, and the wide west coast landscape. It is also a place with World War II history, as the hill was once used as a radar station."
         },
         {
-         "type": "paragraph",
-         "text": "Radar Hill Trail is good for:"
-        },
-        {
-         "type": "list",
-         "items": [
-          "Easy walking",
-          "Ocean and forest views",
-          "A quick stop",
-          "Families",
-          "Photography",
-          "Visitors with limited time"
-         ]
+         "type": "fact",
+         "label": "Good for",
+         "text": "Easy walking, ocean and forest views, a quick stop, families, photography, visitors with limited time"
         },
         {
          "type": "fact",
@@ -2269,19 +2238,9 @@
          "text": "There are two short loops on different sides of the highway. You can do one loop or both."
         },
         {
-         "type": "paragraph",
-         "text": "The Rainforest Trail is good for:"
-        },
-        {
-         "type": "list",
-         "items": [
-          "First-time visitors",
-          "Families",
-          "Rainy days",
-          "Big trees",
-          "Boardwalk photos",
-          "Easy rainforest exploring"
-         ]
+         "type": "fact",
+         "label": "Good for",
+         "text": "First-time visitors, families, rainy days, big trees, boardwalk photos, easy rainforest exploring"
         },
         {
          "type": "fact",
@@ -2304,19 +2263,9 @@
          "text": "Instead of giant trees, you will see small twisted shore pines, bog plants, moss, and open wetland scenery. It is a great trail if you want something flat, quick, and different."
         },
         {
-         "type": "paragraph",
-         "text": "Shorepine Bog Trail is good for:"
-        },
-        {
-         "type": "list",
-         "items": [
-          "Easy walking",
-          "Families",
-          "Short stops",
-          "Rainy days",
-          "Learning about bog ecosystems",
-          "Bird watching"
-         ]
+         "type": "fact",
+         "label": "Good for",
+         "text": "Easy walking, families, short stops, rainy days, learning about bog ecosystems, bird watching"
         },
         {
          "type": "fact",
@@ -2339,18 +2288,9 @@
          "text": "This trail is a good choice if you want a quick forest walk with a coastal feel. It is not as famous as the Rainforest Trail, but it is still worth adding because it gives readers another easy nature stop in the Long Beach area."
         },
         {
-         "type": "paragraph",
-         "text": "Spruce Fringe Trail is good for:"
-        },
-        {
-         "type": "list",
-         "items": [
-          "Short forest walks",
-          "Beach access",
-          "Nature photos",
-          "A quieter stop",
-          "Exploring near Combers Beach"
-         ]
+         "type": "fact",
+         "label": "Good for",
+         "text": "Short forest walks, beach access, nature photos, a quieter stop, exploring near Combers Beach"
         },
         {
          "type": "fact",
@@ -2373,19 +2313,9 @@
          "text": "This trail is longer than some of the short boardwalk trails, but it is still a good choice for many visitors. Along the way, you can learn more about the land, culture, and natural history of the area."
         },
         {
-         "type": "paragraph",
-         "text": "The Nuu-chah-nulth Trail is good for:"
-        },
-        {
-         "type": "list",
-         "items": [
-          "Rainforest walking",
-          "Ocean views",
-          "Learning",
-          "Photography",
-          "A longer nature walk",
-          "Visitors who want more than a quick stop"
-         ]
+         "type": "fact",
+         "label": "Good for",
+         "text": "Rainforest walking, ocean views, learning, photography, a longer nature walk, visitors who want more than a quick stop"
         },
         {
          "type": "fact",
@@ -2408,19 +2338,9 @@
          "text": "The trail leads through forest toward a rocky beach area. It is a good choice if you want a quick walk, ocean sounds, and dramatic coastal views without doing a long hike."
         },
         {
-         "type": "paragraph",
-         "text": "South Beach Trail is good for:"
-        },
-        {
-         "type": "list",
-         "items": [
-          "Short hikes",
-          "Rocky coast views",
-          "Photography",
-          "Ocean sounds",
-          "A stop near the visitor center",
-          "Pairing with Wickaninnish Beach"
-         ]
+         "type": "fact",
+         "label": "Good for",
+         "text": "Short hikes, rocky coast views, photography, ocean sounds, a stop near the visitor center, pairing with Wickaninnish Beach"
         },
         {
          "type": "fact",
@@ -2443,19 +2363,9 @@
          "text": "A Long Beach hike is simple: walk along the sand, watch the waves, enjoy the wide-open views, and turn back when you are ready. It is a great choice for travelers who want an easy walk with big scenery."
         },
         {
-         "type": "paragraph",
-         "text": "Long Beach is good for:"
-        },
-        {
-         "type": "list",
-         "items": [
-          "Long beach walks",
-          "Surf watching",
-          "Photography",
-          "Storm watching from a safe distance",
-          "Easy coastal exploring",
-          "Big Pacific Ocean views"
-         ]
+         "type": "fact",
+         "label": "Good for",
+         "text": "Long beach walks, surf watching, photography, storm watching from a safe distance, easy coastal exploring, big Pacific Ocean views"
         },
         {
          "type": "fact",
@@ -2478,18 +2388,9 @@
          "text": "This trail is more about beach access than a long forest hike. Once you reach the beach, you can walk along the sand when tide and conditions are safe."
         },
         {
-         "type": "paragraph",
-         "text": "Combers Beach Trail is good for:"
-        },
-        {
-         "type": "list",
-         "items": [
-          "Beach walks",
-          "Quiet nature time",
-          "Photography",
-          "Wild coastal scenery",
-          "A less crowded stop"
-         ]
+         "type": "fact",
+         "label": "Good for",
+         "text": "Beach walks, quiet nature time, photography, wild coastal scenery, a less crowded stop"
         },
         {
          "type": "fact",
@@ -2512,18 +2413,9 @@
          "text": "It is worth adding if you like peaceful walks, rainforest paths, and beach access. Like many coastal trails, access can change due to weather, maintenance, or park updates."
         },
         {
-         "type": "paragraph",
-         "text": "Schooner Cove Trail is good for:"
-        },
-        {
-         "type": "list",
-         "items": [
-          "Forest walks",
-          "Beach access",
-          "Quiet exploring",
-          "Nature photos",
-          "A less busy trail stop"
-         ]
+         "type": "fact",
+         "label": "Good for",
+         "text": "Forest walks, beach access, quiet exploring, nature photos, a less busy trail stop"
         },
         {
          "type": "fact",
@@ -2546,19 +2438,9 @@
          "text": "This is not a forest hike in the usual sense. It is best for biking, walking, and longer active days. It passes through forest and bog areas and gives visitors a different way to explore the park without driving to every stop."
         },
         {
-         "type": "paragraph",
-         "text": "ʔapsčiik t̓ašii is good for:"
-        },
-        {
-         "type": "list",
-         "items": [
-          "Biking",
-          "Walking",
-          "Running",
-          "Longer active days",
-          "Families with bikes",
-          "Exploring Pacific Rim National Park"
-         ]
+         "type": "fact",
+         "label": "Good for",
+         "text": "Biking, walking, running, longer active days, families with bikes, exploring Pacific Rim National Park"
         },
         {
          "type": "fact",
@@ -2581,19 +2463,9 @@
          "text": "This trail is known for huge old-growth trees. It is one of the best choices if you want to see very large cedars and learn why the old-growth rainforest is so important."
         },
         {
-         "type": "paragraph",
-         "text": "Big Tree Trail is good for:"
-        },
-        {
-         "type": "list",
-         "items": [
-          "Big trees",
-          "Old-growth forest",
-          "Nature lovers",
-          "Guided trips",
-          "Photography",
-          "A special half-day adventure"
-         ]
+         "type": "fact",
+         "label": "Good for",
+         "text": "Big trees, old-growth forest, nature lovers, guided trips, photography, a special half-day adventure"
         },
         {
          "type": "fact",
@@ -2616,18 +2488,9 @@
          "text": "This trail is best for fit hikers who want a challenge. It is not the best choice for young kids, casual walkers, or people who only want an easy nature trail."
         },
         {
-         "type": "paragraph",
-         "text": "Lone Cone Trail is good for:"
-        },
-        {
-         "type": "list",
-         "items": [
-          "Experienced hikers",
-          "Big views",
-          "A hard workout",
-          "Adventure travelers",
-          "A full or half-day hiking plan"
-         ]
+         "type": "fact",
+         "label": "Good for",
+         "text": "Experienced hikers, big views, a hard workout, adventure travelers, a full or half-day hiking plan"
         },
         {
          "type": "fact",
@@ -2654,20 +2517,9 @@
          "text": "The Wild Side Trail is best for travelers who want a bigger adventure, not just a short walk. It can be done as a longer day hike by experienced visitors, but many people treat it as an overnight or multi-day trip."
         },
         {
-         "type": "paragraph",
-         "text": "The Wild Side Trail is good for:"
-        },
-        {
-         "type": "list",
-         "items": [
-          "Remote beach hiking",
-          "Wilderness scenery",
-          "Backpacking",
-          "Kayak-and-hike trips",
-          "Wildlife watching",
-          "Experienced hikers",
-          "A special Tofino-area adventure"
-         ]
+         "type": "fact",
+         "label": "Good for",
+         "text": "Remote beach hiking, wilderness scenery, backpacking, kayak-and-hike trips, wildlife watching, experienced hikers, a special Tofino-area adventure"
         },
         {
          "type": "fact",
@@ -3222,9 +3074,9 @@
      "title": "Easy Kayaking Spots for Beginners",
      "places": [
       {
-       "name": "Mackenzie Beach / tinwis Beach",
+       "name": "Tinwis Beach (Mackenzie Beach)",
        "img": "https://res.cloudinary.com/du9doarye/image/upload/f_auto,q_auto,c_fill,w_1000,h_750/guides/tofino/kayaking/mackenzie-beach-tinwis-beach-1",
-       "alt": "Mackenzie Beach / tinwis Beach, Tofino",
+       "alt": "Tinwis Beach (Mackenzie Beach), Tofino",
        "blocks": [
         {
          "type": "paragraph",
@@ -3235,19 +3087,9 @@
          "text": "This is not a long wilderness paddle. It is better for a relaxed beach paddle, families, and people who want to try kayaking without dealing with big waves."
         },
         {
-         "type": "paragraph",
-         "text": "Mackenzie Beach / tinwis Beach is good for:"
-        },
-        {
-         "type": "list",
-         "items": [
-          "Beginner kayaking",
-          "Families",
-          "Short paddles",
-          "Calm water practice",
-          "Paddleboarding",
-          "Watching the coast from the water"
-         ]
+         "type": "fact",
+         "label": "Good for",
+         "text": "Beginner kayaking, families, short paddles, calm water practice, paddleboarding, watching the coast from the water"
         },
         {
          "type": "fact",
@@ -3270,19 +3112,9 @@
          "text": "This is a good choice if you want calm lake paddling instead of ocean paddling. It can be great for kayaking, canoeing, and paddleboarding."
         },
         {
-         "type": "paragraph",
-         "text": "Kennedy Lake is good for:"
-        },
-        {
-         "type": "list",
-         "items": [
-          "Freshwater kayaking",
-          "Canoeing",
-          "Paddleboarding",
-          "Families",
-          "Calm lake views",
-          "A break from ocean wind and waves"
-         ]
+         "type": "fact",
+         "label": "Good for",
+         "text": "Freshwater kayaking, canoeing, paddleboarding, families, calm lake views, a break from ocean wind and waves"
         },
         {
          "type": "fact",
@@ -3305,18 +3137,9 @@
          "text": "This is a good place to start if you are new to sea kayaking, but it is best with a guide because the harbor can have boat traffic, float planes, water taxis, and changing tides."
         },
         {
-         "type": "paragraph",
-         "text": "Tofino Harbour and inlet waters are good for:"
-        },
-        {
-         "type": "list",
-         "items": [
-          "Short guided trips",
-          "First-time sea kayaking",
-          "Calm paddling",
-          "Island views",
-          "Learning basic kayak skills"
-         ]
+         "type": "fact",
+         "label": "Good for",
+         "text": "Short guided trips, first-time sea kayaking, calm paddling, island views, learning basic kayak skills"
         },
         {
          "type": "fact",
@@ -3344,19 +3167,9 @@
          "text": "This trip gives you two experiences in one: kayaking through calm coastal water and walking through old-growth rainforest."
         },
         {
-         "type": "paragraph",
-         "text": "Meares Island is good for:"
-        },
-        {
-         "type": "list",
-         "items": [
-          "Guided day tours",
-          "Kayaking and hiking",
-          "Big Tree Trail",
-          "Old-growth forest",
-          "Wildlife watching",
-          "First-time paddlers with a guide"
-         ]
+         "type": "fact",
+         "label": "Good for",
+         "text": "Guided day tours, kayaking and hiking, big Tree Trail, old-growth forest, wildlife watching, first-time paddlers with a guide"
         },
         {
          "type": "fact",
@@ -3379,19 +3192,9 @@
          "text": "This is a great choice for nervous paddlers or visitors who want a quieter, more peaceful trip. It is also good when the open coast is too rough."
         },
         {
-         "type": "paragraph",
-         "text": "Lemmens Inlet is good for:"
-        },
-        {
-         "type": "list",
-         "items": [
-          "Protected water",
-          "Wildlife watching",
-          "Calm paddling",
-          "Forest and mountain views",
-          "Longer guided day tours",
-          "Beginners who want a quieter route"
-         ]
+         "type": "fact",
+         "label": "Good for",
+         "text": "Protected water, wildlife watching, calm paddling, forest and mountain views, longer guided day tours, beginners who want a quieter route"
         },
         {
          "type": "fact",
@@ -3414,19 +3217,9 @@
          "text": "Grice Bay is a good choice if you want peaceful water and do not need big surf or dramatic ocean waves."
         },
         {
-         "type": "paragraph",
-         "text": "Grice Bay is good for:"
-        },
-        {
-         "type": "list",
-         "items": [
-          "Calm inlet paddling",
-          "Bird watching",
-          "Photography",
-          "Wildlife viewing",
-          "Quiet nature time",
-          "Kayaking away from the busier town beaches"
-         ]
+         "type": "fact",
+         "label": "Good for",
+         "text": "Calm inlet paddling, bird watching, photography, wildlife viewing, quiet nature time, kayaking away from the busier town beaches"
         },
         {
          "type": "fact",
@@ -3449,19 +3242,9 @@
          "text": "This area can work for many skill levels because routes can be chosen based on weather, tide, and experience. Beginners should go with a guide. Experienced paddlers may explore longer routes with proper planning."
         },
         {
-         "type": "paragraph",
-         "text": "Clayoquot Sound is good for:"
-        },
-        {
-         "type": "list",
-         "items": [
-          "Classic Tofino kayaking",
-          "Wildlife watching",
-          "Island views",
-          "Guided day tours",
-          "Multi-day trips",
-          "Rainforest shorelines"
-         ]
+         "type": "fact",
+         "label": "Good for",
+         "text": "Classic Tofino kayaking, wildlife watching, island views, guided day tours, multi-day trips, rainforest shorelines"
         },
         {
          "type": "fact",
@@ -3484,18 +3267,9 @@
          "text": "This is a nice option if you are also visiting the Wild Pacific Trail or spending time in Ucluelet."
         },
         {
-         "type": "paragraph",
-         "text": "Ucluelet Harbour is good for:"
-        },
-        {
-         "type": "list",
-         "items": [
-          "Calm paddling",
-          "Guided tours",
-          "Day trips from Tofino",
-          "Wildlife watching",
-          "Harbour views"
-         ]
+         "type": "fact",
+         "label": "Good for",
+         "text": "Calm paddling, guided tours, day trips from Tofino, wildlife watching, harbour views"
         },
         {
          "type": "fact",
@@ -3523,19 +3297,9 @@
          "text": "Barkley Sound has islands, channels, beaches, rocky shores, and wildlife. It is also home to the Broken Group Islands, one of the most famous sea kayaking areas in Pacific Rim National Park Reserve."
         },
         {
-         "type": "paragraph",
-         "text": "Barkley Sound is good for:"
-        },
-        {
-         "type": "list",
-         "items": [
-          "Sea kayaking",
-          "Island hopping",
-          "Multi-day trips",
-          "Wildlife watching",
-          "Kayak camping",
-          "More experienced paddlers"
-         ]
+         "type": "fact",
+         "label": "Good for",
+         "text": "Sea kayaking, island hopping, multi-day trips, wildlife watching, kayak camping, more experienced paddlers"
         },
         {
          "type": "fact",
@@ -3558,19 +3322,9 @@
          "text": "The area has many islands, sheltered channels, shell beaches, campsites, and wildlife. It is more protected than the exposed open coast, but it is still a real sea kayaking destination and needs planning."
         },
         {
-         "type": "paragraph",
-         "text": "Broken Group Islands are good for:"
-        },
-        {
-         "type": "list",
-         "items": [
-          "Multi-day kayaking",
-          "Island camping",
-          "Wildlife viewing",
-          "Sheltered channels",
-          "Experienced paddlers",
-          "Guided trips"
-         ]
+         "type": "fact",
+         "label": "Good for",
+         "text": "Multi-day kayaking, island camping, wildlife viewing, sheltered channels, experienced paddlers, guided trips"
         },
         {
          "type": "fact",
@@ -3597,20 +3351,9 @@
          "text": "Ahous Bay is one of the island's most beautiful remote beach areas. It is known for long sandy shoreline, quiet camping, wildlife, and open-coast views. It can be reached as part of a longer kayak trip, water taxi plan, or kayak-and-hike adventure."
         },
         {
-         "type": "paragraph",
-         "text": "Vargas Island and Ahous Bay are good for:"
-        },
-        {
-         "type": "list",
-         "items": [
-          "Multi-day kayaking",
-          "Wilderness camping",
-          "Remote beaches",
-          "Wildlife watching",
-          "Kayak-and-hike trips",
-          "Intermediate to advanced paddlers",
-          "Guided adventure trips"
-         ]
+         "type": "fact",
+         "label": "Good for",
+         "text": "Multi-day kayaking, wilderness camping, remote beaches, wildlife watching, kayak-and-hike trips, intermediate to advanced paddlers, guided adventure trips"
         },
         {
          "type": "fact",
@@ -3638,19 +3381,9 @@
          "text": "Kayakers may use Flores Island as part of a kayak-and-hike route. This can include paddling to or around parts of the island, camping, and hiking sections of the Wild Side Trail."
         },
         {
-         "type": "paragraph",
-         "text": "Flores Island is good for:"
-        },
-        {
-         "type": "list",
-         "items": [
-          "Kayak and hike trips",
-          "Remote beaches",
-          "Wilderness camping",
-          "Wildlife watching",
-          "Experienced paddlers",
-          "Multi-day adventures"
-         ]
+         "type": "fact",
+         "label": "Good for",
+         "text": "Kayak and hike trips, remote beaches, wilderness camping, wildlife watching, experienced paddlers, multi-day adventures"
         },
         {
          "type": "fact",
@@ -3673,18 +3406,9 @@
          "text": "This is not a beginner kayaking spot. It is better for advanced paddlers, guided expeditions, and people who understand swell, surf landings, weather windows, and remote coastal travel."
         },
         {
-         "type": "paragraph",
-         "text": "Rafael Point is good for:"
-        },
-        {
-         "type": "list",
-         "items": [
-          "Advanced sea kayaking",
-          "Remote outer-coast travel",
-          "Wildlife watching from a distance",
-          "Expedition planning",
-          "Experienced guided trips"
-         ]
+         "type": "fact",
+         "label": "Good for",
+         "text": "Advanced sea kayaking, remote outer-coast travel, wildlife watching from a distance, expedition planning, experienced guided trips"
         },
         {
          "type": "fact",
@@ -3707,18 +3431,9 @@
          "text": "This is not a normal day paddle from Tofino. It is best for guided expeditions and experienced paddlers."
         },
         {
-         "type": "paragraph",
-         "text": "Hot Springs Cove is good for:"
-        },
-        {
-         "type": "list",
-         "items": [
-          "Multi-day kayak trips",
-          "Guided expeditions",
-          "Remote coastal scenery",
-          "Camping adventures",
-          "A special west coast experience"
-         ]
+         "type": "fact",
+         "label": "Good for",
+         "text": "Multi-day kayak trips, guided expeditions, remote coastal scenery, camping adventures, a special west coast experience"
         },
         {
          "type": "fact",
@@ -3741,17 +3456,9 @@
          "text": "The Long Beach area faces the open Pacific Ocean. This means surf, swell, rip currents, wind, and exposed conditions can make kayaking risky. It may be possible for expert sea kayakers or surf kayakers in the right conditions, but it is not a good place for beginners or casual paddlers."
         },
         {
-         "type": "paragraph",
-         "text": "Long Beach is good for:"
-        },
-        {
-         "type": "list",
-         "items": [
-          "Expert sea kayakers only",
-          "Surf kayaking in the right conditions",
-          "Open-coast skills practice",
-          "Experienced paddlers with local knowledge"
-         ]
+         "type": "fact",
+         "label": "Good for",
+         "text": "Expert sea kayakers only, surf kayaking in the right conditions, open-coast skills practice, experienced paddlers with local knowledge"
         },
         {
          "type": "fact",
@@ -3775,18 +3482,9 @@
          "text": "Tofino Inlet is part of the wider sheltered water system near Tofino. It can be used for scenic paddling, guided tours, and wildlife viewing."
         },
         {
-         "type": "paragraph",
-         "text": "It is good for:"
-        },
-        {
-         "type": "list",
-         "items": [
-          "Calm water",
-          "Inlet scenery",
-          "Wildlife",
-          "Guided paddles",
-          "Longer day trips"
-         ]
+         "type": "fact",
+         "label": "Good for",
+         "text": "Calm water, inlet scenery, wildlife, guided paddles, longer day trips"
         },
         {
          "type": "fact",
@@ -3805,18 +3503,9 @@
          "text": "Fortune Channel is a paddling area in Clayoquot Sound near Meares Island. It is more remote than the short harbor paddles and can be part of longer guided routes."
         },
         {
-         "type": "paragraph",
-         "text": "It is good for:"
-        },
-        {
-         "type": "list",
-         "items": [
-          "Longer sea kayaking trips",
-          "Forested shorelines",
-          "Wildlife",
-          "Experienced paddlers",
-          "Guided tours"
-         ]
+         "type": "fact",
+         "label": "Good for",
+         "text": "Longer sea kayaking trips, forested shorelines, wildlife, experienced paddlers, guided tours"
         },
         {
          "type": "fact",
@@ -3835,18 +3524,9 @@
          "text": "Bedwell Sound and nearby remote inlets are part of the larger Clayoquot Sound paddling area. These are best for guided trips, multi-day routes, and experienced paddlers."
         },
         {
-         "type": "paragraph",
-         "text": "They are good for:"
-        },
-        {
-         "type": "list",
-         "items": [
-          "Remote scenery",
-          "Multi-day kayaking",
-          "Wildlife watching",
-          "Wilderness camping",
-          "Guided expeditions"
-         ]
+         "type": "fact",
+         "label": "Good for",
+         "text": "Remote scenery, multi-day kayaking, wildlife watching, wilderness camping, guided expeditions"
         },
         {
          "type": "fact",
@@ -3894,17 +3574,9 @@
      "text": "Spring can be a lovely time to kayak. The area feels fresh, wildlife activity starts to build, and there are fewer visitors than in summer."
     },
     {
-     "type": "paragraph",
-     "text": "Spring is good for:"
-    },
-    {
-     "type": "list",
-     "items": [
-      "Quieter tours",
-      "Bird watching",
-      "Fresh green rainforest",
-      "Cooler paddling weather"
-     ]
+     "type": "fact",
+     "label": "Good for",
+     "text": "Quieter tours, bird watching, fresh green rainforest, cooler paddling weather"
     },
     {
      "type": "heading",
@@ -3916,18 +3588,9 @@
      "text": "Summer is the most popular time for kayaking. The weather is often milder, tour options are easier to find, and longer daylight gives you more time outside."
     },
     {
-     "type": "paragraph",
-     "text": "Summer is good for:"
-    },
-    {
-     "type": "list",
-     "items": [
-      "First-time paddlers",
-      "Families",
-      "Guided tours",
-      "Calm morning paddles",
-      "Meares Island trips"
-     ]
+     "type": "fact",
+     "label": "Good for",
+     "text": "First-time paddlers, families, guided tours, calm morning paddles, meares Island trips"
     },
     {
      "type": "paragraph",
@@ -3943,17 +3606,9 @@
      "text": "Early fall can still be a great time to kayak. The crowds slow down, but the water and forest views are still beautiful."
     },
     {
-     "type": "paragraph",
-     "text": "Fall is good for:"
-    },
-    {
-     "type": "list",
-     "items": [
-      "Fewer crowds",
-      "Photography",
-      "Quieter paddling",
-      "Wildlife watching"
-     ]
+     "type": "fact",
+     "label": "Good for",
+     "text": "Fewer crowds, photography, quieter paddling, wildlife watching"
     },
     {
      "type": "heading",
@@ -4017,7 +3672,7 @@
      ],
      "rows": [
       [
-       "Mackenzie Beach / tinwis Beach",
+       "Tinwis Beach (Mackenzie Beach)",
        "Tofino",
        "Calm beach paddling, families, beginners",
        "Easy"
@@ -6135,5 +5790,143 @@
    "q": "What should you pack for Tofino?",
    "a": "Pack a waterproof jacket, comfortable walking shoes, warm layers, sunscreen and a day bag. Even during summer, evenings and boat trips can feel cool."
   }
- ]
+ ],
+ "photos": [
+  {
+   "img": "/prototype/media/articles/7b134b2d6b.webp",
+   "alt": "Two silhouetted surfers wading into gentle waves beneath an orange ocean sunset"
+  },
+  {
+   "img": "/prototype/media/articles/070faede10.webp",
+   "alt": "Elevated wooden boardwalk winding through lush bright green rainforest ferns and cedar trees"
+  },
+  {
+   "img": "/prototype/media/articles/016ab207c6.webp",
+   "alt": "Wide sandy beach bordered by dense evergreens and distant mountains under pale sky"
+  },
+  {
+   "img": "/prototype/media/articles/b475a4d7fc.webp",
+   "alt": "Tofino waterfront docks, moored boats, and misty forested islands at dusk"
+  }
+ ],
+ "photoOf": {
+  "Spring": {
+   "img": "/prototype/media/articles/e05781a4e5.webp",
+   "alt": "Gray whale exhaling a tall mist spout near rocky tidepool shoreline"
+  },
+  "Summer": {
+   "img": "/prototype/media/articles/2f270d45c8.webp",
+   "alt": "Wide empty sandy Tofino beach curving beside gentle white surf under clear blue sky"
+  },
+  "Fall": {
+   "img": "/prototype/media/articles/9dd1b7a55e.webp",
+   "alt": "Reflective wet beach sand mirroring a glowing orange sunset beside a forested headland"
+  },
+  "Winter": {
+   "img": "/prototype/media/articles/cd4fbf2525.webp",
+   "alt": "Heavy gray storm surf surging across dark rocky ledges beneath low fog clouds"
+  },
+  "getting": {
+   "img": "/prototype/media/articles/37c529e464.webp",
+   "alt": "Two white and orange floatplanes docked beside red waterfront buildings and green mountains"
+  },
+  "beaches": {
+   "img": "/prototype/media/articles/dbab425df3.webp",
+   "alt": "Aerial view of the sandy tombolo at Chesterman Beach linking forested islets"
+  },
+  "hiking": {
+   "img": "/prototype/media/articles/99436e7b37.webp",
+   "alt": "Hiker in a yellow jacket crossing a wet wooden boardwalk in dense rainforest"
+  },
+  "kayaking": {
+   "img": "/prototype/media/articles/79d3796713.webp",
+   "alt": "Four kayakers paddling together across deep blue sound water backed by dark peaks"
+  },
+  "surfing": {
+   "img": "/prototype/media/articles/104bbca8f1.webp",
+   "alt": "Surfer in a dark wetsuit paddling a red board beneath a curling blue wave"
+  }
+ },
+ "pairs": {
+  "whale-watching": [
+   {
+    "img": "/prototype/media/articles/738ef6dd8c.webp",
+    "alt": "Humpback whale lifting its dark head vertically above gray ocean water near misty islands"
+   },
+   {
+    "img": "/prototype/media/articles/718b8a7340.webp",
+    "alt": "Yellow inflatable whale watching boat observing a whale tail fluke in pale open water"
+   }
+  ],
+  "fishing": [
+   {
+    "img": "/prototype/media/articles/1b37e79c56.webp",
+    "alt": "White fishing boat heading out across rippled water before forested coastal mountains"
+   },
+   {
+    "img": "/prototype/media/articles/c61c6dc5d7.webp",
+    "alt": "Freshly caught bright silver salmon lying inside a dark mesh fishing net"
+   }
+  ],
+  "surfing": [
+   {
+    "img": "/prototype/media/articles/dcddbd9874.webp",
+    "alt": "Surfer catching a small wave while others wait in calm overcast water at Cox Bay"
+   },
+   {
+    "img": "/prototype/media/articles/70da2f3b47.webp",
+    "alt": "Two surfers walking into whitewater waves along a wide misty sandy beach"
+   }
+  ],
+  "beaches": [
+   {
+    "img": "/prototype/media/articles/1a71344d4c.webp",
+    "alt": "Aerial view of a curving Tofino beach, golden evergreens, and rocky islets at sunset"
+   },
+   {
+    "img": "/prototype/media/articles/3fa8e6ee87.webp",
+    "alt": "Wide view of gentle white waves rolling toward Long Beach near a rocky outcrop"
+   }
+  ],
+  "hiking": [
+   {
+    "img": "/prototype/media/articles/8fee76d799.webp",
+    "alt": "Wooden boardwalk with railings winding between massive old-growth cedar trunks in forest"
+   },
+   {
+    "img": "/prototype/media/articles/99436e7b37.webp",
+    "alt": "Hiker in a yellow jacket crossing a wet wooden boardwalk in dense rainforest"
+   }
+  ],
+  "storm-watching": [
+   {
+    "img": "/prototype/media/articles/52112059c4.webp",
+    "alt": "Misty ocean waves breaking along a wide beach with silhouetted island evergreens"
+   },
+   {
+    "img": "/prototype/media/articles/3a9e831884.webp",
+    "alt": "Person in a yellow jacket watching waves crash around sea stacks under gray skies"
+   }
+  ],
+  "kayaking": [
+   {
+    "img": "/prototype/media/articles/c11e444b24.webp",
+    "alt": "Solo kayaker paddling away across calm gray ocean toward small forested islands"
+   },
+   {
+    "img": "/prototype/media/articles/79d3796713.webp",
+    "alt": "Four kayakers paddling together across deep blue sound water backed by dark peaks"
+   }
+  ],
+  "birding": [
+   {
+    "img": "/prototype/media/articles/784356d8db.webp",
+    "alt": "Silhouettes of shorebirds wading across wet reflective mudflats under soft golden morning fog"
+   },
+   {
+    "img": "/prototype/media/articles/c9acfad433.webp",
+    "alt": "Bald eagle perched on a golden seaweed-covered rock surrounded by deep blue ocean"
+   }
+  ]
+ }
 }

@@ -64,6 +64,8 @@ export type TownActivity = {
   /** What the article says beyond the places: seasons, safety, what to wear. */
   sections: ArticleBlock[];
   best: number[];
+  /** What the best months are about: "Go early, before the wind." */
+  note?: string;
   good: number[];
   faqs: Faq[];
 };
@@ -88,6 +90,10 @@ export type Town = Destination & {
   activities: TownActivity[];
   /** More photographs of the place, for towns whose activities have few. */
   photos: Photo[];
+  /** Photographs chosen by hand: of a season ("Spring"), of getting there ("getting"), of an activity on the opening. */
+  photoOf: Record<string, Photo>;
+  /** The two photographs that open an activity's own page. */
+  pairs: Record<string, Photo[]>;
   /** Restaurants: on the map, not an activity (D-50). */
   eat?: TownActivity;
   seasons?: Seasons;

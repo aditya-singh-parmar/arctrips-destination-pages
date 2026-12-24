@@ -10,7 +10,7 @@ export type Tile = { id: string; name: string; when: string; line: string; photo
 /* When to go, as the articles give it; shown on the cards. */
 const WHEN: Record<Scope, Record<string, string>> = {
   bc: { "whale-watching": "April to October", fishing: "June to September", "wildlife-watching": "All year", hiking: "May to October", surfing: "All year", kayaking: "May to September", "mountain-biking": "May to October", "wine-tasting": "May to October", skiing: "December to March" },
-  "vancouver-island": { "whale-watching": "March to October", fishing: "June to September", "wildlife-watching": "All year", hiking: "April to October", surfing: "All year", kayaking: "May to September", "mountain-biking": "April to October", "wine-tasting": "May to October", "storm-watching": "November to February", "garden-visits": "April to September", skiing: "December to March", birdwatching: "April and May" },
+  "vancouver-island": { "whale-watching": "March to October", fishing: "May to September", "wildlife-watching": "All year", hiking: "April to October", surfing: "All year", kayaking: "May to September", "mountain-biking": "April to October", "wine-tasting": "May to October", "storm-watching": "November to March", "garden-visits": "April to September", skiing: "December to March", birdwatching: "April and May" },
 };
 
 /* One line a card. */

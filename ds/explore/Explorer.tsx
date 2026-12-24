@@ -126,7 +126,7 @@ export function Explorer({ groups, spots, towns = [], tabs, current, where, each
   /* Keep the current tab in sight; move the row only, never the page. */
   useEffect(() => {
     const r = row.current, a = r?.querySelector<HTMLElement>("[aria-current]");
-    if (r && a) r.scrollTo({ left: a.getBoundingClientRect().left - r.getBoundingClientRect().left + r.scrollLeft - r.clientWidth / 2 + a.offsetWidth / 2, behavior: calm() ? "auto" : "smooth" });
+    if (r && a) r.scrollTo({ left: a.getBoundingClientRect().left - r.getBoundingClientRect().left + r.scrollLeft - Math.max(16, (r.clientWidth - a.offsetWidth) / 2), behavior: calm() ? "auto" : "smooth" });
   }, [at]);
 
   /* The opening's photo tiles ask for a section by id. */
@@ -159,11 +159,19 @@ export function Explorer({ groups, spots, towns = [], tabs, current, where, each
     if (id) map.current?.hot(id);
   };
   const fromMap = (id: string) => {
+    /* A dot belongs to another section: that section becomes the current one. */
+    const g = each ? undefined : (groups.find((x) => x.pins.includes(id))?.id ?? byId.get(id)?.icon);
+    if (g && g !== now.current.focus && byGroup.has(g)) {
+      now.current.focus = g;
+      setAt(g);
+      look(g, false);
+    }
+    stop();
     open(id, false);
     const e = root.current?.querySelector(sel(id));
-    if (!e || window.innerWidth <= 860 || now.current.full) return;
+    if (!e || now.current.full) return;
     now.current.hold = Date.now() + 900;
-    e.scrollIntoView({ block: "center", behavior: calm() ? "auto" : "smooth" });
+    e.scrollIntoView({ block: window.innerWidth <= 860 ? "start" : "center", behavior: calm() ? "auto" : "smooth" });
   };
   const onFull = useCallback((on: boolean) => {
     now.current.full = on;

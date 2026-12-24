@@ -6,7 +6,7 @@ import type { LL } from "./map";
 import type { Spot } from "./types";
 
 /* Clear of the zoom buttons at the right. */
-const ROOM = { top: 44, bottom: 44, left: 24, right: 72 };
+const ROOM = { top: 44, bottom: 64, left: 24, right: 84 };
 
 export type FrameTown = { name: string; href?: string; spot: string };
 export type FrameRegion = { id: string; name: string; box: LL[]; towns: FrameTown[] };
@@ -26,9 +26,9 @@ export function IslandFrame({ regions, spots, island }: { regions: FrameRegion[]
     setRegion(next);
     map.current?.popup();
     draw(next);
-    map.current?.fit(box ?? island, box ? 8.3 : 8, box ? 28 : ROOM);
+    map.current?.fit(box ?? island, box ? 8.3 : 8, ROOM);
     const el = list.current?.querySelector<HTMLElement>(`[data-r="${next}"]`), L = list.current;
-    if (el && L && L.scrollHeight > L.clientHeight) L.scrollTo({ top: el.offsetTop - L.offsetTop, behavior: "smooth" });
+    if (el && L && L.scrollHeight > L.clientHeight) L.scrollTo({ top: el.offsetTop - L.offsetTop, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   };
   const point = (id: string) => {
     setHot(id);
@@ -53,7 +53,7 @@ export function IslandFrame({ regions, spots, island }: { regions: FrameRegion[]
             </h3>
             <ul>
               {r.towns.map((t) => (
-                <li key={t.name} onPointerEnter={() => point(t.spot)} onPointerLeave={() => point("")}>
+                <li key={t.name} className={t.href ? undefined : "none"} onPointerEnter={() => point(t.spot)} onPointerLeave={() => point("")}>
                   {t.href ? (
                     <Link href={t.href} className={hot === t.spot ? "hot" : undefined} onFocus={() => point(t.spot)}>
                       <i aria-hidden />
@@ -69,6 +69,7 @@ export function IslandFrame({ regions, spots, island }: { regions: FrameRegion[]
                 </li>
               ))}
             </ul>
+            {r.towns.some((t) => !t.href) ? <p className="lm-none">{`No guide yet: ${r.towns.filter((t) => !t.href).map((t) => t.name).join(", ")}`}</p> : null}
           </section>
         ))}
       </div>
