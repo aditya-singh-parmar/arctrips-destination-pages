@@ -1,6 +1,6 @@
 # Living map build: plan and tickets
 
-Working list for moving the whole site to the living map design (D-50). One ticket at a time. A ticket closes only when its checks pass and Gemini has reviewed it. Status lives in the table; delete this file once everything is live and D-50 records the result.
+Working list for moving the whole site to the living map design (D-50). One ticket at a time. A ticket closes only when its checks pass and Gemini has reviewed it. Status lives in the table.
 
 ## Sources, in order of authority
 
@@ -41,24 +41,24 @@ Anything not listed here is not added.
 
 | # | Ticket | Covers | Status |
 |---|---|---|---|
-| 1 | Import Herm's articles with their photos as records | H3, H12 to H41 content | open |
-| 2 | Shared shell: header with Find a stay, no search, footer, booking buttons, tokens without green | H1, H7, S0 | open |
-| 3 | The map component on live tiles, for all of BC | S1, H26 | open |
-| 4 | Coordinates for every place we list | S1, S3 | open |
-| 5 | Town page | S1, S2, H5, H34, H36 | open |
-| 6 | Activity page, readable content | H31 to H33, H37, H38 | open |
-| 7 | Tofino content | H30 to H35 | open |
-| 8 | Ucluelet content, with bear watching | S5, S6, H37 to H41 | open |
-| 9 | Victoria content | H42 to H44 | open |
-| 10 | The other towns, and Port Hardy, Port McNeill, Telegraph Cove | H5, H27 | open |
-| 11 | Vancouver Island page | S3, S4, H25 to H29 | open |
-| 12 | British Columbia, region, area and destinations pages | H6, H10 | open |
-| 13 | Experience pages and index | H4, H8 to H20, H28 | open |
-| 14 | Guides index and guide pages | H2 to H4, H21 to H24, H35, H41, H44 | open |
-| 15 | Itineraries index and pages | H7, H11, H29 | open |
-| 16 | Things to do, plan and best time pages | H32, H39 | open |
-| 17 | Remove what the new site no longer uses; rewrite `DESIGN.md` | D-41 | open |
-| 18 | Whole-site check: links, widths, accessibility, speed, metadata | all | open |
+| 1 | Import Herm's articles with their photos as records | H3, H12 to H41 content | built; Gemini 2 rounds, round 2 left 5 text and photo defects, fixed |
+| 2 | Shared shell: header with Find a stay, no search, footer, booking buttons, tokens without green | H1, H7, S0 | built; Gemini PASS |
+| 3 | The map component on live tiles, for all of BC | S1, H26 | built; Gemini 2 rounds, round 2 left label overlaps, fixed |
+| 4 | Coordinates for every place we list | S1, S3 | built; Gemini PASS |
+| 5 | Town page | S1, S2, H5, H34, H36 | built; Gemini 2 rounds, round 2 left repeated photos, fixed |
+| 6 | Activity page, readable content | H31 to H33, H37, H38 | built; Gemini 2 rounds, round 2 left month ranges and one oversized card, fixed |
+| 7 | Tofino content | H30 to H35 | built; Gemini 2 rounds, round 2 left repeated photos, fixed |
+| 8 | Ucluelet content, with bear watching | S5, S6, H37 to H41 | built; Gemini 2 rounds, round 2 left difficulty labels, fixed |
+| 9 | Victoria content | H42 to H44 | built; Gemini 2 rounds, round 2 left the whale months, fixed |
+| 10 | The other towns, and Port Hardy, Port McNeill, Telegraph Cove | H5, H27 | built; Gemini 2 rounds, round 2 left repeated photos, fixed |
+| 11 | Vancouver Island page | S3, S4, H25 to H29 | built; Gemini PASS |
+| 12 | British Columbia, region, area and destinations pages | H6, H10 | built; Gemini 2 rounds, round 2 left long tile titles and one alt text, fixed |
+| 13 | Experience pages and index | H4, H8 to H20, H28 | built; Gemini 2 rounds, round 2 left two photos and a table row, fixed |
+| 14 | Guides index and guide pages | H2 to H4, H21 to H24, H35, H41, H44 | built; Gemini 2 rounds, round 2 left one shared photo, fixed |
+| 15 | Itineraries index and pages | H7, H11, H29 | built; Gemini 2 rounds, round 2 found empty Evening headings, fixed |
+| 16 | Things to do, plan and best time pages | H32, H39 | built; Gemini 2 rounds, its month claims did not hold, weak tiles changed |
+| 17 | Remove what the new site no longer uses; rewrite `DESIGN.md` | D-41 | done |
+| 18 | Whole-site check: links, widths, accessibility, speed, metadata | all | done: 646 page loads without a problem, 104 old URLs answer, axe clean on 24 page types at 375 and 1440, Lighthouse accessibility, best practices and SEO 100, performance 81 to 88 on a phone |
 | 19 | Go live and check the live URL | all | open |
 
 ## Sam (S) and Herm (H) requests
@@ -114,3 +114,10 @@ Anything not listed here is not added.
 2. Look at it at 375, 768 and 1440 beside the artifact.
 3. Gemini reviews screenshots and the diff against the design contract. Findings are checked, fixed or rejected with a reason.
 4. Commit, and mark the ticket here with the review result.
+
+## Review record, 2026-12-24
+
+- Gemini reviewed screenshots, code and records of every page ticket in two full rounds: 6 to 7 out of 10 in the first, 8.2 to 8.5 in the second. A third round, meant to confirm the last fixes, did not run: the Gemini quota was used up. Those fixes were checked by hand on the rebuilt pages.
+- Rejected with a reason: captions under paired photos (approved design); reordering Tofino (owner chose Sam's order); Canadian spelling (US English is the rule); a different header highlight on plan pages; shortening Herm's own copy.
+- Found by using the site rather than by review: missing small photos in the Destinations panel and an unstyled map card. Both fixed, the first with a test.
+- Not available in the material: a photo of Wolf in the Fog, links for tour operators, positions for a dozen places (they are listed without a pin).

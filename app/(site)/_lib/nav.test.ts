@@ -1,3 +1,4 @@
+import fs from "node:fs";
 import { describe, expect, it } from "vitest";
 import config from "../../../next.config";
 import { LEGACY } from "../../../scripts/lib/legacy-urls.mjs";
@@ -6,9 +7,17 @@ import { tiles } from "./experiences";
 import { activityExplorer, townExplorer } from "./explore";
 import { islandFrame } from "./island";
 import { activityTabs, trail } from "./nav";
+import { navRegions } from "./navdata";
 import { pages } from "./pages";
 
 const urls = pages();
+
+describe("the Destinations panel", () => {
+  it("has the small photo of every town on disk", () => {
+    const lost = navRegions().flatMap((r) => r.towns).filter((t) => t.thumb?.startsWith("/") && !fs.existsSync(`public${t.thumb}`)).map((t) => t.id);
+    expect(lost).toEqual([]);
+  });
+});
 
 describe("URLs", () => {
   it("keeps every URL the old site had: a page, or a permanent redirect to one", async () => {
