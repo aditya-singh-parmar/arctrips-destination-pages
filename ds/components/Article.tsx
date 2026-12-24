@@ -107,6 +107,10 @@ function Cards({ title, items }: { title: string; items: readonly { name: string
 /** Blocks as elements. Neighboring photos share a row; neighboring facts share one list, each on its own line. */
 export function renderBlocks(blocks: readonly ArticleBlock[], { idPrefix = "", bleed = false, base = 2 }: { idPrefix?: string; bleed?: boolean; base?: 2 | 3 } = {}): ReactNode[] {
   const out: ReactNode[] = [];
+  /* Levels go down one at a time, whatever the document did. */
+  let last = base === 2 ? 1 : base;
+  const ids = new Set<string>();
+  const once = (id: string) => (ids.has(id) ? undefined : (ids.add(id), id));
   for (let i = 0; i < blocks.length; i++) {
     const b = blocks[i];
     if (b.type === "figure") {
@@ -127,7 +131,8 @@ export function renderBlocks(blocks: readonly ArticleBlock[], { idPrefix = "", b
         </dl>,
       );
     } else if (b.type === "heading") {
-      const n = Math.min(4, b.level + base - 2), id = b.level < 4 ? headingId(b.text, idPrefix) : undefined;
+      const n = Math.min(4, b.level + base - 2, last + 1), id = b.level < 4 ? once(headingId(b.text, idPrefix)) : undefined;
+      last = n;
       out.push(n === 2 ? <h2 key={i} id={id}>{b.text}</h2> : n === 3 ? <h3 key={i} id={id}>{b.text}</h3> : <h4 key={i} id={id}>{b.text}</h4>);
     } else if (b.type === "list") {
       const Tag = b.ordered ? "ol" : "ul";

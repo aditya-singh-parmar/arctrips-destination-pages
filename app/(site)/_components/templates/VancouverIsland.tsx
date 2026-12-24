@@ -64,6 +64,7 @@ export function VancouverIslandPage() {
       </Section>
       <SectionTabs label="Vancouver Island" tabs={TABS} />
       <Section id="map" className="pt-7">
+        <h2 className="sr-only">Map of Vancouver Island</h2>
         <IslandFrame {...frame} island={ISLAND_BOX} />
       </Section>
       <Section id="about" ground="sunken">

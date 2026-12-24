@@ -75,11 +75,11 @@ export default function ItineraryDetail({ paces, photos, children }: { paces: { 
               <h2 id={`day-${di}`} className="text-heading">{d.heading}</h2>
               {d.overnight ? <p className="text-neutral-600">{`Overnight: ${d.overnight}`}</p> : null}
             </div>
-            {d.slots.map((s, si) => (
+            {d.slots.map((s) => ({ ...s, items: s.items.filter((it) => it.type !== "meal" || fresh(it.text)) })).filter((s) => s.items.length).map((s, si) => (
               <div key={si} className="flex flex-col gap-5">
                 {s.slot ? <h3 className="text-subheading">{s.slot}</h3> : null}
                 <ol className="flex flex-col gap-6">
-                  {s.items.filter((it) => it.type !== "meal" || fresh(it.text)).map((it, ii) => {
+                  {s.items.map((it, ii) => {
                     const photo = it.type === "stop" ? shot(it.name) : undefined, Name = s.slot ? "h4" : "h3";
                     return (
                       <li key={ii}>

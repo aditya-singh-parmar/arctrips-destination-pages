@@ -74,7 +74,7 @@ export function ItineraryPage({ trip }: { trip: Itinerary }) {
   /* One photograph, one place on the page: the opening, the stops, the questions and the stay band each have their own. */
   const taken = new Set([trip.hero.src, ...Object.values(photos).map((p) => p.src), ...(town?.hero ? [town.hero.src] : [])]);
   const spare = towns.flatMap((t) => [...t.photos, ...t.activities.flatMap(activityPhotos)]).filter((p) => !taken.has(p.src) && taken.add(p.src));
-  const [second, ask] = spare;
+  const [second, ask, end] = spare;
   const name = trip.paces.relaxed.name;
   return (
     <>
@@ -97,7 +97,7 @@ export function ItineraryPage({ trip }: { trip: Itinerary }) {
         </ItineraryDetail>
       </Section>
       <Questions items={trip.paces.relaxed.faqs} photo={ask} />
-      <BookingPath town={town ?? province()} />
+      <BookingPath town={town ?? province()} photo={end} />
     </>
   );
 }

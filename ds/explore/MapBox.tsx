@@ -93,7 +93,7 @@ export function MapBox({ map, start, regions = false, lost = false, onFollow, on
   }, [full, map, onFull]);
 
   return (
-    <section ref={box} aria-label="Map" data-state={state} className={cx("lm-map", full && "lm-fullscreen")}>
+    <section ref={box} aria-label="Interactive map" data-state={state} className={cx("lm-map", full && "lm-fullscreen")}>
       <div ref={gl} className="lm-gl" />
       <p className="lm-wait" role="status">{state === "fail" ? "The map could not load here. Everything else on the page still works." : "Loading the map"}</p>
       {state === "live" ? (

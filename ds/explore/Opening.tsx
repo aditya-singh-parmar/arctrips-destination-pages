@@ -33,7 +33,7 @@ export function Opening({ children, crowds, says, tiles }: { children: ReactNode
             <i className="lm-mark" style={{ left: `${((m - 0.5) / 12) * 100}%`, top: (y(c) * 78) / 84 }} />
             <div role="group" aria-label="Month" className="lm-months">
               {MONTHS.map((n, i) => (
-                <button key={n} type="button" aria-label={`${n}, ${CROWD[crowds[i]]}`} aria-pressed={m === i + 1} onClick={() => setM(i + 1)}>
+                <button key={n} type="button" aria-label={`${n.slice(0, 3)}, ${CROWD[crowds[i]]}`} aria-pressed={m === i + 1} onClick={() => setM(i + 1)}>
                   <span className="sm:hidden">{n[0]}</span>
                   <span className="max-sm:hidden">{n.slice(0, 3)}</span>
                 </button>

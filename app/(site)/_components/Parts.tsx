@@ -33,22 +33,22 @@ export function Mosaic({ photos }: { photos: Photo[] }) {
 /** Facts one under another, each with its icon. */
 export function IconList({ items }: { items: { icon: string; term: string; value: string }[] }) {
   return (
-    <dl>
+    <ul>
       {items.map((f) => {
         const I = ICON[f.icon] ?? Sparkles;
         return (
-          <div key={f.term} className="flex gap-4 border-t border-neutral-150 py-4 last:pb-0">
+          <li key={f.term} className="flex gap-4 border-t border-neutral-150 py-4 last:pb-0">
             <span aria-hidden className="flex size-10 shrink-0 items-center justify-center rounded-control bg-azure-100 text-azure-700">
               <I size={20} strokeWidth={1.75} />
             </span>
             <div>
-              <dt className="font-semibold text-neutral-900">{f.term}</dt>
-              <dd className="text-neutral-700">{f.value}</dd>
+              <p className="font-semibold text-neutral-900">{f.term}</p>
+              <p className="text-neutral-700">{f.value}</p>
             </div>
-          </div>
+          </li>
         );
       })}
-    </dl>
+    </ul>
   );
 }
 
@@ -107,15 +107,16 @@ export function PhotoTiles({ items, tall = false }: { items: { title: string; me
   );
 }
 
+const SHORT: Record<string, string> = { "how-to-plan-a-bc-trip-from-the-us": "Plan a BC Vacation from the US", "vancouver-island-travel-tips": "15 Travel Tips for Vancouver Island", "how-to-choose-a-vacation-rental-on-vancouver-island": "How to Choose a Vacation Rental" };
 /** A guide's name without its subtitle: "Best Restaurants in Tofino: Where to Eat..." is a mouthful on a tile. */
 export const shortTitle = (t: string) => t.replace(/^(How to Get to .+?) from .*/, "$1").split(/[:?] /)[0].replace(/^(Do You Need .*Tofino|Tofino vs Ucluelet)$/, "$1") + (/^[^:]*\? /.test(t) ? "?" : "");
-export const guideTile = (a: Article) => ({ title: shortTitle(a.title), photo: a.hero, href: route.article(a) });
+export const guideTile = (a: Article) => ({ title: SHORT[a.slug] ?? shortTitle(a.title), photo: a.hero, href: route.article(a) });
 
 /** The trip's own name ("Highlights of Victoria"). A plan without one, or whose name counts other days than the trip has, uses its title. */
 const COUNT = ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven"];
 export const tripName = (t: Itinerary) => {
-  const name = t.paces.relaxed.name, said = COUNT.indexOf(name.split(" ")[0]);
-  return name && name.length < 64 && (said < 1 || !/ Days? /.test(name) || said === t.days) ? name : t.title;
+  const name = t.paces.relaxed.name.replace(/(?<=\S )(From|To|In|On|The|And|Of|Via)(?= )/g, (w) => w.toLowerCase()), said = COUNT.indexOf(name.split(" ")[0]);
+  return name && name.length < 64 && (said < 1 || !/ Days? /.test(name) || said === t.days) ? name : t.title.replace(/^\d+-Day /, "");
 };
 
 export function TripCards({ trips, titles = false }: { trips: Itinerary[]; titles?: boolean }) {

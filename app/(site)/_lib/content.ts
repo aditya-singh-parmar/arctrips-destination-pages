@@ -95,7 +95,7 @@ const REGIONS: Destination[] = [
     name: "The Mainland",
     parent: "bc",
     inBreadcrumb: false,
-    hero: local("/prototype/media/whistler/image1.jpg", "Whistler village below the mountains"),
+    hero: local("/prototype/media/whistler/image1.jpg", "A snowy covered walkway between evergreens in Whistler"),
     standfirst: "Vancouver, the Sea to Sky Highway to Squamish and Whistler, and the lakes and wine country of the Okanagan.",
     summary: "A city, the Sea to Sky road, mountain towns and wine country.",
     nearby: [],

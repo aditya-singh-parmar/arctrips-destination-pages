@@ -27,7 +27,7 @@ PLAN = {
         ("whale-watching", None, "whale-watching", {"Best Wildlife Watching Spots in Ucluelet": ""}, [], None),
         ("bear-watching", None, "whale-watching", "bears", [], None),
         ("hiking", None, "hiking", {"Is Hiking in Ucluelet Easy?": "Trails in Ucluelet", "Best Nearby Hikes in Pacific Rim National Park": "Nearby hikes in Pacific Rim National Park", "Bigger Nearby Adventures": "Multi-day hikes and wilderness trips"}, [], None),
-        ("kayaking", None, "kayaking", {"Easy Kayaking in Ucluelet": "Easy", "Easy to Moderate Kayaking Near Ucluelet": "Easy to moderate", "Moderate Kayaking Near Ucluelet": "Moderate", "Advanced Kayaking Near Ucluelet": "Advanced"}, [], None),
+        ("kayaking", None, "kayaking", {"Easy Kayaking in Ucluelet": "Easy", "Easy to Moderate Kayaking Near Ucluelet": "Easy to moderate", "Moderate Kayaking Near Ucluelet": "Moderate", "Advanced Kayaking Near Ucluelet": "Moderate to advanced"}, [], None),
         ("storm-watching", None, None, {}, [], "all"),
         ("birding", "Birdwatching", "birding", {}, [], None),
         ("restaurants", None, None, {}, [], "all"),
@@ -66,9 +66,9 @@ STORM = [
 
 ALT = json.load(open(f"{ROOT}/content/articles/alt.json"))
 # A place whose own photograph says something else: a cyclist under Surfing
-FIX = {("tofino", "surfing", "Long Beach"): "0828cd37a3"}
+FIX = {("tofino", "surfing", "Long Beach"): "0828cd37a3", ("tofino", "storm-watching", "Long Beach"): "bb4066e61a"}
 # One beach, one name
-SAME = [("North of Long Beach past Florencia, inside", "At the south end of Long Beach, past Florencia, inside"), ("Tinwis Beach, formerly Mackenzie Beach", "Tinwis Beach (Mackenzie Beach)"), ("Mackenzie Beach / tinwis Beach", "Tinwis Beach (Mackenzie Beach)")]
+SAME = [("usually from March through November", "usually from March through October"), ("Grey, Humpback, Orca", "Gray, Humpback, Orca"), ("North of Long Beach past Florencia, inside", "At the south end of Long Beach, past Florencia, inside"), ("Tinwis Beach, formerly Mackenzie Beach", "Tinwis Beach (Mackenzie Beach)"), ("Mackenzie Beach / tinwis Beach", "Tinwis Beach (Mackenzie Beach)")]
 
 
 def sections(blocks):

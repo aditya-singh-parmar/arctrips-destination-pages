@@ -60,7 +60,7 @@ const SEASONS: [string, string, string, string][] = [
 
 export function ProvincePage() {
   const guides = GUIDES.map(getGuide).filter((g): g is Article => !!g), trips = TRIPS.map(getItinerary).filter((t): t is Itinerary => !!t);
-  const whales = [{ title: "Best Places for Whale Watching on Vancouver Island", photo: tiles("vancouver-island")[0].article?.hero ?? tiles("vancouver-island")[0].photo, href: route.experience("vancouver-island", "whale-watching") }];
+  const whales = [{ title: "Whale Watching on Vancouver Island", photo: tiles("vancouver-island")[0].article?.hero ?? tiles("vancouver-island")[0].photo, href: route.experience("vancouver-island", "whale-watching") }];
   return (
     <>
       <section className="lm-open mx-auto w-full max-w-wrap px-gutter">

@@ -14,7 +14,7 @@ import { span } from "../../../../ds/explore/span";
 import { activityById, tabName } from "../../_lib/catalog";
 import { activityPhotos, getDestination, getGuide, guidesFor, itinerariesFor } from "../../_lib/content";
 import { activityExplorer, hasMap, spotId, townExplorer, townSections, townSpots } from "../../_lib/explore";
-import type { Destination, Place, Town, TownActivity } from "../../_lib/model";
+import type { Article, Destination, Place, Town, TownActivity } from "../../_lib/model";
 import { activityTabs, trail } from "../../_lib/nav";
 import { route } from "../../_lib/urls";
 import { Actions, BookingPath, StayStrip, charter, stay, townActions, inPlace, placeName } from "../Booking";
@@ -123,13 +123,13 @@ export function TownPage({ town }: { town: Town }) {
   const pics = picker(town), { groups, spots } = townExplorer(town);
   const list = townSections(town);
   const tiles = town.activities.flatMap((ta) => {
-    const L = activityPhotos(ta), photo = town.photoOf[ta.activity] ?? L[Math.min(1, L.length - 1)];
+    const L = activityPhotos(ta), photo = town.photoOf[ta.activity] ?? town.pairs[ta.activity]?.[0] ?? L[Math.min(1, L.length - 1)];
     return photo ? [{ id: ta.activity, name: ta.name, best: ta.best, good: ta.good, photo: { src: photo.src, alt: photo.alt } }] : [];
   });
   pics.use(...tiles.map((t) => t.photo), town.photoOf.getting, ...town.activities.flatMap((ta) => (ta.places.some((p) => p.photo) ? ta.places.flatMap((p) => p.photo ?? []) : activityPhotos(ta)).slice(0, 5)), ...town.seasonCards.map((c) => c.photo));
   const trips = itinerariesFor(town.id), shown = trips.slice(0, 3), guides = guidesFor(town.id).filter((a) => a.slug !== "wildlife-tours-in-tofino");
-  pics.use(...shown.map((t) => t.hero), ...guides.map((g) => g.hero));
-  const about = pics.take(4), way = town.photoOf.getting ?? pics.take(1)[0], ask = pics.take(1)[0] ?? town.hero;
+  pics.use(town.hero, ...shown.map((t) => t.hero), ...guides.map((g) => g.hero), ...town.nearby.map((id) => getDestination(id)?.hero));
+  const about = pics.take(4), way = town.photoOf.getting ?? pics.take(1)[0], ask = pics.take(1)[0];
   const mid = Math.min(3, list.length - 1);
   const near = town.nearby.map((id) => getDestination(id)).filter((d): d is Destination => !!d?.hero);
   const regionHref = town.parent === "vancouver-island" ? { label: "Change region", href: `${route.destination(getDestination("vancouver-island")!)}#map` } : { label: "All destinations", href: route.destinationsHub() };
@@ -273,7 +273,8 @@ export function ActivityPage({ town, ta }: { town: Town; ta: TownActivity }) {
   const note = ta.note;
   const next = town.activities[(i + 1) % town.activities.length];
   const actions = [ta.activity === "fishing" ? charter : stay(town, `Find a stay ${inPlace(town.name)}`), ...(activity.booking === "coming-soon" ? [{ label: `Book ${lower(ta.name)}`, href: "#book" }] : []), ...(ta.activity === "fishing" ? [stay(town, `Find a stay ${inPlace(town.name)}`)] : [])];
-  const guides = guidesFor(town.id).filter((a) => a.slug !== "wildlife-tours-in-tofino").filter((g) => (READ[ta.activity] ?? new RegExp(ta.activity.split("-")[0], "i")).test(g.title));
+  const about = (g: Article) => (READ[ta.activity] ?? new RegExp(ta.activity.split("-")[0], "i")).test(g.title), all4 = guidesFor(town.id).filter((a) => a.slug !== "wildlife-tours-in-tofino");
+  const guides = [...all4.filter(about), ...all4.filter((g) => !about(g))];
   /* Places without a position (a species, a tour) read as the article does. */
   const loose = map ? [] : ta.groups.flatMap((g) => [...(g.title ? [{ type: "heading" as const, level: 2 as const, text: g.title }] : []), ...g.places.flatMap((p) => [{ type: "heading" as const, level: g.title ? (3 as const) : (2 as const), text: p.name }, ...(p.photo ? [{ type: "figure" as const, photo: p.photo }] : []), ...own(p)])]);
   return (
@@ -401,6 +402,7 @@ export function ThingsToDoPage({ town }: { town: Town }) {
 export function PlanPage({ town }: { town: Town }) {
   const trips = itinerariesFor(town.id), guides = guidesFor(town.id).filter((a) => a.slug !== "wildlife-tours-in-tofino"), pics = picker(town);
   pics.use(town.hero, ...trips.map((t) => t.hero), ...guides.map((g) => g.hero));
+  const [one, two, ask, end] = pics.take(4);
   return (
     <>
       <Crumbs items={trail(town.id, [{ label: "Plan your trip" }])} />
@@ -411,7 +413,7 @@ export function PlanPage({ town }: { town: Town }) {
             <p className="max-w-lede text-neutral-600">When to come, how long to stay, and the questions people ask before they book.</p>
             <Actions items={[stay(town, `Find a stay ${inPlace(town.name)}`), { label: "Best time to visit", href: route.bestTime(town.id) }]} />
           </div>
-          <Pair photos={pics.take(2)} />
+          <Pair photos={[one, two].filter(Boolean)} />
         </div>
       </Section>
       <Section id="itineraries" className="border-t border-neutral-150">
@@ -428,8 +430,8 @@ export function PlanPage({ town }: { town: Town }) {
           <PhotoTiles items={guides.map(guideTile)} />
         </Section>
       ) : null}
-      <Questions heading={`Planning questions about ${placeName(town.name)}`} items={town.planning} photo={pics.take(1)[0]} />
-      <BookingPath town={town} />
+      <Questions heading={`Planning questions about ${placeName(town.name)}`} items={town.planning} photo={ask} />
+      <BookingPath town={town} photo={end} />
     </>
   );
 }

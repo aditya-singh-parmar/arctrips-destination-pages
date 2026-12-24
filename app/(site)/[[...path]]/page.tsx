@@ -74,6 +74,16 @@ function description(p: Page): string | undefined {
       return p.article.dek;
     case "experience":
       return p.article?.dek;
+    case "itinerary":
+      return p.trip.paces.relaxed.intro[0];
+    case "experiences":
+      return `The best things to do ${p.scope === "bc" ? "in British Columbia" : "on Vancouver Island"}, from whale watching and fishing to hiking, surfing and kayaking, with when to go and where.`;
+    case "itineraries":
+      return "Day by day itineraries for British Columbia, from one day in Victoria to two weeks across the province, each with a relaxed and a fast pace.";
+    case "guides-hub":
+      return "Travel guides to British Columbia, Vancouver Island, Tofino, Ucluelet and Victoria: where to go, when to come, how to get there and where to eat.";
+    case "destinations-hub":
+      return "Every ArcTrips destination in British Columbia: Vancouver Island, the Mainland and the Kootenay Rockies, town by town.";
     default:
       return undefined;
   }

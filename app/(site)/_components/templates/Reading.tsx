@@ -140,7 +140,7 @@ export function ExperiencesPage({ scope }: { scope: Scope }) {
         <ul className="grid grid-cols-1 gap-x-6 gap-y-11 sm:grid-cols-2 lg:grid-cols-3">
           {tiles(scope).map((t) => (
             <li key={t.id}>
-              <DestinationCard photo={t.photo} title={t.name} meta={`Best ${t.when.replace("All year", "all year")}`} text={t.article?.dek} href={route.experience(scope, t.id)} cta={`Explore ${t.name.toLowerCase()}`} aspect="aspect-4/3" />
+              <DestinationCard level={2} photo={t.photo} title={t.name} meta={`Best ${t.when.replace("All year", "all year")}`} text={t.article?.dek} href={route.experience(scope, t.id)} cta={`Explore ${t.name.toLowerCase()}`} aspect="aspect-4/3" />
             </li>
           ))}
         </ul>

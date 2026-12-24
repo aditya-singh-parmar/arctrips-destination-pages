@@ -24,7 +24,7 @@ PROMO = re.compile(r"coming soon|book a stay|arctrips stays|^(search|find|explor
 def clean(t):
     t = t.replace("\u00a0", " ").replace("\ufeff", "").replace("\u200b", "")
     t = re.sub(r"https?://\S+", "", t); t = re.sub(r"\bttps://\S+", "", t)
-    t = re.sub(r"\s*\u2014\s*", ", ", t)
+    t = re.sub(r"^([A-Z0-9][^.,:\u2014]{3,60}?)\s*\u2014\s*(?=[A-Z])", r"\1: ", t); t = re.sub(r"\s*\u2014\s*", ", ", t)
     t = re.sub(r"(\d\+?)\s*\u2013\s*(\$?\d)", r"\1 to \2", t); t = re.sub(r"(\$\d[\d,.]*\+?)\s*-\s*(\$?\d)", r"\1 to \2", t)
     t = re.sub(r"^([A-Z0-9][^.,:\u2013]{3,60}?)\s+\u2013\s+(?=[A-Z])", r"\1: ", t)
     t = re.sub(r"(?<=[a-z])\s*\u2013\s*(?=[A-Z][a-z]+\b)", " to ", t) if re.search(r"(January|February|March|April|May|June|July|August|September|October|November|December)\s*\u2013", t) else t
@@ -142,13 +142,13 @@ def tidy(blocks, id_):
         if skip or re.match(r"Related guides?:", b.get("text", "")): continue
         if b["type"] == "table":
             b["head"] = [h.rstrip("*") for h in b["head"]]
-            notes = [r[0] for r in b["rows"] if len([c for c in r if c]) == 1 and len(r[0]) > 40]
+            notes = [r[0] for r in b["rows"] if len([c for c in r if c]) == 1 and (len(r[0]) > 40 or r[0].endswith("."))]
             b["rows"] = [r for r in b["rows"] if r[0] not in notes]
             out += [b] + [{"type": "paragraph", "text": n} for n in notes]; continue
         # "Best time to visit:" as a bullet above its own bullets is a small label
-        if b["type"] == "list" and any(re.match(r"^\**[^.*:]{3,48}:\**$", i) for i in b["items"]):
+        if b["type"] == "list" and any(re.match(r"^\**[^.*:]{3,48}:\**$", i) or i.lower() == "best time to visit" for i in b["items"]):
             for i in b["items"]:
-                if re.match(r"^\**[^.*:]{3,48}:\**$", i): out.append({"type": "heading", "level": 4, "text": i.strip("*:")})
+                if re.match(r"^\**[^.*:]{3,48}:\**$", i) or i.lower() == "best time to visit": out.append({"type": "heading", "level": 4, "text": i.strip("*:")})
                 elif out and out[-1]["type"] == "list" and out[-1].get("own"): out[-1]["items"].append(i)
                 else: out.append({"type": "list", "items": [i], "own": True})
             continue
@@ -181,9 +181,16 @@ def budget(blocks):
     return blocks
 
 
-PATCH = {"best-restaurants-in-tofino": no_roar, "how-to-plan-a-bc-trip-from-the-us": budget}
+def wineries(blocks):
+    """A page title copied with its source sits in the list as if it were a winery."""
+    for b in blocks:
+        if b["type"] == "list": b["items"] = [i for i in b["items"] if i != "Savour Sips & Scenic Views"]
+    return blocks
+
+
+PATCH = {"wine-tasting": wineries, "best-restaurants-in-tofino": no_roar, "how-to-plan-a-bc-trip-from-the-us": budget}
 # Photographs of something else than the text beside them: a cormorant for flying to BC, a crop field for wildlife
-MISFIT = {("how-to-plan-a-bc-trip-from-the-us", "a9e656506b"), ("wildlife-watching", "786fdabbe7")}
+MISFIT = {("how-to-plan-a-bc-trip-from-the-us", "a9e656506b"), ("wildlife-watching", "786fdabbe7"), ("wildlife-watching", "f5e711e304")}
 
 
 def build(name, path, photos):
@@ -304,8 +311,10 @@ def finish(arts, first, alts):
         a["blocks"] = [b for b in a["blocks"] if b["type"] != "figure" or key(b) in good]
         for b in a["blocks"]:
             if b["type"] == "figure": b["alt"] = alts[key(b)]["alt"]
+        a["blocks"] = [b for b in a["blocks"] if b["type"] != "figure" or (a["id"], key(b)) not in MISFIT]
+        if a["hero"] and (a["id"], key(a["hero"])) in MISFIT: a["hero"] = None
         a["hero"] = fig(key(a["hero"])) if a["hero"] and key(a["hero"]) in good else None
-        used = {key(b) for b in a["blocks"] if b["type"] == "figure"}
+        used = {key(b) for b in a["blocks"] if b["type"] == "figure"} | {k for i, k in MISFIT if i == a["id"]}
         if sum(b["type"] == "figure" for b in a["blocks"]) < 3 and a["kind"] != "activity":
             out = []
             for b in a["blocks"]:
@@ -357,10 +366,10 @@ HERO = {
     ("ucluelet", "wild-pacific-trail"): "f67573f3c1", ("vancouver-island", "hiking"): "02227f1423",
     ("vancouver-island", "how-to-choose-a-vacation-rental-on-vancouver-island"): "41d3cb74be", ("vancouver-island", "vancouver-island-in-spring"): "cfdde32ae6",
     ("vancouver-island", "slow-food-restaurants-in-south-vancouver-island"): "6b352e8cbe", ("victoria", "visiting-victoria-without-a-car"): "c9ec98fdae",
-    ("bc", "wildlife-watching"): "0ee8189bb3", ("bc", "how-to-plan-a-bc-trip-from-the-us"): "3642dbedd5", ("bc", "renting-a-car-in-bc"): "6861af55de",
+    ("bc", "wildlife-watching"): "59c0bcca12", ("bc", "how-to-plan-a-bc-trip-from-the-us"): "3642dbedd5", ("bc", "renting-a-car-in-bc"): "6861af55de",
     ("bc", "mountain-biking"): "3b17aa44e2", ("bc", "hiking"): "21256738ae", ("bc", "what-to-pack-for-a-bc-road-trip"): "0b5049d1d1",
     ("vancouver-island", "best-places-to-visit-on-vancouver-island"): "a91a7a8c20", ("ucluelet", "free-things-to-do-in-ucluelet"): "53c0ffea08",
-    ("vancouver-island", "where-to-eat-in-tofino-and-ucluelet"): "bc3fa43a02",
+    ("vancouver-island", "where-to-eat-in-tofino-and-ucluelet"): "aa23e8030f",
 }
 OLD = [("scripts/content/old/best-places-to-visit-in-british-columbia.json", "guide", "Destination guide"), ("scripts/content/old/where-to-stay-on-vancouver-island.json", "guide", "Accommodation guide"), ("scripts/content/old/wildlife-tours-in-tofino.json", "story", "Experience guide")]
 
