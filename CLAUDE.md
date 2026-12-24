@@ -14,13 +14,16 @@ app/(site)/            THE site: the catch-all page, the shell, templates, recor
   _lib/pages.ts          every page and its URL, enumerated from the records (the URL map)
   _lib/urls.ts           how a URL is built from a record; SITE_ORIGIN
   _lib/content.ts        loads the records
-  _components/           header, footer, page nav, templates
-  _data/                 guides, experiences, the whale watching stories, FAQs
-ds/                    the one design system: tokens (styles.css), components, the island map
+  _components/           header, footer, booking buttons, page parts, templates
+  _data/faqs.json        FAQs of the British Columbia and Vancouver Island pages
+ds/                    the one design system: tokens (styles.css), components, the living map (explore/)
 DESIGN.md              its spec
 app/design-system/     the specimen, at /design-system
 content/towns/         one JSON per town; README.md there is the data rulebook
+content/articles/      guides, experiences and activity articles, one JSON each, built from Herm's documents
+content/places.json    map position of each place
 content/itineraries/   itinerary data
+scripts/content/       rebuilds articles and activities from the documents; README.md there
 public/prototype/media/  photos the records point at
 scripts/lib/legacy-urls.mjs  the retired static site's URLs; each must stay a page (tested)
 sources/               gitignored, read-only: the team's article .docx set and review PDFs
@@ -32,9 +35,10 @@ sources/               gitignored, read-only: the team's article .docx set and r
 |---|---|
 | A town's copy, places, seasons, FAQs | `content/towns/<slug>.json` |
 | An itinerary | `content/itineraries/` |
-| A guide or story | `app/(site)/_data/` |
+| A guide, story or experience | `content/articles/`; a rebuild from the documents overwrites it, so fix `scripts/content/` too |
+| Where a place is on the map | `content/places.json` |
 | A page's layout | its template in `app/(site)/_components/templates/` |
-| A colour, size or component | `ds/`, and `DESIGN.md` with it |
+| A color, size, component or the map | `ds/`, and `DESIGN.md` with it |
 | A URL | `app/(site)/_lib/urls.ts` (the PRD pattern); never break a URL in `scripts/lib/legacy-urls.mjs` |
 
 ## Ship a change
@@ -52,7 +56,8 @@ Then branch, PR, merge to `main`, and check the change on the live URL. Not done
 2. Look: `ds/styles.css` tokens only, `ds/` components only. Inter only. No hardcoded hex. No italics. One primary button per screen.
 3. Copy: no em dashes, no emoji, US English, brand written "ArcTrips". No counts as decoration (D-20). Facts come from `sources/` or the source cited in the record, never invented.
 4. Every page has a way forward: stays to ArcTrips Stays, fishing to the sister brand, other activities "coming soon" with email capture (D-9, D-22).
-5. Navigation stays as built: sticky header with the Destinations panel (D-29), breadcrumb, sticky tabs. Destination switching only in search (D-3, D-6, D-21).
+5. Navigation: sticky header with the Destinations panel (D-29) and "Find a stay", breadcrumb, sticky tabs. No search; every page within two clicks (D-42, D-50).
+   Restaurants are "Where to eat" on the town map and a guide, never an activity (D-50).
 6. New images go in `public/prototype/media/<town>/`, resized. Cloudinary IDs (cloud `du9doarye`) must be checked to resolve before use.
 7. No backend: records are JSON in the repo; forms validate but do not save (D-40).
 8. A new page or redesign is approved on a branch served locally on the tailnet URL, recorded in `docs/decisions.md`, then merged. No `/proto` routes (D-41).

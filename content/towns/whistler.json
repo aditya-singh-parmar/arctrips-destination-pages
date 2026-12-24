@@ -7,7 +7,7 @@
  "hero": {
   "img": "/prototype/media/whistler/image12.jpg",
   "alt": "Ski runs above Whistler Village lit up at dusk",
-    "caption": "Whistler Village",
+  "caption": "Whistler Village",
   "standfirst": "Whistler is a mountain resort town in British Columbia's Coast Mountains, known for Whistler Blackcomb, a walkable village, and hiking, biking and lake days in summer."
  },
  "why": {
@@ -477,7 +477,10 @@
    "a": "It can be, especially for hotels, lift tickets, restaurants and tours, and prices are highest during holidays, weekends and peak ski dates. Visit midweek, avoid Christmas and New Year, and book early to save."
   }
  ],
- "nearby": ["squamish", "vancouver"],
+ "nearby": [
+  "squamish",
+  "vancouver"
+ ],
  "sources": [
   "Top Things to See and Do in Whistler.docx",
   "Best Hikes in Whistler.docx",
@@ -486,5 +489,11 @@
   "Whistler in Summer.docx",
   "Winter in Whistler.docx",
   "Whistler - Agent Trek.docx"
- ]
+ ],
+ "photoOf": {
+  "Fall": {
+   "img": "/prototype/media/whistler/image30.jpg",
+   "alt": "Hikers beside an alpine lake with a snow-covered mountain behind"
+  }
+ }
 }

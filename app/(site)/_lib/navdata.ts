@@ -3,7 +3,7 @@
 import { regions, townsIn } from "./content";
 import { route } from "./urls";
 
-export type TownLink = { label: string; href: string; thumb?: string };
+export type TownLink = { id: string; label: string; href: string; thumb?: string };
 
 export type RegionMenu = { id: string; name: string; href: string; towns: TownLink[] };
 
@@ -19,6 +19,6 @@ export function navRegions(): RegionMenu[] {
     id: r.id,
     name: r.name,
     href: route.destination(r),
-    towns: townsIn(r.id).map((t) => ({ label: t.name, href: route.destination(t), thumb: thumb(t.hero?.src) })),
+    towns: townsIn(r.id).map((t) => ({ id: t.id, label: t.name, href: route.destination(t), thumb: thumb(t.hero?.src) })),
   }));
 }

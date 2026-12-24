@@ -1,6 +1,6 @@
 # ArcTrips Destinations design system
 
-Scope: every rebuild page of this repo (`app/proto/...`). One system. Tokens in `ds/styles.css`, components in `ds/components/`, the map in `ds/map/`, the specimen at `/design-system`. It replaced `@arctrips/ui` and the brand `DESIGN.md` copy in this repo (D-33, D-35). The static pages in `public/prototype/` keep `_system.css`.
+Scope: every page of this site. Tokens in `ds/styles.css`, components in `ds/components/`, the living map in `ds/explore/`, page parts in `app/(site)/_components/`, the specimen at `/design-system`. The look is the owner's approved living map (D-50).
 
 ## 1. Principles
 
@@ -11,7 +11,9 @@ Scope: every rebuild page of this repo (`app/proto/...`). One system. Tokens in 
 | Three styles a section | A section uses at most three type styles. Controls (buttons, tabs, nav, breadcrumb, badges) are chrome and do not count. |
 | One primary action a screen | Everything else is secondary, quiet or a link. |
 | Never a dead end | Every page ends on a way forward: the stay band, a fishing link, or email capture. |
-| Hermelie's layouts | Sections, order and copy follow her designs. Design law overrides: no eyebrows or uppercase labels, no italics, no em dashes. |
+| One column of words | Text and links run in one column. Only photographs sit side by side, never full width (D-44, D-49). |
+| Two clicks | Every page is at most two clicks from any other. There is no search (D-42). |
+| Herm's content | Sections, order and copy follow Herm's articles and notes. Design law overrides: no eyebrows or uppercase labels, no italics, no em dashes. |
 
 ## 2. Colour
 
@@ -21,15 +23,16 @@ The locked brand hues only. Utility names are the token names (`bg-azure-600`).
 |---|---|
 | `azure-600` | Primary button, focus ring |
 | `azure-700` | Links, the current nav item |
-| `azure-100` to `azure-400` | Mist band, icon wells, map zones, underlines |
+| `azure-100` to `azure-400` | Mist band, icon wells, month badges, underlines, map regions and parks |
 | `azure-deep` | The stay band |
-| `navy` | Footer, the hero panel, the south map zone |
+| `navy` | Footer |
 | `azure-200` | Copy on navy and deep azure |
 | `neutral-900` / `800` / `600` | Headings / running copy / quiet copy. Nothing a reader must read is lighter than 600. |
 | `neutral-150` / `200` / `300` | Hairlines / list rules / input borders |
 | `neutral-50` | Sunken band |
-| `ocean-100`, `ocean-600`, `ocean-800` | Wildlife and availability only |
-| `success-*`, `error-*` | Status only, always with an icon and a word |
+| `success-*`, `error-*` | Form status only, always with an icon and a word |
+
+No green anywhere else, the map included (D-47).
 
 ## 3. Type
 
@@ -53,7 +56,7 @@ Rules: one h1 per page; every component takes `level` so the outline never skips
 |---|---|
 | `rounded-control` | 6px: buttons, inputs, badges, icon wells (D-30) |
 | `rounded-card` | 12px: photos, panels, the map |
-| `shadow-raise` | The one shadow, navy tinted, for what floats: the mobile menu, the map card. Everything else is flat. |
+| `shadow-raise` | The one shadow, navy tinted, for what floats: the mobile menu, the map's photo card. Everything else is flat. |
 | `max-w-wrap` / `px-gutter` | 1200px / 20 to 40px |
 | `py-section` | 48 to 72px (D-30) |
 | `h-header` / `h-tabs` | 64px / 52px, both sticky |
@@ -64,53 +67,41 @@ Rules: one h1 per page; every component takes `level` so the outline never skips
 
 | Component | File | For |
 |---|---|---|
-| `Header` | `Navigation.tsx` | Global header, Hermelie's order; mobile menu works without JavaScript |
-| `Breadcrumb` | `Navigation.tsx` | Trail; with `origin` it writes BreadcrumbList data |
-| `SectionTabs` | `SectionTabs.tsx` | Sticky page sections, marks the one in view |
-| `TabNav` | `Navigation.tsx` | Sticky page tabs, each its own URL, the current one marked |
-| `SkipLink` | `Navigation.tsx` | First focusable element, jumps to the content |
-| `PhotoHero` | `Hero.tsx` | Home: one full-bleed photo with the h1, one line and two actions on it, at the content edge, over a navy fade |
-| `SplitHero` | `Hero.tsx` | Destination: words left, photo right, `PhotoStrip` below |
-| `PageIntro` | `Hero.tsx` | A list page's h1 and one line, no photo |
-| `Section`, `SectionHeader`, `Block`, `Grid`, `Wrap` | `Section.tsx` | Grounds `paper`, `sunken`, `mist`, `navy`, `deep`; Hermelie's closing button |
-| `DestinationCard` | `Cards.tsx` | Region, destination, itinerary; "Coming soon" without a link |
-| `Tile` | `Cards.tsx` | Activity, season, species: photo, when to go, name, one line, "Explore" |
-| `GuideRow` | `Cards.tsx` | A guide in a list |
-| `ListRow` | `Cards.tsx` | A dense row: thumbnail, name, one line; for long lists |
-| `FeatureList` | `Cards.tsx` | Three or four reasons on hairlines |
-| `FactGrid` | `Content.tsx` | At a glance, seasons, getting there. Full width under its words; four facts make one row of four, otherwise rows of three |
-| `Directory` | `Content.tsx` | Every destination by area |
-| `StayBand` | `Content.tsx` | The way forward: ArcTrips Stays, or the sister brand's charters |
-| `Faq`, `Accordion` | `Content.tsx` | Native disclosure; `schema` writes FAQPage data |
-| `Prose` | `Content.tsx` | Guide copy at reading measure |
-| `ArticleBody` | `Article.tsx` | A guide's body from its blocks, set as prose |
-| `Chips`, `Segmented`, `fieldClass` | `Controls.tsx` | Filters, a two-way switch, the 48px text field |
-| `EmptyState` | `Content.tsx` | Nothing yet, with the nearest way on |
-| `EmailCapture` | `EmailCapture.tsx` | Coming soon: idle, invalid, submitting, success |
-| `ButtonLink`, `Button`, `ArrowLink`, `Badge` | `Button.tsx` | One size (48px, body 600). Variants `primary`, `secondary`, `inverse`; a second action on dark is an `ArrowLink` in paper |
-| `Footer` | `Content.tsx` | Hermelie's footer |
-| `IslandMap` | `map/IslandMap.tsx` | The Discover Vancouver Island map |
-| `Locator` | `map/Locator.tsx` | One place on the island |
+| `Opening` | `ds/explore/Opening.tsx` | A town's top: name, line, buttons, the busy-months curve, and activity photographs that reorder by month |
+| `Explorer` | `ds/explore/Explorer.tsx` | A list of activity sections with the map beside it. The map follows the section in view |
+| `IslandFrame` | `ds/explore/IslandFrame.tsx` | The whole island in a frame, its towns listed at the right |
+| `MapBox` | `ds/explore/MapBox.tsx` | The map itself, with zoom, full screen and "Follow the page" |
+| `Actions`, `StayStrip`, `StayBand` | `_components/Booking.tsx` | Booking: the buttons under a title, the strip midway, the band at the end |
+| `PhotoTiles` | `_components/Parts.tsx` | Photographs that carry their own title: guides, activities. Every row is full |
+| `Beside`, `IconList`, `SeasonCards`, `TripCards` | `_components/Parts.tsx` | Words with photographs next to them, at a glance, four seasons, itineraries |
+| `ArticleBody` | `ds/components/Article.tsx` | An article from its blocks: headings, copy, lists, tables, facts, photographs, photo cards |
+| `PanelHeader`, `Breadcrumb`, `SectionTabs`, `SkipLink` | `_components/nav/`, `ds/components/` | The shell. The header holds the one primary button, "Find a stay" |
+| `Section`, `SectionHeader`, `Grid`, `Wrap` | `ds/components/Section.tsx` | Grounds `paper`, `sunken`, `mist`, `navy`, `deep` |
+| `DestinationCard` | `ds/components/Cards.tsx` | Region, destination, itinerary |
+| `ButtonLink`, `Button`, `ArrowLink`, `Badge` | `ds/components/Button.tsx` | Variants `primary`, `secondary`, `inverse` |
+| `Faq`, `Accordion`, `EmptyState`, `Footer`, `EmailCapture`, `Segmented` | `ds/components/` | Questions, nothing yet, footer, coming soon, a two-way switch |
 
 ## 6. Map
 
-The Discover Vancouver Island map (Website-Builder `feat/dvi-closeout`, `survey/sections/islandmap.ts`), ported to React on these tokens.
+A real web map on open data, drawn in the brand's blues.
 
 | Part | Source |
 |---|---|
-| `map/island.ts` | Copied verbatim: the OpenStreetMap coastline, places at real coordinates, firs. Must show the attribution. |
-| `map/imap.ts` | The behaviour: drag and pinch, Ctrl or Cmd and scroll to zoom, buttons and keys, region chips, search, clusters, label decluttering, the place card, the place in the URL hash. |
-| `map/regions.ts` | Hermelie's five regions. DVI files places under seven; Cowichan joins South, each Gulf Island joins the region it lies in. |
-| `map/island-map.css` | The look: azure water, white land, pale firs, azure pins, navy clusters. |
+| Tiles | OpenFreeMap vector tiles and Mapzen terrain, both without a key. The credit stays visible. |
+| `ds/explore/map.ts` | The style and the behavior: pins, photo card, regions, fit to section, wide view |
+| `public/map/regions.json` | The regions a reader can pick |
+| `content/places.json` | Where each place is, from OpenStreetMap |
 
-A place with a guide is a filled pin and a link; a place without one is an open pin, shown once zoomed in. The place list beside the map is the accessible route.
+- The map follows the page until the reader moves it; "Follow the page" hands it back.
+- Whale watching and Fishing open on the whole island in island towns that lead with them. The next activity zooms in.
+- Pins carry icons, never numbers. A town without a guide is a quiet dot and says "No guide yet".
+- The list is the accessible route: everything on the map is also in the list.
+- On a phone the map sits above the list. Without WebGL the photographs show instead.
 
-## 7. Search
+## 7. Search engines
 
-Every component is search-ready by contract:
-- It takes a heading `level`.
-- It takes real `alt` text.
-- Cards, tiles, tabs, the map and the directory are plain links.
+- Every component takes a heading `level` and real `alt` text.
+- Cards, tiles, tabs and the town list are plain links.
 - FAQ answers are in the DOM.
-- The breadcrumb writes BreadcrumbList structured data, and the FAQ writes FAQPage.
+- The breadcrumb writes BreadcrumbList data and the FAQ writes FAQPage.
 - The specimen route is noindex.

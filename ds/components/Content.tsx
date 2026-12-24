@@ -1,69 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronRight, Plus, type LucideIcon } from "lucide-react";
+import { Plus, type LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { ButtonLink } from "./Button";
 import { JsonLd } from "./JsonLd";
 import { Section, SectionHeader, Wrap } from "./Section";
 import { cx, type Level, type Photo } from "../cx";
 import { Heading } from "../Heading";
-
-/**
- * Facts in a grid: "at a glance", the seasons of an experience, getting there. A term in semibold and its value,
- * with an optional icon. Two type styles: body 600 and body.
- */
-export function FactGrid({ items, cols }: { items: { icon?: LucideIcon; term: string; value: string }[]; cols?: 2 | 3 | 4 }) {
-  /* Full width under the words it belongs to, never squeezed beside them: four facts make one row of four,
-     two or more otherwise rows of three. */
-  cols ??= items.length === 4 ? 4 : items.length <= 2 ? 2 : 3;
-  return (
-    <dl className={cx("grid grid-cols-1 gap-x-10 sm:grid-cols-2", cols === 3 && "lg:grid-cols-3", cols === 4 && "lg:grid-cols-4")}>
-      {items.map((f) => (
-        <div key={f.term} className="flex gap-4 border-t border-neutral-150 py-5">
-          {f.icon ? (
-            <span aria-hidden className="flex size-10 shrink-0 items-center justify-center rounded-control bg-azure-100 text-azure-700">
-              <f.icon size={20} strokeWidth={1.75} />
-            </span>
-          ) : null}
-          <div className="flex flex-col gap-0.5">
-            <dt className="text-body font-semibold text-neutral-900">{f.term}</dt>
-            <dd className="text-body text-neutral-700 tabular-nums">{f.value}</dd>
-          </div>
-        </div>
-      ))}
-    </dl>
-  );
-}
-
-/** Every destination in an area, grouped: "Find your next destination". Links on hairlines, never a dead row. */
-export function Directory({ groups, level = 3 }: { groups: { heading: string; href?: string; links: { label: string; href?: string }[] }[]; level?: Level }) {
-  return (
-    <div className="grid grid-cols-1 gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-      {groups.map((g) => (
-        <section key={g.heading} className="flex flex-col gap-2">
-          <Heading level={level} className="text-subheading">{g.href ? <Link href={g.href} className="hover:text-azure-700 hover:underline">{g.heading}</Link> : g.heading}</Heading>
-          <ul>
-            {g.links.map((l) => (
-              <li key={l.label} className="border-b border-neutral-200/70 last:border-0">
-                {l.href ? (
-                  <Link href={l.href} className="group flex min-h-12 items-center justify-between gap-4 py-2 text-body text-neutral-900 transition-colors hover:text-azure-700">
-                    {l.label}
-                    <ChevronRight aria-hidden size={18} strokeWidth={1.75} className="shrink-0 text-neutral-400 transition-transform duration-200 ease-out-expo group-hover:translate-x-0.5 group-hover:text-azure-600" />
-                  </Link>
-                ) : (
-                  <span className="flex min-h-12 items-center justify-between gap-4 py-2 text-body text-neutral-600">
-                    {l.label}
-                    <span className="text-small">Coming soon</span>
-                  </span>
-                )}
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
-    </div>
-  );
-}
 
 /**
  * Hermelie's stay band: the photograph, the heading, one sentence, one action, on deep azure. The way forward on
@@ -140,26 +83,6 @@ export function Faq({ id = "faqs", heading = "Frequently Asked Questions", items
   );
 }
 
-/**
- * Long-form guide copy at reading measure: h2, h3, paragraphs, lists, links, figures. Headings take more
- * space above than below, so a heading belongs to what follows it.
- */
-export function Prose({ children, className }: { children: ReactNode; className?: string }) {
-  return (
-    <div
-      className={cx(
-        "max-w-measure text-body text-neutral-800",
-        "[&>*+*]:mt-5 [&_h2]:mt-14 [&_h2]:text-heading [&_h2+*]:mt-4 [&_h3]:mt-10 [&_h3]:text-subheading [&_h3+*]:mt-3",
-        "[&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_li+li]:mt-2 [&_li]:marker:text-azure-400",
-        "[&_a]:text-azure-700 [&_a]:underline [&_a]:decoration-azure-300 [&_a:hover]:decoration-azure-700 [&_strong]:font-semibold [&_strong]:text-neutral-900",
-        className,
-      )}
-    >
-      {children}
-    </div>
-  );
-}
-
 /** A page or block with nothing to show yet: says what is coming and offers the nearest way on. */
 export function EmptyState({ icon: Icon, heading, body, action, children, level = 2 }: { icon: LucideIcon; heading: string; body: string; action?: { label: string; href: string }; children?: ReactNode; level?: Level }) {
   return (
@@ -199,6 +122,7 @@ export function Footer({ note, columns, home = "/" }: { note: string; columns: {
                     <li key={l.label}>
                       <Link href={l.href} className="text-body text-azure-200 transition-colors hover:text-paper hover:underline" {...(l.external ? { target: "_blank", rel: "noopener" } : {})}>
                         {l.label}
+                        {l.external ? <span className="sr-only"> (opens in a new tab)</span> : null}
                       </Link>
                     </li>
                   ))}

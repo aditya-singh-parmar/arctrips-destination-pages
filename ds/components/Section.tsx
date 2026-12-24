@@ -52,25 +52,6 @@ export function SectionHeader({ heading, lede, level = 2, align = "center", acti
   );
 }
 
-/** Heading, content, and the closing button Hermelie puts under a list ("View all destinations"). */
-export function Block({ id, heading, lede, ground, more, align = "center", children, level = 2 }: { id?: string; heading: string; lede?: string; ground?: Ground; more?: { label: string; href: string }; align?: "center" | "start"; children: ReactNode; level?: Level }) {
-  return (
-    <Section id={id} ground={ground}>
-      <div className="flex flex-col gap-10 md:gap-12">
-        <SectionHeader heading={heading} lede={lede} level={level} align={align} action={align === "start" ? more : undefined} />
-        {children}
-        {more && align === "center" ? (
-          <div className="flex justify-center">
-            <ButtonLink href={more.href} icon="arrow">
-              {more.label}
-            </ButtonLink>
-          </div>
-        ) : null}
-      </div>
-    </Section>
-  );
-}
-
 /** A responsive grid of cards or tiles. Columns step up at md and lg. */
 export function Grid({ cols = 3, children, className }: { cols?: 2 | 3 | 4; children: ReactNode; className?: string }) {
   const c = { 2: "sm:grid-cols-2", 3: "sm:grid-cols-2 lg:grid-cols-3", 4: "grid-cols-2 lg:grid-cols-4" }[cols];

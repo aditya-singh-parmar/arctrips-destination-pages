@@ -1,17 +1,18 @@
-/* British Columbia: Hermelie's province design of 2026-12-04, section for section and in her words (D-32), on
-   the one design system (D-33). The only version of this page. */
+/* British Columbia: Herm's sections and words (D-32) in the living map design (D-50). */
 import fs from "node:fs";
 import path from "node:path";
-import { BookOpen, Compass, MapPin } from "lucide-react";
-import { DestinationCard, FeatureList, GuideRow, Tile } from "../../../../ds/components/Cards";
-import { Faq, StayBand } from "../../../../ds/components/Content";
-import { PhotoHero } from "../../../../ds/components/Hero";
-import { Block, Grid } from "../../../../ds/components/Section";
+import Image from "next/image";
+import Link from "next/link";
+import { StayBand } from "../../../../ds/components/Content";
+import { DestinationCard } from "../../../../ds/components/Cards";
+import { Grid, Section, SectionHeader } from "../../../../ds/components/Section";
 import type { Photo } from "../../../../ds/cx";
 import { cloudinary, getDestination, getGuide, getItinerary, getTown, local } from "../../_lib/content";
 import { tiles } from "../../_lib/experiences";
-import type { Destination } from "../../_lib/model";
-import { route, staysIn } from "../../_lib/urls";
+import type { Article, Destination, Itinerary } from "../../_lib/model";
+import { STAYS_URL, route, staysIn } from "../../_lib/urls";
+import { Actions, StayStrip } from "../Booking";
+import { More, PhotoTiles, Questions, SeasonCards, TripCards, guideTile } from "../Parts";
 
 export type Faq = { question: string; answer: string };
 export const FAQS = JSON.parse(fs.readFileSync(path.join(process.cwd(), "app/(site)/_data/faqs.json"), "utf8")) as Record<"bc" | "vancouver-island", Faq[]>;
@@ -31,17 +32,11 @@ export const SEASON_PHOTO: Record<string, Photo> = {
   Spring: local("/prototype/media/victoria/image36.jpg", "A cherry tree in blossom beside a duck pond in Beacon Hill Park"),
   Summer: local("/prototype/media/whistler/image32.jpg", "A glassy turquoise lake with snowy peaks behind"),
   Fall: local("/prototype/media/comox-valley/image3.jpg", "Brooklyn Creek flowing beneath maples in autumn colors in Mack Laing Nature Park"),
-  Winter: local("/prototype/media/whistler/image26.jpg", "A skier in powder beside snow-covered trees"),
-};
-
-/** The line a tile shows under an activity's name: what the experience file says first about when to go. */
-export const season = (t: ReturnType<typeof tiles>[number]) => {
-  const g = t.experience?.glance[0];
-  return g ? `${g.term}: ${g.value}` : undefined;
+  Winter: local("/prototype/media/whistler/image13.jpg", "Snowy lanes and lit lodges in Whistler village at dusk"),
 };
 
 const BC_REGIONS: { d: () => Destination; photo: () => Photo; text: string }[] = [
-  { d: () => dest("vancouver-island"), photo: () => cloudinary("guides/tofino/beaches/long-beach-2", "One walker alone on the wet sand at Long Beach in low mist"), text: "Wild coastlines, ancient rainforests, seaside communities and marine wildlife." },
+  { d: () => dest("vancouver-island"), photo: () => AERIAL, text: "Wild coastlines, ancient rainforests, seaside communities and marine wildlife." },
   { d: () => town("vancouver"), photo: () => town("vancouver").hero!, text: "Waterfront walks, city attractions, diverse food and nearby outdoor adventures." },
   { d: () => town("whistler"), photo: () => town("whistler").hero!, text: "Alpine lakes, mountain biking, skiing and year-round mountain adventures." },
   { d: () => dest("kootenay-rockies"), photo: () => dest("kootenay-rockies").hero!, text: "Mountain towns, natural hot springs, beautiful lakes and outdoor adventures." },
@@ -54,46 +49,43 @@ const BC_FEATURED: [string, string][] = [
   ["okanagan", "Sunny lakeside towns, vineyards, orchards and relaxing countryside escapes."],
 ];
 
+const TRIPS = ["wild-west-coast-journey", "one-day-in-victoria", "three-days-from-squamish-to-whistler"];
+const GUIDES = ["best-places-to-visit-in-british-columbia", "best-time-to-visit-vancouver-island", "where-to-stay-on-vancouver-island", "top-20-ski-mountains-in-bc", "visiting-bc-without-a-car", "how-to-plan-a-bc-trip-from-the-us", "renting-a-car-in-bc", "what-to-pack-for-a-bc-road-trip"];
+const SEASONS: [string, string, string, string][] = [
+  ["Spring", "March to May", "Gardens and wildlife", "best-places-to-visit-in-bc-in-spring"],
+  ["Summer", "June to August", "Beaches and adventures", "best-places-to-visit-in-bc-in-summer"],
+  ["Fall", "September to November", "Wine and fall colors", "best-places-to-visit-in-bc-in-fall"],
+  ["Winter", "December to February", "Skiing and storms", "best-places-to-visit-in-bc-in-winter"],
+];
+
 export function ProvincePage() {
-  const inspiration = [
-    { photo: cloudinary("guides/ucluelet/hiking/lighthouse-loop-1", "The Lighthouse Loop trail above the rocks at Ucluelet"), meta: "7 days, Tofino & Ucluelet", title: "Wild West Coast Journey", text: "Beaches, rainforests and coastal wildlife.", href: trip("wild-west-coast-journey") },
-    { photo: town("victoria").hero!, meta: "1 day, Victoria", title: "Highlights of Victoria", text: "Historic streets, harbor walks and city sights.", href: trip("one-day-in-victoria") },
-    { photo: town("squamish").hero!, meta: "3 days, Squamish to Whistler", title: "From Sea to Summit", text: "Travel along the scenic Sea to Sky Highway and discover waterfalls, mountain views, alpine lakes and outdoor adventures.", href: trip("three-days-from-squamish-to-whistler") },
-    { photo: cloudinary("guides/tofino/storm-watching/_category-3", "Winter waves breaking on the rocks near Tofino"), meta: "4 days, Tofino", title: "Winter by the Pacific", text: "Experience Tofino in winter with dramatic ocean storms, quiet beaches, rainforest walks, local food and cozy oceanfront stays." },
-  ];
-  const guides = [
-    { slug: "best-places-to-visit-in-british-columbia", kind: "Destination guide", title: "Best Places to Visit in British Columbia", text: "Discover coastal towns, mountain villages and beautiful natural landscapes." },
-    { slug: "best-time-to-visit-vancouver-island", kind: "Seasonal guide", title: "Best Time to Visit Vancouver Island", text: "Find out what to expect during each season." },
-    { slug: "where-to-stay-on-vancouver-island", kind: "Accommodation guide", title: "Where to Stay on Vancouver Island", text: "Explore the best areas to stay, from waterfront communities and beach towns to peaceful countryside retreats." },
-    { slug: "best-places-for-whale-watching-on-vancouver-island", kind: "Experience guide", title: "Best Places for Whale Watching on Vancouver Island", text: "Discover the best whale watching spots, from Victoria and Sidney to Tofino, Ucluelet, Campbell River and Telegraph Cove. Learn when and where to see different whale species." },
-    { slug: "top-20-ski-mountains-in-bc", kind: "Experience guide", title: "Top 20 Ski Mountains in BC", text: "Discover BC's best ski mountains, from world-famous resorts to quieter local favorites. Compare ski terrain, snow conditions, facilities and the best mountains for different skill levels." },
-    { slug: "visiting-bc-without-a-car", kind: "Travel guide", title: "Exploring British Columbia Without a Car", text: "Learn how to travel around BC using ferries, buses, trains, shuttles and public transportation. Discover which destinations are easiest to explore without driving." },
-  ];
-  const seasons: [string, string, string][] = [
-    ["Spring", "Gardens & wildlife", "best-places-to-visit-in-bc-in-spring"],
-    ["Summer", "Beaches & adventures", "best-places-to-visit-in-bc-in-summer"],
-    ["Fall", "Wine & fall colors", "best-places-to-visit-in-bc-in-fall"],
-    ["Winter", "Skiing & storms", "best-places-to-visit-in-bc-in-winter"],
-  ];
+  const guides = GUIDES.map(getGuide).filter((g): g is Article => !!g), trips = TRIPS.map(getItinerary).filter((t): t is Itinerary => !!t);
+  const whales = [{ title: "Whale Watching on Vancouver Island", photo: tiles("vancouver-island")[0].article?.hero ?? tiles("vancouver-island")[0].photo, href: route.experience("vancouver-island", "whale-watching") }];
   return (
     <>
-      <PhotoHero
-        photo={cloudinary("guides/tofino/beaches/chesterman-beach-1", "Chesterman Beach from the air at sunrise, with Frank Island sitting between its two arms", 2400, 1350)}
-        heading="Discover British Columbia"
-        lede="Wild coastlines, beautiful lakes, mountain adventures and unforgettable experiences."
-        primary={{ label: "Explore Destinations", href: "#regions" }}
-        secondary={{ label: "Discover Experiences", href: route.experiences("bc") }}
-      />
-      <Block id="regions" heading="Explore British Columbia by Region" lede="From wild coastlines and lively cities to mountain villages, discover the different sides of British Columbia.">
-        <Grid cols={2}>
-          {BC_REGIONS.map((r) => (
-            <li key={r.d().id}>
-              <DestinationCard photo={r.photo()} title={r.d().name} text={r.text} href={to(r.d())} />
-            </li>
+      <section className="lm-open mx-auto w-full max-w-wrap px-gutter">
+        <div className="lm-intro">
+          <h1 className="text-display">Discover British Columbia</h1>
+          <p className="max-w-[44ch] text-body text-neutral-900">Wild coastlines, beautiful lakes, mountain adventures and unforgettable experiences.</p>
+          <p className="max-w-[52ch] text-neutral-700">Start with a region. Each one opens onto its towns, with what to do there, when to go and where to stay.</p>
+          <Actions items={[{ label: "Book a stay", href: STAYS_URL, external: true }, { label: "Things to do", href: route.experiences("bc") }, { label: "Itineraries", href: route.itineraries() }]} />
+        </div>
+        <div className="lm-tiles lm-n4" id="regions">
+          {BC_REGIONS.map((r, i) => (
+            <Link key={r.d().id} href={to(r.d())} className="lm-tile">
+              <Image src={r.photo().src} alt={r.photo().alt} fill sizes="(min-width: 1080px) 340px, 50vw" priority={i < 2} />
+              <span>
+                {r.d().name}
+                <small className="max-sm:hidden">{r.text}</small>
+              </span>
+            </Link>
           ))}
-        </Grid>
-      </Block>
-      <Block heading="Featured BC Destinations" lede="Discover some of the best places to visit in British Columbia, from wild Pacific beaches to sunny vineyards and historic coastal cities." ground="sunken" more={{ label: "View All Destinations", href: route.destinationsHub() }}>
+        </div>
+      </section>
+      <Section ground="sunken">
+        <div className="mb-9">
+          <SectionHeader heading="Featured destinations" lede="Some of the best places to visit in British Columbia, from wild Pacific beaches to sunny vineyards and historic coastal cities." align="start" />
+        </div>
         <Grid cols={2}>
           {BC_FEATURED.map(([id, text]) => (
             <li key={id}>
@@ -101,52 +93,39 @@ export function ProvincePage() {
             </li>
           ))}
         </Grid>
-      </Block>
-      <Block heading="What Do You Love to Do?" lede="Discover exciting activities and experiences across British Columbia." more={{ label: "Explore All Experiences", href: route.experiences("bc") }}>
-        <Grid cols={3}>
-          {tiles("bc").map((t) => (
-            <li key={t.id}>
-              <Tile photo={t.photo} title={t.name} meta={season(t)} text={t.experience?.dek} href={route.experience("bc", t.id)} />
-            </li>
-          ))}
-        </Grid>
-      </Block>
-      <Block heading="Find Inspiration for Your Next Trip" lede="Explore our suggested itineraries, from short city breaks to week-long coastal adventures." ground="sunken" more={{ label: "Explore All Itineraries", href: route.itineraries() }}>
-        <Grid cols={2}>
-          {inspiration.map((i) => (
-            <li key={i.title}>
-              <DestinationCard photo={i.photo} meta={i.meta} title={i.title} text={i.text} href={i.href} cta="View itinerary" />
-            </li>
-          ))}
-        </Grid>
-      </Block>
-      <Block id="seasons" heading="Discover BC in Every Season" lede="There's something different to discover throughout the year.">
-        <Grid cols={4}>
-          {seasons.map(([name, text, slug]) => (
-            <li key={name}>
-              <Tile photo={SEASON_PHOTO[name]} title={name} text={text} href={guide(slug)} />
-            </li>
-          ))}
-        </Grid>
-      </Block>
-      <Block heading="BC Travel Guides & Inspiration" lede="Useful information, local insights and ideas for your next adventure." ground="sunken" more={{ label: "Explore All Travel Guides", href: route.guidesHub() }}>
-        <ul className="mx-auto flex w-full max-w-4xl flex-col">
-          {guides.map((g) => (
-            <GuideRow key={g.slug} photo={getGuide(g.slug)!.hero} kind={g.kind} title={g.title} text={g.text} href={guide(g.slug)} />
-          ))}
-        </ul>
-      </Block>
-      <Block heading="Discover More of British Columbia">
-        <FeatureList
-          items={[
-            { icon: MapPin, title: "Discover New Places", text: "Explore well-known destinations and quieter communities." },
-            { icon: Compass, title: "Find Things to Do", text: "Discover activities that make each destination special." },
-            { icon: BookOpen, title: "Explore at Your Own Pace", text: "Use our travel guides and itineraries for inspiration." },
-          ]}
-        />
-      </Block>
-      <Faq items={FAQS.bc} schema />
-      <StayBand heading="Looking for Somewhere to Stay?" lede="Discover vacation rentals, cabins and beautiful places to stay across British Columbia with ArcTrips Stays." photo={town("sooke").hero!} href={staysIn("bc")} />
+        <More href={route.destinationsHub()}>All destinations</More>
+      </Section>
+      <Section>
+        <div className="mb-9">
+          <SectionHeader heading="What do you love to do?" lede="Discover exciting activities and experiences across British Columbia." align="start" />
+        </div>
+        <PhotoTiles tall items={tiles("bc").map((t) => ({ title: t.name, meta: `Best ${t.when.replace("All year", "all year")}`, text: t.line, photo: t.photo, href: route.experience("bc", t.id) }))} />
+        <div className="mt-10 [&>aside]:mb-0">
+          <StayStrip town={dest("bc")} />
+        </div>
+      </Section>
+      <Section id="seasons" ground="sunken">
+        <div className="mb-9">
+          <SectionHeader heading="British Columbia in every season" lede="Where to go, whatever month you have free." align="start" />
+        </div>
+        <SeasonCards cards={SEASONS.map(([name, months, text, slug]) => ({ name, months, text, photo: SEASON_PHOTO[name], href: guide(slug) }))} />
+      </Section>
+      <Section>
+        <div className="mb-9">
+          <SectionHeader heading="Find inspiration for your next trip" lede="Suggested itineraries, from short city breaks to week-long coastal adventures." align="start" />
+        </div>
+        <TripCards trips={trips} />
+        <More href={route.itineraries()}>All itineraries</More>
+      </Section>
+      <Section className="border-t border-neutral-150">
+        <div className="mb-9">
+          <SectionHeader heading="Travel guides" lede="Useful information, local insights and ideas for your next adventure." align="start" />
+        </div>
+        <PhotoTiles items={[...guides.map(guideTile), ...whales]} />
+        <More href={route.guidesHub()}>All travel guides</More>
+      </Section>
+      <Questions items={FAQS.bc} photo={local("/prototype/media/vancouver/image17.jpg", "A white and red lighthouse on a rocky point at the edge of the forest near Vancouver")} />
+      <StayBand heading="Looking for somewhere to stay?" lede="Discover vacation rentals, cabins and beautiful places to stay across British Columbia with ArcTrips Stays." photo={town("sooke").hero!} href={staysIn("bc")} cta="Find a stay" />
     </>
   );
 }

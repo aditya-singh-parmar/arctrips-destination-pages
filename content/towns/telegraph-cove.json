@@ -1,0 +1,309 @@
+{
+ "slug": "telegraph-cove",
+ "name": "Telegraph Cove",
+ "region": "island",
+ "title": "Telegraph Cove travel guide | ArcTrips",
+ "description": "A small historic village on Johnstone Strait, and one of the classic places on the island to see orcas.",
+ "hero": {
+  "img": "/prototype/media/articles/dd2270b841.webp",
+  "alt": "Aerial view of a sheltered narrow cove marina ringed by dense evergreen forest",
+  "caption": "Telegraph Cove",
+  "standfirst": "A small historic village on Johnstone Strait, and one of the classic places on the island to see orcas."
+ },
+ "why": {
+  "h2": "A village built around the whales",
+  "paras": [
+   "Telegraph Cove is a small historic waterfront village on northern Vancouver Island, with access to Johnstone Strait, one of the island's most famous marine wildlife regions. The area has a long history of whale research.",
+   "This is not a quick stop. It is farther north and more seasonal than Victoria or Tofino, and it rewards travelers who plan ahead, stay at least one night and make it part of a north island trip.",
+   "Rooms are limited, and some places to stay and operators open only for the season. The Whale Interpretive Centre is worth a visit when it is open."
+  ],
+  "facts": [
+   {
+    "k": "Where it is",
+    "v": "Northern Vancouver Island, on Johnstone Strait, just south of Port McNeill."
+   },
+   {
+    "k": "Getting there",
+    "v": "By road north from Campbell River, on the way to Port McNeill."
+   },
+   {
+    "k": "Known for",
+    "v": "Orcas, humpbacks, guided kayaking and grizzly bear tours."
+   },
+   {
+    "k": "Best for",
+    "v": "Wildlife photographers, nature lovers and marine adventure travelers."
+   }
+  ]
+ },
+ "when": {
+  "h2": "Come for the summer whales",
+  "intro": "Summer is the season up here, for whales, bears and salmon. The rest of the year is quiet, and some operators close.",
+  "rows": [
+   {
+    "name": "Whale watching",
+    "best": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "shoulder": [
+     5,
+     10
+    ],
+    "note": "Northern resident orcas frequent Johnstone Strait in summer."
+   },
+   {
+    "name": "Kayaking",
+    "best": [
+     6,
+     7,
+     8
+    ],
+    "shoulder": [
+     5,
+     9
+    ],
+    "note": "Guided trips run in summer."
+   },
+   {
+    "name": "Bear watching",
+    "best": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "shoulder": [
+     5,
+     10
+    ],
+    "note": "Grizzly tours cross to the mainland inlets."
+   }
+  ],
+  "crowds": [
+   1,
+   1,
+   1,
+   1,
+   2,
+   3,
+   4,
+   4,
+   3,
+   2,
+   1,
+   1
+  ],
+  "crowdsNote": "July and August are the busiest months. Book tours and rooms ahead.",
+  "seasons": [
+   {
+    "h": "Summer, June to August",
+    "p": "The main season for whales, bears and kayaking. Tours and rooms are limited this far north, so book ahead."
+   },
+   {
+    "h": "Fall, September to November",
+    "p": "September and early October are rewarding for wildlife, with fewer people about."
+   },
+   {
+    "h": "Winter, December to February",
+    "p": "The quietest months. Some places to stay and tour operators close for the season."
+   },
+   {
+    "h": "Spring, March to May",
+    "p": "Quiet, with tours starting up again towards summer."
+   }
+  ]
+ },
+ "tabs": [
+  {
+   "id": "whale-watching",
+   "label": "Whale watching",
+   "intro": "Northern resident orcas frequent these waters in summer, with humpbacks feeding nearby.",
+   "groups": [
+    {
+     "title": "",
+     "places": [
+      {
+       "name": "Johnstone Strait",
+       "img": "/prototype/media/articles/3e055c6e7f.webp",
+       "alt": "Pod of orcas surfacing together beside steep mossy rocks and dark evergreens",
+       "tag": "Orcas, humpbacks, minke whales",
+       "blocks": [
+        {
+         "type": "paragraph",
+         "text": "Telegraph Cove is one of the classic whale watching destinations on Vancouver Island. This small historic village on northern Vancouver Island gives access to Johnstone Strait and nearby waters, one of the island's most famous marine wildlife regions."
+        },
+        {
+         "type": "paragraph",
+         "text": "Telegraph Cove is strongly associated with orca watching, especially because northern resident killer whales are known to frequent the broader Johnstone Strait region in summer. Humpback whales are also important in this area and may be seen feeding or traveling through nearby waters. Minke whales, dolphins, porpoises, sea lions, seals, bald eagles, and seabirds may also be part of the trip."
+        },
+        {
+         "type": "paragraph",
+         "text": "This is not the easiest place for a quick whale watching stop because it is farther north and more seasonal than Victoria or Tofino. But for travelers who want a dedicated wildlife trip, Telegraph Cove can be one of the most rewarding places on the island."
+        },
+        {
+         "type": "paragraph",
+         "text": "The village itself is small, scenic, and seasonal. It works best for travelers who plan ahead, stay at least one night, and treat the trip as part of a North Island adventure. It pairs well with Port McNeill, Port Hardy, kayaking, wildlife tours, and visits to the Whale Interpretive Centre when open."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "sections": [],
+   "faqs": []
+  },
+  {
+   "id": "kayaking",
+   "label": "Kayaking",
+   "intro": "Guided paddles from the village into whale country, from a few hours to several days.",
+   "groups": [
+    {
+     "title": "",
+     "places": [
+      {
+       "name": "Telegraph Cove",
+       "img": "/prototype/media/articles/7da927d015.webp",
+       "alt": "Red kayak bow and white paddle floating on mirror-still forested coastal waterway",
+       "blocks": [
+        {
+         "type": "paragraph",
+         "text": "Telegraph Cove is one of the best starting points for kayaking in the Johnstone Strait region. This small historic village is known for whale watching, wildlife tours, and guided kayak trips."
+        },
+        {
+         "type": "paragraph",
+         "text": "It is a good choice if you want the North Island wildlife experience but do not want to plan a self-guided expedition. You can join short guided tours or longer multi-day trips, depending on the operator and season."
+        },
+        {
+         "type": "fact",
+         "label": "Skill level",
+         "text": "Beginner to advanced with guides; intermediate to advanced on your own"
+        }
+       ]
+      },
+      {
+       "name": "Johnstone Strait",
+       "img": "/prototype/media/articles/828caabfe4.webp",
+       "alt": "Group of kayakers floating on calm green water near a whale spouting in Johnstone Strait",
+       "blocks": [
+        {
+         "type": "paragraph",
+         "text": "Johnstone Strait is one of the most famous kayaking areas in British Columbia. It runs along the northeast side of Vancouver Island and is known for wilderness kayaking, marine wildlife, and orca country."
+        },
+        {
+         "type": "paragraph",
+         "text": "This is not a casual beginner destination for self-guided paddling. It has cold water, strong currents, boat traffic, remote shorelines, and changing weather. For most visitors, a guided multi-day trip is the best way to experience it safely."
+        },
+        {
+         "type": "fact",
+         "label": "Skill level",
+         "text": "Intermediate to advanced"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "sections": [],
+   "faqs": []
+  },
+  {
+   "id": "bear-watching",
+   "label": "Bear watching",
+   "intro": "Tours cross to the mainland inlets, where grizzlies feed along the shore.",
+   "groups": [
+    {
+     "title": "",
+     "places": [
+      {
+       "name": "Grizzly bear tours",
+       "img": "/prototype/media/articles/0ee8189bb3.webp",
+       "alt": "Two grizzly bears foraging on rocky shoreline ledges in front of dense evergreen forest",
+       "blocks": [
+        {
+         "type": "paragraph",
+         "text": "Grizzly bears are larger than black bears and can often be recognized by their prominent shoulder hump."
+        },
+        {
+         "type": "paragraph",
+         "text": "Although occasional grizzly bears may reach Vancouver Island, the island is not home to an established grizzly bear population. Most grizzly bear watching tours depart from Vancouver Island and travel to remote mainland inlets."
+        },
+        {
+         "type": "paragraph",
+         "text": "These tours allow visitors to observe bears feeding along riverbanks, estuaries, and salmon-bearing streams."
+        },
+        {
+         "type": "fact",
+         "label": "Where to see",
+         "text": "Guided tours to Knight Inlet, Bute Inlet, Toba Inlet, and other mainland wilderness areas."
+        },
+        {
+         "type": "fact",
+         "label": "Departure points",
+         "text": "Campbell River, Telegraph Cove, Port McNeill, and other northern Vancouver Island communities."
+        },
+        {
+         "type": "fact",
+         "label": "Best time",
+         "text": "Late August through October is particularly rewarding in areas with returning salmon."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "sections": [],
+   "faqs": []
+  }
+ ],
+ "planning": [
+  {
+   "q": "When is the best time to see orcas in Telegraph Cove?",
+   "a": "Summer. Northern resident killer whales are known to frequent the wider Johnstone Strait region then, and humpbacks may be feeding or traveling through nearby."
+  },
+  {
+   "q": "Can you visit Telegraph Cove as a day trip?",
+   "a": "It works best with at least one night. The village is small and seasonal, so book ahead."
+  }
+ ],
+ "nearby": [
+  "port-mcneill",
+  "port-hardy"
+ ],
+ "sources": [
+  "Salmon and Halibut Fishing on Vancouver Island",
+  "Best Places for Whale Watching on Vancouver Island",
+  "Best Kayaking Spots on Vancouver Island",
+  "Wildlife Watching on Vancouver Island",
+  "Best Scenic Drives on Vancouver Island",
+  "Where to Stay on Vancouver Island"
+ ],
+ "photos": [
+  {
+   "img": "/prototype/media/articles/89a905d548.webp",
+   "alt": "Two orca dorsal fins surfacing beneath backlit clouds of whale breath"
+  },
+  {
+   "img": "/prototype/media/articles/0a8b102c68.webp",
+   "alt": "Orca pod surfacing and spouting mist near a lone kayaker in Johnstone Strait"
+  },
+  {
+   "img": "/prototype/media/articles/0c826a8a8c.webp",
+   "alt": "Orca dorsal fin gliding close to rocky shore as distant kayakers paddle nearby"
+  },
+  {
+   "img": "/prototype/media/articles/29888194b0.webp",
+   "alt": "Orca dorsal fin and white eye patch gliding past dense green shoreline forest"
+  },
+  {
+   "img": "/prototype/media/articles/b329340e7f.webp",
+   "alt": "Backpack hiker crossing a narrow wooden suspension bridge in dense mossy coastal forest"
+  },
+  {
+   "img": "/prototype/media/articles/ddb01a5b7f.webp",
+   "alt": "Humpback whale splashing a large flipper above calm water before hazy mountain peaks"
+  }
+ ]
+}

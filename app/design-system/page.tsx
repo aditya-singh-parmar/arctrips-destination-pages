@@ -1,472 +1,83 @@
-/* The design system specimen, for the owner's approval before the pages move onto it (D-33). Every component is
-   shown with real content from the site, and Hermelie's two page designs are assembled from it at full width. */
-import fs from "node:fs";
-import path from "node:path";
-import { BookOpen, CalendarDays, Car, Clock, Compass, Map as MapIcon, MapPin, Mountain, Plane, Sparkles, Sun } from "lucide-react";
-import { Badge, Button, ButtonLink, ArrowLink } from "../../ds/components/Button";
-import { Block, Grid, Section, SectionHeader, Wrap } from "../../ds/components/Section";
-import { DestinationCard, FeatureList, GuideRow, PhotoStrip, Tile } from "../../ds/components/Cards";
-import { PhotoHero, SplitHero } from "../../ds/components/Hero";
-import { Breadcrumb, Header } from "../../ds/components/Navigation";
-import { SectionTabs } from "../../ds/components/SectionTabs";
-import { Directory, EmptyState, Faq, FactGrid, Footer, Prose, StayBand } from "../../ds/components/Content";
+/* The design system on one page: the values and parts every page of the site is made of. Spec: DESIGN.md. Not indexed. */
+import type { Metadata } from "next";
+import { CalendarDays } from "lucide-react";
+import { ArticleBody } from "../../ds/components/Article";
+import { ArrowLink, Badge, ButtonLink } from "../../ds/components/Button";
+import { DestinationCard } from "../../ds/components/Cards";
+import { Accordion, EmptyState } from "../../ds/components/Content";
 import { EmailCapture } from "../../ds/components/EmailCapture";
-import { IslandMap } from "../../ds/map/IslandMap";
-import { Locator } from "../../ds/map/Locator";
-import { islandPlaces } from "../../ds/map/regions";
-import { cloudinary, getDestination, getTown, local } from "../(site)/_lib/content";
-import { tiles } from "../(site)/_lib/experiences";
+import { Grid, Section, SectionHeader } from "../../ds/components/Section";
+import { IslandFrame } from "../../ds/explore/IslandFrame";
+import { IconList, PhotoTiles, SeasonCards } from "../(site)/_components/Parts";
+import { StayStrip } from "../(site)/_components/Booking";
+import { getTown } from "../(site)/_lib/content";
+import { ISLAND_BOX, islandFrame } from "../(site)/_lib/island";
 
-const ORIGIN = "https://arctrips-destination-pages.vercel.app";
-const town = (id: string) => getTown(id)!;
-type Faq = { question: string; answer: string };
-const FAQS = JSON.parse(fs.readFileSync(path.join(process.cwd(), "app/(site)/_data/faqs.json"), "utf8")) as Record<"bc" | "vancouver-island", Faq[]>;
+export const metadata: Metadata = { title: "Design system", robots: { index: false, follow: false } };
 
-const AERIAL = cloudinary("arcstudio/wnrrcrf4lnalgzbjvsz8", "The islands and inlets of Clayoquot Sound seen from the air above Tofino", 2400, 1350);
-const ISLAND_HERO = cloudinary("guides/tofino/beaches/long-beach-2", "One walker alone on the wet sand at Long Beach in low mist", 1200, 1500);
+const SWATCH = ["azure-100", "azure-200", "azure-300", "azure-400", "azure-600", "azure-700", "azure-800", "azure-deep", "navy", "neutral-50", "neutral-150", "neutral-300", "neutral-600", "neutral-800", "neutral-900"];
+const TYPE: [string, string, string][] = [["text-display", "Display", "Every page title"], ["text-heading", "Heading", "Every section"], ["text-subheading", "Subheading", "A card, a place"], ["text-body", "Body", "Everything read or pressed"], ["text-small", "Small", "Badges, breadcrumbs, map credit"]];
 
-/* This page is self-contained: every link goes to a section of it, never into the site (owner, 2026-12-09). */
-const NAV = [
-  { label: "Foundations", href: "#colour" },
-  { label: "Components", href: "#components" },
-  { label: "Map", href: "#map" },
-  { label: "Pages", href: "#pages" },
-];
-
-const TABS = [
-  { id: "colour", label: "Colour" },
-  { id: "type", label: "Type" },
-  { id: "shape", label: "Shape and space" },
-  { id: "components", label: "Components" },
-  { id: "map", label: "Map" },
-  { id: "pages", label: "Pages" },
-  { id: "seo", label: "Search" },
-];
-
-const SWATCHES: { group: string; role: string; items: { token: string; hex: string; use: string; dark?: boolean }[] }[] = [
-  {
-    group: "Azure",
-    role: "The Pacific off Long Beach. Every action, link, selection and focus ring, and the map.",
-    items: [
-      { token: "azure-100", hex: "#EAF2FB", use: "Mist band, map water, icon wells" },
-      { token: "azure-200", hex: "#D4E4F6", use: "Copy on navy and deep azure, selection" },
-      { token: "azure-300", hex: "#A9C9EC", use: "Map zone, link underline" },
-      { token: "azure-400", hex: "#7EAFDF", use: "Map zone, list markers" },
-      { token: "azure-600", hex: "#2874BA", use: "Primary action, focus ring", dark: true },
-      { token: "azure-700", hex: "#21639E", use: "Links, current nav item", dark: true },
-      { token: "azure-deep", hex: "#0A4B83", use: "The stay band", dark: true },
-      { token: "navy", hex: "#0B3356", use: "Footer, hero panel, south zone", dark: true },
-    ],
-  },
-  {
-    group: "Ink and paper",
-    role: "Cool neutrals. Text a reader has to read is 600 or darker.",
-    items: [
-      { token: "paper", hex: "#FFFFFF", use: "The page" },
-      { token: "neutral-50", hex: "#F9F9F9", use: "Sunken band" },
-      { token: "neutral-150", hex: "#E5E6E7", use: "Every hairline" },
-      { token: "neutral-300", hex: "#BABDC1", use: "Input borders, dashed empty states" },
-      { token: "neutral-600", hex: "#5F616C", use: "Quiet copy: ledes, card lines, meta", dark: true },
-      { token: "neutral-800", hex: "#26272E", use: "Running copy", dark: true },
-      { token: "neutral-900", hex: "#181A1E", use: "Headings, ink", dark: true },
-    ],
-  },
-  {
-    group: "Emerald and status",
-    role: "The ArcTrips emerald marks wildlife and availability, never navigation. Status always has an icon and a word.",
-    items: [
-      { token: "ocean-100", hex: "#E8F4F0", use: "Wildlife badge ground" },
-      { token: "ocean-600", hex: "#2F7D64", use: "Wildlife accent", dark: true },
-      { token: "success-700", hex: "#1C4D3C", use: "Confirmation text", dark: true },
-      { token: "error-600", hex: "#C9372C", use: "Invalid field, error text", dark: true },
-    ],
-  },
-];
-
-const TYPE: { name: string; cls: string; spec: string; sample: string; use: string }[] = [
-  { name: "Display", cls: "text-display", spec: "64px (44 on a phone), 600", sample: "Discover British Columbia", use: "Every h1, one per page" },
-  { name: "Heading", cls: "text-heading", spec: "40px (30 on a phone), 600", sample: "Explore by Region", use: "Section h2" },
-  { name: "Subheading", cls: "text-subheading", spec: "22px, 600", sample: "Ucluelet and the Wild Pacific Trail", use: "Cards, tiles, panels, h3" },
-  { name: "Body", cls: "text-body", spec: "17px, 400 and 600", sample: "Rainforest trails, surf beaches and whale watching on the open Pacific.", use: "Copy, ledes, links, buttons, nav, tabs" },
-  { name: "Small", cls: "text-small", spec: "14px, 400 and 500", sample: "© 2026 ArcTrips. All rights reserved.", use: "Badges, breadcrumb, hints, map labels" },
-];
-
-function DocHeader({ heading, lede }: { heading: string; lede: string }) {
-  return <SectionHeader heading={heading} lede={lede} align="start" />;
-}
-
-/** A labelled demo surface inside the specimen. */
-function Demo({ label, children, ground = "paper", className = "" }: { label: string; children: React.ReactNode; ground?: "paper" | "navy" | "deep"; className?: string }) {
-  const g = ground === "navy" ? "on-dark bg-navy" : ground === "deep" ? "on-dark bg-azure-deep" : "bg-paper ring-1 ring-neutral-150 ring-inset";
+export default function DesignSystem() {
+  const t = getTown("tofino")!, u = getTown("ucluelet")!, v = getTown("victoria")!;
   return (
-    <figure className="flex flex-col gap-3">
-      <figcaption className="text-body font-medium text-neutral-600">{label}</figcaption>
-      <div className={`rounded-card p-6 sm:p-8 ${g} ${className}`}>{children}</div>
-    </figure>
-  );
-}
-
-/** A full-width page design assembled from the components, introduced by a mist band. */
-function PageFrame({ id, name, note, children }: { id?: string; name: string; note: string; children: React.ReactNode }) {
-  return (
-    <div id={id}>
-      <div className="border-y border-azure-200 bg-azure-100">
-        <Wrap className="flex flex-col gap-1 py-6 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8">
-          <h2 className="text-subheading">{name}</h2>
-          <p className="text-body text-neutral-600">{note}</p>
-        </Wrap>
-      </div>
-      {children}
-    </div>
-  );
-}
-
-export default function DesignSystemPage() {
-  const bcTiles = tiles("bc").slice(0, 6);
-  const islandPlacesHere = islandPlaces((_name, _region, guided) => (guided ? "#map" : undefined));
-  const islandCrumbs = [
-    { label: "British Columbia", href: "#pages" },
-    { label: "Vancouver Island", href: "#pages" },
-  ];
-
-  return (
-    <>
-      <Header links={NAV} home="#main" />
-      <main id="main">
-        <section className="bg-paper pt-12 pb-10 md:pt-20 md:pb-14">
-          <Wrap className="flex flex-col gap-6">
-            <h1 className="max-w-4xl text-display">One design system for every destination page</h1>
-            <p className="max-w-lede text-body text-neutral-700">
-              Photography is the stage, the type is quiet and exact, and every page offers a way forward. This page is the whole system: its colours, its type, its components, the island map, and Hermelie&apos;s two page designs built from them.
-            </p>
-            <div className="flex flex-wrap gap-x-8 gap-y-2 text-body text-neutral-600">
-              <span>Inter, one family</span>
-              <span>Locked brand colours</span>
-              <span>Square corners (D-30)</span>
-              <span>Replaces @arctrips/ui in this repo</span>
-              <span>Links stay on this page</span>
-            </div>
-          </Wrap>
-        </section>
-        <SectionTabs label="Design system sections" tabs={TABS} />
-
-        {/* ── Colour ── */}
-        <Section id="colour">
-          <div className="flex flex-col gap-12">
-            <DocHeader heading="Colour" lede="The locked brand hues and nothing else. Azure acts, navy grounds, emerald means wildlife. Photography supplies the rest of the colour." />
-            {SWATCHES.map((s) => (
-              <div key={s.group} className="flex flex-col gap-5">
-                <div className="flex flex-col gap-1">
-                  <h3 className="text-subheading">{s.group}</h3>
-                  <p className="max-w-measure text-body text-neutral-600">{s.role}</p>
-                </div>
-                <ul className="grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-4">
-                  {s.items.map((c) => (
-                    <li key={c.token} className="flex flex-col gap-3">
-                      <span className="block aspect-3/2 rounded-card ring-1 ring-neutral-900/8 ring-inset" style={{ background: `var(--color-${c.token})` }} />
-                      <span className="flex flex-col">
-                        <span className="text-body font-semibold text-neutral-900">{c.token}</span>
-                        <span className="text-small text-neutral-600 tabular-nums">{c.hex}</span>
-                        <span className="text-small text-neutral-600">{c.use}</span>
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </Section>
-
-        {/* ── Type ── */}
-        <Section id="type" ground="sunken">
-          <div className="flex flex-col gap-12">
-            <DocHeader heading="Type" lede="Inter alone, variable. Five sizes, each a clear step from the next: 64, 40, 22, 17, 14. Headings are 600, copy 400. Buttons, nav and tabs use body, so a control never adds a size." />
-            <ul className="flex flex-col">
-              {TYPE.map((t) => (
-                <li key={t.name} className="grid grid-cols-1 gap-3 border-t border-neutral-200 py-7 md:grid-cols-[minmax(0,3fr)_minmax(0,9fr)] md:gap-10">
-                  <div className="flex flex-col gap-0.5">
-                    <span className="text-body font-semibold text-neutral-900">{t.name}</span>
-                    <span className="text-small text-neutral-600 tabular-nums">{t.spec}</span>
-                    <span className="text-small text-neutral-600">{t.use}</span>
-                  </div>
-                  <p className={`${t.cls} text-neutral-900`}>{t.sample}</p>
-                </li>
-              ))}
-            </ul>
-            <div className="grid grid-cols-1 gap-10 border-t border-neutral-200 pt-10 lg:grid-cols-[minmax(0,3fr)_minmax(0,9fr)]">
-              <div className="flex flex-col gap-1">
-                <h3 className="text-subheading">Reading</h3>
-                <p className="text-body text-neutral-600">Guides set at 68 characters a line. A heading has more space above it than below, so it belongs to what follows.</p>
-              </div>
-              <Prose>
-                <h2>Where to Watch Whales on Vancouver Island</h2>
-                <p>
-                  Whales pass the island from spring to fall. The west coast sees gray whales on their spring migration, and humpbacks feed off Tofino and Ucluelet through the summer. On the east side, orcas travel the waters off Victoria, Sidney and Campbell River.
-                </p>
-                <h3>When to go</h3>
-                <ul>
-                  <li>March to May for the gray whale migration past the west coast</li>
-                  <li>June to September for humpbacks and orcas, and the calmest water</li>
-                </ul>
-                <p>
-                  Book a licensed operator that follows the <a href={"#components"}>whale watching guidelines</a>, and bring a warm layer: it is colder on the water than on shore.
-                </p>
-              </Prose>
-            </div>
-          </div>
-        </Section>
-
-        {/* ── Shape and space ── */}
-        <Section id="shape">
-          <div className="flex flex-col gap-12">
-            <DocHeader heading="Shape and space" lede="Square-ish corners from the Stays guest kit: controls 6px, cards and photos 12px. Surfaces are flat; one navy tinted shadow is kept for what floats over the page. Spacing runs on 4px." />
-            <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
-              <Demo label="Radius: control 6px, card 12px">
-                <div className="flex items-end gap-4">
-                  <span className="block h-11 w-28 rounded-control bg-azure-600" />
-                  <span className="block h-24 flex-1 rounded-card bg-azure-200" />
-                </div>
-              </Demo>
-              <Demo label="Depth: flat, and one shadow for what floats">
-                <div className="flex gap-4">
-                  <span className="block h-24 flex-1 rounded-card bg-paper" />
-                  <span className="block h-24 flex-1 rounded-card bg-paper shadow-raise" />
-                </div>
-              </Demo>
-              <Demo label="Space: 4, 8, 12, 16, 24, 32, 48, 72">
-                <div className="flex items-end gap-2">
-                  {[1, 2, 3, 4, 6, 8, 12, 18].map((n) => (
-                    <span key={n} className="block w-full rounded-control bg-azure-300" style={{ height: `${n * 4}px` }} />
-                  ))}
-                </div>
-              </Demo>
-            </div>
-            <FactGrid
-              cols={4}
-              items={[
-                { term: "Content width", value: "1200px, with a 20 to 40px gutter" },
-                { term: "Section rhythm", value: "48 to 72px above and below" },
-                { term: "Reading measure", value: "68 characters; ledes 56" },
-                { term: "Touch target", value: "44px minimum; every button is 48px" },
-              ]}
-            />
-          </div>
-        </Section>
-
-        {/* ── Components ── */}
-        <Section id="components" ground="sunken">
-          <div className="flex flex-col gap-12">
-            <DocHeader heading="Components" lede="Each one in its states. One primary button per screen; everything else is secondary or a link." />
-            <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
-              <Demo label="Buttons: one size. Primary, secondary, disabled, loading">
-                <div className="flex flex-wrap items-center gap-3">
-                  <ButtonLink href="#components" variant="primary">
-                    Search Accommodation
-                  </ButtonLink>
-                  <ButtonLink href={"#components"} icon="arrow">
-                    All experiences
-                  </ButtonLink>
-                  <ButtonLink href="#" disabled>
-                    Unavailable
-                  </ButtonLink>
-                  <Button variant="primary" loading>
-                    Adding you
-                  </Button>
-                </div>
-              </Demo>
-              <Demo label="On navy: inverse, and a paper link for the second action" ground="navy">
-                <div className="flex flex-wrap items-center gap-3">
-                  <ButtonLink href="#components" variant="inverse">
-                    Explore Destinations
-                  </ButtonLink>
-                  <ArrowLink href={"#components"} tone="paper">
-                    Discover Experiences
-                  </ArrowLink>
-                </div>
-              </Demo>
-              <Demo label="Links and badges">
-                <div className="flex flex-col items-start gap-4">
-                  <ArrowLink href={"#components"}>Explore Tofino</ArrowLink>
-                  <p className="text-body text-neutral-800">
-                    Inline links read as <a href={"#components"} className="text-azure-700 underline decoration-azure-300 hover:decoration-azure-700">underlined azure text</a> inside copy.
-                  </p>
-                  <div className="flex flex-wrap gap-2">
-                    <Badge>Coming soon</Badge>
-                    <Badge tone="azure">Seasonal guide</Badge>
-                    <Badge tone="wildlife">Whales in season</Badge>
-                  </div>
-                </div>
-              </Demo>
-              <Demo label="Breadcrumb: the last item is the page">
-                <Breadcrumb items={[...islandCrumbs, { label: "West Coast", href: "#components" }, { label: "Ucluelet" }]} />
-              </Demo>
-              <Demo label="Email capture: empty, invalid, sending, done" className="flex flex-col gap-8">
-                <EmailCapture label="Get an email when kayaking tours open" hint="One email when it opens. Nothing else." />
-                <EmailCapture label="Get an email when kayaking tours open" status="error" message="That email address is missing something. Check it and try again." />
-                <EmailCapture label="Get an email when kayaking tours open" status="submitting" />
-                <EmailCapture label="Get an email when kayaking tours open" status="success" />
-              </Demo>
-              <Demo label="Empty: a guide that is still being written">
-                <EmptyState icon={BookOpen} level={3} heading="This guide is being written" body="Our guide to birdwatching on Vancouver Island is on its way. Our British Columbia guide covers it in the meantime." action={{ label: "Wildlife in BC", href: "#components" }} />
-              </Demo>
-            </div>
-            <div className="flex flex-col gap-6">
-              <h3 className="text-subheading">At a glance</h3>
-              <div className="rounded-card bg-paper px-6 ring-1 ring-neutral-150 ring-inset sm:px-8">
-                <FactGrid
-                  items={[
-                    { icon: CalendarDays, term: "Best time to visit", value: "May to September for most outdoor activities" },
-                    { icon: Clock, term: "Suggested stay", value: "3 to 5 days in one area, 7 to 14 for a road trip" },
-                    { icon: Plane, term: "Getting here", value: "Ferry, airplane or seaplane" },
-                    { icon: Car, term: "Getting around", value: "A car is useful for exploring several areas" },
-                    { icon: Mountain, term: "Known for", value: "Rainforests, beaches, wildlife and coastal towns" },
-                    { icon: Sparkles, term: "Popular activities", value: "Fishing, whale watching, hiking and surfing" },
-                  ]}
-                />
-              </div>
-            </div>
-          </div>
-        </Section>
-
-        {/* ── Map ── */}
-        <Section id="map">
-          <div className="flex flex-col gap-12">
-            <DocHeader heading="Map" lede="The Discover Vancouver Island map: the OpenStreetMap coastline, every place at its real position, Hermelie's five regions as filters, search, zoom and a place card. Hold Ctrl and scroll, drag, or use the buttons. Town pages take the locator." />
-            <IslandMap places={islandPlacesHere} />
-            <div className="grid grid-cols-2 gap-6 md:grid-cols-4">
-              <Locator place="Tofino" />
-              <Locator place="Ucluelet" />
-              <Locator place="Victoria" />
-              <Locator place="Campbell River" />
-            </div>
-          </div>
-        </Section>
-
-        {/* ── Pages ── */}
-        <div id="pages">
-          <PageFrame name="Page: British Columbia" note="Hermelie's province design, top half, built from the system.">
-            <PhotoHero photo={cloudinary("guides/tofino/beaches/chesterman-beach-1", "Chesterman Beach from the air at sunrise, with Frank Island sitting between its two arms", 2400, 1350)} level={2} heading="Discover British Columbia" lede="Wild coastlines, beautiful lakes, mountain adventures and unforgettable experiences." primary={{ label: "Explore Destinations", href: "#bc-regions" }} secondary={{ label: "Discover Experiences", href: "#pages" }} />
-            <Block id="bc-regions" heading="Explore British Columbia by Region" lede="From wild coastlines and lively cities to mountain villages, discover the different sides of British Columbia.">
-              <Grid cols={2}>
-                {[
-                  { photo: cloudinary("guides/tofino/beaches/long-beach-2", "One walker alone on the wet sand at Long Beach in low mist"), name: "Vancouver Island", text: "Wild coastlines, ancient rainforests, seaside communities and marine wildlife.", href: "#pages" },
-                  { photo: town("vancouver").hero!, name: "Vancouver", text: "Waterfront walks, city attractions, diverse food and nearby outdoor adventures.", href: "#pages" },
-                  { photo: town("whistler").hero!, name: "Whistler", text: "Alpine lakes, mountain biking, skiing and year-round mountain adventures.", href: "#pages" },
-                  { photo: getDestination("kootenay-rockies")!.hero!, name: "Kootenay Rockies", text: "Mountain towns, natural hot springs, beautiful lakes and outdoor adventures.", href: "#pages" },
-                ].map((r) => (
-                  <li key={r.name}>
-                    <DestinationCard photo={r.photo} title={r.name} text={r.text} href={r.href} />
-                  </li>
-                ))}
-              </Grid>
-            </Block>
-            <Block heading="What Do You Love to Do?" lede="Discover exciting activities and experiences across British Columbia." ground="sunken" more={{ label: "Explore All Experiences", href: "#pages" }}>
-              <Grid cols={3}>
-                {bcTiles.map((t) => (
-                  <li key={t.id}>
-                    <Tile photo={t.photo} title={t.name} meta={t.experience?.glance[0] ? `${t.experience.glance[0].term}: ${t.experience.glance[0].value}` : undefined} text={t.experience?.dek} href={"#pages"} />
-                  </li>
-                ))}
-              </Grid>
-            </Block>
-            <Block heading="Discover More of British Columbia" align="center">
-              <FeatureList
-                items={[
-                  { icon: MapPin, title: "Discover New Places", text: "Explore well-known destinations and quieter communities." },
-                  { icon: Compass, title: "Find Things to Do", text: "Discover activities that make each destination special." },
-                  { icon: MapIcon, title: "Explore at Your Own Pace", text: "Use our travel guides and itineraries for inspiration." },
-                ]}
-              />
-            </Block>
-            <Block heading="Travel Guides for British Columbia" lede="Plan the trip with guides written from the places themselves." align="start" more={{ label: "All travel guides", href: "#pages" }}>
-              <ul>
-                {[
-                  { slug: "best-places-to-visit-in-british-columbia", kind: "Destination guide", title: "Best Places to Visit in British Columbia", text: "Discover coastal towns, mountain villages and beautiful natural landscapes.", photo: AERIAL },
-                  { slug: "best-time-to-visit-vancouver-island", kind: "Seasonal guide", title: "Best Time to Visit Vancouver Island", text: "Find out what to expect during each season.", photo: local("/prototype/media/victoria/image47.jpg", "The Inner Harbour in Victoria with flower baskets, floating docks and the Parliament Buildings") },
-                  { slug: "visiting-bc-without-a-car", kind: "Travel guide", title: "Exploring British Columbia Without a Car", text: "Learn how to travel around BC using ferries, buses, trains, shuttles and public transportation.", photo: local("/prototype/media/victoria/image61.jpg", "A floatplane taking off from Victoria's harbor") },
-                ].map((g) => (
-                  <GuideRow key={g.slug} photo={g.photo} kind={g.kind} title={g.title} text={g.text} href="#pages" />
-                ))}
-              </ul>
-            </Block>
-            <StayBand heading="Looking for Somewhere to Stay?" lede="Discover vacation rentals, cabins and beautiful places to stay across British Columbia with ArcTrips Stays." photo={town("ucluelet").hero!} href={"#pages"} />
-            <Faq id="bc-faqs" items={FAQS.bc.slice(0, 4)} schema />
-          </PageFrame>
-
-          <PageFrame name="Page: Vancouver Island" note="Hermelie's island design, first sections, built from the system.">
-            <SplitHero
-              level={2}
-              crumbs={<Breadcrumb items={islandCrumbs} origin={ORIGIN} />}
-              heading="Vancouver Island"
-              lede="From wild coastlines to charming seaside communities."
-              body="Explore ancient rainforests, sandy beaches, coastal towns and some of British Columbia's most remarkable wildlife. From the streets of Victoria to the rugged shores of Tofino, Vancouver Island offers something different around every corner."
-              place="Canada's Pacific Coast"
-              more={{ label: "Discover the island", href: "#island-regions" }}
-              photo={ISLAND_HERO}
-              below={
-                <PhotoStrip
-                  items={[
-                    { photo: town("victoria").hero!, caption: "Coastal cities" },
-                    { photo: cloudinary("guides/tofino/hiking/_category-1", "A rainforest trail near Tofino", 900, 675), caption: "Ancient rainforests" },
-                    { photo: cloudinary("guides/tofino/whale-watching/_category-1", "A whale surfacing off the coast near Tofino", 900, 675), caption: "Marine wildlife" },
-                  ]}
-                />
-              }
-            />
-            <Section ground="sunken">
-              <div className="flex flex-col gap-8">
-                <SectionHeader heading="Vancouver Island at a Glance" align="start" />
-                <FactGrid
-                  items={[
-                    { icon: Sun, term: "Best time to visit", value: "May to September for most outdoor activities" },
-                    { icon: Clock, term: "Suggested stay", value: "3 to 5 days in one area, 7 to 14 for a road trip" },
-                    { icon: Plane, term: "Getting here", value: "Ferry, airplane or seaplane" },
-                  ]}
-                />
-              </div>
-            </Section>
-            <Block id="island-regions" heading="Explore Vancouver Island by Region" lede="Five regions. Different landscapes. Endless places to discover.">
-              <IslandMap id="imap-page" places={islandPlacesHere} />
-            </Block>
-            <Block heading="Find Your Next Destination" lede="Explore more cities, small towns and outdoor destinations across Vancouver Island." ground="mist">
-              <Directory
-                groups={[
-                  { heading: "South Vancouver Island", href: "#pages", links: [{ label: "Victoria", href: "#pages" }, { label: "Saanich & Oak Bay", href: "#pages" }, { label: "Sidney & North Saanich", href: "#pages" }, { label: "Sooke & Southwest Coast", href: "#pages" }] },
-                  { heading: "West Coast", href: "#pages", links: [{ label: "Tofino", href: "#pages" }, { label: "Ucluelet", href: "#pages" }, { label: "Port Renfrew", href: "#pages" }] },
-                  { heading: "Central Vancouver Island", href: "#pages", links: [{ label: "Cowichan Valley & Cowichan Lake", href: "#pages" }, { label: "Parksville, Qualicum & Nanoose", href: "#pages" }] },
-                ]}
-              />
-            </Block>
-          </PageFrame>
+    <main id="main">
+      <Section>
+        <h1 className="text-display">Design system</h1>
+        <p className="mt-4 max-w-lede text-neutral-600">The living map design. Five sizes of Inter, azure and navy, 6px controls, 12px photographs.</p>
+      </Section>
+      <Section ground="sunken">
+        <SectionHeader heading="Color" align="start" />
+        <ul className="mt-8 grid grid-cols-3 gap-3 sm:grid-cols-5">
+          {SWATCH.map((c) => (
+            <li key={c}>
+              <span className="block h-16 rounded-control ring-1 ring-neutral-150 ring-inset" style={{ background: `var(--color-${c})` }} />
+              <span className="text-small text-neutral-600">{c}</span>
+            </li>
+          ))}
+        </ul>
+      </Section>
+      <Section>
+        <SectionHeader heading="Type" align="start" />
+        <ul className="mt-6">
+          {TYPE.map(([c, n, use]) => (
+            <li key={c} className="border-t border-neutral-150 py-5">
+              <p className={`${c} text-neutral-900`}>{n}</p>
+              <p className="text-neutral-600">{use}</p>
+            </li>
+          ))}
+        </ul>
+      </Section>
+      <Section ground="sunken">
+        <SectionHeader heading="Actions" align="start" />
+        <div className="mt-8 flex flex-wrap items-center gap-4">
+          <ButtonLink href="#a" variant="primary">Find a stay</ButtonLink>
+          <ButtonLink href="#a">Things to do</ButtonLink>
+          <ArrowLink href="#a">Explore surfing</ArrowLink>
+          <Badge tone="azure">Best Mar to Oct</Badge>
         </div>
-
-        {/* ── Search ── */}
-        <Section id="seo">
-          <div className="flex flex-col gap-10">
-            <DocHeader heading="Built for search" lede="The components carry the rules, so a page cannot forget them." />
-            <FactGrid
-              cols={2}
-              items={[
-                { term: "One h1, a true outline", value: "Every component takes a heading level, so the same card sits under an h2 or an h3 and the outline never skips." },
-                { term: "Words in the page", value: "FAQ answers use native disclosure: closed to the reader, present for search engines. Nothing is loaded on click." },
-                { term: "Structured data", value: "The breadcrumb writes BreadcrumbList and the FAQ writes FAQPage, from the same content the reader sees." },
-                { term: "Real alt text", value: "Every photograph takes its description from the content; a card's photo is described, not left blank." },
-                { term: "Links that crawl", value: "Cards, tiles, tabs, the map and the directory are plain links. The menu works without JavaScript." },
-                { term: "Fast first paint", value: "One variable font file, the hero photo loads first, everything below loads as it nears the screen, and no layout shifts." },
-              ]}
-            />
-          </div>
-        </Section>
-      </main>
-      <Footer
-        home="#main"
-        note="The ArcTrips Destinations design system. Every link on this page stays on this page."
-        columns={[
-          { heading: "Foundations", links: [{ label: "Colour", href: "#colour" }, { label: "Type", href: "#type" }, { label: "Shape and space", href: "#shape" }] },
-          { heading: "Building blocks", links: [{ label: "Components", href: "#components" }, { label: "Map", href: "#map" }] },
-          { heading: "In use", links: [{ label: "Pages", href: "#pages" }, { label: "Search", href: "#seo" }] },
-        ]}
-      />
-    </>
+        <div className="mt-8"><StayStrip town={t} /></div>
+        <EmailCapture label="Email address" hint="One email when tours open. Nothing else." />
+      </Section>
+      <Section>
+        <SectionHeader heading="Photographs" align="start" />
+        <div className="mt-8 flex flex-col gap-12">
+          <PhotoTiles tall items={[t, u, v].map((x) => ({ title: x.name, meta: "Best Mar to Oct", photo: x.hero!, href: "#p" }))} />
+          <Grid cols={3}>{[t, u, v].map((x) => <li key={x.id}><DestinationCard photo={x.hero!} title={x.name} text={x.standfirst} href="#p" /></li>)}</Grid>
+          <SeasonCards cards={t.seasonCards} />
+        </div>
+      </Section>
+      <Section ground="sunken">
+        <SectionHeader heading="The island map" align="start" />
+        <div className="mt-8"><IslandFrame {...islandFrame()} island={ISLAND_BOX} /></div>
+      </Section>
+      <Section>
+        <SectionHeader heading="Reading" align="start" />
+        <div className="mt-8"><ArticleBody blocks={t.activities[2].places[0].blocks} /></div>
+        <div className="mx-auto mt-12 max-w-[720px]"><IconList items={t.glance} /></div>
+        <div className="mx-auto mt-12 max-w-[720px]"><Accordion items={t.faqs.slice(0, 3).map((f) => ({ id: f.id, title: f.question, content: <p>{f.answer}</p> }))} /></div>
+        <div className="mt-12"><EmptyState icon={CalendarDays} heading="Nothing here yet" body="Says what is coming and offers the nearest way on." action={{ label: "All destinations", href: "#e" }} /></div>
+      </Section>
+    </main>
   );
 }

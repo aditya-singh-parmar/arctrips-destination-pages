@@ -75,14 +75,13 @@ export function ArrowLink({ href, children, tone = "azure", className }: { href:
   );
 }
 
-export type BadgeTone = "neutral" | "azure" | "wildlife";
+export type BadgeTone = "neutral" | "azure";
 const BADGE: Record<BadgeTone, string> = {
   neutral: "bg-neutral-100 text-neutral-700",
   azure: "bg-azure-100 text-azure-800",
-  wildlife: "bg-ocean-100 text-ocean-800",
 };
 
-/** A short status word. Never a vertical's colour; wildlife and availability are the only emerald uses. */
+/** A short status word. Never a vertical's color, never green. */
 export function Badge({ tone = "neutral", children, className }: { tone?: BadgeTone; children: ReactNode; className?: string }) {
   return <span className={cx("inline-flex items-center gap-1 rounded-control px-2 py-0.5 text-small font-medium", BADGE[tone], className)}>{children}</span>;
 }

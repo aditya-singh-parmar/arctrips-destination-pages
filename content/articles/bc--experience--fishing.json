@@ -1,0 +1,714 @@
+{
+ "id": "fishing",
+ "kind": "experience",
+ "location": "bc",
+ "label": "Fishing",
+ "title": "Fishing in British Columbia",
+ "dek": "Discover the best places to fish in BC, from salmon and halibut fishing on Vancouver Island to trout fishing in lakes and rivers across the province.",
+ "source": "Fishing in BC",
+ "hero": {
+  "src": "/prototype/media/articles/135a0d6b83.webp",
+  "w": 1200,
+  "h": 469,
+  "alt": "Two anglers on a fishing boat hoisting a net at sea under clear skies"
+ },
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "British Columbia offers some of the most exciting fishing experiences in Canada. Along the Pacific coast, anglers can fish for salmon, halibut and lingcod. Inland, thousands of lakes and rivers offer opportunities to catch trout and other freshwater fish."
+  },
+  {
+   "type": "paragraph",
+   "text": "Vancouver Island is particularly popular for saltwater fishing, with communities such as Ucluelet, Campbell River and Port Renfrew attracting anglers from around the world."
+  },
+  {
+   "type": "paragraph",
+   "text": "But you do not need to be an experienced angler to enjoy fishing in BC. Local fishing guides can help beginners learn the basics, while quiet lakes provide a relaxing setting for families."
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "Types of Fishing in BC"
+  },
+  {
+   "type": "table",
+   "head": [
+    "Type of fishing",
+    "What to expect",
+    "Popular areas"
+   ],
+   "rows": [
+    [
+     "Saltwater fishing",
+     "Salmon, halibut and other ocean fish",
+     "Vancouver Island, Haida Gwaii"
+    ],
+    [
+     "Freshwater lake fishing",
+     "Trout, kokanee and other freshwater species",
+     "Cariboo, Kamloops, Okanagan"
+    ],
+    [
+     "River fishing",
+     "Trout, salmon and steelhead where permitted",
+     "Fraser Valley, Skeena region"
+    ],
+    [
+     "Fly fishing",
+     "Fishing with artificial flies",
+     "Elk River, interior lakes"
+    ],
+    [
+     "Sturgeon fishing",
+     "Guided catch-and-release fishing",
+     "Fraser River"
+    ],
+    [
+     "Ice fishing",
+     "Winter fishing on suitable frozen lakes",
+     "Cariboo, Thompson region"
+    ],
+    [
+     "Shore fishing",
+     "Fishing from permitted beaches, docks and riverbanks",
+     "Various coastal and inland communities"
+    ]
+   ]
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "What Types of Fish Can You Catch in BC?"
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "text": "Chinook Salmon"
+  },
+  {
+   "type": "figure",
+   "src": "/prototype/media/articles/bc22de2f75.webp",
+   "w": 1200,
+   "h": 868,
+   "alt": "Angler's hands holding a large fresh Chinook salmon dripping water above the surface"
+  },
+  {
+   "type": "paragraph",
+   "text": "Also called king salmon, Chinook are the largest Pacific salmon species and a popular target for coastal anglers."
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "text": "Coho Salmon"
+  },
+  {
+   "type": "figure",
+   "src": "/prototype/media/articles/829d9138c7.webp",
+   "w": 1200,
+   "h": 799,
+   "alt": "Angler in chest waders holding a bright silver Coho salmon beside green river"
+  },
+  {
+   "type": "paragraph",
+   "text": "Known for their energetic fights, Coho are popular during summer and early fall."
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "text": "Pacific Halibut"
+  },
+  {
+   "type": "figure",
+   "src": "/prototype/media/articles/c4c9ee71ac.webp",
+   "w": 1200,
+   "h": 682,
+   "alt": "Five anglers standing on a boat holding four large caught Pacific halibut"
+  },
+  {
+   "type": "paragraph",
+   "text": "Large flatfish found in coastal and offshore waters."
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "text": "Lingcod"
+  },
+  {
+   "type": "figure",
+   "src": "/prototype/media/articles/e1d715f477.webp",
+   "w": 1200,
+   "h": 675,
+   "alt": "Angler smiling in a knit hat on a foggy boat holding a large lingcod"
+  },
+  {
+   "type": "paragraph",
+   "text": "Often found near rocky underwater areas along the Pacific coast."
+  },
+  {
+   "type": "paragraph",
+   "text": "Other coastal species include pink salmon, chum salmon, sockeye salmon and several types of rockfish. Fishing and retention rules vary by species and location."
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "text": "Rainbow Trout"
+  },
+  {
+   "type": "figure",
+   "src": "/prototype/media/articles/eac46d9a1a.webp",
+   "w": 1200,
+   "h": 800,
+   "alt": "Angler in waders holding a spotted rainbow trout with a pink stripe over water"
+  },
+  {
+   "type": "paragraph",
+   "text": "One of the most popular freshwater fish in British Columbia."
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "text": "Kokanee"
+  },
+  {
+   "type": "figure",
+   "src": "/prototype/media/articles/0a7b00bf06.webp",
+   "w": 1200,
+   "h": 800,
+   "alt": "Two red-sided kokanee fish resting inside a round landing net in shallow clear water"
+  },
+  {
+   "type": "paragraph",
+   "text": "A freshwater form of sockeye salmon found in several BC lakes."
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "text": "Steelhead"
+  },
+  {
+   "type": "figure",
+   "src": "/prototype/media/articles/8083488075.webp",
+   "w": 1200,
+   "h": 800,
+   "alt": "Angler holding a large speckled steelhead trout above a black landing net in river"
+  },
+  {
+   "type": "paragraph",
+   "text": "A sea-going form of rainbow trout. Special conservation rules apply."
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "text": "White Sturgeon"
+  },
+  {
+   "type": "figure",
+   "src": "/prototype/media/articles/f491de53f5.webp",
+   "w": 1200,
+   "h": 800,
+   "alt": "Close view of a white sturgeon with whiskers held by a person in pink hoodie"
+  },
+  {
+   "type": "paragraph",
+   "text": "Known for their impressive size. Recreational sturgeon fisheries in the lower Fraser River are catch-and-release."
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "Best Places for Fishing in British Columbia"
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "text": "1. Ucluelet"
+  },
+  {
+   "type": "paragraph",
+   "text": "Ucluelet is one of Vancouver Island's best-known ocean fishing destinations. Its location near Barkley Sound and offshore fishing grounds provides access to salmon, halibut and other species."
+  },
+  {
+   "type": "paragraph",
+   "text": "May and June can offer a good mix of species, while July and August are popular for summer salmon fishing."
+  },
+  {
+   "type": "paragraph",
+   "text": "Ucluelet is particularly suitable for anglers spending several days on the water."
+  },
+  {
+   "type": "fact",
+   "label": "Best for",
+   "text": "Salmon fishing, halibut fishing and multi-day fishing holidays."
+  },
+  {
+   "type": "fact",
+   "label": "Related guide",
+   "text": "Fishing in Ucluelet."
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "text": "2. Campbell River"
+  },
+  {
+   "type": "paragraph",
+   "text": "Campbell River is often called the Salmon Capital of the World. The surrounding waters, rivers and lakes offer a variety of fishing experiences."
+  },
+  {
+   "type": "paragraph",
+   "text": "The area is suitable for anglers who also enjoy wildlife watching, kayaking and exploring the Discovery Islands."
+  },
+  {
+   "type": "fact",
+   "label": "Best for",
+   "text": "Salmon fishing and sheltered coastal experiences, depending on conditions."
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "text": "3. Port Renfrew"
+  },
+  {
+   "type": "paragraph",
+   "text": "Port Renfrew is a small coastal community on southwestern Vancouver Island. Its remote setting and access to productive ocean waters attract anglers looking for a dedicated fishing holiday."
+  },
+  {
+   "type": "fact",
+   "label": "Best for",
+   "text": "Salmon, halibut and remote coastal fishing experiences."
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "text": "4. Sooke"
+  },
+  {
+   "type": "paragraph",
+   "text": "Located west of Victoria, Sooke offers convenient access to the Strait of Juan de Fuca."
+  },
+  {
+   "type": "paragraph",
+   "text": "It is a good option for visitors who want to combine fishing with a stay in southern Vancouver Island."
+  },
+  {
+   "type": "fact",
+   "label": "Best for",
+   "text": "Salmon fishing and shorter coastal holidays."
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "text": "5. Tofino"
+  },
+  {
+   "type": "paragraph",
+   "text": "Tofino offers offshore and inshore fishing opportunities along Vancouver Island's west coast."
+  },
+  {
+   "type": "paragraph",
+   "text": "Fishing can easily be combined with surfing, whale watching and rainforest walks."
+  },
+  {
+   "type": "fact",
+   "label": "Best for",
+   "text": "Fishing as part of a wider coastal holiday."
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "text": "6. Haida Gwaii"
+  },
+  {
+   "type": "paragraph",
+   "text": "Haida Gwaii is known for its remote coastline, rich marine environment and guided ocean fishing experiences."
+  },
+  {
+   "type": "paragraph",
+   "text": "Travel requires more preparation than destinations on southern Vancouver Island."
+  },
+  {
+   "type": "fact",
+   "label": "Best for",
+   "text": "Remote fishing holidays and wilderness experiences."
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "text": "7. Vancouver and the Fraser Valley"
+  },
+  {
+   "type": "paragraph",
+   "text": "The waters around Vancouver offer saltwater fishing opportunities, while the Fraser River is known for guided catch-and-release sturgeon fishing."
+  },
+  {
+   "type": "fact",
+   "label": "Best for",
+   "text": "Mainland visitors and guided fishing day trips."
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "text": "8. Kamloops and the Thompson Region"
+  },
+  {
+   "type": "paragraph",
+   "text": "The region is well known for freshwater trout fishing. Numerous lakes provide opportunities for fly fishing and other forms of recreational lake fishing."
+  },
+  {
+   "type": "fact",
+   "label": "Best for",
+   "text": "Rainbow trout and freshwater fishing."
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "text": "9. The Cariboo"
+  },
+  {
+   "type": "paragraph",
+   "text": "The Cariboo offers quiet lakes, forested landscapes and freshwater fishing experiences away from busy coastal destinations."
+  },
+  {
+   "type": "fact",
+   "label": "Best for",
+   "text": "Lakeside holidays, trout fishing and family fishing trips."
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "text": "10. The Kootenay Rockies"
+  },
+  {
+   "type": "paragraph",
+   "text": "The rivers and lakes around the Kootenays attract fly fishing enthusiasts and freshwater anglers."
+  },
+  {
+   "type": "paragraph",
+   "text": "The Elk River near Fernie is particularly well known among fly fishers."
+  },
+  {
+   "type": "fact",
+   "label": "Best for",
+   "text": "River fishing, trout fishing and mountain holidays."
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "text": "11. Okanagan Valley"
+  },
+  {
+   "type": "paragraph",
+   "text": "The Okanagan is home to large lakes and smaller upland fishing lakes. Fishing can be combined with vineyard visits, cycling and lakeside activities."
+  },
+  {
+   "type": "fact",
+   "label": "Best for",
+   "text": "Family holidays and freshwater fishing."
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "text": "12. Skeena and Northern BC"
+  },
+  {
+   "type": "paragraph",
+   "text": "Northern British Columbia offers remote river and lake fishing experiences. The Skeena watershed is internationally known among salmon and steelhead anglers."
+  },
+  {
+   "type": "paragraph",
+   "text": "Certain waters have special licensing requirements, seasonal restrictions and additional rules for non-residents."
+  },
+  {
+   "type": "fact",
+   "label": "Best for",
+   "text": "Experienced anglers and guided remote fishing."
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "Best Time to Fish in BC"
+  },
+  {
+   "type": "paragraph",
+   "text": "Fishing is available throughout the year in different parts of British Columbia, but the best season depends on the species and location."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Season",
+    "Fishing opportunities"
+   ],
+   "rows": [
+    [
+     "Spring: March to May",
+     "Trout fishing, early salmon fishing in some coastal areas"
+    ],
+    [
+     "Summer: June to August",
+     "Salmon, halibut, lingcod and freshwater fishing"
+    ],
+    [
+     "Fall: September to November",
+     "Salmon runs, trout and selected river fisheries"
+    ],
+    [
+     "Winter: December to February",
+     "Winter Chinook in some coastal areas and ice fishing on suitable lakes"
+    ]
+   ]
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "text": "General Fishing Seasons by Species"
+  },
+  {
+   "type": "table",
+   "head": [
+    "Species",
+    "Popular fishing period"
+   ],
+   "rows": [
+    [
+     "Chinook salmon",
+     "May to September in many coastal destinations"
+    ],
+    [
+     "Coho salmon",
+     "Summer-early fall"
+    ],
+    [
+     "Halibut",
+     "Spring through summer in many areas"
+    ],
+    [
+     "Lingcod",
+     "Spring-summer, subject to openings"
+    ],
+    [
+     "Rainbow trout",
+     "Spring-fall; some winter fisheries"
+    ],
+    [
+     "Kokanee",
+     "Spring-fall, depending on the lake"
+    ],
+    [
+     "Steelhead",
+     "Varies widely by river and fish population"
+    ],
+    [
+     "White sturgeon",
+     "Guided fisheries operate during different parts of the year"
+    ]
+   ]
+  },
+  {
+   "type": "paragraph",
+   "text": "These periods describe general fishing opportunities, not legal fishing seasons. Regulations may change during the year."
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "Guided Fishing Charters in BC"
+  },
+  {
+   "type": "paragraph",
+   "text": "Guided charters are a good option for visitors who do not have their own boat or fishing equipment."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Trip length",
+    "Best suited for"
+   ],
+   "rows": [
+    [
+     "4 hours",
+     "Beginners, families and short visits"
+    ],
+    [
+     "6 hours",
+     "Visitors wanting more time on the water"
+    ],
+    [
+     "8 hours",
+     "Full-day fishing and more flexibility"
+    ],
+    [
+     "2 to 4 fishing days",
+     "Anglers focused on fishing"
+    ],
+    [
+     "Longer fishing holidays",
+     "Experienced anglers and remote destinations"
+    ]
+   ]
+  },
+  {
+   "type": "paragraph",
+   "text": "Many charters provide rods, reels, tackle and safety equipment. Fish cleaning may also be included."
+  },
+  {
+   "type": "paragraph",
+   "text": "Before booking, check whether fish processing, vacuum packing, freezing, meals, fishing licenses and transportation are included."
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "Do You Need a Fishing License in BC?"
+  },
+  {
+   "type": "paragraph",
+   "text": "British Columbia has separate licensing systems for freshwater and saltwater fishing."
+  },
+  {
+   "type": "table",
+   "head": [
+    "Fishing location",
+    "License"
+   ],
+   "rows": [
+    [
+     "Ocean and tidal waters",
+     "Federal BC Tidal Waters Sport Fishing Licence"
+    ],
+    [
+     "Lakes and non-tidal rivers",
+     "BC Non-Tidal Angling Licence, subject to age and eligibility rules"
+    ],
+    [
+     "Selected classified rivers",
+     "Additional licenses may apply"
+    ],
+    [
+     "Salmon retention",
+     "Appropriate salmon stamp where required"
+    ],
+    [
+     "National parks",
+     "Separate national park fishing permits where fishing is allowed"
+    ]
+   ]
+  },
+  {
+   "type": "paragraph",
+   "text": "Most freshwater anglers aged 16 and older require a valid license unless an exemption applies. National parks have separate fishing rules."
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "Fishing Regulations in BC"
+  },
+  {
+   "type": "paragraph",
+   "text": "Fishing regulations protect fish populations and their natural habitats."
+  },
+  {
+   "type": "paragraph",
+   "text": "Before fishing, check daily catch limits, possession limits, size restrictions, fishing area closures, permitted equipment and species-specific retention rules."
+  },
+  {
+   "type": "paragraph",
+   "text": "Freshwater regulations can differ between regions and individual lakes or rivers."
+  },
+  {
+   "type": "paragraph",
+   "text": "A fishing license does not automatically mean that every species can be caught or kept."
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "What to Bring on a Fishing Trip"
+  },
+  {
+   "type": "paragraph",
+   "text": "Bring warm layers, waterproof clothing, comfortable footwear, a fishing license, sunscreen, sunglasses, food and drinking water."
+  },
+  {
+   "type": "paragraph",
+   "text": "For independent boat fishing, appropriate flotation devices, communication equipment and legally required safety equipment are essential."
+  },
+  {
+   "type": "paragraph",
+   "text": "If you are taking your catch home, arrange suitable coolers, ice or fish processing services in advance."
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "Fishing in BC with Children"
+  },
+  {
+   "type": "paragraph",
+   "text": "Fishing can be a fun family activity, particularly on calm lakes or shorter guided fishing trips."
+  },
+  {
+   "type": "paragraph",
+   "text": "Choose an experience that matches your children's ages and attention spans. Check life jacket sizes, boat facilities, weather conditions and age requirements before booking."
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "Can You Take Your Fish Home?"
+  },
+  {
+   "type": "paragraph",
+   "text": "Legally retained fish can often be taken home if they are processed, transported and documented according to current regulations."
+  },
+  {
+   "type": "paragraph",
+   "text": "Anglers traveling internationally should also check destination-country import rules and airline baggage requirements."
+  },
+  {
+   "type": "paragraph",
+   "text": "Arrange fish cleaning, packaging and freezing before your departure."
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "Where to Stay for Fishing in BC"
+  },
+  {
+   "type": "paragraph",
+   "text": "Choose accommodation close to your fishing departure point, especially if your charter leaves early in the morning."
+  },
+  {
+   "type": "paragraph",
+   "text": "Ucluelet, Campbell River and Port Renfrew are good coastal bases. Lakeside cabins and vacation homes are popular for freshwater fishing holidays."
+  }
+ ],
+ "faqs": [
+  {
+   "question": "Where is the best fishing in BC?",
+   "answer": "Ucluelet, Campbell River, Port Renfrew and Haida Gwaii are popular for saltwater fishing. Kamloops, the Cariboo and the Kootenays are excellent freshwater destinations."
+  },
+  {
+   "question": "What is the best month for salmon fishing in BC?",
+   "answer": "May through September is popular in many coastal areas. The best month depends on the salmon species, destination and current regulations."
+  },
+  {
+   "question": "Can tourists fish in British Columbia?",
+   "answer": "Yes. International visitors can fish in BC with the appropriate licenses and permits."
+  },
+  {
+   "question": "Can beginners go fishing in BC?",
+   "answer": "Yes. Guided fishing charters and accessible freshwater lakes are good starting points."
+  },
+  {
+   "question": "Can you fish in BC all year?",
+   "answer": "Fishing opportunities exist throughout the year, but individual fisheries may have seasonal closures and restrictions."
+  },
+  {
+   "question": "Is fishing better in Tofino or Ucluelet?",
+   "answer": "Both offer excellent ocean fishing. Ucluelet is particularly well suited to visitors interested in spending several days fishing for salmon and halibut."
+  },
+  {
+   "question": "How much does a fishing charter cost in BC?",
+   "answer": "Prices vary depending on the boat, trip length, group size and location. Compare whole-boat prices, equipment inclusions and additional fees."
+  },
+  {
+   "question": "Can you fish without a license in BC?",
+   "answer": "Generally, you need the appropriate license unless you qualify for a specific exemption. Freshwater and saltwater rules are different. More fishing photos here:"
+  }
+ ],
+ "related": []
+}

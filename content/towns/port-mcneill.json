@@ -1,0 +1,302 @@
+{
+ "slug": "port-mcneill",
+ "name": "Port McNeill",
+ "region": "island",
+ "title": "Port McNeill travel guide | ArcTrips",
+ "description": "A working coastal town in the northeast of the island, with ferries to Alert Bay and Malcolm Island and whales in the waters between.",
+ "hero": {
+  "img": "/prototype/media/articles/4a3543386e.webp",
+  "alt": "Whale tail fluke raised high above calm blue water with distant hazy shore",
+  "caption": "Port McNeill",
+  "standfirst": "A working coastal town in the northeast of the island, with ferries to Alert Bay and Malcolm Island and whales in the waters between."
+ },
+ "why": {
+  "h2": "The practical base for the north island",
+  "paras": [
+   "Port McNeill is a fishing and wildlife town on the northeastern coast of Vancouver Island, with access to Queen Charlotte Strait, the Broughton Archipelago and the island waterways around it.",
+   "It is larger and more practical than Telegraph Cove, with ferry connections to nearby islands, places to stay and everyday services. Use it as a hub for several trips rather than one tour.",
+   "From here you can add Malcolm Island, Alert Bay, Port Hardy, Telegraph Cove, kayaking, Indigenous cultural sites and beaches."
+  ],
+  "facts": [
+   {
+    "k": "Where it is",
+    "v": "The northeastern coast of Vancouver Island, between Telegraph Cove and Port Hardy."
+   },
+   {
+    "k": "Getting there",
+    "v": "By road north from Campbell River through Sayward and Woss."
+   },
+   {
+    "k": "Known for",
+    "v": "Salmon fishing, whale watching and ferries to the nearby islands."
+   },
+   {
+    "k": "Best for",
+    "v": "Wildlife photographers, nature lovers and marine adventure travelers."
+   }
+  ]
+ },
+ "when": {
+  "h2": "Come for the summer whales",
+  "intro": "Summer is the season up here, for whales, bears and salmon. The rest of the year is quiet, and some operators close.",
+  "rows": [
+   {
+    "name": "Whale watching",
+    "best": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "shoulder": [
+     5,
+     10
+    ],
+    "note": "Northern resident orcas frequent Johnstone Strait in summer."
+   },
+   {
+    "name": "Salmon and halibut fishing",
+    "best": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "shoulder": [
+     5
+    ],
+    "note": "June through September follows the salmon migrations."
+   },
+   {
+    "name": "Bear watching",
+    "best": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "shoulder": [
+     5,
+     10
+    ],
+    "note": "Grizzly tours cross to the mainland inlets."
+   }
+  ],
+  "crowds": [
+   1,
+   1,
+   1,
+   1,
+   2,
+   3,
+   4,
+   4,
+   3,
+   2,
+   1,
+   1
+  ],
+  "crowdsNote": "July and August are the busiest months. Book tours and rooms ahead.",
+  "seasons": [
+   {
+    "h": "Summer, June to August",
+    "p": "The main season for whales, bears and salmon. Tours and rooms are limited this far north, so book ahead."
+   },
+   {
+    "h": "Fall, September to November",
+    "p": "September and early October are rewarding for wildlife, with fewer people about."
+   },
+   {
+    "h": "Winter, December to February",
+    "p": "The quietest months. Some places to stay and tour operators close for the season."
+   },
+   {
+    "h": "Spring, March to May",
+    "p": "Quiet, with tours starting up again towards summer."
+   }
+  ]
+ },
+ "tabs": [
+  {
+   "id": "whale-watching",
+   "label": "Whale watching",
+   "intro": "Orcas, humpbacks, dolphins and porpoises in Johnstone and Queen Charlotte straits.",
+   "groups": [
+    {
+     "title": "",
+     "places": [
+      {
+       "name": "Johnstone Strait and Queen Charlotte Strait",
+       "img": "/prototype/media/articles/29888194b0.webp",
+       "alt": "Orca dorsal fin and white eye patch gliding past dense green shoreline forest",
+       "tag": "Orcas and humpbacks",
+       "blocks": [
+        {
+         "type": "paragraph",
+         "text": "Port McNeill is another strong North Island base for whale watching and marine wildlife trips. It is larger and more practical than Telegraph Cove in some ways, with ferry connections to nearby islands, accommodations, services, and access to Johnstone Strait and Queen Charlotte Strait."
+        },
+        {
+         "type": "paragraph",
+         "text": "This area is good for travelers who want North Island wildlife but prefer a working coastal town base instead of a very small historic village. Tours may search for orcas, humpbacks, dolphins, porpoises, sea lions, seals, and seabirds, depending on the route and season."
+        },
+        {
+         "type": "paragraph",
+         "text": "Port McNeill can also work well if you are building a broader North Island itinerary. You can add Malcolm Island, Alert Bay, Port Hardy, Telegraph Cove, kayaking, Indigenous cultural sites, beaches, and wildlife viewing."
+        },
+        {
+         "type": "paragraph",
+         "text": "Whale watching here feels less like a quick add-on and more like part of a deeper North Island trip. The distances are longer, but the reward is a quieter and more wildlife-focused region."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "sections": [],
+   "faqs": []
+  },
+  {
+   "id": "fishing",
+   "label": "Fishing",
+   "intro": "Sheltered waterways and open grounds for Chinook, coho, halibut and lingcod.",
+   "groups": [
+    {
+     "title": "",
+     "places": [
+      {
+       "name": "Port McNeill",
+       "img": "/prototype/media/articles/bd729fff80.webp",
+       "tag": "Salmon fishing",
+       "blocks": [
+        {
+         "type": "paragraph",
+         "text": "Located on the northeastern coast of Vancouver Island, Port McNeill is a fishing and wildlife destination with access to Queen Charlotte Strait, the Broughton Archipelago, and surrounding island waterways."
+        },
+        {
+         "type": "paragraph",
+         "text": "The area's coastal waters offer opportunities to fish for Chinook, Coho, and other Pacific salmon species. Halibut, lingcod, and rockfish may also be targeted in suitable fishing areas."
+        },
+        {
+         "type": "paragraph",
+         "text": "June through September is a popular time for fishing, particularly for anglers interested in the summer salmon migrations."
+        },
+        {
+         "type": "paragraph",
+         "text": "Port McNeill offers a mix of sheltered waterways and more open fishing grounds. Its surrounding islands and rich marine environment also make fishing trips particularly scenic."
+        },
+        {
+         "type": "paragraph",
+         "text": "The town provides fishing charters, marina facilities, hotels, cabins, and vacation rentals. Visitors can combine fishing with whale watching, grizzly bear watching, kayaking, and day trips to Alert Bay, Sointula, and Telegraph Cove."
+        },
+        {
+         "type": "paragraph",
+         "text": "Compared with remote fishing communities such as Winter Harbour, Port McNeill offers more convenient road access and greater access to everyday services."
+        },
+        {
+         "type": "fact",
+         "label": "Best for",
+         "text": "Salmon fishing, fishing and wildlife holidays, island exploration, and northern Vancouver Island coastal experiences."
+        }
+       ],
+       "alt": "Fishing rod and downrigger mounted on a boat rail facing calm gray inlet water"
+      }
+     ]
+    }
+   ],
+   "sections": [],
+   "faqs": []
+  },
+  {
+   "id": "bear-watching",
+   "label": "Bear watching",
+   "intro": "Boat tours cross to the mainland inlets, where grizzlies feed along the shore.",
+   "groups": [
+    {
+     "title": "",
+     "places": [
+      {
+       "name": "Grizzly bear tours",
+       "img": "/prototype/media/articles/0ee8189bb3.webp",
+       "alt": "Two grizzly bears foraging on rocky shoreline ledges in front of dense evergreen forest",
+       "blocks": [
+        {
+         "type": "paragraph",
+         "text": "Grizzly bears are larger than black bears and can often be recognized by their prominent shoulder hump."
+        },
+        {
+         "type": "paragraph",
+         "text": "Although occasional grizzly bears may reach Vancouver Island, the island is not home to an established grizzly bear population. Most grizzly bear watching tours depart from Vancouver Island and travel to remote mainland inlets."
+        },
+        {
+         "type": "paragraph",
+         "text": "These tours allow visitors to observe bears feeding along riverbanks, estuaries, and salmon-bearing streams."
+        },
+        {
+         "type": "fact",
+         "label": "Where to see",
+         "text": "Guided tours to Knight Inlet, Bute Inlet, Toba Inlet, and other mainland wilderness areas."
+        },
+        {
+         "type": "fact",
+         "label": "Departure points",
+         "text": "Campbell River, Telegraph Cove, Port McNeill, and other northern Vancouver Island communities."
+        },
+        {
+         "type": "fact",
+         "label": "Best time",
+         "text": "Late August through October is particularly rewarding in areas with returning salmon."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "sections": [],
+   "faqs": []
+  }
+ ],
+ "planning": [
+  {
+   "q": "Should I stay in Port McNeill or Telegraph Cove?",
+   "a": "Port McNeill has more services and is the practical base if Telegraph Cove is booked. Telegraph Cove is a very small historic village, right where many of the tours leave."
+  }
+ ],
+ "nearby": [
+  "telegraph-cove",
+  "port-hardy"
+ ],
+ "sources": [
+  "Salmon and Halibut Fishing on Vancouver Island",
+  "Best Places for Whale Watching on Vancouver Island",
+  "Best Kayaking Spots on Vancouver Island",
+  "Wildlife Watching on Vancouver Island",
+  "Best Scenic Drives on Vancouver Island",
+  "Where to Stay on Vancouver Island"
+ ],
+ "photos": [
+  {
+   "img": "/prototype/media/articles/0a8b102c68.webp",
+   "alt": "Orca pod surfacing and spouting mist near a lone kayaker in Johnstone Strait"
+  },
+  {
+   "img": "/prototype/media/articles/89a905d548.webp",
+   "alt": "Two orca dorsal fins surfacing beneath backlit clouds of whale breath"
+  },
+  {
+   "img": "/prototype/media/articles/d6facdf39d.webp",
+   "alt": "Orca surfacing in calm coastal water showing its tall dorsal fin and white patch"
+  },
+  {
+   "img": "/prototype/media/articles/bd729fff80.webp",
+   "alt": "Fishing rod and downrigger mounted on a boat rail facing calm gray inlet water"
+  },
+  {
+   "img": "/prototype/media/articles/ddb01a5b7f.webp",
+   "alt": "Humpback whale splashing a large flipper above calm water before hazy mountain peaks"
+  },
+  {
+   "img": "/prototype/media/articles/b329340e7f.webp",
+   "alt": "Backpack hiker crossing a narrow wooden suspension bridge in dense mossy coastal forest"
+  }
+ ]
+}

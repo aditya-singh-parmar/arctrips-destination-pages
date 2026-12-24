@@ -3,9 +3,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, type MouseEvent, type PointerEvent as ReactPointerEvent } from "react";
-import { ArrowRight, BookOpen, ChevronDown, Compass, Map, Menu, Route, Search, X, type LucideIcon } from "lucide-react";
+import { ArrowRight, BookOpen, ChevronDown, Compass, Map, Menu, Route, X, type LucideIcon } from "lucide-react";
+import { ButtonLink } from "../../../../ds/components/Button";
 import type { RegionMenu, TownLink } from "../../_lib/navdata";
-import { route } from "../../_lib/urls";
+import { STAYS_URL, route, staysIn } from "../../_lib/urls";
 import { barRow, barShell } from "./shared";
 
 /* Option C (D-29, D-31) on the one design system: 6px controls, dark links with an azure tint on the current one.
@@ -151,10 +152,12 @@ export default function PanelHeader({ regions, path, active }: { regions: Region
     };
   }, [open]);
 
+  /* The page's own town, so "Find a stay" opens its stays. */
+  const here = regions.flatMap((r) => r.towns).find((t) => path.split("/").includes(t.id));
+  const stays = here ? staysIn(here.id) : /\/(bc|vancouver-island)$/.test(path) ? staysIn(path.split("/").pop()!) : STAYS_URL;
   const destActive = active === route.destinationsHub();
   const [lead, ...rest] = regions;
-  /* Hermelie's order (2026-12-04, D-32): Destinations, Experiences, Itineraries, Travel guides. Stays sits in the
-     stay bands and the footer. */
+  /* Herm's order (D-32), then the one primary button of every screen (D-50). There is no search. */
   const links = [
     { label: "Experiences", href: route.experiences("bc") },
     { label: "Itineraries", href: route.itineraries() },
@@ -165,7 +168,7 @@ export default function PanelHeader({ regions, path, active }: { regions: Region
       <div className={barRow}>
         <Link href={route.home()} className="-m-2 inline-flex shrink-0 items-center rounded-control p-2">
           {/* eslint-disable-next-line @next/next/no-img-element -- an SVG lockup, drawn at its own size */}
-          <img src="/logo/arctrips-lockup-deep-sea.svg" alt="ArcTrips" width={713} height={116} className="h-7 w-auto md:h-8" />
+          <img src="/logo/arctrips-lockup-deep-sea.svg" alt="ArcTrips" width={713} height={116} className="h-6 w-auto sm:h-7 md:h-8" />
         </Link>
         <nav aria-label="Main" className="hidden @5xl:block">
           <ul className="flex items-center gap-1">
@@ -218,10 +221,9 @@ export default function PanelHeader({ regions, path, active }: { regions: Region
           </ul>
         </nav>
         <div className="flex shrink-0 items-center gap-2">
-          <Link href={route.search()} aria-label="Search destinations, guides and itineraries" className="inline-flex min-h-11 items-center gap-2 rounded-control px-3 text-body font-medium text-neutral-800 ring-1 ring-neutral-200 ring-inset transition-colors hover:bg-neutral-50 hover:ring-neutral-400">
-            <Search aria-hidden size={18} strokeWidth={1.75} />
-            <span className="max-sm:sr-only">Search</span>
-          </Link>
+          <ButtonLink href={stays} variant="primary" external className="min-h-11 py-2 max-sm:px-3" icon={<></>}>
+            Find a stay
+          </ButtonLink>
           <div className="@5xl:hidden">
             <MobileNav regions={regions} path={path} id={panelId} />
           </div>

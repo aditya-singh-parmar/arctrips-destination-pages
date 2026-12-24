@@ -1,9 +1,9 @@
-/* The content model from docs/rebuild.md section 2. In the rebuild these are Supabase rows;
-   in the prototype they are loaded from content/ (see content.ts). Navigation, URLs and
-   templates read only these types, never page files. */
+/* The content model. Navigation, URLs and templates read only these types, never the files behind them. */
+import type { ArticleBlock } from "../../../ds/components/Article";
 import type { Photo } from "../../../ds/cx";
+import type { LL } from "../../../ds/explore/map";
 
-export type DestinationKind = "province" | "region" | "town" | "area" | "subregion";
+export type DestinationKind = "province" | "region" | "town" | "area";
 
 export type Fact = { term: string; value: string };
 
@@ -23,10 +23,6 @@ export type Destination = {
   summary?: string;
   nearby: string[];
   order: number;
-  /** Subregions only: the destinations listed under it, each with the name the region page uses (Hermelie, 2026-12-04). */
-  members?: { id: string; label: string }[];
-  /** Subregions only: the member town whose hero stands for the subregion. */
-  heroTown?: string;
 };
 
 export type BookingPath = "stays" | "coming-soon" | "sister-brand";
@@ -45,8 +41,12 @@ export type Place = {
   town: string;
   activity: string;
   photo?: Photo;
-  text: string;
-  note?: string;
+  /** One short line: how hard it is, or what it suits. */
+  tag?: string;
+  /** Its description: short paragraphs, facts on their own lines, tips. */
+  blocks: ArticleBlock[];
+  /** Where it is on the map; an animal or a tour has none. */
+  at?: LL;
 };
 
 export type Faq = { id: string; question: string; answer: string };
@@ -54,8 +54,19 @@ export type Faq = { id: string; question: string; answer: string };
 export type TownActivity = {
   town: string;
   activity: string;
+  /** The name this town uses, when it is not the catalog's ("Salmon and halibut fishing"). */
+  name: string;
   intro?: string;
+  /** Places under their subheadings (easy, moderate, multi-day). One untitled group when there are none. */
+  groups: { title?: string; places: Place[] }[];
+  /** Every place, in order. */
   places: Place[];
+  /** What the article says beyond the places: seasons, safety, what to wear. */
+  sections: ArticleBlock[];
+  best: number[];
+  /** What the best months are about: "Go early, before the wind." */
+  note?: string;
+  good: number[];
   faqs: Faq[];
 };
 
@@ -72,11 +83,28 @@ export type Seasons = {
   periods: { heading: string; text: string }[];
 };
 
+export type Glance = { icon: string; term: string; value: string };
+
 export type Town = Destination & {
   kind: "town";
   activities: TownActivity[];
+  /** More photographs of the place, for towns whose activities have few. */
+  photos: Photo[];
+  /** Photographs chosen by hand: of a season ("Spring"), of getting there ("getting"), of an activity on the opening. */
+  photoOf: Record<string, Photo>;
+  /** The two photographs that open an activity's own page. */
+  pairs: Record<string, Photo[]>;
+  /** Restaurants: on the map, not an activity (D-50). */
+  eat?: TownActivity;
   seasons?: Seasons;
   planning: Faq[];
+  /** What people ask before they choose this town; the planning questions stand in when there are none. */
+  faqs: Faq[];
+  glance: Glance[];
+  /** The four seasons as cards; empty for a town whose record has none. */
+  seasonCards: { name: string; months: string; text: string; photo: Photo }[];
+  getting?: { text: string; ways: { icon: string; term: string; value: string }[]; guide?: string };
+  at?: LL;
 };
 
 export type ItineraryItem =
@@ -116,14 +144,13 @@ export type Itinerary = {
 export type Article = {
   slug: string;
   title: string;
-  /** Province id for a province-wide guide, or a town id. */
+  /** "bc", "vancouver-island", or a town id. */
   location: string;
   section: "travel-guides" | "whale-watching" | "kayaking" | "stays" | "fishing";
-  activity?: string;
   dek: string;
   hero: Photo;
-  publishedAt: string;
-  readingMinutes: number;
-  /** The guide type shown above the title on lists, such as "Seasonal guide". */
-  kind?: string;
+  /** The guide type shown on lists, such as "Seasonal guide". */
+  kind: string;
+  blocks: ArticleBlock[];
+  faqs: { question: string; answer: string }[];
 };

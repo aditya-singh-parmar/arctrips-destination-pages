@@ -1,80 +1,95 @@
 "use client";
-
-import { useMemo, useState } from "react";
-import { SearchX } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import { useId, useMemo, useState } from "react";
+import { ChevronDown, SearchX } from "lucide-react";
 import { Button } from "../../../../ds/components/Button";
-import { DestinationCard } from "../../../../ds/components/Cards";
 import { EmptyState } from "../../../../ds/components/Content";
-import { Chips, Segmented } from "../../../../ds/components/Controls";
-import { Grid } from "../../../../ds/components/Section";
 import type { Photo } from "../../../../ds/cx";
 
-export type IndexTrip = { slug: string; title: string; days: number; interest?: string; towns: string; hero: Photo; href: string };
+export type IndexTrip = { slug: string; name: string; place: string; towns: string[]; days: number; interest?: string; paces: string[]; hero: Photo; href: string };
+export type PlaceOption = { region: string; towns: { id: string; name: string }[] };
 
-const LENGTHS = [
-  { value: "any", label: "Any length" },
-  { value: "1", label: "1 day" },
-  { value: "2-3", label: "2 to 3 days" },
-  { value: "4-6", label: "4 to 6 days" },
-  { value: "7+", label: "A week or more" },
+const LENGTHS: [string, string, (d: number) => boolean][] = [
+  ["1", "1 day", (d) => d === 1],
+  ["2-3", "2 to 3 days", (d) => d >= 2 && d <= 3],
+  ["4-6", "4 to 6 days", (d) => d >= 4 && d <= 6],
+  ["7", "A week or more", (d) => d >= 7],
 ];
-const fits = (days: number, len: string) =>
-  len === "any" || (len === "1" && days === 1) || (len === "2-3" && days >= 2 && days <= 3) || (len === "4-6" && days >= 4 && days <= 6) || (len === "7+" && days >= 7);
 
-/* The itineraries index (D-23): one card per trip; length, interest and pace filter it, and the pace carries into the trip. */
-export default function ItineraryIndex({ trips, interests }: { trips: IndexTrip[]; interests: string[] }) {
-  const [len, setLen] = useState("any");
-  const [interest, setInterest] = useState("all");
-  const [pace, setPace] = useState("relaxed");
-  const shown = useMemo(() => trips.filter((t) => fits(t.days, len) && (interest === "all" || t.interest === interest)), [trips, len, interest]);
-  const reset = () => {
-    setLen("any");
-    setInterest("all");
-  };
+function Pick({ label, value, onChange, children }: { label: string; value: string; onChange: (v: string) => void; children: React.ReactNode }) {
+  const id = useId();
   return (
-    <div className="flex flex-col gap-8">
-      <div className="flex flex-col gap-6 border-b border-neutral-150 pb-8">
-        <div className="flex flex-col gap-2">
-          <p id="f-length" className="text-small font-medium text-neutral-900">
-            Length
-          </p>
-          <Chips label="Length" options={LENGTHS} value={len} onChange={setLen} />
+    <div className="flex flex-col gap-1.5">
+      <label htmlFor={id} className="font-medium text-neutral-900">{label}</label>
+      <div className="relative">
+        <select id={id} value={value} onChange={(e) => onChange(e.target.value)} className="min-h-12 w-full cursor-pointer appearance-none rounded-control bg-paper pr-10 pl-4 text-body text-neutral-900 ring-1 ring-neutral-300 ring-inset hover:ring-neutral-600 focus:ring-2 focus:ring-azure-600 focus:outline-none">
+          {children}
+        </select>
+        <ChevronDown aria-hidden size={18} strokeWidth={1.75} className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-neutral-600" />
+      </div>
+    </div>
+  );
+}
+
+/* One card per trip; Destination, Interest, Duration and Pace narrow them (Herm). The pace carries into the trip. */
+export default function ItineraryIndex({ trips, interests, places }: { trips: IndexTrip[]; interests: string[]; places: PlaceOption[] }) {
+  const [place, setPlace] = useState(""), [interest, setInterest] = useState(""), [len, setLen] = useState(""), [pace, setPace] = useState("");
+  const shown = useMemo(() => trips.filter((t) => (!place || t.towns.includes(place)) && (!interest || t.interest === interest) && (!len || LENGTHS.find((l) => l[0] === len)![2](t.days)) && (!pace || t.paces.includes(pace))), [trips, place, interest, len, pace]);
+  const on = place || interest || len || pace;
+  const clear = () => (setPlace(""), setInterest(""), setLen(""), setPace(""));
+  return (
+    <div className="flex flex-col gap-9">
+      <div className="rounded-card bg-azure-100 p-5 md:p-6">
+        <div className="flex min-h-tap items-center justify-between gap-4">
+          <h2 className="text-subheading">Find your next journey</h2>
+          {on ? <button type="button" onClick={clear} className="min-h-tap cursor-pointer font-medium text-azure-700 hover:underline">Clear filters</button> : null}
         </div>
-        <div className="flex flex-col gap-2">
-          <p className="text-small font-medium text-neutral-900">Interest</p>
-          <Chips label="Interest" options={[{ value: "all", label: "All interests" }, ...interests.map((i) => ({ value: i, label: i }))]} value={interest} onChange={setInterest} />
-        </div>
-        <div className="flex flex-col gap-2">
-          <p className="text-small font-medium text-neutral-900">Pace</p>
-          <div>
-            <Segmented
-              label="Pace"
-              value={pace}
-              onChange={setPace}
-              options={[
-                { value: "relaxed", label: "Relaxed" },
-                { value: "fast", label: "Fast-paced" },
-              ]}
-            />
-          </div>
+        <div className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <Pick label="Destination" value={place} onChange={setPlace}>
+            <option value="">All destinations</option>
+            {places.map((p) => (
+              <optgroup key={p.region} label={p.region}>
+                {p.towns.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
+              </optgroup>
+            ))}
+          </Pick>
+          <Pick label="Interest" value={interest} onChange={setInterest}>
+            <option value="">All interests</option>
+            {interests.map((i) => <option key={i}>{i}</option>)}
+          </Pick>
+          <Pick label="Duration" value={len} onChange={setLen}>
+            <option value="">Any duration</option>
+            {LENGTHS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+          </Pick>
+          <Pick label="Pace" value={pace} onChange={setPace}>
+            <option value="">Any pace</option>
+            <option value="relaxed">Relaxed</option>
+            <option value="fast">Fast-paced</option>
+          </Pick>
         </div>
       </div>
-      <p aria-live="polite" className="text-small text-neutral-600 tabular-nums">
-        {`Showing ${shown.length} of ${trips.length} itineraries, ${pace === "fast" ? "fast-paced" : "relaxed"} plans`}
-      </p>
+      <p aria-live="polite" className="sr-only">{`${shown.length} itineraries shown`}</p>
       {shown.length ? (
-        <Grid cols={3}>
+        <ul className="grid grid-cols-1 gap-x-6 gap-y-11 sm:grid-cols-2 lg:grid-cols-3">
           {shown.map((t) => (
-            <li key={t.slug}>
-              <DestinationCard photo={t.hero} title={t.title} meta={`${t.days} ${t.days === 1 ? "day" : "days"}${t.interest ? `, ${t.interest.toLowerCase()}` : ""}`} text={t.towns} href={pace === "fast" ? `${t.href}?pace=fast-paced` : t.href} cta="View itinerary" />
+            <li key={t.slug} className="group relative flex flex-col gap-4 rounded-card has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-4 has-[a:focus-visible]:outline-azure-600">
+              <div className="lm-pic">
+                <Image src={t.hero.src} alt={t.hero.alt} fill sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw" className="motion-safe:group-hover:scale-[1.04]" />
+              </div>
+              <div className="flex flex-col gap-0.5">
+                <p className="text-azure-700">{t.place}</p>
+                <p className="text-neutral-600 tabular-nums">{`${t.days} ${t.days === 1 ? "day" : "days"}`}</p>
+                <h3 className="mt-1 text-subheading">
+                  <Link href={pace === "fast" ? `${t.href}?pace=fast-paced` : t.href} className="after:absolute after:inset-0 after:content-[''] group-hover:underline focus-visible:outline-none">{t.name}</Link>
+                </h3>
+              </div>
             </li>
           ))}
-        </Grid>
+        </ul>
       ) : (
-        <EmptyState icon={SearchX} heading="No itineraries match" body="Try a different length or interest.">
-          <Button variant="secondary" onClick={reset}>
-            Show all itineraries
-          </Button>
+        <EmptyState icon={SearchX} heading="No itineraries match" body="Try another destination, a different length or any pace.">
+          <Button onClick={clear}>Show all itineraries</Button>
         </EmptyState>
       )}
     </div>
