@@ -1,7 +1,7 @@
 # Town page data (content/towns/<slug>.json)
 
 One file per town. The site renders every town page from these files with one set of templates (`app/(site)/_components/templates/TownPages.tsx`)
-(modelled on the Ucluelet hub: Why go with a facts table, When to go calendar, things to do by activity, questions under each activity).
+(the living map, D-50). The activities of Tofino, Ucluelet and Victoria are built from Herm's articles by `scripts/content/build_activities.py`: change them there. Map positions are in `content/places.json`.
 
 Rules for every value:
 - Copy comes from `sources/New Articles - 2026/<doc>.docx` (dump with `python3 -I scripts/towns/docx_text.py "<doc>"`) or from the town's extracted current page (`content/towns/extracted/<slug>.json`). Light edits for length and plain English are fine. Never invent facts, numbers, prices, distances or events.
