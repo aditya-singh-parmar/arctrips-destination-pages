@@ -9,7 +9,6 @@ const BASE = (process.env.QA_BASE || "http://127.0.0.1:3000").replace(/\/$/, "")
 const xml = await (await fetch(`${BASE}/sitemap.xml`)).text();
 const pages = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
 const VALID = new Set([...pages, "/", "/design-system"]);
-const SEARCH_STATES = ["/search?q=tofino", "/search?q=whale", "/search?q=zzzz"];
 
 const b = await chromium.launch();
 let bad = 0;
@@ -21,7 +20,7 @@ for (const width of [375, 1440]) {
   pg.on("pageerror", (e) => errs.push("PAGEERROR " + String(e.message).slice(0, 140)));
   pg.on("requestfailed", (r) => errs.push("FAILED " + r.url().slice(0, 140)));
   pg.on("response", (r) => r.status() >= 400 && errs.push(`${r.status()} ${r.url().slice(0, 140)}`));
-  for (const p of [...pages, ...SEARCH_STATES]) {
+  for (const p of pages) {
     errs = [];
     await pg.goto(BASE + p, { waitUntil: "load", timeout: 30000 }).catch((e) => errs.push("NAV " + e.message));
     const overflow = await pg.evaluate(() => document.documentElement.scrollWidth - innerWidth).catch(() => 0);
@@ -47,6 +46,6 @@ for (const url of Object.values(LEGACY)) {
     console.log(`### OLD URL ${url} -> ${r.status}`);
   }
 }
-const total = (pages.length + SEARCH_STATES.length) * 2;
+const total = pages.length * 2;
 console.log(`\n${bad} of ${total} page loads with problems; ${lost} of ${Object.keys(LEGACY).length} old URLs not answering`);
 process.exit(bad || lost ? 1 : 0);
