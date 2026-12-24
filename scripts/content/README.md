@@ -10,4 +10,8 @@ Herm's articles become records in three steps. Sources are the .docx files in `s
 
 The opening photo of an article can be set in `HERO` in `import_articles.py`. `old/` holds the three earlier articles that have no document. Port Hardy, Port McNeill and Telegraph Cove, and the introductions, getting there and FAQs of all towns, are edited directly in `content/towns/`.
 
-`content/articles/alt.json` holds each photo's alt text. A new photo without an entry is left out until it has one.
+`content/articles/alt.json` holds each photo's alt text. A new photo without an entry is left out until it has one, and `scripts/gate/sources.py` reports it. A photo that is wrong beside one text goes in `MISFIT`; `"ok": false` hides it everywhere.
+
+`build_activities.py` turns the articles' quick reference tables into facts under each place, and `FACTS` holds the ones the text gives inside its sentences. What is left out of a page on purpose is in `scripts/gate/left-out.json`, with the reason.
+
+A town's `go` (why go), `best` (best places), `bestFor`, `getting` and `photos` are edited directly in `content/towns/`. All itineraries are in `itineraries-paced.json` and `itineraries-more.json`, two paces each.

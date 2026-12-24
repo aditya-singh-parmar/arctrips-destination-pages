@@ -55,7 +55,7 @@ function Leg({ l }: { l: Leg }) {
 }
 
 export function Around({ heading, lede = "The map follows as you read. Select a place to see where it is.", legs, stays, where, id }: { heading?: string; lede?: string; legs: Leg[]; stays: Pick<Destination, "id" | "name">; where?: { label: string; href: string }; id?: string }) {
-  const { groups, spots } = legsExplorer(legs), mid = Math.min(2, legs.length);
+  const { groups, spots } = legsExplorer(legs), mid = Math.min(2, legs.length - 1);
   return (
     <div id={id}>
       {heading ? (
@@ -69,7 +69,7 @@ export function Around({ heading, lede = "The map follows as you read. Select a 
         <h2 className="sr-only">Regions and towns</h2>
       )}
       <Explorer groups={groups} spots={spots} towns={townSpots()} where={where} tabs={legs.map((l) => ({ id: l.id, label: l.tab, href: `#${l.id}` }))}>
-        {legs.flatMap((l, i) => [i === mid ? <StayStrip key="stay" town={stays} /> : null, <Leg key={l.id} l={l} />])}
+        {legs.flatMap((l, i) => [i === mid && i ? <StayStrip key="stay" town={stays} /> : null, <Leg key={l.id} l={l} />, ...(legs.length === 1 ? [<StayStrip key="stay" town={stays} />] : [])])}
       </Explorer>
     </div>
   );

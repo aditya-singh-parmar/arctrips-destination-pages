@@ -19,7 +19,15 @@
   "facts": [
    {
     "k": "Where it is",
-    "v": "Southern tip of Vancouver Island, on the Salish Sea, with direct access to the water from the Inner Harbour."
+    "v": "Southern tip of Vancouver Island, on the Salish Sea"
+   },
+   {
+    "k": "Best time to visit",
+    "v": "May, June and September for pleasant weather with smaller crowds"
+   },
+   {
+    "k": "Recommended stay",
+    "v": "3 days, or 4 to 5 nights with whale watching and gardens"
    },
    {
     "k": "Getting around",
@@ -27,11 +35,11 @@
    },
    {
     "k": "Known for",
-    "v": "The Inner Harbour, Parliament Buildings, Empress afternoon tea, Royal BC Museum, whale watching and kayaking."
+    "v": "The Inner Harbour, gardens, afternoon tea and whale watching"
    },
    {
-    "k": "When to come",
-    "v": "Late April to June for blooms, June to August for the most energy, May to October for whales."
+    "k": "Best for",
+    "v": "Couples, families and first-time visitors to the island"
    }
   ]
  },
@@ -140,12 +148,16 @@
  "tabs": [
   {
    "id": "landmarks",
+   "hero": {
+    "img": "/prototype/media/articles/31e85df9d7.webp",
+    "alt": "Illuminated boardwalk and moored boats facing Victoria's glowing Parliament Buildings at dusk"
+   },
    "label": "World-known landmarks",
    "name": "World-known landmarks",
-   "intro": "The harbor, the Parliament Buildings, the Empress and the Butchart Gardens: the places people picture when they think of Victoria.",
+   "intro": "The harbor, the Parliament Buildings, the Empress and the Butchart Gardens, then the drives, parks and old streets around them.",
    "groups": [
     {
-     "title": "",
+     "title": "The landmarks",
      "places": [
       {
        "name": "Inner Harbour",
@@ -155,6 +167,16 @@
         {
          "type": "paragraph",
          "text": "Inner Harbour is the heart of the Garden City, the vibrant soul of British Columbia's capital. Known for its timeless charm, the harbor is framed by the iconic Neo-baroque Parliament Buildings and the majestic Fairmont Empress Hotel."
+        },
+        {
+         "type": "fact",
+         "label": "Best for",
+         "text": "First-time visitors, waterfront walks and photographs"
+        },
+        {
+         "type": "fact",
+         "label": "Walk",
+         "text": "1.5 km along David Foster Way to Fisherman's Wharf"
         },
         {
          "type": "heading",
@@ -205,12 +227,35 @@
       },
       {
        "name": "British Columbia Parliament Buildings",
-       "img": "/prototype/media/victoria/image20.jpg",
-       "alt": "The British Columbia Parliament Buildings behind tulips",
+       "img": "/prototype/media/articles/259ec2fdf4.webp",
+       "alt": "Stone BC Parliament Buildings behind rows of red and yellow blooming tulips in Victoria",
        "blocks": [
         {
          "type": "paragraph",
-         "text": "The British Columbia Parliament Buildings are the city's premier architectural landmark, anchoring the Inner Harbour with a grand Neo-baroque presence that feels more like a European palace than a government office. While many historic sites in Victoria require a guided tour to appreciate, the Leg offers an immediate, high-impact visual experience the moment you step onto its sprawling front lawns. At the heart of the capital, you'll find a massive stone complex topped with a copper dome that has weathered to a regal green, complete with intricate stained glass, a gold-leafed rotunda, and a series of grand corridors that house the province's political history."
+         "text": "The British Columbia Parliament Buildings are the city's premier architectural landmark, anchoring the Inner Harbour with a grand Neo-baroque presence that feels more like a European palace than a government office."
+        },
+        {
+         "type": "paragraph",
+         "text": "While many historic sites in Victoria require a guided tour to appreciate, the Leg offers an immediate, high-impact visual experience the moment you step onto its sprawling front lawns."
+        },
+        {
+         "type": "paragraph",
+         "text": "At the heart of the capital, you'll find a massive stone complex topped with a copper dome that has weathered to a regal green, complete with intricate stained glass, a gold-leafed rotunda, and a series of grand corridors that house the province's political history."
+        },
+        {
+         "type": "fact",
+         "label": "Best for",
+         "text": "Architecture and history"
+        },
+        {
+         "type": "fact",
+         "label": "Cost",
+         "text": "Guided tours are free"
+        },
+        {
+         "type": "fact",
+         "label": "Where",
+         "text": "On the Inner Harbour"
         },
         {
          "type": "heading",
@@ -252,7 +297,7 @@
           "For the full experience: Weekdays between 9:00 AM and 4:30 PM when the buildings are fully open to the public and tours run frequently.",
           "For the atmosphere: Late afternoon, just before the sun sets, so you can see the stone glow in the golden hour and stay to watch the lights flicker on.",
           "For holiday spirit: Early December, when a massive Christmas tree is erected in the rotunda and local choirs often perform on the grand staircase.",
-          "Despite being over 130 years old, the buildings are remarkably accessible. There is a dedicated accessible entrance located on the side of the building (Belleville Street level).",
+          "Despite being over 125 years old, the buildings are remarkably accessible. There is a dedicated accessible entrance located on the side of the building (Belleville Street level).",
           "While there is no formal dress code for visitors, most people opt for casual chic. If you plan on dining in the Parliamentary Dining Room, avoid gym wear to fit the refined vibe.",
           "As the seat of power, the front lawn is a popular spot for rallies and public celebrations. Check the local news; you might stumble upon a vibrant cultural festival or a peaceful demonstration."
          ]
@@ -266,7 +311,26 @@
        "blocks": [
         {
          "type": "paragraph",
-         "text": "Fairmont Empress is Victoria's luxury landmark, a grand Chateau-style hotel that has anchored the Inner Harbour since 1908. While many historic hotels feel like relics of the past, The Empress is a living legend of Edwardian architecture that has hosted royalty, celebrities, and dignitaries for over a century. It serves as the sophisticated centerpiece of British Columbia's capital, characterized by its iconic ivy-covered stone walls and a refined atmosphere that remains the gold standard for high-tea culture in North America."
+         "text": "Fairmont Empress is Victoria's luxury landmark, a grand Chateau-style hotel that has anchored the Inner Harbour since 1908. While many historic hotels feel like relics of the past, The Empress is a living legend of Edwardian architecture that has hosted royalty, celebrities, and dignitaries for over a century."
+        },
+        {
+         "type": "paragraph",
+         "text": "It serves as the sophisticated centerpiece of British Columbia's capital, characterized by its iconic ivy-covered stone walls and a refined atmosphere that remains the gold standard for high-tea culture in North America."
+        },
+        {
+         "type": "fact",
+         "label": "Best for",
+         "text": "Afternoon tea and architecture"
+        },
+        {
+         "type": "fact",
+         "label": "Known for",
+         "text": "A landmark on the harbor since 1908"
+        },
+        {
+         "type": "fact",
+         "label": "Where",
+         "text": "On the Inner Harbour"
         },
         {
          "type": "heading",
@@ -293,7 +357,7 @@
           "While there is no strict tuxedo requirement, the hotel maintains a sophisticated vibe. For Afternoon Tea, smart casual is encouraged, think of it as an excuse to dress up for a special occasion.",
           "Don't leave without trying a cocktail made with their signature indigo-hued gin. It changes color when citrus is added and has become a global sensation, but tasting it at its birthplace is a unique Victoria ritual.",
           "Keep an eye out for heritage displays in the hallways. The hotel often features exhibits on its royal history and its role as a grand railway hotel for the Canadian Pacific Railway.",
-          "If you have your heart set on Afternoon Tea or a table at Q, book weeks (or even months) in advance. In 2026, it remains one of the most sought-after reservations in the city."
+          "If you have your heart set on Afternoon Tea or a table at Q, book weeks (or even months) in advance. It is one of the most sought-after reservations in the city."
          ]
         },
         {
@@ -321,7 +385,26 @@
        "blocks": [
         {
          "type": "paragraph",
-         "text": "The Butchart Gardens is a 55-acre horticultural masterpiece that grew from a former limestone quarry. Known globally as a National Historic Site of Canada, it offers a lush, immersive experience where the rugged landscape of Brentwood Bay has been transformed into a series of themed paradises. It provides a world-class atmosphere characterized by its dramatic floral displays, cascading fountains, and meticulous landscaping that shifts with the seasons."
+         "text": "The Butchart Gardens is a 55-acre horticultural masterpiece that grew from a former limestone quarry. Known globally as a National Historic Site of Canada, it offers a lush, immersive experience where the rugged landscape of Brentwood Bay has been transformed into a series of themed paradises."
+        },
+        {
+         "type": "paragraph",
+         "text": "It provides a world-class atmosphere characterized by its dramatic floral displays, cascading fountains, and meticulous landscaping that shifts with the seasons."
+        },
+        {
+         "type": "fact",
+         "label": "Best for",
+         "text": "Garden lovers"
+        },
+        {
+         "type": "fact",
+         "label": "Known for",
+         "text": "55 acres of themed gardens in a former limestone quarry"
+        },
+        {
+         "type": "fact",
+         "label": "Where",
+         "text": "Brentwood Bay"
         },
         {
          "type": "heading",
@@ -376,7 +459,26 @@
        "blocks": [
         {
          "type": "paragraph",
-         "text": "Craigdarroch Castle is Victoria's historic mansion, a bonanza castle built by coal baron Robert Dunsmuir between 1887 and 1890. This four-story landmark is a masterclass in Gilded Age opulence, featuring 39 rooms filled with intricate woodwork and one of North America's finest collections of residential stained glass. Perched on a hill in the Rockland neighborhood, the 20,000-square-foot estate offers a vertical journey through Victorian luxury, culminating in a tower with 360-degree views of the city and the Olympic Mountains."
+         "text": "Craigdarroch Castle is Victoria's historic mansion, a bonanza castle built by coal baron Robert Dunsmuir between 1887 and 1890. This four-story landmark is a masterclass in Gilded Age opulence, featuring 39 rooms filled with intricate woodwork and one of North America's finest collections of residential stained glass."
+        },
+        {
+         "type": "paragraph",
+         "text": "Perched on a hill in the Rockland neighborhood, the 20,000-square-foot estate offers a vertical journey through Victorian luxury, culminating in a tower with 360-degree views of the city and the Olympic Mountains."
+        },
+        {
+         "type": "fact",
+         "label": "Best for",
+         "text": "History and stained glass"
+        },
+        {
+         "type": "fact",
+         "label": "Known for",
+         "text": "A four-story mansion built between 1887 and 1890"
+        },
+        {
+         "type": "fact",
+         "label": "Where",
+         "text": "Rockland"
         },
         {
          "type": "heading",
@@ -419,7 +521,7 @@
           "For holiday splendor: December, when the rooms are decked out in traditional Victorian Christmas decor, complete with massive trees and period-accurate toys.",
           "You will be asked to wear shoe covers (provided) to protect the historic floors. Avoid wearing complicated boots that are hard to take off.",
           "Non-flash photography is encouraged, but tripods and selfie sticks are strictly prohibited inside the narrow rooms to protect the artifacts.",
-          "There is a free parking lot on-site for visitors, which is a rarity in Victoria. However, it can fill up quickly during peak hours (11:00 AM, 2:00 PM)."
+          "There is a free parking lot on-site for visitors, which is a rarity in Victoria. However, it can fill up quickly during peak hours (11:00 AM to 2:00 PM)."
          ]
         }
        ]
@@ -432,6 +534,16 @@
         {
          "type": "paragraph",
          "text": "Fisherman's Wharf is Victoria's seaside destination, a vibrant marine community where colorful houseboats, fresh seafood kiosks, and working fishing vessels create a scene unlike any other in the city. While many piers are strictly commercial, this wharf is a living neighborhood built right on the water, offering a sensory explosion of salt air, bright paint, and the sounds of the active harbor."
+        },
+        {
+         "type": "fact",
+         "label": "Best for",
+         "text": "Seafood, floating homes and harbor seals"
+        },
+        {
+         "type": "fact",
+         "label": "Where",
+         "text": "A walk from the Inner Harbour"
         },
         {
          "type": "heading",
@@ -486,7 +598,26 @@
        "blocks": [
         {
          "type": "paragraph",
-         "text": "Victoria's Chinatown National Historic Site is Canada's oldest Chinatown and the destination for those seeking to walk through 19th-century history. While many modern Chinatowns have sprawled into sprawling commercial districts, Victoria's remains a remarkably preserved enclave of narrow alleys and vibrant heritage buildings. It serves as a living museum of the Chinese-Canadian experience, characterized by the iconic Gate of Harmonious Interest and the hidden courtyards that once housed a bustling community of merchants and residents."
+         "text": "Victoria's Chinatown National Historic Site is Canada's oldest Chinatown and the destination for those seeking to walk through 19th-century history. While many modern Chinatowns have sprawled into sprawling commercial districts, Victoria's remains a remarkably preserved enclave of narrow alleys and vibrant heritage buildings."
+        },
+        {
+         "type": "paragraph",
+         "text": "It serves as a living museum of the Chinese-Canadian experience, characterized by the iconic Gate of Harmonious Interest and the hidden courtyards that once housed a bustling community of merchants and residents."
+        },
+        {
+         "type": "fact",
+         "label": "Best for",
+         "text": "History, small shops and photographs"
+        },
+        {
+         "type": "fact",
+         "label": "Known for",
+         "text": "Canada's oldest Chinatown"
+        },
+        {
+         "type": "fact",
+         "label": "Where",
+         "text": "The gate is on Fisgard Street"
         },
         {
          "type": "heading",
@@ -541,7 +672,30 @@
        "blocks": [
         {
          "type": "paragraph",
-         "text": "Government House is Victoria's ceremonial estate, the official residence of the Lieutenant Governor and a 36-acre sanctuary of rare Garry Oak ecosystems and manicured gardens. While it serves as a high-profile venue for royal visits and state functions, the grounds are open to the public as a massive urban park that feels worlds away from the city. It is a masterclass in horticultural diversity, offering a seamless transition from formal English rose gardens to rugged, windswept viewpoints overlooking the Juan de Fuca Strait."
+         "text": "Government House is Victoria's ceremonial estate, the official residence of the Lieutenant Governor and a 36-acre sanctuary of rare Garry Oak ecosystems and manicured gardens."
+        },
+        {
+         "type": "paragraph",
+         "text": "While it serves as a high-profile venue for royal visits and state functions, the grounds are open to the public as a massive urban park that feels worlds away from the city."
+        },
+        {
+         "type": "paragraph",
+         "text": "It is a masterclass in horticultural diversity, offering a seamless transition from formal English rose gardens to rugged, windswept viewpoints overlooking the Juan de Fuca Strait."
+        },
+        {
+         "type": "fact",
+         "label": "Best for",
+         "text": "Quiet garden walks and views of the strait"
+        },
+        {
+         "type": "fact",
+         "label": "Known for",
+         "text": "36 acres of gardens and Garry oak"
+        },
+        {
+         "type": "fact",
+         "label": "Cost",
+         "text": "The grounds are free"
         },
         {
          "type": "heading",
@@ -596,7 +750,30 @@
        "blocks": [
         {
          "type": "paragraph",
-         "text": "Bastion Square is Victoria's historic plaza, a pedestrian-only square that marks the site of the original Fort Victoria. While many urban squares feel like modern thoroughfares, Bastion Square retains a hauntingly beautiful Old World atmosphere, characterized by its gas-lamp-style lighting and the grand Victorian architecture of the former law courts. It serves as a social and cultural anchor for the city, bridging the gap between the bustling Inner Harbour and the historic commerce of Government Street."
+         "text": "Bastion Square is Victoria's historic plaza, a pedestrian-only square that marks the site of the original Fort Victoria."
+        },
+        {
+         "type": "paragraph",
+         "text": "While many urban squares feel like modern thoroughfares, Bastion Square retains a hauntingly beautiful Old World atmosphere, characterized by its gas-lamp-style lighting and the grand Victorian architecture of the former law courts."
+        },
+        {
+         "type": "paragraph",
+         "text": "It serves as a social and cultural anchor for the city, bridging the gap between the bustling Inner Harbour and the historic commerce of Government Street."
+        },
+        {
+         "type": "fact",
+         "label": "Best for",
+         "text": "Summer artisan markets and history"
+        },
+        {
+         "type": "fact",
+         "label": "Known for",
+         "text": "The site of the original Fort Victoria"
+        },
+        {
+         "type": "fact",
+         "label": "Where",
+         "text": "Between the Inner Harbour and Government Street"
         },
         {
          "type": "heading",
@@ -651,7 +828,21 @@
        "blocks": [
         {
          "type": "paragraph",
-         "text": "Beacon Hill Park is Victoria's urban greenspace, a 200-acre landscape that serves as the backyard of the capital city. While many city parks are just a patch of grass, Beacon Hill is a diverse ecosystem of Garry Oak meadows, manicured floral gardens, and rugged coastline. It offers an immediate escape from the downtown bustle, providing a sanctuary where you can transition from watching a cricket match on a traditional pitch to standing at the Mile 0 marker of the Trans-Canada Highway in a single afternoon."
+         "text": "Beacon Hill Park is Victoria's urban greenspace, a 200-acre landscape that serves as the backyard of the capital city. While many city parks are just a patch of grass, Beacon Hill is a diverse ecosystem of Garry Oak meadows, manicured floral gardens, and rugged coastline."
+        },
+        {
+         "type": "paragraph",
+         "text": "It offers an immediate escape from the downtown bustle, providing a sanctuary where you can transition from watching a cricket match on a traditional pitch to standing at the Mile 0 marker of the Trans-Canada Highway in a single afternoon."
+        },
+        {
+         "type": "fact",
+         "label": "Best for",
+         "text": "Families, gardens and picnics"
+        },
+        {
+         "type": "fact",
+         "label": "Known for",
+         "text": "200 acres, with a 127-foot totem pole and Mile 0"
         },
         {
          "type": "heading",
@@ -677,7 +868,7 @@
          "items": [
           "Don't be surprised if you hear a loud, piercing cry, the park is home to a famous population of free-roaming peacocks. They are most active (and vocal) near the petting zoo and the central fountains.",
           "On the southwest corner of the park, you'll find the Terry Fox statue and the Mile 0 monument. It's a must-visit photo spot marking the official start of the 8,000km highway that spans the country.",
-          "If you are driving through the park, be aware of the extremely low speed limits and the frequent presence of pedestrians and wildlife. In 2026, many of the park's interior roads remain pedestrian-focused or restricted to local traffic to maintain the quiet atmosphere.",
+          "If you are driving through the park, be aware of the extremely low speed limits and the frequent presence of pedestrians and wildlife. Many of the park's interior roads remain pedestrian-focused or restricted to local traffic to maintain the quiet atmosphere.",
           "For a touch of old-world charm, check the schedule at the Beacon Hill Cricket Club. Watching a match on a sunny Saturday afternoon is a classic Victorian experience."
          ]
         },
@@ -695,6 +886,996 @@
           "The park is massive. If you plan to see everything from the Totem Pole to the Waterfront, wear comfortable walking shoes and bring water.",
           "Most main paths are paved and relatively flat, making the park highly accessible for strollers and wheelchairs, though some coastal trails are more rugged.",
           "While the peacocks and squirrels are used to humans, keep a respectful distance and avoid feeding them to ensure they stay healthy and wild."
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Outdoor attractions",
+     "places": [
+      {
+       "name": "Scenic Marine Route",
+       "img": "/prototype/media/articles/eba41939b0.webp",
+       "alt": "Aerial view of green coastal hills, farmland, and winding blue straits at sunset",
+       "blocks": [
+        {
+         "type": "paragraph",
+         "text": "The Scenic Marine Route in Victoria offers one of the most breathtaking drives along Vancouver Island's southern coast. Stretching from the Inner Harbour through the posh neighborhoods of Oak Bay and up toward the Saanich Peninsula, this route offers an immediate connection to the Pacific Ocean."
+        },
+        {
+         "type": "paragraph",
+         "text": "While many coastal drives are obscured by trees or buildings, the Marine Route provides unobstructed, 360-degree views of the Olympic Mountains and the Salish Sea, making it the ultimate way to see Victoria's wild side without ever leaving the comfort of your car."
+        },
+        {
+         "type": "fact",
+         "label": "Best for",
+         "text": "A scenic drive or a bike ride"
+        },
+        {
+         "type": "fact",
+         "label": "Time needed",
+         "text": "45 to 60 minutes without stops, at least 3 hours with them"
+        },
+        {
+         "type": "fact",
+         "label": "Where",
+         "text": "From the Inner Harbour along Dallas Road to Oak Bay and Mount Douglas"
+        },
+        {
+         "type": "heading",
+         "level": 4,
+         "text": "What to See & Do"
+        },
+        {
+         "type": "list",
+         "items": [
+          "**Dallas Road Waterfront:** This is the iconic first leg of the journey. Parallel to Beacon Hill Park, this stretch features a long, paved walkway atop the bluffs. Pull over to watch the paragliders catch the wind or descend the staircases to the driftwood-strewn beaches below.",
+          "**Clover Point Loop:** A paved peninsula that juts out into the ocean. It's a premier spot for kite-flying and storm-watching. It remains the best place to sit in your car with a coffee and watch the massive international cruise ships glide past.",
+          "**Oak Bay Marina & Village:** As the road winds into Oak Bay, the vibe shifts from rugged to refined. Stop here to see the luxury yachts, feed the resident harbor seals at the marina, or take a quick detour into the village for a high-end pastry or local gallery visit.",
+          "**Mount Douglas Park (The Summit):** Near the northern end of the route, take the turn-off to the summit of Mount Doug. You can drive all the way to the top for a high-altitude, bird's-eye view of the entire Saanich Peninsula, the Gulf Islands, and the distant mainland mountains."
+         ]
+        },
+        {
+         "type": "heading",
+         "level": 4,
+         "text": "Tips & Key Info"
+        },
+        {
+         "type": "list",
+         "items": [
+          "The route is officially marked by blue signs featuring a white totem pole logo. Just follow these markers from downtown, and they will guide you through the winding residential streets and coastal stretches without needing a GPS.",
+          "This route is famously windy, especially along Dallas Road. If you plan to walk the bluffs, bring a windbreaker, even on a sunny day, the Victoria mist and ocean breeze can be biting.",
+          "If you're feeling active, this is the premier cycling route in the city. There are dedicated bike lanes for much of the way, but be prepared for some rolling hills once you enter the Oak Bay and Ten Mile Point areas.",
+          "Stop at Willows Beach for a walk on the softest sand in Victoria. It's a shallow, protected bay that is much warmer for wading than the rugged beaches along Dallas Road."
+         ]
+        },
+        {
+         "type": "heading",
+         "level": 4,
+         "text": "Best time to visit"
+        },
+        {
+         "type": "list",
+         "items": [
+          "For calm waters: Early morning in July and August, when the Strait of Juan de Fuca is often glass-calm and the Olympic Mountains are crisp and clear.",
+          "For high drama: November through January during a West Coast Gale. The waves crashing against the seawall at Dallas Road are a spectacular display of nature's power.",
+          "For wildlife: September, when you can often spot whale spouts in the distance or seals basking on the offshore rocks near McNeill Bay.",
+          "If you drive straight through, it takes about 45 to 60 minutes. However, with stops at the major viewpoints, you should budget at least 3 hours to truly enjoy it.",
+          "Most viewpoints and beach access points offer free parking, but spots at Willows Beach and Clover Point can fill up fast on sunny weekends.",
+          "Cell service is excellent along the entire route, but your phone might occasionally roam onto a US tower across the water. Keep an eye on your data settings."
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Abkhazi Garden",
+       "img": "/prototype/media/articles/cc1ed579d5.webp",
+       "alt": "Winding stone garden paths and flowering trees across terraced mossy slopes at Abkhazi Garden",
+       "blocks": [
+        {
+         "type": "paragraph",
+         "text": "Abkhazi Garden, a 1.4-acre heritage estate, is a hidden gem in Victoria, offering a peaceful escape with its stunning blend of natural beauty and rich history."
+        },
+        {
+         "type": "paragraph",
+         "text": "This place's history dates back to 1946 when Prince and Princess Abkhazi, exiled from Russia, began creating the garden, transforming a rough landscape into a beautiful space over decades. The garden is known for its unique design, combining traditional European garden elements with the wild charm of the Pacific Northwest."
+        },
+        {
+         "type": "fact",
+         "label": "Best for",
+         "text": "Garden lovers and afternoon tea"
+        },
+        {
+         "type": "fact",
+         "label": "Known for",
+         "text": "A 1.4-acre garden begun in 1946 by Prince and Princess Abkhazi"
+        },
+        {
+         "type": "fact",
+         "label": "Cost",
+         "text": "Often by suggested donation"
+        },
+        {
+         "type": "heading",
+         "level": 4,
+         "text": "What to See & Do"
+        },
+        {
+         "type": "list",
+         "items": [
+          "**Teahouse:** Located in the original residence, the teahouse is famous for its elevated Four-Season Afternoon Tea. Visitors frequently mention the exceptional quality of the local ingredients and the stunning views over the garden from the dining room.",
+          "**Glaciated Rock Formations:** The garden is built directly into a sloping rock face. Look for the way the Prince used these natural features to create rooms, using the rock as both a structural element and a backdrop for rare rhododendrons.",
+          "**Summer House:** Perched at the highest point of the property, this small structure offers a quiet vantage point. It was designed as a place for the couple to watch the sunset and remains one of the most peaceful spots on the estate.",
+          "**Ponds:** Tucked away in the lower sections, these small, serene water features are surrounded by lush ferns and mosses, creating a cool microclimate even on the warmest summer days."
+         ]
+        },
+        {
+         "type": "heading",
+         "level": 4,
+         "text": "Tips & Key Info"
+        },
+        {
+         "type": "list",
+         "items": [
+          "If you plan to have tea, you must book well in advance. The teahouse is intimate and has limited seating, often filling up weeks ahead for weekend slots.",
+          "Before you visit, read a brief overview of Prince Nicholas and Princess Peggy Abkhazi. Knowing their history, from their separation during WWII to their reunion in Victoria, makes every bench and path in the garden feel more significant.",
+          "The garden often operates on a seasonal schedule and is typically closed on Mondays and Tuesdays. Always verify their current hours before heading out to the Fairfield area.",
+          "While the garden is maintained by the Land Conservancy of BC, entry is often by suggested donation. This supports the ongoing preservation of the site's unique Garry oak ecosystem."
+         ]
+        },
+        {
+         "type": "heading",
+         "level": 4,
+         "text": "Best Time to Visit"
+        },
+        {
+         "type": "list",
+         "items": [
+          "For the Rhododendrons: Late April and May, when the garden's massive heritage rhodos are in full, vibrant bloom.",
+          "For afternoon tea: Between 11:00 AM and 3:00 PM, providing the classic Victoria experience of refined dining in a historic setting.",
+          "For the colors: September and October, when the Japanese maples and native oaks turn brilliant shades of red and gold.",
+          "Due to its natural sloping terrain and rocky paths, parts of the garden may be challenging for those with significant mobility issues. However, the teahouse itself is accessible.",
+          "Street parking is available in the surrounding residential neighborhood, but it can be limited. Be mindful of local parking regulations to avoid a ticket.",
+          "Wear shoes with good grip. The paths can be uneven and the rock surfaces can be slippery when damp."
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Dallas Road Beach",
+       "img": "/prototype/media/articles/feb75660aa.webp",
+       "alt": "Driftwood logs lining a rocky Victoria beach beside clear blue ocean and bright sky",
+       "blocks": [
+        {
+         "type": "paragraph",
+         "text": "Dallas Road Beach is a rugged stretch of shoreline that serves as the city's favorite outdoor social hub. While many beaches are tucked-away coves, this beach is actually a series of pebbly inlets and rocky outcrops linked by the iconic 4km Dallas Road waterfront path."
+        },
+        {
+         "type": "paragraph",
+         "text": "It offers an immediate connection to the wild Salish Sea, providing a high-energy atmosphere where you can watch paragliders soar from the bluffs, kite surfers battle the waves, and cruise ships glide toward the horizon against the backdrop of the snow-capped Olympic Mountains."
+        },
+        {
+         "type": "fact",
+         "label": "Best for",
+         "text": "Dog walks, sunsets, tide pools and storm watching"
+        },
+        {
+         "type": "fact",
+         "label": "Cost",
+         "text": "Free, with free parking along the road"
+        },
+        {
+         "type": "heading",
+         "level": 4,
+         "text": "What to See & Do"
+        },
+        {
+         "type": "list",
+         "items": [
+          "**Spiral Beach:** Located at the foot of Cook Street, this is the most popular sandy/pebbly spot. It's famous for its dramatic driftwood piles and the steep, winding staircase that gives it its name.",
+          "**Off-Leash Social:** Dallas Road is arguably the most famous dog-walking spot in Canada. The grassy bluffs between the road and the path are an off-leash paradise where locals gather daily. Even if you don't have a dog, the pup-watching here is world-class.",
+          "**Storm Watching:** Unlike the protected Inner Harbour, Dallas Road takes the full force of the Pacific. On a windy day, head to the shoreline to watch massive swells crash against the rocks, a spectacular display of raw coastal power.",
+          "**Tide Pooling:** At low tide, the rocky sections near Holland Point reveal a miniature world of anemones, crabs, and sea stars. It's a great, free way to explore the region's marine biology up close."
+         ]
+        },
+        {
+         "type": "heading",
+         "level": 4,
+         "text": "Tips & Key Info"
+        },
+        {
+         "type": "list",
+         "items": [
+          "Even if it's 25°C downtown, it can feel like 15°C on Dallas Road due to the constant ocean breeze. Always bring a windbreaker; the Victoria mist can roll in quickly.",
+          "Don't bother bringing chairs. The beach is naturally furnished with massive pieces of cedar driftwood that have been smoothed by the ocean, perfect for a sunset perch.",
+          "In recent years, the city has added a seasonal beach mat and an accessible ramp near Memorial Crescent, making it one of the few places where those with mobility aids can get right down to the rocky shoreline.",
+          "If you have a kite, this is the place to fly it. The unique geography of the point creates consistent, strong thermals that attract enthusiasts from all over the island."
+         ]
+        },
+        {
+         "type": "heading",
+         "level": 4,
+         "text": "Best Time to Visit"
+        },
+        {
+         "type": "list",
+         "items": [
+          "For sunset: Late evening is non-negotiable. The sun sets directly over the water to the west, painting the Olympic Mountains in shades of pink and orange.",
+          "For whale spotting: Keep your eyes peeled in late summer and fall. It's not uncommon to see the spouts of Humpbacks or the fins of Orcas just a few hundred meters offshore.",
+          "For the goat run connection: If you're visiting in the morning, start at the Beacon Hill Children's Farm for the 10:10 AM goat run, then walk the five minutes down to the beach.",
+          "There is ample angled parking along the entire length of Dallas Road. It's free, but on sunny Sunday afternoons, you might have to circle a few times to snag a spot.",
+          "Public washrooms are located at the foot of Cook Street and at Clover Point. There are also plenty of benches and water fountains along the upper path.",
+          "The water here is bone-chillingly cold year-round. You'll see local cold-water dip groups here in the mornings, but most people stick to wading."
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Mount Tolmie Park",
+       "img": "/prototype/media/articles/379ff46a54.webp",
+       "alt": "Residential neighborhoods stretching toward the rocky hilltop of Mount Tolmie under dramatic clouds",
+       "blocks": [
+        {
+         "type": "paragraph",
+         "text": "Mount Tolmie Park is a 45-acre hilltop sanctuary that serves as the city's premier 360-degree lookout. While many local peaks require a grueling trek, this mountain is actually a highly accessible municipal park that allows you to drive or walk to the very top."
+        },
+        {
+         "type": "paragraph",
+         "text": "It offers an immediate, panoramic connection to the Greater Victoria landscape, providing a serene atmosphere where you can watch the city transition from day to night against a massive backdrop of the Olympic Mountains, the San Juan Islands, and the distant, snowy peak of Mount Baker."
+        },
+        {
+         "type": "fact",
+         "label": "Best for",
+         "text": "Sunrise, sunset and city lights"
+        },
+        {
+         "type": "fact",
+         "label": "Known for",
+         "text": "A 360-degree lookout you can drive to"
+        },
+        {
+         "type": "fact",
+         "label": "Cost",
+         "text": "Free"
+        },
+        {
+         "type": "heading",
+         "level": 4,
+         "text": "What to See & Do"
+        },
+        {
+         "type": "list",
+         "items": [
+          "**Concrete Summit:** The most famous feature is the large, flat concrete slab at the peak, a relic of a WWII defense system. It's the ultimate stage for the best views in the city, perfect for spinning in a circle to see everything from the University of Victoria to the downtown skyline.",
+          "**Garry Oak Meadows:** Wander through the protected meadows to see one of the rarest ecosystems in Canada. In the spring, these rocky slopes are covered in camas lilies and wildflowers, offering a peaceful, low-impact nature walk right in the middle of a residential neighborhood.",
+          "**University Lookout:** Because of its proximity to the UVic campus, the eastern side of the park offers a unique bird's-eye view of the university's distinct circular layout. It's a favorite spot for students to decompress between classes.",
+          "**Carson Bench:** Tucked behind the main concrete pad is a specific memorial bench, the Carson bench, often cited by locals as the single best seat in the city for watching the sunrise over the Haro Strait."
+         ]
+        },
+        {
+         "type": "heading",
+         "level": 4,
+         "text": "Tips & Key Info"
+        },
+        {
+         "type": "list",
+         "items": [
+          "Unlike Mount Douglas, which restricts vehicle access at certain times, Mount Tolmie's Mayfair Drive typically allows you to drive all the way to the summit parking lots throughout the day, making it the best choice for those with limited time or mobility.",
+          "Just like the coast, the summit can be significantly windier and cooler than the streets below. If you're planning to stay for sunset, bring a warm layer; the temperature drops quickly once the sun dips behind the Sooke foothills.",
+          "This is a spot for tripod-wielding photographers. If you're looking for that perfect shot of the city lights, arrive early to claim a spot on the viewing platforms, especially on clear Friday or Saturday nights.",
+          "The park features several wheelchair-accessible picnic tables near the roadside parking areas on Mayfair Drive, allowing everyone to enjoy a meal with a high-altitude view."
+         ]
+        },
+        {
+         "type": "heading",
+         "level": 4,
+         "text": "Best Time to Visit"
+        },
+        {
+         "type": "list",
+         "items": [
+          "For sunrise: If you're an early bird, Mount Tolmie is arguably better for sunrise than sunset. The sun peeks over the San Juan Islands to the east, often creating a stunning alpenglow on the Olympic Mountains to the south.",
+          "For the golden hour: Late afternoon is a local favorite. The light hits the Garry Oaks at a low angle, turning the meadows a deep gold and providing the perfect lighting for portraits or landscape shots.",
+          "For night skies: Once the sun goes down, stay for the City of Gardens light show. The view of Victoria's twinkling streetlights and the glowing Parliament Buildings in the distance is one of the most romantic sights in the region.",
+          "There are three distinct parking lots near the top. They are free but can fill up fast during the 30 minutes surrounding sunset. If the top lot is full, the lower lots are only a short, 2-minute walk from the peak.",
+          "While there are plenty of benches and scenic spots, note that there are no public restroom facilities on the mountain itself. Plan a stop at a nearby cafe in the Shelbourne or Cedar Hill area before you head up.",
+          "The park is dog-friendly, but pets must be kept under control. It's a popular spot for local pup-walking, so expect to meet plenty of four-legged neighbors on the trails."
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Clover Point Park",
+       "img": "/prototype/media/articles/e769b27c3c.webp",
+       "alt": "Paved coastal walking path with wooden split-rail fencing along a rocky ocean point",
+       "blocks": [
+        {
+         "type": "paragraph",
+         "text": "Clover Point Park is a 10-acre promontory that serves as the city's waterfront viewing platform. While much of the Dallas Road shoreline is defined by high bluffs, this low-lying point juts out directly into the Strait of Juan de Fuca, offering an immediate, front-row seat to the Salish Sea."
+        },
+        {
+         "type": "paragraph",
+         "text": "It provides a high-energy atmosphere where the wind is a constant companion, attracting kite flyers and paragliders who paint the sky with color against a massive backdrop of the Olympic Mountains."
+        },
+        {
+         "type": "fact",
+         "label": "Best for",
+         "text": "Kite flying, ship watching and an easy, flat walk"
+        },
+        {
+         "type": "fact",
+         "label": "Good to know",
+         "text": "Only about 17 parking stalls on the point"
+        },
+        {
+         "type": "heading",
+         "level": 4,
+         "text": "What to See & Do"
+        },
+        {
+         "type": "list",
+         "items": [
+          "**Kite & Wind Sports:** Clover Point is the undisputed wind capital of Victoria. On any given afternoon, you can watch massive power kites pull boarders through the waves or paragliders using the point's unique thermals to hover effortlessly above the grass.",
+          "**Ship Watching:** Because the point extends so far into the water, it feels like you can almost reach out and touch the international cruise ships and tankers as they navigate the shipping lanes. It is the premier spot in the city to watch the Swiftsure Yacht Race start every May.",
+          "**Red Chairs & Plaza:** Following a 2021 redesign, the point features a pedestrian-friendly plaza with Adirondack red chairs and picnic tables. It's a favorite spot for locals to grab a coffee and sit directly in the path of the salt spray and ocean breeze.",
+          "**Birdwatching:** This is a critical stop for migratory shorebirds. Keep an eye out for Black Oystercatchers working the rocks or Bald Eagles perched on the driftwood, often appearing unfazed by the human activity nearby."
+         ]
+        },
+        {
+         "type": "heading",
+         "level": 4,
+         "text": "Tips & Key Info"
+        },
+        {
+         "type": "list",
+         "items": [
+          "A major portion of the former driving loop has been converted into a pedestrian zone. While you can still drive onto the point, parking is now significantly limited to about 17 stalls, so be prepared to park on Dallas Road and walk in during peak times.",
+          "Clover Point is arguably the windiest spot in Victoria. Even on a warm day, the wind here can be biting; a heavy-duty windbreaker or fleece is essential if you plan to stay for more than a few minutes.",
+          "Unlike the steep stairs of Spiral Beach, the paved pathways at Clover Point are wide and flat, making it the most accessible spot on the waterfront for those using wheelchairs, walkers, or strollers to get right to the water's edge.",
+          "This is the city's favorite indoor outdoor activity. During winter gales, locals line up in the remaining parking stalls to watch the waves crash over the rocks from the safety of their cars."
+         ]
+        },
+        {
+         "type": "heading",
+         "level": 4,
+         "text": "Best Time to Visit"
+        },
+        {
+         "type": "list",
+         "items": [
+          "For sunrise: Because the point faces south and east, it offers a spectacular, unobstructed view of the sun rising over the Trial Islands and the San Juan archipelago.",
+          "For food trucks: During the summer months, Clover Point often hosts local food trucks in the evening, making it the premier spot for a dinner with a view without the restaurant price tag.",
+          "For low tide: Head to the eastern side of the point during low tide to explore some of the city's most accessible tide pools, filled with sea anemones and sculpins.",
+          "Parking directly on the point is free but extremely competitive. If the loop is full, look for spots along Dallas Road near the Ross Bay Cemetery, which is only a 5-minute scenic walk away.",
+          "There is a modern public washroom facility located right on the point, along with water fountains and several dedicated bike racks.",
+          "Be cautious near the water's edge during high surf. The rocks can be incredibly slippery, and rogue waves are known to occasionally wash over the lower ledges during winter storms."
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Westsong Walkway",
+       "img": "/prototype/media/articles/2b2c5d4206.webp",
+       "alt": "Wooden boardwalk curving beneath an overhanging tree overlooking calm harbor water in Victoria",
+       "blocks": [
+        {
+         "type": "paragraph",
+         "text": "Westsong Walkway is a 3km seaside passage that serves as Victoria's premier harbor-side stroll. While the Dallas Road bluffs offer rugged ocean views, the Westsong (also known as the Songhees Walkway) provides an intimate, winding tour of the working harbor."
+        },
+        {
+         "type": "paragraph",
+         "text": "It offers a refined and peaceful atmosphere where the path hugs the shoreline of the Songhees Peninsula, allowing you to watch the delicate dance of colorful harbor ferries and seaplanes against the sophisticated backdrop of the Fairmont Empress and the Parliament Buildings."
+        },
+        {
+         "type": "fact",
+         "label": "Best for",
+         "text": "A flat, paved harbor walk with a stroller or wheelchair"
+        },
+        {
+         "type": "fact",
+         "label": "Distance",
+         "text": "3 km"
+        },
+        {
+         "type": "fact",
+         "label": "Where",
+         "text": "Johnson Street Bridge to West Bay Marine Village"
+        },
+        {
+         "type": "heading",
+         "level": 4,
+         "text": "What to See & Do"
+        },
+        {
+         "type": "list",
+         "items": [
+          "**Johnson Street Bridge:** Start your walk at this Bascule bridge, a massive, blue sculptural feat of engineering that lifts to allow tall ships into the Upper Harbour. It is one of the most photographed modern structures in the city.",
+          "**Seaplane Ballet:** This is the best vantage point in Victoria to watch the de Havilland seaplanes take off and land. Sitting on one of the many benches along the path, you can hear the roar of the engines as they skip across the water toward Vancouver or Seattle.",
+          "**Indigenous Art & History:** The walkway is rich with the heritage of the Songhees Nation. Keep an eye out for interpretive signs and stunning contemporary carvings that honor the Lekwungen people, the traditional keepers of this land.",
+          "**Boom-Ma-Ketch Lookout:** A small, tucked-away viewpoint that provides a perfect, straight-line shot of the Inner Harbour. It's a favorite for artists who come to sketch the iconic silhouette of the city's historic architecture across the water."
+         ]
+        },
+        {
+         "type": "heading",
+         "level": 4,
+         "text": "Tips & Key Info"
+        },
+        {
+         "type": "list",
+         "items": [
+          "The Westsong Walkway is entirely paved and relatively flat. It is widely considered the most accessible and stroller-friendly waterfront walk in the Capital Region.",
+          "If you walk all the way to West Bay Marine Village and find your legs are tired, you don't have to walk back. You can hop on a Victoria Harbour Ferry for a scenic, hop-on-hop-off ride back to the Empress Hotel.",
+          "The walkway passes several high-end waterfront patios. Stop at Boom + Batten or LURE Restaurant & Bar for a cocktail just as the harbor lights begin to twinkle.",
+          "At low tide, several tiny pocket beaches appear along the rocks below the path. These are much quieter than Dallas Road Beach and are perfect for finding a quiet spot to read or watch the seals."
+         ]
+        },
+        {
+         "type": "heading",
+         "level": 4,
+         "text": "Best Time to Visit"
+        },
+        {
+         "type": "list",
+         "items": [
+          "For the morning glow: Walk early in the morning when the water is often still as a mirror, reflecting the sunrise off the glass buildings of the downtown skyline.",
+          "For sunset splendor: As the sun sets behind you over Esquimalt, the golden light hits the Parliament Buildings directly across the water, turning the entire Inner Harbour into a glowing postcard.",
+          "For holiday lights: In December, the walkway offers a front-row seat to the Lighted Ship Parade, where decorated boats circle the harbor in a festive display of holiday cheer.",
+          "You can find street parking near the Johnson Street Bridge or at the West Bay Marina end. There is also a small public lot near the Delta Ocean Pointe Resort, which serves as a central starting point.",
+          "There are public restrooms available at the West Bay Marine Village (the western end) and near the midpoint at the various hotel properties along the path.",
+          "The path is shared between pedestrians and cyclists. Stay to the right and keep an eye out for wheel traffic, especially on busy weekend afternoons."
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Thunderbird Park",
+       "img": "/prototype/media/articles/233213eec1.webp",
+       "alt": "Carved totem poles standing among pine branches in Thunderbird Park with the Empress behind",
+       "blocks": [
+        {
+         "type": "paragraph",
+         "text": "Thunderbird Park is Victoria's outdoor gallery of Indigenous monumental art, a small but high-impact urban space that serves as a powerful tribute to the living cultures of the First Nations of the Pacific Northwest."
+        },
+        {
+         "type": "paragraph",
+         "text": "Established in 1941 to preserve the region's carving traditions, the park is characterized by its dramatic collection of totem poles and the iconic Wawadit'la (Mungo Martin House), a traditional Kwakwaka'wakw big house."
+        },
+        {
+         "type": "paragraph",
+         "text": "It offers a solemn and respectful atmosphere nestled between the Royal BC Museum and the historic Helmcken House, creating a unique intersection of natural history and colonial architecture."
+        },
+        {
+         "type": "fact",
+         "label": "Best for",
+         "text": "Indigenous art and photographs"
+        },
+        {
+         "type": "fact",
+         "label": "Known for",
+         "text": "Totem poles and Wawadit'la, the Mungo Martin House"
+        },
+        {
+         "type": "fact",
+         "label": "Where",
+         "text": "Beside the Royal BC Museum"
+        },
+        {
+         "type": "heading",
+         "level": 4,
+         "text": "What to See & Do"
+        },
+        {
+         "type": "list",
+         "items": [
+          "**Totem Collection:** Wander among the towering poles that represent the distinct artistic styles of the Gitxsan, Haida, and Kwakwaka'wakw peoples. Visitors often mention the striking detail of the crest figures, including the thunderbirds, bears, and whales that tell ancestral stories.",
+          "**Wawadit'la (Mungo Martin House):** Observe the intricate painted facade of this traditional big house, which remains an active center for Indigenous ceremony and culture. While the interior is often closed to the public, the exterior carvings and paintings are a masterclass in Northwest Coast design.",
+          "**Carving Shed:** If you visit during the right time, you might see contemporary Indigenous artists at work. This open-air studio allows you to witness the traditional tools and techniques used to transform massive cedar logs into monumental works of art.",
+          "**Photography of the Forest:** Because the poles are grouped closely together, you can capture unique vertical shots that make the park feel like a forest of history. The contrast between the weathered cedar and the surrounding modern city provides a compelling visual narrative."
+         ]
+        },
+        {
+         "type": "heading",
+         "level": 4,
+         "text": "Tips & Key Info"
+        },
+        {
+         "type": "list",
+         "items": [
+          "These poles are not just sculptures; they are profound cultural documents. Visitors are encouraged to walk around them to see all sides but should avoid touching the wood to help preserve the carvings for future generations.",
+          "Take the time to read the plaques at the base of the major works. They provide essential context on the history of the Totem Restoration Programme and identify the specific carvers who created the replicas of original poles that were once at risk of decay.",
+          "Look for the Spindle Whorl carvings near the museum entrance. These honor the Lekwungen people, on whose traditional territory the city of Victoria was built.",
+          "The park is perfectly positioned as a resting point during a day of museum hopping. It's a quiet, shaded area where you can sit on a bench and decompress while surrounded by some of the most significant art in Canada."
+         ]
+        },
+        {
+         "type": "heading",
+         "level": 4,
+         "text": "Best Time to Visit"
+        },
+        {
+         "type": "list",
+         "items": [
+          "For the light: Early morning or late afternoon, when the sun hits the carvings at an angle, emphasizing the depth and texture of the wood.",
+          "For quiet reflection: Weekday mornings before the major tour buses arrive at the museum, allowing for a more intimate experience with the monumental art.",
+          "During public events: Keep an eye out for National Indigenous Peoples Day in June, when the park often becomes a vibrant stage for traditional dancing, drumming, and storytelling.",
+          "While there is no dedicated parking for the park, there is ample paid parking in the Royal BC Museum lot and street parking along Belleville and Douglas Streets.",
+          "Public washrooms and cafes are conveniently located just steps away inside the Royal BC Museum and the nearby Fairmont Empress.",
+          "The park features wide, paved pathways that are flat and fully accessible, making it easy for everyone to navigate between the different poles and the big house."
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Other interesting places",
+     "places": [
+      {
+       "name": "Market Square",
+       "img": "/prototype/media/articles/1a1fe82f84.webp",
+       "alt": "Brick courtyard of Market Square featuring wooden exterior stairs, balconies, and colorful banners",
+       "blocks": [
+        {
+         "type": "paragraph",
+         "text": "Market Square is Victoria's historic shopping destination, a vibrant open-air courtyard carved out of 19th-century brick warehouses."
+        },
+        {
+         "type": "paragraph",
+         "text": "While newer malls offer modern convenience, this site provides a tangible connection to the city's boomtown past, with three levels of independent boutiques and eateries encircling a sun-drenched central square."
+        },
+        {
+         "type": "paragraph",
+         "text": "It offers a relaxed yet energetic atmosphere in the heart of Old Town, characterized by its original ironwork, hidden staircases, and one of the best people-watching spots in the city."
+        },
+        {
+         "type": "fact",
+         "label": "Best for",
+         "text": "Independent shops and a drink in the courtyard"
+        },
+        {
+         "type": "fact",
+         "label": "Where",
+         "text": "Old Town, between Johnson and Pandora Streets"
+        },
+        {
+         "type": "heading",
+         "level": 4,
+         "text": "What to See & Do"
+        },
+        {
+         "type": "list",
+         "items": [
+          "**Historic Courtyard:** The square is built into a series of interconnected heritage buildings from the late 1800s. Visitors often suggest taking the time to explore the upper levels, where you can find unique vantage points of the brick masonry and the bustling courtyard below.",
+          "**Independent Boutiques:** Unlike the high-street brands found on Government Street, Market Square is a haven for local entrepreneurs. You can find everything from artisanal vegan soaps and handcrafted jewelry to rare vinyl records and vintage clothing.",
+          "**Casual Eateries:** The square features a diverse range of walk-up food stalls and sit-down cafes. Reviewers frequently highlight the courtyard seating as the perfect place to enjoy local craft beer or a quick international snack while listening to buskers.",
+          "**Seasonal Festivals:** Throughout the year, the central plaza serves as a stage for community events, ranging from outdoor film screenings and local craft fairs to live music during the Victoria Jazz Festival."
+         ]
+        },
+        {
+         "type": "heading",
+         "level": 4,
+         "text": "Tips & Key Info"
+        },
+        {
+         "type": "list",
+         "items": [
+          "The square is accessible through several narrow brick alleyways from Johnson, Pandora, and Store Streets.",
+          "The open-air nature of the courtyard makes it a favorite spot for locals with pets. Many of the individual shops are also pet-friendly, though it's always polite to ask before bringing a four-legged friend inside.",
+          "While the shops are covered by the historic overhangs, the central square is fully exposed. If it's raining, you can still browse the boutiques, but you'll want to move to the indoor sections of the adjacent buildings for dining.",
+          "Market Square is directly connected to Fan Tan Alley, making it easy to combine a visit with a tour of North America's narrowest street and the surrounding Chinatown district."
+         ]
+        },
+        {
+         "type": "heading",
+         "level": 4,
+         "text": "Best Time to Visit"
+        },
+        {
+         "type": "list",
+         "items": [
+          "For the vibe: Saturday afternoons in the summer, when the courtyard is at its liveliest with live music, tourists, and locals enjoying the sunshine.",
+          "For a quiet stroll: Weekday mornings right as the shops open at 10:00 AM, allowing you to appreciate the architectural details of the brickwork without the crowds.",
+          "During the holidays: In December, the square is beautifully decorated with traditional garlands and lights, often hosting local artisan Christmas markets that offer a cozy, old world festive atmosphere.",
+          "Street parking in Old Town can be tricky. Your best bet is the nearby Johnson Street Parkade, which offers the first hour of parking for free and is just a two-minute walk from the main entrance.",
+          "Public washrooms are available on the lower level of the square for patrons of the shops and restaurants.",
+          "While the main courtyard is flat and easily accessible, some of the historic shops on the upper levels are reached via steep staircases. However, elevator access is available for those who need it to reach the higher floors."
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Victoria Bug Zoo",
+       "img": "/prototype/media/articles/69eca65d6c.webp",
+       "alt": "Storefront entrance of the Victoria Bug Zoo with arched windows and passing cyclist",
+       "blocks": [
+        {
+         "type": "paragraph",
+         "text": "Victoria Bug Zoo is Victoria's interactive insectarium, a two-room mini-zoo that houses an incredible collection of live tropical insects from around the world."
+        },
+        {
+         "type": "paragraph",
+         "text": "While larger zoos focus on mammals, this site provides an intimate, up-close look at the planet's smallest giants, from giant walking sticks to glow-in-the-dark scorpions."
+        },
+        {
+         "type": "paragraph",
+         "text": "It offers a high-energy and educational atmosphere in the heart of downtown, characterized by its hands-on philosophy and some of the most enthusiastic guides in the city."
+        },
+        {
+         "type": "fact",
+         "label": "Best for",
+         "text": "Families and rainy days"
+        },
+        {
+         "type": "fact",
+         "label": "Time needed",
+         "text": "45 to 60 minutes"
+        },
+        {
+         "type": "fact",
+         "label": "Where",
+         "text": "Courtney Street"
+        },
+        {
+         "type": "heading",
+         "level": 4,
+         "text": "What to See & Do"
+        },
+        {
+         "type": "list",
+         "items": [
+          "**Bug Handling Experience:** The highlight for most visitors is the opportunity to hold some of the residents. Under the careful supervision of expert guides, you can have a giant millipede walk across your hand or get eye-to-eye with a praying mantis, an experience visitors often describe as a fear-conquering thrill.",
+          "**Glow-in-the-Dark Scorpions:** Head to the darkened display cases to see Emperor Scorpions under ultraviolet light. Witnessing these arachnids glow a bright neon green is a favorite moment for children and photography enthusiasts alike.",
+          "**Canada's Largest Ant Farm:** Observe the complex social structure of a massive leafcutter ant colony. You can watch the ants march along transparent tubes throughout the room, carrying bits of leaves to their underground fungus gardens.",
+          "**Alien Gallery:** Discover some of the most bizarre-looking creatures on earth, including orchid mantises that look like flowers and assassin bugs. The guides provide fascinating commentary on the unique survival strategies and superpowers of these tiny predators."
+         ]
+        },
+        {
+         "type": "heading",
+         "level": 4,
+         "text": "Tips & Key Info"
+        },
+        {
+         "type": "list",
+         "items": [
+          "Don't just walk through on your own. Tours run continuously and are included with admission; the guides are famous for their ability to make even the creepiest crawlies seem fascinating and approachable through storytelling.",
+          "You are encouraged to take photos, but flash is strictly prohibited to avoid stressing the animals. The indoor lighting can be dim, so adjust your camera settings accordingly before you start your tour.",
+          "The zoo is located in two large rooms. While it may look small from the outside, the level of interaction means most visitors spend about 45 to 60 minutes inside to get the full experience.",
+          "The entrance features a unique gift shop where you can find insect-themed jewelry, educational books, and even edible bug snacks like cricket lollipops for the truly adventurous.",
+          "For a quieter experience visit on Weekday mornings right when they open at 11:00 AM. This is often when you'll get more one-on-one time with the guides and a better chance to handle multiple insects.",
+          "Because it is entirely indoors and centrally located, it is the premier rainy day refuge for families exploring the Inner Harbour area.",
+          "During Spring Break or summer holidays, it can get very busy. If you're visiting during these times, aim for the last hour before closing to avoid the largest groups.",
+          "Located on Courtney Street, there is plenty of city-metered street parking nearby, as well as several public parkades within a three-minute walk.",
+          "The zoo is fully accessible for strollers and wheelchairs. While there are no restrooms inside the tiny zoo itself, there are public facilities available in the adjacent buildings and hotels.",
+          "It is an affordable downtown attraction, and tickets are valid for the entire day, meaning you can leave for lunch and come back for another tour later in the afternoon."
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Government Street",
+       "img": "/prototype/media/articles/06ed18de1f.webp",
+       "alt": "Historic brick storefronts and flower-hung streetlights along Government Street in Victoria",
+       "blocks": [
+        {
+         "type": "paragraph",
+         "text": "Government Street is Victoria's grand boulevard, serving as the city's primary pedestrian artery and cultural showcase. While other streets are purely commercial, this historic thoroughfare acts as a ceremonial link between the Inner Harbour and the heart of Old Town."
+        },
+        {
+         "type": "paragraph",
+         "text": "It offers a sophisticated and lively atmosphere characterized by its meticulously preserved 19th-century architecture, hanging flower baskets, and a high concentration of heritage businesses that define the classic Victoria experience."
+        },
+        {
+         "type": "fact",
+         "label": "Best for",
+         "text": "Shopping, heritage buildings and buskers"
+        },
+        {
+         "type": "fact",
+         "label": "Where",
+         "text": "From the Inner Harbour to Old Town"
+        },
+        {
+         "type": "heading",
+         "level": 4,
+         "text": "What to See & Do"
+        },
+        {
+         "type": "list",
+         "items": [
+          "**Heritage Architecture:** Stroll past some of the city's most significant buildings, including the former Bank of British Columbia. Visitors often note the intricate stonework and the majestic scale of the structures, which house everything from luxury boutiques to local legends.",
+          "**Sweater Row and Souvenirs:** This is the destination for high-quality West Coast goods. From authentic Cowichan sweaters to artisan chocolates at Rogers' Chocolates, the street is a curated gallery of regional craftsmanship.",
+          "**Indigenous Art Galleries:** The southern end of the street features several premier galleries showcasing Northwest Coast Indigenous art. Look for the stunning cedar carvings, silver jewelry, and prints that celebrate the heritage of the local First Nations.",
+          "**Street Performance Hub:** During the summer months, the sidewalks become a stage for world-class buskers. From bagpipers to classically trained musicians, the entertainment provides a constant soundtrack to your walk.",
+          "**Munro's Books:** Often cited as one of the most beautiful bookstores in the world, this landmark is housed in a magnificent neo-classical bank building. Even if you aren't looking for a book, the high ceilings and murals are a must-see architectural highlight.",
+          "**Bard & Banker:** Located in another historic bank building, this pub offers a grand atmosphere. Visit for live music and to admire the opulent interior, which features original teller counters and mahogany bars."
+         ]
+        },
+        {
+         "type": "heading",
+         "level": 4,
+         "text": "Tips & Key Info"
+        },
+        {
+         "type": "list",
+         "items": [
+          "Large sections of the street are often closed to vehicle traffic or have significantly widened sidewalks. This makes it the most comfortable and safest area for leisurely walking and window shopping in the downtown core.",
+          "Don't just visit during the day. As the sun sets, the street is lit by thousands of small lights that line the buildings, creating a romantic, European-style ambiance that is perfect for a post-dinner stroll.",
+          "For the Victoria vibe, visit late morning on a sunny day, when the hanging baskets are in full bloom and the street is buzzing with locals and visitors heading toward the harbor.",
+          "In December, Government Street becomes the city's festive center, featuring elaborate window displays and traditional decorations that make it feel like a scene from a Dickens novel.",
+          "Visiting on weekday mornings before 10:00 AM allow you to photograph the historic facades and empty streets before the retail shops open their doors.",
+          "There is no parking directly on the busiest blocks. Your best option is the Bastion Square or View Street parkades, which are both just a short block away and offer the first hour free.",
+          "While individual shops don't always have restrooms, the street is centrally located near the Fairmont Empress and the Royal BC Museum, both of which have accessible public facilities.",
+          "The street is exceptionally well-maintained with flat, wide sidewalks and frequent curb cuts, making it fully accessible for wheelchair users and strollers."
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Ogden Point Terminal",
+       "img": "/prototype/media/articles/4e6be02e0c.webp",
+       "alt": "Long paved breakwater walkway with metal railings leading out under bright coastal sun",
+       "blocks": [
+        {
+         "type": "paragraph",
+         "text": "Ogden Point Terminal is a massive 30-acre facility that serves as the city's primary gateway for international cruise ships. While much of the waterfront is dedicated to leisure, this site provides a fascinating glimpse into the city's maritime industry and global connections."
+        },
+        {
+         "type": "paragraph",
+         "text": "It offers a high-energy, bustling atmosphere where thousands of visitors arrive daily during the summer months, creating a vibrant entry point characterized by its massive concrete piers, colorful murals, and the iconic breakwater walk that extends deep into the ocean."
+        },
+        {
+         "type": "fact",
+         "label": "Best for",
+         "text": "The breakwater walk and cruise ship spotting"
+        },
+        {
+         "type": "fact",
+         "label": "Known for",
+         "text": "A 762-meter breakwater with the Unity Wall murals"
+        },
+        {
+         "type": "heading",
+         "level": 4,
+         "text": "What to See & Do"
+        },
+        {
+         "type": "list",
+         "items": [
+          "**Breakwater Walk:** This is the terminal's most famous feature, a 762-meter concrete walkway that allows you to walk right out into the middle of the Juan de Fuca Strait. It features protective railings and lower pathways that get you remarkably close to the spray of the waves.",
+          "**Unity Wall:** Observe one of the largest outdoor mural projects in Canada. This stunning collection of First Nations art adorns the concrete blocks of the breakwater, depicting the history and culture of the Lekwungen people through vibrant, large-scale imagery.",
+          "**Cruise Ship Spotting:** During the peak season (April to October), the terminal hosts some of the world's largest cruise vessels. From the public viewing areas, you can appreciate the sheer scale of these floating cities as they dock just meters from the shore.",
+          "**Helicopter & Seaplane Activity:** The terminal is a hub for aerial sightseeing. You can watch helicopters from Helijet take off and land at the nearby pad, providing a constant sense of motion and excitement to the area."
+         ]
+        },
+        {
+         "type": "heading",
+         "level": 4,
+         "text": "Tips & Key Info"
+        },
+        {
+         "type": "list",
+         "items": [
+          "The breakwater is a favorite for local power walkers and photographers. Reviewers often suggest heading to the very end to reach the lighthouse, which provides an unobstructed view of the Olympic Mountains and the Victoria skyline.",
+          "Take the time to read the interpretive signs near the murals. They provide essential context on the collaboration between the Greater Victoria Harbour Authority and local Indigenous artists to turn a piece of industrial infrastructure into a cultural landmark.",
+          "The Breakwater Bistro, right at the entrance to the terminal, offers a patio with a front-row seat to the action. It's the premier spot for a local craft beer or coffee after you've finished your walk along the sea wall.",
+          "The breakwater is lined with modern lighting that makes it safe and beautiful for a nighttime stroll. The glow of the path against the dark water creates one of the most serene evening atmospheres in the city.",
+          "For wildlife sighting, visit on late afternoon during a rising tide. It is very common to see harbor seals playing near the piers or river otters scurrying along the lower rocks of the breakwater.",
+          "Because the terminal faces west, it offers a dramatic perspective of the sun dipping behind the Esquimalt peninsula, often silhouetting the docked ships in brilliant orange and pink.",
+          "There is a paid public parking lot located directly at the terminal entrance. While it can get busy when ships are in, it is the most convenient option for accessing the breakwater and Unity Wall.",
+          "Modern public washrooms and water fountains are available near the entrance to Pier A and at the Breakwater Bistro.",
+          "The upper path of the breakwater is wide, flat, and fully accessible for wheelchairs and strollers. However, the lower path involves stairs and is not accessible for those with mobility aids."
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Cattle Point Urban Star Park",
+       "img": "/prototype/media/articles/0ba0482fc7.webp",
+       "alt": "Wooden bench with a perched black bird overlooking blue water and a snowy mountain",
+       "blocks": [
+        {
+         "type": "paragraph",
+         "text": "Cattle Point Urban Star Park is a scenic promontory in the Oak Bay neighborhood designated as one of only a handful of Urban Star Parks in Canada."
+        },
+        {
+         "type": "paragraph",
+         "text": "While most coastal lookouts are designed for daytime vistas, this site is a carefully protected dark-sky refuge, offering an immediate connection to the cosmos without the interference of heavy city light pollution."
+        },
+        {
+         "type": "paragraph",
+         "text": "It provides a serene and contemplative atmosphere, characterized by its rugged rocky shoreline, expansive meadows, and an unobstructed 270-degree view of the Salish Sea and the night sky."
+        },
+        {
+         "type": "fact",
+         "label": "Best for",
+         "text": "Stargazing and photography"
+        },
+        {
+         "type": "fact",
+         "label": "Where",
+         "text": "Oak Bay, on Beach Drive"
+        },
+        {
+         "type": "fact",
+         "label": "Cost",
+         "text": "Free"
+        },
+        {
+         "type": "heading",
+         "level": 4,
+         "text": "What to See & Do"
+        },
+        {
+         "type": "list",
+         "items": [
+          "**Celestial Dome:** As a designated Star Park, this is the absolute best spot in the Greater Victoria area for stargazing. On clear nights, visitors report being able to see the Milky Way, major constellations, and even meteor showers with the naked eye.",
+          "**Scenic Circle Drive:** The park is a major stop along the Beach Drive scenic route. Even during the day, the two paved loop roads offer a front-row seat to the ocean, allowing you to pull over and watch the currents of the Enterprise Channel churn against the rocks.",
+          "**Maritime History:** Look for the various commemorative plaques and the old boat ramp. The point has a deep history as a landing spot for cattle being swum ashore from steamships in the late 1800s, which gives the park its unique name.",
+          "**Wildlife Watching:** During the day, the rocky outcroppings are a favorite haunt for harbor seals and various shorebirds. Visitors often note that it's a prime location for spotting river otters playing in the kelp beds just offshore."
+         ]
+        },
+        {
+         "type": "heading",
+         "level": 4,
+         "text": "Tips & Key Info"
+        },
+        {
+         "type": "list",
+         "items": [
+          "If you visit at night, local astronomers suggest avoiding the use of bright white flashlights or car high-beams. Using a red-light filter on your phone or flashlight helps preserve your night vision and respects other stargazers.",
+          "Because the point juts out into the ocean, it is exceptionally exposed to the elements. Even on a warm summer evening, the wind coming off the water can be biting; always bring a windbreaker or a warm blanket if you plan to stay for the stars.",
+          "This is a premier location for long-exposure night photography. The lack of streetlights near the water's edge allows photographers to capture the stars reflecting in the tide pools or the lights of the San Juan Islands shimmering in the distance.",
+          "The park is home to several rare and endangered plant species, including the Garry Oak ecosystem. Stay on the designated rocky paths or the paved areas to avoid trampling the sensitive native flora."
+         ]
+        },
+        {
+         "type": "heading",
+         "level": 4,
+         "text": "Best Time to Visit"
+        },
+        {
+         "type": "list",
+         "items": [
+          "For Stargazing: New moon phases or during major astronomical events like the Perseid meteor shower in August. Check a clear sky forecast specifically for Oak Bay before heading out.",
+          "For the Blue Hour: The 30 minutes after sunset, when the sky turns a deep indigo and the lights of the Trial Islands Lighthouse begin to blink, creating a magical atmosphere for walkers.",
+          "For Storm Watching: During winter southeasterly gales, the waves at Cattle Point are some of the most dramatic in the city, frequently washing over the lower parking areas.",
+          "There are two distinct parking loops with ample space. Parking is free, but note that the park technically has a 10:00 PM closure time for vehicles, though stargazers are generally welcome if they remain quiet and respectful.",
+          "There are no public washrooms or water fountains directly at the point. The nearest facilities are located a short two-minute drive away at Willows Beach.",
+          "The upper parking loops provide excellent views for those who wish to stay in their vehicles. However, the paths down to the rocky shoreline are uneven and can be slippery, making them less suitable for those with mobility aids."
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Save-On-Foods Memorial Centre",
+       "img": "/prototype/media/articles/dee013fee6.webp",
+       "alt": "Glass entrance doors beneath the Save-On-Foods Memorial Centre sign in Victoria",
+       "blocks": [
+        {
+         "type": "paragraph",
+         "text": "Save-On-Foods Memorial Centre is a state-of-the-art 7,000-seat facility that serves as the heartbeat of the city's major event scene. Built on the site of the historic Victoria Memorial Arena (the Barn on Blanshard), this modern venue is the home ice for the Victoria Royals of the Western Hockey League."
+        },
+        {
+         "type": "paragraph",
+         "text": "It offers a high-energy, electric atmosphere where fans gather for everything from heavy-hitting hockey games and world-class concerts to figure skating championships and community trade shows."
+        },
+        {
+         "type": "fact",
+         "label": "Best for",
+         "text": "Victoria Royals hockey and concerts"
+        },
+        {
+         "type": "fact",
+         "label": "When",
+         "text": "Hockey from September to March"
+        },
+        {
+         "type": "heading",
+         "level": 4,
+         "text": "What to See & Do"
+        },
+        {
+         "type": "list",
+         "items": [
+          "**Victoria Royals Hockey:** Experience the city's sporting passion firsthand. The arena provides superior sightlines, ensuring there isn't a bad seat in the house to watch the fast-paced action of WHL hockey.",
+          "**Lion's Den Restaurant:** For a more refined evening, visit this fine-dining establishment located within the arena. It offers a unique dinner and a show perspective, allowing you to enjoy a meal while overlooking the event floor.",
+          "**World-Class Concerts:** The venue has hosted legendary acts from Rod Stewart (who opened the arena in 2005) to Elton John and Aerosmith. Its acoustics are designed specifically to handle large-scale touring productions.",
+          "**Public Skating:** On select dates, the arena opens its doors to the public. You can lace up your skates and take to the same ice used by the pros, often accompanied by music and special lighting."
+         ]
+        },
+        {
+         "type": "heading",
+         "level": 4,
+         "text": "Tips & Key Info"
+        },
+        {
+         "type": "list",
+         "items": [
+          "The venue is cashless. Ensure you have a debit or credit card ready for all concession and merchandise purchases.",
+          "Like many major venues, the Memorial Centre has a strict no-entry policy. Once you scan your ticket and enter, you cannot leave and return, so make sure you have everything you need from your car before heading to the gates.",
+          "Avoid bringing large bags. To speed up security, only small purses are permitted; backpacks and oversized bags will be turned away at the door and must be returned to your vehicle.",
+          "Security requires all water bottles to be emptied before entry. While there are limited refill stations (primarily near Gate 3), you can often ask for a cup of water at quieter concession stands to stay hydrated during a long event."
+         ]
+        },
+        {
+         "type": "heading",
+         "level": 4,
+         "text": "Best Time to Visit"
+        },
+        {
+         "type": "list",
+         "items": [
+          "For Hockey Season: Between September and March, when the Victoria Royals play their home games. Friday and Saturday night games offer the most vibrant local atmosphere.",
+          "For Major Concerts: Check the seasonal schedule for big name tours. The venue often serves as the only Vancouver Island stop for major international artists.",
+          "For Victoria at Dusk: During the Family Day weekend in February, the area around the arena often becomes a hub for city-wide light festivals and illuminated art walks.",
+          "The on-site lot is managed by Robbins Parking and typically charges a flat rate of $15.00 during events. It fills up very quickly; many locals prefer to park in the nearby North Park residential area or use the parkades downtown and walk the 10 minutes to the arena.",
+          "All entrances and washrooms are fully wheelchair accessible. Elevators are located at Gates 1 and 3 to provide access to the club lounge and suite levels.",
+          "The venue offers upgraded, complimentary bike parking behind the arena near Gate 3, making cycling one of the most efficient ways to beat the post-game traffic."
+         ]
+        }
+       ]
+      },
+      {
+       "name": "The Bay Centre",
+       "img": "/prototype/media/articles/9500666f00.webp",
+       "alt": "Arched brick entrance of The Bay Centre behind a stone fountain and patio umbrellas",
+       "blocks": [
+        {
+         "type": "paragraph",
+         "text": "The Bay Centre is Victoria's premier urban shopping destination, an architecturally striking multi-level mall that occupies an entire city block in the heart of the central business district."
+        },
+        {
+         "type": "paragraph",
+         "text": "This center is a sophisticated vertical experience, blending a modern retail environment with the historic charm of Government and Douglas Streets."
+        },
+        {
+         "type": "paragraph",
+         "text": "It offers a climate-controlled sanctuary for over 7 million guests a year, providing a diverse atmosphere where international brands like Winners coexist with unique local boutiques and one of the city's most scenic food terraces."
+        },
+        {
+         "type": "fact",
+         "label": "Best for",
+         "text": "Shopping and lunch out of the rain"
+        },
+        {
+         "type": "fact",
+         "label": "Where",
+         "text": "Between Government and Douglas Streets"
+        },
+        {
+         "type": "heading",
+         "level": 4,
+         "text": "What to See & Do"
+        },
+        {
+         "type": "list",
+         "items": [
+          "**Urban Architecture:** Take a moment to look up. The mall is famous for its soaring glass atriums and open-concept design that allows natural light to flood all four levels. The bridge-like walkways between stores offer great interior views of the bustling retail floors.",
+          "**Victoria Market Collective:** Located on the second level, this is the premier spot for those looking to shop local. It features a curated selection of handmade goods from over 100 Vancouver Island artisans, ranging from botanical skincare to West Coast art.",
+          "**Food Terrace Patio:** Head to the fourth floor for more than just a quick bite. The newly redesigned Food Terrace features an outdoor patio that offers rare, elevated skyline views of downtown Victoria, a perfect, affordable spot for an alfresco lunch.",
+          "**Festival of Trees:** If you visit during the holiday season, the hallways are transformed into a sparkling forest for the annual BC Children's Hospital Festival of Trees. It is a beloved local tradition where dozens of uniquely decorated trees are put on display for charity."
+         ]
+        },
+        {
+         "type": "heading",
+         "level": 4,
+         "text": "Tips & Key Info"
+        },
+        {
+         "type": "list",
+         "items": [
+          "Before you start shopping, stop by the Guest Services desk on the lower level. They offer a complimentary Visitor Savings pass that provides exclusive discounts and deals for out-of-town guests at dozens of participating retailers.",
+          "Because the mall spans a full block, there are entrances on Government, Douglas, View, and Fort Streets. The Government Street entrance is often the most festive, while the View Street entrance provides the most direct access to the parkade.",
+          "The Bay Centre Parkade offers the first hour of parking for free on Saturdays and is often free after 4:00 PM on weekdays. This is widely considered the best parking hack for anyone running quick errands in the downtown core.",
+          "For those driving electric, the parkade features several free charging stations. They are popular and operate on a first-come, first-served basis, so aim for an early morning arrival if you need a boost.",
+          "This is the city's go-to spot when the Victoria mist turns into a downpour.",
+          "Between 11:30 AM and 1:30 PM, the Food Terrace is the social hub for downtown office workers, providing a high-energy, authentic local atmosphere.",
+          "Visiting during holidays from late November through December is non-negotiable. With the Festival of Trees, it is arguably the most festive indoor space in the city.",
+          "The entrance to the underground parkade is located on View Street. Note that the parkade typically closes at 10:00 PM, so ensure you retrieve your vehicle before the gates lock for the night.",
+          "High-quality public washrooms, baby-changing stations, and nursing rooms are located on the fourth floor near the Food Terrace. There is also a Service Canada office located on the upper level for those needing federal services.",
+          "The mall is fully equipped with multiple elevators and escalators, making all four levels easily accessible for wheelchairs, walkers, and strollers. Designated accessible parking spots are located near the parkade elevators."
          ]
         }
        ]
@@ -728,6 +1909,10 @@
   },
   {
    "id": "whale-watching",
+   "hero": {
+    "img": "/prototype/media/articles/0410260397.webp",
+    "alt": "Orca breaching headfirst out of glassy blue water with distant pale mountains"
+   },
    "label": "Whale watching",
    "name": "Whale watching",
    "intro": "Tours leave from the Inner Harbour and nearby waterfront, and most trips last 3 to 3.5 hours.",
@@ -735,11 +1920,19 @@
    "sections": [
     {
      "type": "paragraph",
-     "text": "Victoria is one of the best places in British Columbia to go whale watching. Set on the southern tip of Vancouver Island, the city has direct access to the Salish Sea, where tours regularly search for orcas, humpbacks, gray whales, and minke whales, along with porpoises, seals, sea lions, and seabirds. That combination of marine wildlife and beautiful coastal scenery is a big reason whale watching has become one of Victoria's signature experiences."
+     "text": "Victoria is one of the best places in British Columbia to go whale watching. Set on the southern tip of Vancouver Island, the city has direct access to the Salish Sea, where tours regularly search for orcas, humpbacks, gray whales, and minke whales, along with porpoises, seals, sea lions, and seabirds."
     },
     {
      "type": "paragraph",
-     "text": "What makes Victoria especially appealing is that whale watching here feels easy to add to almost any trip. Tours leave from the Inner Harbour and nearby waterfront areas, so you do not have to travel far to get out on the water. At the same time, the experience still feels dramatic and wild, with open-sea views, island scenery, and the possibility of seeing some of the west coast's most iconic animals in their natural environment."
+     "text": "That combination of marine wildlife and beautiful coastal scenery is a big reason whale watching has become one of Victoria's signature experiences."
+    },
+    {
+     "type": "paragraph",
+     "text": "What makes Victoria especially appealing is that whale watching here feels easy to add to almost any trip. Tours leave from the Inner Harbour and nearby waterfront areas, so you do not have to travel far to get out on the water."
+    },
+    {
+     "type": "paragraph",
+     "text": "At the same time, the experience still feels dramatic and wild, with open-sea views, island scenery, and the possibility of seeing some of the west coast's most iconic animals in their natural environment."
     },
     {
      "type": "heading",
@@ -783,6 +1976,20 @@
      "alt": "A humpback whale lifting its dripping black tail fluke above rippled ocean water"
     },
     {
+     "type": "figure",
+     "src": "/prototype/media/articles/6b7b76cb8d.webp",
+     "w": 1200,
+     "h": 744,
+     "alt": "Several brown sea lions resting and interacting on a rocky coastal outcrop"
+    },
+    {
+     "type": "figure",
+     "src": "/prototype/media/articles/a25d060537.webp",
+     "w": 1200,
+     "h": 960,
+     "alt": "Three seabirds gliding above curling ocean waves against a pale dusk sky"
+    },
+    {
      "type": "paragraph",
      "text": "The big three of Victoria's waters are the Orca (Killer Whale), the Humpback Whale, and the Gray Whale."
     },
@@ -791,6 +1998,7 @@
      "items": [
       "**Orcas:** You may encounter two distinct types: the mammal-hunting Bigg's orcas and the salmon-eating Southern Residents.",
       "**Humpbacks:** Known for their acrobatic breaches and massive tail slaps, humpbacks have made a spectacular comeback in the Salish Sea over the last decade.",
+      "**Gray Whales:** Most often seen in spring, from March to May, on their migration.",
       "**Other Wildlife:** Keep your binoculars ready for minke whales, harbor seals, Steller and California sea lions, porpoises, and a vast array of seabirds, including bald eagles and puffins."
      ]
     },
@@ -845,7 +2053,11 @@
     },
     {
      "type": "paragraph",
-     "text": "Well-known Victoria operators include Orca Spirit Adventures, Eagle Wing Whale & Wildlife Tours, Prince of Whales, and SpringTide Whale Watching & Eco Tours. Each offers slightly different vessel styles and trip formats, so comparing comfort level and departure style matters as much as comparing price. Most top-tier companies offer a 95% or higher sighting success rate. If you do not see a whale during your trip, these operators typically provide a complimentary voucher for a future tour."
+     "text": "Well-known Victoria operators include Orca Spirit Adventures, Eagle Wing Whale & Wildlife Tours, Prince of Whales, and SpringTide Whale Watching & Eco Tours. Each offers slightly different vessel styles and trip formats, so comparing comfort level and departure style matters as much as comparing price."
+    },
+    {
+     "type": "paragraph",
+     "text": "Most top-tier companies offer a 95% or higher sighting success rate. If you do not see a whale during your trip, these operators typically provide a complimentary voucher for a future tour."
     },
     {
      "type": "heading",
@@ -853,10 +2065,12 @@
      "text": "Top-Rated Tour Operators"
     },
     {
-     "type": "list",
-     "items": [
-      "Eagle Wing Tours is a carbon-neutral industry leader known for its high-performance catamarans and strong educational focus. Their tours typically last 3 to 3.5 hours, though they also offer extended Wildlife Safaris during peak season. Vessel options include open-air catamarans for a more immersive experience and semi-covered boats for added protection from the elements. Onboard naturalists provide detailed scientific insight into the local ecosystem and marine conservation, and guests are given access to high-end optics and binoculars."
-     ]
+     "type": "paragraph",
+     "text": "Eagle Wing Tours is a carbon-neutral industry leader known for its high-performance catamarans and strong educational focus. Their tours typically last 3 to 3.5 hours, though they also offer extended Wildlife Safaris during peak season."
+    },
+    {
+     "type": "paragraph",
+     "text": "Vessel options include open-air catamarans for a more immersive experience and semi-covered boats for added protection from the elements. Onboard naturalists provide detailed scientific insight into the local ecosystem and marine conservation, and guests are given access to high-end optics and binoculars."
     },
     {
      "type": "figure",
@@ -866,10 +2080,16 @@
      "alt": "White whale watching boat cruising past a smaller Zodiac near a coastal shoreline"
     },
     {
-     "type": "list",
-     "items": [
-      "Prince of Whales is a long-established operator that received a Viator Experience Award in 2023. It features the Salish Sea Eclipse, a custom-built, environmentally friendly catamaran with three viewing levels. Tour options include the standard 3.5-hour whale-watching trip as well as full-day Ultimate Day Tours connecting Victoria and Vancouver. Guests can choose between high-speed Zodiacs for a more thrilling ride or large, stable catamarans with multiple viewing decks. A complimentary professional photo package is often included, featuring high-quality images from the specific trip. Their flagship vessel is designed for both environmental efficiency and passenger comfort across all age groups."
-     ]
+     "type": "paragraph",
+     "text": "Prince of Whales is a long-established operator that received a Viator Experience Award in 2023. It features the Salish Sea Eclipse, a custom-built, environmentally friendly catamaran with three viewing levels."
+    },
+    {
+     "type": "paragraph",
+     "text": "Tour options include the standard 3.5-hour whale-watching trip as well as full-day Ultimate Day Tours connecting Victoria and Vancouver. Guests can choose between high-speed Zodiacs for a more thrilling ride or large, stable catamarans with multiple viewing decks."
+    },
+    {
+     "type": "paragraph",
+     "text": "A complimentary professional photo package is often included, featuring high-quality images from the specific trip. Their flagship vessel is designed for both environmental efficiency and passenger comfort across all age groups."
     },
     {
      "type": "figure",
@@ -879,10 +2099,12 @@
      "alt": "Yellow-and-black whale watching catamaran crossing calm water beneath hazy mountains at dusk"
     },
     {
-     "type": "list",
-     "items": [
-      "Orca Spirit Adventures is known for offering both high-speed Zodiac adventures and comfortable covered boat tours. The company is carbon-neutral and includes a hydrophone on its Zodiac tours, allowing passengers to listen to whale calls in real time. Tours usually last around 3 hours, with both morning and afternoon departures, as well as seasonal sunset tours during the summer. Their fleet includes open-air Zodiacs and large heated cruisers with indoor seating and washrooms. Covered boat options also make them a comfortable choice for winter excursions."
-     ]
+     "type": "paragraph",
+     "text": "Orca Spirit Adventures is known for offering both high-speed Zodiac adventures and comfortable covered boat tours. The company is carbon-neutral and includes a hydrophone on its Zodiac tours, allowing passengers to listen to whale calls in real time."
+    },
+    {
+     "type": "paragraph",
+     "text": "Tours usually last around 3 hours, with both morning and afternoon departures, as well as seasonal sunset tours during the summer. Their fleet includes open-air Zodiacs and large heated cruisers with indoor seating and washrooms. Covered boat options also make them a comfortable choice for winter excursions."
     },
     {
      "type": "figure",
@@ -892,10 +2114,12 @@
      "alt": "Tour boats watching two orcas surfacing near a rocky forested island shoreline"
     },
     {
-     "type": "list",
-     "items": [
-      "SpringTide Whale Watching & Eco Tours offers a more boutique-style experience, with 3-hour tours focused on speed, comfort, and maximizing viewing time. The company specializes in high-speed cruisers that can reach sightings quickly while still providing a smooth ride. In addition to whale-watching trips, they also offer dedicated eco-tours that highlight seals, sea lions, and local birdlife. Their smaller-group approach allows for more personal interaction with the captain and onboard naturalists, giving the experience a more intimate and informative feel."
-     ]
+     "type": "paragraph",
+     "text": "SpringTide Whale Watching & Eco Tours offers a more boutique-style experience, with 3-hour tours focused on speed, comfort, and maximizing viewing time. The company specializes in high-speed cruisers that can reach sightings quickly while still providing a smooth ride."
+    },
+    {
+     "type": "paragraph",
+     "text": "In addition to whale-watching trips, they also offer dedicated eco-tours that highlight seals, sea lions, and local birdlife. Their smaller-group approach allows for more personal interaction with the captain and onboard naturalists, giving the experience a more intimate and informative feel."
     },
     {
      "type": "figure",
@@ -945,7 +2169,15 @@
     },
     {
      "type": "paragraph",
-     "text": "Whale watching in Victoria comes with important wildlife-protection rules. Boats must keep minimum approach distances from marine mammals. Current federal guidance includes staying 100 m from most whales, dolphins, and porpoises, 200 m from killer whales in Pacific Canadian waters, and 200 m from whales, dolphins, and porpoises when they are resting or with a calf. There are also stronger protection measures in southern BC waters for Southern Resident killer whales."
+     "text": "Whale watching in Victoria comes with important wildlife-protection rules. Boats must keep minimum approach distances from marine mammals."
+    },
+    {
+     "type": "paragraph",
+     "text": "Current federal guidance includes staying 100 m from most whales, dolphins, and porpoises, 200 m from killer whales in Pacific Canadian waters, and 200 m from whales, dolphins, and porpoises when they are resting or with a calf."
+    },
+    {
+     "type": "paragraph",
+     "text": "There are also stronger protection measures in southern BC waters for Southern Resident killer whales."
     },
     {
      "type": "paragraph",
@@ -977,7 +2209,11 @@
     },
     {
      "type": "paragraph",
-     "text": "Bring binoculars if you have them, and do not rely only on your phone camera. Whale sightings can happen at varying distances, and sometimes the overall moment matters more than trying to capture the perfect photo. Several companies (like Prince of Whales and Eagle Wing) have professional photographers on board who share a high-quality photo gallery of your specific trip for free, allowing you to focus on the experience rather than your camera."
+     "text": "Bring binoculars if you have them, and do not rely only on your phone camera. Whale sightings can happen at varying distances, and sometimes the overall moment matters more than trying to capture the perfect photo."
+    },
+    {
+     "type": "paragraph",
+     "text": "Several companies (like Prince of Whales and Eagle Wing) have professional photographers on board who share a high-quality photo gallery of your specific trip for free, allowing you to focus on the experience rather than your camera."
     },
     {
      "type": "heading",
@@ -986,7 +2222,11 @@
     },
     {
      "type": "paragraph",
-     "text": "Whale watching in Victoria is popular for good reason. It combines wildlife, scenery, and a real sense of being on the west coast in a way that few other activities do. Whether you choose a covered cruiser or an open zodiac, go in summer or shoulder season, or see humpbacks, orcas, or simply a mix of marine life, it is the kind of experience that often becomes one of the highlights of a Vancouver Island trip."
+     "text": "Whale watching in Victoria is popular for good reason. It combines wildlife, scenery, and a real sense of being on the west coast in a way that few other activities do."
+    },
+    {
+     "type": "paragraph",
+     "text": "Whether you choose a covered cruiser or an open zodiac, go in summer or shoulder season, or see humpbacks, orcas, or simply a mix of marine life, it is the kind of experience that often becomes one of the highlights of a Vancouver Island trip."
     }
    ],
    "faqs": [
@@ -1014,6 +2254,10 @@
   },
   {
    "id": "kayaking",
+   "hero": {
+    "img": "/prototype/media/articles/80b624280e.webp",
+    "alt": "Bow of a red kayak paddling toward another kayaker across calm water at dusk"
+   },
    "label": "Kayaking",
    "intro": "A sheltered Inner Harbour, calm inlets and open coast make Victoria one of the easiest places in BC to try kayaking.",
    "groups": [
@@ -1028,6 +2272,16 @@
         {
          "type": "paragraph",
          "text": "This is the classic starting point and the easiest answer for travelers searching where to kayak in Victoria. Perfect for those who want to see the city from a different angle. Launching here gives you immediate views of the Legislature, the Empress, marinas, and floating homes, all from water level."
+        },
+        {
+         "type": "fact",
+         "label": "Level",
+         "text": "All levels, with care around boats"
+        },
+        {
+         "type": "fact",
+         "label": "Best for",
+         "text": "Landmarks and city views"
         }
        ]
       },
@@ -1038,7 +2292,21 @@
        "blocks": [
         {
          "type": "paragraph",
-         "text": "Gorge Waterway, is a sheltered tidal inlet with calm, lake-like conditions. The Gorge is one of the best choices for beginners or anyone who wants calmer water and a more relaxed pace. Excellent for birdwatching, with frequent sightings of herons and other local waterfowl along the shorelines. You can paddle several kilometers inland toward Portage Inlet, passing under various historic bridges along the way."
+         "text": "Gorge Waterway is a sheltered tidal inlet with calm, lake-like conditions. The Gorge is one of the best choices for beginners or anyone who wants calmer water and a more relaxed pace. Excellent for birdwatching, with frequent sightings of herons and other local waterfowl along the shorelines."
+        },
+        {
+         "type": "paragraph",
+         "text": "You can paddle several kilometers inland toward Portage Inlet, passing under various historic bridges along the way."
+        },
+        {
+         "type": "fact",
+         "label": "Level",
+         "text": "Beginner"
+        },
+        {
+         "type": "fact",
+         "label": "Best for",
+         "text": "Calm water and birdwatching"
         }
        ]
       },
@@ -1050,6 +2318,16 @@
         {
          "type": "paragraph",
          "text": "Located about 30 minutes north of downtown, this is a favorite for nature lovers. The waters are exceptionally calm, and a paddle into Tod Inlet offers a serene escape with lush forest shorelines and the chance to spot jellyfish, seals, and eagles."
+        },
+        {
+         "type": "fact",
+         "label": "Level",
+         "text": "Beginner to intermediate"
+        },
+        {
+         "type": "fact",
+         "label": "Best for",
+         "text": "Quiet water and marine life"
         }
        ]
       },
@@ -1061,6 +2339,16 @@
         {
          "type": "paragraph",
          "text": "For a more coastal feel, these areas offer beautiful sandy beaches and views of the Trial Islands. It is a great spot to explore rocky islets and kelp beds, though it is more exposed to wind than the harbor."
+        },
+        {
+         "type": "fact",
+         "label": "Level",
+         "text": "Intermediate, more exposed to wind"
+        },
+        {
+         "type": "fact",
+         "label": "Best for",
+         "text": "Islets, kelp beds and sandy beaches"
         }
        ]
       },
@@ -1072,6 +2360,16 @@
         {
          "type": "paragraph",
          "text": "If you prefer freshwater, these local lakes are ideal for a relaxing afternoon. They are devoid of large boat traffic and ocean currents, making them the safest possible environment for your first time in a boat."
+        },
+        {
+         "type": "fact",
+         "label": "Level",
+         "text": "Beginner"
+        },
+        {
+         "type": "fact",
+         "label": "Best for",
+         "text": "A first time in a kayak"
         }
        ]
       },
@@ -1089,7 +2387,21 @@
         },
         {
          "type": "paragraph",
-         "text": "This is a good option for travelers who want a little more character and wildlife without committing to a major open-water route. Serves as an iconic launching point right in the heart of the city, offering immediate access to the bustling Victoria Inner Harbour. Ideal for paddling past the historic houseboats and watching the seaplanes take off and land. It is important to note that this requires vigilance as you share the water with significant marine traffic and seaplane taxi lanes."
+         "text": "This is a good option for travelers who want a little more character and wildlife without committing to a major open-water route. It serves as an iconic launching point right in the heart of the city, offering immediate access to the bustling Victoria Inner Harbour."
+        },
+        {
+         "type": "paragraph",
+         "text": "Ideal for paddling past the historic houseboats and watching the seaplanes take off and land. It is important to note that this requires vigilance as you share the water with significant marine traffic and seaplane taxi lanes."
+        },
+        {
+         "type": "fact",
+         "label": "Level",
+         "text": "Intermediate, with boat and seaplane traffic"
+        },
+        {
+         "type": "fact",
+         "label": "Best for",
+         "text": "Houseboats and wildlife"
         }
        ]
       }
@@ -1119,7 +2431,7 @@
     },
     {
      "type": "paragraph",
-     "text": "Victoria's climate is one of the big reasons kayaking is so popular here. Temperatures typically range from roughly 37°F to 66°F over the year, with the best warm-weather window for outdoor activities generally falling from mid-July to late August."
+     "text": "Victoria's climate is one of the big reasons kayaking is so popular here. Temperatures typically range from roughly 3°C to 19°C over the year, with the best warm-weather window for outdoor activities generally falling from mid-July to late August."
     },
     {
      "type": "paragraph",
@@ -1201,9 +2513,9 @@
     {
      "type": "list",
      "items": [
-      "**Harbour Seals:** The most frequent companions; they often pop their heads up to watch paddlers or sunbathe on rocky outcrops.",
+      "**Harbor Seals:** The most frequent companions; they often pop their heads up to watch paddlers or sunbathe on rocky outcrops.",
       "**River Otters:** Common near the Gorge Waterway and houseboats, typically seen playing along the shoreline.",
-      "**Harbour Porpoises:** Small, fast-moving fins visible in more open waters like Oak Bay.",
+      "**Harbor Porpoises:** Small, fast-moving fins visible in more open waters like Oak Bay.",
       "**Jellyfish:** Large clusters of translucent Moon Jellies often appear in Tod Inlet during late summer."
      ]
     },
@@ -1310,7 +2622,25 @@
        "blocks": [
         {
          "type": "paragraph",
-         "text": "The Royal BC Museum is Victoria's premier cultural institution, a world-class facility that brings the natural and human history of British Columbia to life. It is an immersive environment where you can walk through a replica 19th-century town, stand beneath a towering Woolly Mammoth, and explore the deep traditions of Indigenous cultures. It serves as the province's memory bank, located directly across from the Parliament Buildings, and offers a high-impact educational journey that spans millions of years."
+         "text": "The Royal BC Museum is Victoria's premier cultural institution, a world-class facility that brings the natural and human history of British Columbia to life."
+        },
+        {
+         "type": "paragraph",
+         "text": "It is an immersive environment where you can walk through a replica 19th-century town, stand beneath a towering Woolly Mammoth, and explore the deep traditions of Indigenous cultures."
+        },
+        {
+         "type": "paragraph",
+         "text": "It serves as the province's memory bank, located directly across from the Parliament Buildings, and offers a high-impact educational journey that spans millions of years."
+        },
+        {
+         "type": "fact",
+         "label": "Best for",
+         "text": "Families, history and rainy days"
+        },
+        {
+         "type": "fact",
+         "label": "Where",
+         "text": "Across from the Parliament Buildings"
         },
         {
          "type": "heading",
@@ -1365,7 +2695,25 @@
        "blocks": [
         {
          "type": "paragraph",
-         "text": "Christ Church Cathedral is Victoria's Anglican landmark, a soaring 20th-century masterpiece that serves as one of Canada's largest cathedrals. The Cathedral has a grand display of Gothic architecture, featuring massive stone walls, a world-class pipe organ, and an interior that feels like a quiet sanctuary in the heart of the city. It serves as both a vibrant community hub and a historic monument, known for its incredible acoustics and its role as a spiritual anchor for the province."
+         "text": "Christ Church Cathedral is Victoria's Anglican landmark, a soaring 20th-century masterpiece that serves as one of Canada's largest cathedrals."
+        },
+        {
+         "type": "paragraph",
+         "text": "The Cathedral has a grand display of Gothic architecture, featuring massive stone walls, a world-class pipe organ, and an interior that feels like a quiet sanctuary in the heart of the city."
+        },
+        {
+         "type": "paragraph",
+         "text": "It serves as both a vibrant community hub and a historic monument, known for its incredible acoustics and its role as a spiritual anchor for the province."
+        },
+        {
+         "type": "fact",
+         "label": "Best for",
+         "text": "Architecture and music"
+        },
+        {
+         "type": "fact",
+         "label": "Known for",
+         "text": "A pipe organ with nearly 4,000 pipes"
         },
         {
          "type": "heading",
@@ -1407,7 +2755,26 @@
        "blocks": [
         {
          "type": "paragraph",
-         "text": "Carr House National Historic Site is Victoria's heritage landmark dedicated to the life of Emily Carr, one of Canada's most significant painters and authors. A beautifully preserved example of Italianate architecture, this 1863 residence was Carr's childhood home and remains a powerful portal into the Victorian era that shaped her unconventional spirit. It serves as both a museum and a cultural hub, nestled in the historic James Bay neighborhood just steps away from Beacon Hill Park."
+         "text": "Carr House National Historic Site is Victoria's heritage landmark dedicated to the life of Emily Carr, one of Canada's most significant painters and authors."
+        },
+        {
+         "type": "paragraph",
+         "text": "A beautifully preserved example of Italianate architecture, this 1863 residence was Carr's childhood home and remains a powerful portal into the Victorian era that shaped her unconventional spirit. It serves as both a museum and a cultural hub, nestled in the historic James Bay neighborhood just steps away from Beacon Hill Park."
+        },
+        {
+         "type": "fact",
+         "label": "Best for",
+         "text": "Art and literary history"
+        },
+        {
+         "type": "fact",
+         "label": "Known for",
+         "text": "Emily Carr's childhood home, built in 1863"
+        },
+        {
+         "type": "fact",
+         "label": "Where",
+         "text": "James Bay, steps from Beacon Hill Park"
         },
         {
          "type": "heading",
@@ -1462,7 +2829,25 @@
        "blocks": [
         {
          "type": "paragraph",
-         "text": "Hatley Park National Historic Site is Victoria's Edwardian estate, a sprawling 565-acre sanctuary that serves as one of the most complete and intact examples of an early 20th-century bonanza property. Built for coal baron James Dunsmuir, the estate is centered around the majestic Hatley Castle, a 40-room stone mansion that looks so much like a cinematic fantasy it has served as the filming location for the X-Men film series. It offers a stunning blend of architectural grandeur and ecological diversity, ranging from formal heritage gardens to old-growth forests and saltwater marshes."
+         "text": "Hatley Park National Historic Site is Victoria's Edwardian estate, a sprawling 565-acre sanctuary that serves as one of the most complete and intact examples of an early 20th-century bonanza property."
+        },
+        {
+         "type": "paragraph",
+         "text": "Built for coal baron James Dunsmuir, the estate is centered around the majestic Hatley Castle, a 40-room stone mansion that looks so much like a cinematic fantasy it has served as the filming location for the X-Men film series."
+        },
+        {
+         "type": "paragraph",
+         "text": "It offers a stunning blend of architectural grandeur and ecological diversity, ranging from formal heritage gardens to old-growth forests and saltwater marshes."
+        },
+        {
+         "type": "fact",
+         "label": "Best for",
+         "text": "Gardens, architecture and film fans"
+        },
+        {
+         "type": "fact",
+         "label": "Known for",
+         "text": "A 40-room castle on 565 acres"
         },
         {
          "type": "heading",
@@ -1517,7 +2902,26 @@
        "blocks": [
         {
          "type": "paragraph",
-         "text": "Fan Tan Alley is a record-breaking destination known as the narrowest street in Canada. While it originated in the 19th century as a hub for gambling and opium dens within Victoria's Chinatown National Historic Site, it has transformed into a vibrant, high-character micro-district. Measuring only 0.9 meters (about 3 feet) at its tightest point, the alley offers an immediate sense of intrigue, with red-brick walls that seem to lean inward, housing a curated collection of local boutiques and art galleries."
+         "text": "Fan Tan Alley is a record-breaking destination known as the narrowest street in Canada. While it originated in the 19th century as a hub for gambling and opium dens within Victoria's Chinatown National Historic Site, it has transformed into a vibrant, high-character micro-district."
+        },
+        {
+         "type": "paragraph",
+         "text": "Measuring only 0.9 meters (about 3 feet) at its tightest point, the alley offers an immediate sense of intrigue, with red-brick walls that seem to lean inward, housing a curated collection of local boutiques and art galleries."
+        },
+        {
+         "type": "fact",
+         "label": "Best for",
+         "text": "Small shops and photographs"
+        },
+        {
+         "type": "fact",
+         "label": "Known for",
+         "text": "The narrowest street in Canada, 0.9 meters at its tightest"
+        },
+        {
+         "type": "fact",
+         "label": "Where",
+         "text": "Chinatown"
         },
         {
          "type": "heading",
@@ -1541,7 +2945,7 @@
         {
          "type": "list",
          "items": [
-          "Because it is so narrow, the alley can feel quite cramped during peak tourist hours (11:00 AM, 3:00 PM). Arrive right at 10:00 AM when the shops open to enjoy the space without the shoulder-to-shoulder crowds.",
+          "Because it is so narrow, the alley can feel quite cramped during peak tourist hours (11:00 AM to 3:00 PM). Arrive right at 10:00 AM when the shops open to enjoy the space without the shoulder-to-shoulder crowds.",
           "The alley runs between Fisgard Street and Pandora Avenue. Most people enter from Fisgard, but starting at the Pandora side often provides a slightly quieter entry point.",
           "While the alley itself is a public thoroughfare, the individual shops typically close by 5:00 PM or 6:00 PM. After hours, the gates at either end are often locked for security, so plan your visit for the daytime.",
           "To understand the depth of the area, look for the interpretive plaques near the Fisgard entrance that explain the alley's transition from a restricted zone to a celebrated historic landmark.",
@@ -1560,7 +2964,30 @@
        "blocks": [
         {
          "type": "paragraph",
-         "text": "St. Andrew's Cathedral is Victoria's Catholic landmark, a stunning example of High Victorian Gothic architecture that has served as the seat of the Diocese of Victoria since 1892. While the city's skyline has modernized around it, the cathedral remains a dramatic presence with its asymmetrical towers and intricate brickwork, modeled after the medieval churches of Europe. It serves as a spiritual and architectural sanctuary in the heart of the downtown core, offering a high-impact interior that contrasts the busy commercial streets outside."
+         "text": "St. Andrew's Cathedral is Victoria's Catholic landmark, a stunning example of High Victorian Gothic architecture that has served as the seat of the Diocese of Victoria since 1892."
+        },
+        {
+         "type": "paragraph",
+         "text": "While the city's skyline has modernized around it, the cathedral remains a dramatic presence with its asymmetrical towers and intricate brickwork, modeled after the medieval churches of Europe."
+        },
+        {
+         "type": "paragraph",
+         "text": "It serves as a spiritual and architectural sanctuary in the heart of the downtown core, offering a high-impact interior that contrasts the busy commercial streets outside."
+        },
+        {
+         "type": "fact",
+         "label": "Best for",
+         "text": "Architecture and stained glass"
+        },
+        {
+         "type": "fact",
+         "label": "Known for",
+         "text": "High Victorian Gothic, from 1892"
+        },
+        {
+         "type": "fact",
+         "label": "Where",
+         "text": "Downtown"
         },
         {
          "type": "heading",
@@ -1624,6 +3051,10 @@
   },
   {
    "id": "hiking",
+   "hero": {
+    "img": "/prototype/media/articles/bd096ea980.webp",
+    "alt": "Pink coastal wildflowers overlooking a curving sandy beach near Victoria at sunset"
+   },
    "label": "Walks and hikes",
    "intro": "From flat waterfront paths to forested viewpoints, most of Victoria's best walks are a short trip from downtown.",
    "groups": [
@@ -1637,7 +3068,15 @@
        "blocks": [
         {
          "type": "paragraph",
-         "text": "If you are looking for the classic scenic walk in Victoria, Dallas Road is the best place to start. The Dallas Road Waterfront Trail is an easy 7.1-kilometer route that follows the city's southern coastline from Ogden Point to Clover Point. Along the way, the paved path runs above the bluffs, offering wide, uninterrupted views of the Juan de Fuca Strait. There are also points where you can head down toward Dallas Road Beach, which adds beach access, shoreline views, and extra walking paths. It is one of Victoria's most iconic walks and is especially beautiful at sunset or during storm-watching season."
+         "text": "If you are looking for the classic scenic walk in Victoria, Dallas Road is the best place to start. The Dallas Road Waterfront Trail is an easy 7.1-kilometer route that follows the city's southern coastline from Ogden Point to Clover Point."
+        },
+        {
+         "type": "paragraph",
+         "text": "Along the way, the paved path runs above the bluffs, offering wide, uninterrupted views of the Juan de Fuca Strait. There are also points where you can head down toward Dallas Road Beach, which adds beach access, shoreline views, and extra walking paths."
+        },
+        {
+         "type": "paragraph",
+         "text": "It is one of Victoria's most iconic walks and is especially beautiful at sunset or during storm-watching season."
         },
         {
          "type": "figure",
@@ -1694,6 +3133,21 @@
          "w": 1200,
          "h": 801,
          "alt": "Golden sunset haze silhouetting pedestrians and the breakwater lighthouse along Dallas Road"
+        },
+        {
+         "type": "fact",
+         "label": "Difficulty",
+         "text": "Easy"
+        },
+        {
+         "type": "fact",
+         "label": "Distance",
+         "text": "7.1 km"
+        },
+        {
+         "type": "fact",
+         "label": "Best for",
+         "text": "Coastal views"
         }
        ]
       },
@@ -1704,7 +3158,15 @@
        "blocks": [
         {
          "type": "paragraph",
-         "text": "The Inner Harbour Trail is one of the easiest and most popular walks in central Victoria. This flat, paved route is about 5 kilometers long and is one of the best ways to take in the harbor, historic landmarks, and the city's waterfront atmosphere. Along the way, you pass highlights such as the Parliament Buildings and the Empress Hotel, making it an ideal choice for those who want something central, scenic, and easy to fit into a day of sightseeing. If you want to extend the walk, continue on to Fisherman's Wharf to see the colorful floating homes and enjoy a snack by the water."
+         "text": "The Inner Harbour Trail is one of the easiest and most popular walks in central Victoria. This flat, paved route is about 5 kilometers long and is one of the best ways to take in the harbor, historic landmarks, and the city's waterfront atmosphere."
+        },
+        {
+         "type": "paragraph",
+         "text": "Along the way, you pass highlights such as the Parliament Buildings and the Empress Hotel, making it an ideal choice for those who want something central, scenic, and easy to fit into a day of sightseeing."
+        },
+        {
+         "type": "paragraph",
+         "text": "If you want to extend the walk, continue on to Fisherman's Wharf to see the colorful floating homes and enjoy a snack by the water."
         },
         {
          "type": "figure",
@@ -1726,6 +3188,21 @@
          "w": 1200,
          "h": 800,
          "alt": "Twin-engine white floatplane skimming across harbor water during takeoff or landing"
+        },
+        {
+         "type": "fact",
+         "label": "Difficulty",
+         "text": "Easy, flat and paved"
+        },
+        {
+         "type": "fact",
+         "label": "Distance",
+         "text": "About 5 km"
+        },
+        {
+         "type": "fact",
+         "label": "Best for",
+         "text": "Landmarks and harbor views"
         }
        ]
       },
@@ -1736,7 +3213,11 @@
        "blocks": [
         {
          "type": "paragraph",
-         "text": "Selkirk Waterway offers a quieter and more local-feeling waterfront walk than the busier Inner Harbour routes. This peaceful waterside path follows the Upper Harbour area, with views of marinas, houseboats, working docks, and calm stretches of water that give it a more laid-back atmosphere. It is a good choice for those who want an easy scenic walk without the crowds of downtown, while still enjoying Victoria's connection to the water. Depending on your route, it can also link naturally with other harborfront paths, making it a nice addition to a longer urban walk."
+         "text": "Selkirk Waterway offers a quieter and more local-feeling waterfront walk than the busier Inner Harbour routes. This peaceful waterside path follows the Upper Harbour area, with views of marinas, houseboats, working docks, and calm stretches of water that give it a more laid-back atmosphere."
+        },
+        {
+         "type": "paragraph",
+         "text": "It is a good choice for those who want an easy scenic walk without the crowds of downtown, while still enjoying Victoria's connection to the water. Depending on your route, it can also link naturally with other harborfront paths, making it a nice addition to a longer urban walk."
         },
         {
          "type": "figure",
@@ -1744,6 +3225,16 @@
          "w": 1200,
          "h": 800,
          "alt": "Curved wooden boardwalk casting railing shadows above calm blue water on Selkirk Waterway"
+        },
+        {
+         "type": "fact",
+         "label": "Difficulty",
+         "text": "Easy"
+        },
+        {
+         "type": "fact",
+         "label": "Best for",
+         "text": "A quieter waterfront walk"
         }
        ]
       },
@@ -1754,7 +3245,11 @@
        "blocks": [
         {
          "type": "paragraph",
-         "text": "West Song Walkway and West Bay Walkway offer one of the best harbor-view walks in Greater Victoria. These connected waterfront paths create an easy 2.9-kilometer route from downtown Victoria to West Bay, with wide views back toward the Inner Harbour, the city skyline, and the working waterfront. The walk has a more relaxed and local feel than the busier downtown harborfront, making it a great choice for those who want a scenic waterside route with plenty of space to slow down and enjoy the view."
+         "text": "West Song Walkway and West Bay Walkway offer one of the best harbor-view walks in Greater Victoria. These connected waterfront paths create an easy 2.9-kilometer route from downtown Victoria to West Bay, with wide views back toward the Inner Harbour, the city skyline, and the working waterfront."
+        },
+        {
+         "type": "paragraph",
+         "text": "The walk has a more relaxed and local feel than the busier downtown harborfront, making it a great choice for those who want a scenic waterside route with plenty of space to slow down and enjoy the view."
         },
         {
          "type": "figure",
@@ -1790,6 +3285,21 @@
          "w": 1200,
          "h": 800,
          "alt": "Large white red-gabled building perched along a rocky bay on Victoria's waterfront walkway"
+        },
+        {
+         "type": "fact",
+         "label": "Difficulty",
+         "text": "Easy"
+        },
+        {
+         "type": "fact",
+         "label": "Distance",
+         "text": "2.9 km"
+        },
+        {
+         "type": "fact",
+         "label": "Best for",
+         "text": "Harbor and skyline views"
         }
        ]
       },
@@ -1800,7 +3310,21 @@
        "blocks": [
         {
          "type": "paragraph",
-         "text": "Gorge Waterway Park is a peaceful waterside walking area that follows the Gorge through Esquimalt and Saanich, offering paved paths, tidal scenery, birdlife, and a quieter atmosphere than the busier harborfront routes closer to downtown. It is a lovely choice for those who want an easy waterfront walk with a more local feel. Nearby, Esquimalt Gorge Park adds historic gardens and the Gorge Waterway Nature House, making the area especially pleasant for a relaxed stroll."
+         "text": "Gorge Waterway Park is a peaceful waterside walking area that follows the Gorge through Esquimalt and Saanich, offering paved paths, tidal scenery, birdlife, and a quieter atmosphere than the busier harborfront routes closer to downtown. It is a lovely choice for those who want an easy waterfront walk with a more local feel."
+        },
+        {
+         "type": "paragraph",
+         "text": "Nearby, Esquimalt Gorge Park adds historic gardens and the Gorge Waterway Nature House, making the area especially pleasant for a relaxed stroll."
+        },
+        {
+         "type": "fact",
+         "label": "Difficulty",
+         "text": "Easy, on paved paths"
+        },
+        {
+         "type": "fact",
+         "label": "Best for",
+         "text": "Birdlife and quiet water"
         }
        ]
       }
@@ -1816,7 +3340,21 @@
        "blocks": [
         {
          "type": "paragraph",
-         "text": "Cattle Point Beach is one of the best places in Victoria for wide coastal views and a quieter shoreline walk. Located at the eastern edge of the city, it offers open views across the water toward the San Juan Islands and Mount Baker on clear days. The atmosphere here feels more open and windswept than some of Victoria's other beach areas, making it especially appealing for those who enjoy ocean scenery, birdwatching, and a peaceful walk by the shore. It is also a lovely spot to pause and take in the light, especially around sunrise or sunset."
+         "text": "Cattle Point Beach is one of the best places in Victoria for wide coastal views and a quieter shoreline walk. Located at the eastern edge of the city, it offers open views across the water toward the San Juan Islands and Mount Baker on clear days."
+        },
+        {
+         "type": "paragraph",
+         "text": "The atmosphere here feels more open and windswept than some of Victoria's other beach areas, making it especially appealing for those who enjoy ocean scenery, birdwatching, and a peaceful walk by the shore. It is also a lovely spot to pause and take in the light, especially around sunrise or sunset."
+        },
+        {
+         "type": "fact",
+         "label": "Difficulty",
+         "text": "Easy"
+        },
+        {
+         "type": "fact",
+         "label": "Best for",
+         "text": "Views to the San Juan Islands and birdwatching"
         }
        ]
       },
@@ -1827,7 +3365,21 @@
        "blocks": [
         {
          "type": "paragraph",
-         "text": "Cadboro Bay Beach is one of Victoria's loveliest beach walks, with a long sandy shoreline and a relaxed local feel. Tucked beside Cadboro-Gyro Park, it is a great place for an easy seaside stroll, with views across Haro Strait toward the San Juan Islands. The atmosphere here is calmer and softer than some of the city's more exposed coastal spots, making it especially appealing for families, casual walkers, and anyone looking for a peaceful stretch of beach close to the city."
+         "text": "Cadboro Bay Beach is one of Victoria's loveliest beach walks, with a long sandy shoreline and a relaxed local feel. Tucked beside Cadboro-Gyro Park, it is a great place for an easy seaside stroll, with views across Haro Strait toward the San Juan Islands."
+        },
+        {
+         "type": "paragraph",
+         "text": "The atmosphere here is calmer and softer than some of the city's more exposed coastal spots, making it especially appealing for families, casual walkers, and anyone looking for a peaceful stretch of beach close to the city."
+        },
+        {
+         "type": "fact",
+         "label": "Difficulty",
+         "text": "Easy"
+        },
+        {
+         "type": "fact",
+         "label": "Best for",
+         "text": "Families and a sandy stroll"
         }
        ]
       },
@@ -1838,11 +3390,7 @@
        "blocks": [
         {
          "type": "paragraph",
-         "text": "A former military defense site, this park features a unique network of walking paths that weave through historic ramparts, old bunkers,"
-        },
-        {
-         "type": "paragraph",
-         "text": "and wildflower-covered bluffs. The loop trails provide some of the best vantage points in Esquimalt for watching cruise ships and naval vessels enter the harbor against the backdrop of the Olympic Mountains."
+         "text": "A former military defense site, this park features a unique network of walking paths that weave through historic ramparts, old bunkers, and wildflower-covered bluffs. The loop trails provide some of the best vantage points in Esquimalt for watching cruise ships and naval vessels enter the harbor against the backdrop of the Olympic Mountains."
         },
         {
          "type": "figure",
@@ -1857,6 +3405,16 @@
          "w": 1200,
          "h": 800,
          "alt": "Concrete historic gun emplacement nestled into the grassy hillside overlooking water at MacAulay Point"
+        },
+        {
+         "type": "fact",
+         "label": "Difficulty",
+         "text": "Easy"
+        },
+        {
+         "type": "fact",
+         "label": "Best for",
+         "text": "Old bunkers, wildflowers and ships"
         }
        ]
       },
@@ -1868,6 +3426,16 @@
         {
          "type": "paragraph",
          "text": "Accessed via a gentle, 20-minute forested descent in Gowlland Tod Provincial Park, this walk leads to a secluded and glassy tidal inlet. The trail follows the remnants of an old cement works, blending industrial history with a peaceful nature cathedral atmosphere where you can often spot jellyfish and starfish from the shoreline."
+        },
+        {
+         "type": "fact",
+         "label": "Difficulty",
+         "text": "Easy, a gentle 20-minute descent"
+        },
+        {
+         "type": "fact",
+         "label": "Best for",
+         "text": "A secluded inlet and industrial history"
         }
        ]
       },
@@ -1886,6 +3454,21 @@
          "w": 1200,
          "h": 800,
          "alt": "Elevated view of a curved sandy beach, calm bay, and leafy residential neighborhood"
+        },
+        {
+         "type": "fact",
+         "label": "Difficulty",
+         "text": "Easy and level"
+        },
+        {
+         "type": "fact",
+         "label": "Distance",
+         "text": "About 1.2 km"
+        },
+        {
+         "type": "fact",
+         "label": "Best for",
+         "text": "A low-impact morning walk"
         }
        ]
       },
@@ -1911,6 +3494,16 @@
          "w": 1200,
          "h": 800,
          "alt": "Great blue heron standing on a curved branch over calm water at Esquimalt Lagoon"
+        },
+        {
+         "type": "fact",
+         "label": "Difficulty",
+         "text": "Easy and flat, on gravel"
+        },
+        {
+         "type": "fact",
+         "label": "Best for",
+         "text": "Birdwatching"
         }
        ]
       },
@@ -1922,6 +3515,16 @@
         {
          "type": "paragraph",
          "text": "Island View Beach is one of the best places near Victoria for a long, open beach walk. With its wide sandy shoreline, dunes, and expansive views across Haro Strait toward Mount Baker, it feels more spacious and untamed than many of the city's smaller beach areas. It is an excellent choice for those who want a classic coastal outing with plenty of room to wander and take in the scenery."
+        },
+        {
+         "type": "fact",
+         "label": "Difficulty",
+         "text": "Easy"
+        },
+        {
+         "type": "fact",
+         "label": "Best for",
+         "text": "A long, open beach walk"
         }
        ]
       },
@@ -1947,6 +3550,16 @@
          "w": 1200,
          "h": 800,
          "alt": "White tower and red keeper's house of Fisgard Lighthouse surrounded by blue ocean"
+        },
+        {
+         "type": "fact",
+         "label": "Difficulty",
+         "text": "Easy"
+        },
+        {
+         "type": "fact",
+         "label": "Best for",
+         "text": "History and a lighthouse by the sea"
         }
        ]
       }
@@ -1962,7 +3575,21 @@
        "blocks": [
         {
          "type": "paragraph",
-         "text": "The official residence of the Lieutenant Governor features 36 acres of meticulously maintained gardens that are free and open to the public. Walking here feels like a journey through different landscapes, from formal Victorian rose gardens and an English country garden to a rare Garry Oak ecosystem. The gravel pathways are largely level, offering a regal and quiet atmosphere just a short distance from the bustle of the city center."
+         "text": "The official residence of the Lieutenant Governor features 36 acres of meticulously maintained gardens that are free and open to the public. Walking here feels like a journey through different landscapes, from formal Victorian rose gardens and an English country garden to a rare Garry Oak ecosystem."
+        },
+        {
+         "type": "paragraph",
+         "text": "The gravel pathways are largely level, offering a regal and quiet atmosphere just a short distance from the bustle of the city center."
+        },
+        {
+         "type": "fact",
+         "label": "Difficulty",
+         "text": "Easy, largely level gravel"
+        },
+        {
+         "type": "fact",
+         "label": "Best for",
+         "text": "Free gardens near downtown"
         }
        ]
       },
@@ -1973,7 +3600,21 @@
        "blocks": [
         {
          "type": "paragraph",
-         "text": "Known as \"The Garden that Love Built,\" this heritage site offers a more intimate and tranquil walking experience. The path meanders through a one-acre property built into a dramatic glaciated rocky outcrop, featuring majestic Garry Oaks, carpets of alpines, and exquisite rhododendrons. It is a slow-paced walk designed for appreciation, culminating in a charming teahouse that overlooks the beautifully landscaped grounds."
+         "text": "Known as \"The Garden that Love Built,\" this heritage site offers a more intimate and tranquil walking experience. The path meanders through a one-acre property built into a dramatic glaciated rocky outcrop, featuring majestic Garry Oaks, carpets of alpines, and exquisite rhododendrons."
+        },
+        {
+         "type": "paragraph",
+         "text": "It is a slow-paced walk designed for appreciation, culminating in a charming teahouse that overlooks the beautifully landscaped grounds."
+        },
+        {
+         "type": "fact",
+         "label": "Difficulty",
+         "text": "Easy"
+        },
+        {
+         "type": "fact",
+         "label": "Best for",
+         "text": "A slow garden visit with a teahouse"
         }
        ]
       },
@@ -1984,7 +3625,15 @@
        "blocks": [
         {
          "type": "paragraph",
-         "text": "Beacon Hill Park is one of the easiest places to enjoy a relaxed nature walk close to downtown. It is one of the region's key parks, and it works especially well for those who want gardens, ponds, open lawns, and shoreline access without committing to a full hike. Beacon Hill offers over 200 acres of diverse walking trails ranging from manicured flower beds to natural meadows. A walk here can take you past the world's tallest free-standing totem pole, peaceful duck ponds, and the \"Mile 0\" marker of the Trans-Canada Highway. The network of paved and gravel paths is exceptionally accessible, making it the perfect spot for a long, scenic urban stroll that transitions seamlessly from garden to sea."
+         "text": "Beacon Hill Park is one of the easiest places to enjoy a relaxed nature walk close to downtown. It is one of the region's key parks, and it works especially well for those who want gardens, ponds, open lawns, and shoreline access without committing to a full hike."
+        },
+        {
+         "type": "paragraph",
+         "text": "Beacon Hill offers over 200 acres of diverse walking trails ranging from manicured flower beds to natural meadows. A walk here can take you past the world's tallest free-standing totem pole, peaceful duck ponds, and the \"Mile 0\" marker of the Trans-Canada Highway."
+        },
+        {
+         "type": "paragraph",
+         "text": "The network of paved and gravel paths is exceptionally accessible, making it the perfect spot for a long, scenic urban stroll that transitions seamlessly from garden to sea."
         },
         {
          "type": "figure",
@@ -2013,6 +3662,16 @@
          "w": 1200,
          "h": 800,
          "alt": "Blue peacock perched on a tree branch before pink blossoms in Beacon Hill Park"
+        },
+        {
+         "type": "fact",
+         "label": "Difficulty",
+         "text": "Easy"
+        },
+        {
+         "type": "fact",
+         "label": "Best for",
+         "text": "Gardens, ponds and shoreline near downtown"
         }
        ]
       }
@@ -2028,7 +3687,11 @@
        "blocks": [
         {
          "type": "paragraph",
-         "text": "These two viewpoints offer some of the highest reward-for-effort ratios in the city. Mount Tolmie provides a 360-degree vista of the city and the University of Victoria, with a variety of short, rocky trails circling the summit that are perfect for a quick sunset scramble. Nearby, Gonzales Hill Regional Park is home to a historic weather station and offers a stunning, elevated look at the Juan de Fuca Strait and the Olympic Mountains from the smallest wilderness park in the region."
+         "text": "These two viewpoints offer some of the highest reward-for-effort ratios in the city. Mount Tolmie provides a 360-degree vista of the city and the University of Victoria, with a variety of short, rocky trails circling the summit that are perfect for a quick sunset scramble."
+        },
+        {
+         "type": "paragraph",
+         "text": "Nearby, Gonzales Hill Regional Park is home to a historic weather station and offers a stunning, elevated look at the Juan de Fuca Strait and the Olympic Mountains from the smallest wilderness park in the region."
         },
         {
          "type": "figure",
@@ -2057,6 +3720,16 @@
          "w": 1200,
          "h": 778,
          "alt": "Elevated view over Victoria neighborhoods curving around calm blue bays and distant mountains"
+        },
+        {
+         "type": "fact",
+         "label": "Difficulty",
+         "text": "Short, on rocky trails"
+        },
+        {
+         "type": "fact",
+         "label": "Best for",
+         "text": "City views and sunset"
         }
        ]
       },
@@ -2068,6 +3741,16 @@
         {
          "type": "paragraph",
          "text": "Tucked away in Esquimalt, this hidden gem features a short but steep climb to one of the highest points in the Greater Victoria area. The summit, marked by a stone cairn, offers a panoramic view that includes the Inner Harbour, the naval base, and the distant Sooke Hills. It is a favorite for locals looking for a quiet place to watch the clouds roll in over the Pacific."
+        },
+        {
+         "type": "fact",
+         "label": "Difficulty",
+         "text": "Short but steep"
+        },
+        {
+         "type": "fact",
+         "label": "Best for",
+         "text": "A quiet panoramic viewpoint"
         }
        ]
       },
@@ -2078,7 +3761,11 @@
        "blocks": [
         {
          "type": "paragraph",
-         "text": "A little farther from central Victoria, Goldstream Provincial Park is one of the best places to go if you want a bigger hike or a more immersive nature outing. Located about 20 minutes from downtown, it is one of the region's best-known parks for forest scenery, waterfalls, and more substantial trails. The park offers a range of options, from flat riverside walks to more challenging routes such as the climb toward the Goldstream Trestle. In late fall, the lower trails are also one of the best places in the area to witness the annual salmon run."
+         "text": "A little farther from central Victoria, Goldstream Provincial Park is one of the best places to go if you want a bigger hike or a more immersive nature outing. Located about 20 minutes from downtown, it is one of the region's best-known parks for forest scenery, waterfalls, and more substantial trails."
+        },
+        {
+         "type": "paragraph",
+         "text": "The park offers a range of options, from flat riverside walks to more challenging routes such as the climb toward the Goldstream Trestle. In late fall, the lower trails are also one of the best places in the area to witness the annual salmon run."
         },
         {
          "type": "figure",
@@ -2093,6 +3780,16 @@
          "w": 1200,
          "h": 800,
          "alt": "Tall slender waterfall flowing into a rocky forest stream lined with autumn leaves"
+        },
+        {
+         "type": "fact",
+         "label": "Difficulty",
+         "text": "From flat riverside walks to harder climbs"
+        },
+        {
+         "type": "fact",
+         "label": "Best for",
+         "text": "Waterfalls, forest and fall salmon"
         }
        ]
       },
@@ -2104,6 +3801,16 @@
         {
          "type": "paragraph",
          "text": "Known locally as Mount Doug, this park features the largest urban forest in the region and a vast network of interconnected trails. The hike to the summit, whether via the technical Irvine Trail or the more gradual Mercer Trail, is a Victoria rite of passage. Once at the top, you are treated to an unobstructed 360-degree view of the Saanich Peninsula, the Salish Sea, and the downtown skyline."
+        },
+        {
+         "type": "fact",
+         "label": "Difficulty",
+         "text": "Moderate, with gradual and technical routes"
+        },
+        {
+         "type": "fact",
+         "label": "Best for",
+         "text": "360-degree views"
         }
        ]
       },
@@ -2115,6 +3822,16 @@
         {
          "type": "paragraph",
          "text": "This is the highest peak on the Saanich Peninsula, offering a true mountain hiking experience within a 20-minute drive of the city. The primary trail is a steady, well-marked climb through a dense arbutus forest that leads to a rocky summit. It is a popular spot for hikers seeking a moderate challenge and a sense of remote wilderness without leaving the CRD."
+        },
+        {
+         "type": "fact",
+         "label": "Difficulty",
+         "text": "Moderate"
+        },
+        {
+         "type": "fact",
+         "label": "Best for",
+         "text": "A mountain hike 20 minutes from the city"
         }
        ]
       },
@@ -2125,7 +3842,21 @@
        "blocks": [
         {
          "type": "paragraph",
-         "text": "Often described as Victoria's version of the Grouse Grind, this is the most technical and demanding hike in the immediate area. The trail involves a steep scramble section over exposed rock near the summit that requires steady footing and the use of your hands. The reward for this physical exertion is a breathtaking, bird's-eye view of the Finlayson Arm and the lush green canopy of Goldstream Provincial Park below."
+         "text": "Often described as Victoria's version of the Grouse Grind, this is the most technical and demanding hike in the immediate area. The trail involves a steep scramble section over exposed rock near the summit that requires steady footing and the use of your hands."
+        },
+        {
+         "type": "paragraph",
+         "text": "The reward for this physical exertion is a breathtaking, bird's-eye view of the Finlayson Arm and the lush green canopy of Goldstream Provincial Park below."
+        },
+        {
+         "type": "fact",
+         "label": "Difficulty",
+         "text": "Hard, with a steep scramble near the top"
+        },
+        {
+         "type": "fact",
+         "label": "Best for",
+         "text": "Experienced hikers and big views"
         }
        ]
       }
@@ -2141,7 +3872,11 @@
        "blocks": [
         {
          "type": "paragraph",
-         "text": "This sanctuary offers two distinct walking experiences in one location. The Swan Lake Loop is a flat, 2.5-kilometer trail featuring a long wooden boardwalk that floats directly over the marsh, providing an exceptional vantage point for spotting turtles, ducks, and herons. For those seeking a bit more elevation, the trail up Christmas Hill leads through a rare Garry Oak ecosystem to a rocky summit with sweeping views of the city and the Sooke Hills."
+         "text": "This sanctuary offers two distinct walking experiences in one location. The Swan Lake Loop is a flat, 2.5-kilometer trail featuring a long wooden boardwalk that floats directly over the marsh, providing an exceptional vantage point for spotting turtles, ducks, and herons."
+        },
+        {
+         "type": "paragraph",
+         "text": "For those seeking a bit more elevation, the trail up Christmas Hill leads through a rare Garry Oak ecosystem to a rocky summit with sweeping views of the city and the Sooke Hills."
         },
         {
          "type": "figure",
@@ -2163,6 +3898,21 @@
          "w": 1200,
          "h": 800,
          "alt": "Long wooden boardwalk extending across calm blue marsh water bordered by green reeds"
+        },
+        {
+         "type": "fact",
+         "label": "Difficulty",
+         "text": "Easy around the lake, steeper up the hill"
+        },
+        {
+         "type": "fact",
+         "label": "Distance",
+         "text": "2.6 km loop"
+        },
+        {
+         "type": "fact",
+         "label": "Best for",
+         "text": "Turtles, ducks and herons"
         }
        ]
       },
@@ -2173,7 +3923,11 @@
        "blocks": [
         {
          "type": "paragraph",
-         "text": "For a more natural trail setting without going too far from the city, Thetis Lake Regional Park is one of Greater Victoria's most popular choices. It is well known for its wooded trails, lakeside scenery, and easy access to outdoor recreation, making it especially appealing for easy-to-moderate walks and short hikes. A favorite for a relaxed weekend outing, the Main Lake Loop is a flat 5-kilometer trail that circles the water. It is well-maintained and works especially well for families, dog walkers, and anyone looking for a quick nature escape."
+         "text": "For a more natural trail setting without going too far from the city, Thetis Lake Regional Park is one of Greater Victoria's most popular choices. It is well known for its wooded trails, lakeside scenery, and easy access to outdoor recreation, making it especially appealing for easy-to-moderate walks and short hikes."
+        },
+        {
+         "type": "paragraph",
+         "text": "A favorite for a relaxed weekend outing, the Main Lake Loop is a flat 5-kilometer trail that circles the water. It is well-maintained and works especially well for families, dog walkers, and anyone looking for a quick nature escape."
         },
         {
          "type": "figure",
@@ -2188,6 +3942,21 @@
          "w": 1200,
          "h": 800,
          "alt": "Wide dirt trail carpeted in pine needles winding through sunlit evergreens at Thetis Lake"
+        },
+        {
+         "type": "fact",
+         "label": "Difficulty",
+         "text": "Easy to moderate"
+        },
+        {
+         "type": "fact",
+         "label": "Distance",
+         "text": "5 km lake loop"
+        },
+        {
+         "type": "fact",
+         "label": "Best for",
+         "text": "Families and dog walkers"
         }
        ]
       },
@@ -2198,7 +3967,11 @@
        "blocks": [
         {
          "type": "paragraph",
-         "text": "This park is one of the best places in Greater Victoria to experience the majesty of a temperate rainforest without a strenuous climb. The Elsie King Trail is a universally accessible, 550-meter cedar boardwalk designed for all ages and abilities, winding through a grove of towering, centuries-old Douglas firs. For a longer walk, the interconnected forest trails offer a quiet, mossy escape through lush ferns and diverse native flora."
+         "text": "This park is one of the best places in Greater Victoria to experience the majesty of a temperate rainforest without a strenuous climb. The Elsie King Trail is a universally accessible, 550-meter cedar boardwalk designed for all ages and abilities, winding through a grove of towering, centuries-old Douglas firs."
+        },
+        {
+         "type": "paragraph",
+         "text": "For a longer walk, the interconnected forest trails offer a quiet, mossy escape through lush ferns and diverse native flora."
         },
         {
          "type": "figure",
@@ -2206,6 +3979,21 @@
          "w": 1200,
          "h": 800,
          "alt": "Edged gravel trail leading toward a wooden shelter inside misty Francis/King Regional Park"
+        },
+        {
+         "type": "fact",
+         "label": "Difficulty",
+         "text": "Easy, accessible cedar boardwalk"
+        },
+        {
+         "type": "fact",
+         "label": "Distance",
+         "text": "550 m"
+        },
+        {
+         "type": "fact",
+         "label": "Best for",
+         "text": "All ages and abilities"
         }
        ]
       }
@@ -2221,7 +4009,15 @@
        "blocks": [
         {
          "type": "paragraph",
-         "text": "Once a strategic railway line, this 55-kilometer multi-use trail is the backbone of Victoria's outdoor lifestyle, stretching from the city's downtown core all the way to the rugged ghost town of Leechtown. The section near the city is paved and follows the scenic Selkirk Trestle across the Upper Harbour, while the western stretches transition into a smooth gravel path through quiet forests and rocky canyons. It is an ideal route for those seeking a flat, long-distance walk or a dedicated space for a long-form urban trek away from motorized traffic."
+         "text": "Once a strategic railway line, this 55-kilometer multi-use trail is the backbone of Victoria's outdoor lifestyle, stretching from the city's downtown core all the way to the rugged ghost town of Leechtown."
+        },
+        {
+         "type": "paragraph",
+         "text": "The section near the city is paved and follows the scenic Selkirk Trestle across the Upper Harbour, while the western stretches transition into a smooth gravel path through quiet forests and rocky canyons."
+        },
+        {
+         "type": "paragraph",
+         "text": "It is an ideal route for those seeking a flat, long-distance walk or a dedicated space for a long-form urban trek away from motorized traffic."
         },
         {
          "type": "figure",
@@ -2243,6 +4039,21 @@
          "w": 1200,
          "h": 803,
          "alt": "Paved bike trail passing beneath a weathered stone arch surrounded by lush green trees"
+        },
+        {
+         "type": "fact",
+         "label": "Difficulty",
+         "text": "Easy, mostly flat"
+        },
+        {
+         "type": "fact",
+         "label": "Distance",
+         "text": "55 km, in any length you like"
+        },
+        {
+         "type": "fact",
+         "label": "Best for",
+         "text": "Long walks and cycling"
         }
        ]
       },
@@ -2253,7 +4064,33 @@
        "blocks": [
         {
          "type": "paragraph",
-         "text": "Connecting the Victoria Inner Harbour to the Swartz Bay Ferry Terminal, this 29-kilometer trail offers a charming journey through Saanich's breadbasket of pastoral farmland and suburban parks. The trail is a mix of paved pathways and quiet country roads, passing by local farm stands and the scenic Blenkinsop Lake boardwalk. It is particularly popular for its level terrain and wide-open views of the peninsula's agricultural landscape, providing a peaceful, rural walking experience that feels miles away from the city center."
+         "text": "Connecting the Victoria Inner Harbour to the Swartz Bay Ferry Terminal, this 29-kilometer trail offers a charming journey through Saanich's breadbasket of pastoral farmland and suburban parks. The trail is a mix of paved pathways and quiet country roads, passing by local farm stands and the scenic Blenkinsop Lake boardwalk."
+        },
+        {
+         "type": "paragraph",
+         "text": "It is particularly popular for its level terrain and wide-open views of the peninsula's agricultural landscape, providing a peaceful, rural walking experience that feels miles away from the city center."
+        },
+        {
+         "type": "figure",
+         "src": "/prototype/media/articles/f5251c6d71.webp",
+         "w": 1200,
+         "h": 800,
+         "alt": "People walking down a straight gravel path under bright orange and yellow autumn trees"
+        },
+        {
+         "type": "fact",
+         "label": "Difficulty",
+         "text": "Easy and level"
+        },
+        {
+         "type": "fact",
+         "label": "Distance",
+         "text": "29 km, in any length you like"
+        },
+        {
+         "type": "fact",
+         "label": "Best for",
+         "text": "Farmland, cycling and long walks"
         }
        ]
       }
@@ -2263,11 +4100,23 @@
    "sections": [
     {
      "type": "paragraph",
-     "text": "Victoria is one of the best places in British Columbia to enjoy hiking and walking without needing to travel far. The city and its surrounding communities offer a mix of waterfront paths, urban trails, forest walks, hilltop viewpoints, and regional parks, all shaped by the mild coastal climate that makes outdoor exploring possible through much of the year. The region is ideal for year-round outdoor adventure, and has a large network of regional parks and trails across Greater Victoria."
+     "text": "Victoria is one of the best places in British Columbia to enjoy hiking and walking without needing to travel far."
     },
     {
      "type": "paragraph",
-     "text": "What makes hiking and walking in Victoria especially appealing is the variety of trails. You can spend one morning on a scenic harbor walkway, another on an oceanfront trail above the Strait of Juan de Fuca, and another in a forested regional park with lakes, wetlands, or hilltop views. Some trails are flat and relaxed, perfect for a casual walk, while others feel more like proper hikes with viewpoints and forest cover."
+     "text": "The city and its surrounding communities offer a mix of waterfront paths, urban trails, forest walks, hilltop viewpoints, and regional parks, all shaped by the mild coastal climate that makes outdoor exploring possible through much of the year."
+    },
+    {
+     "type": "paragraph",
+     "text": "The region is ideal for year-round outdoor adventure, and has a large network of regional parks and trails across Greater Victoria."
+    },
+    {
+     "type": "paragraph",
+     "text": "What makes hiking and walking in Victoria especially appealing is the variety of trails. You can spend one morning on a scenic harbor walkway, another on an oceanfront trail above the Strait of Juan de Fuca, and another in a forested regional park with lakes, wetlands, or hilltop views."
+    },
+    {
+     "type": "paragraph",
+     "text": "Some trails are flat and relaxed, perfect for a casual walk, while others feel more like proper hikes with viewpoints and forest cover."
     },
     {
      "type": "paragraph",
@@ -2345,6 +4194,10 @@
   },
   {
    "id": "birding",
+   "hero": {
+    "img": "/prototype/media/articles/f5c67d167a.webp",
+    "alt": "Long wooden boardwalk extending across calm blue marsh water bordered by green reeds"
+   },
    "label": "Birdwatching",
    "name": "Birdwatching",
    "intro": "Lagoons, breakwaters and Garry oak hills put waterfowl, shorebirds and raptors within a short trip of downtown.",
@@ -2354,8 +4207,8 @@
      "places": [
       {
        "name": "Swan Lake Christmas Hill Nature Sanctuary",
-       "img": null,
-       "alt": null,
+       "img": "/prototype/media/articles/f5c67d167a.webp",
+       "alt": "Long wooden boardwalk extending across calm blue marsh water bordered by green reeds",
        "blocks": [
         {
          "type": "paragraph",
@@ -2372,7 +4225,7 @@
         {
          "type": "fact",
          "label": "Best for",
-         "text": "Beginner birdwatching, ducks and wetland birds, songbirds, anna's hummingbirds, families, easy walking, nature learning"
+         "text": "Beginner birdwatching, ducks and wetland birds, songbirds, Anna's hummingbirds, families, easy walking, nature learning"
         },
         {
          "type": "fact",
@@ -2483,7 +4336,7 @@
         {
          "type": "fact",
          "label": "Best for",
-         "text": "Deep-water birding, cormorants, gulls, loons, grebes, sea ducks, harbour views"
+         "text": "Deep-water birding, cormorants, gulls, loons, grebes, sea ducks, harbor views"
         },
         {
          "type": "fact",
@@ -3296,13 +5149,6 @@
      ]
     },
     {
-     "type": "figure",
-     "src": "/prototype/media/articles/f1e74c4e2b.webp",
-     "w": 1200,
-     "h": 795,
-     "alt": "Three fluffy young barred owls perched side by side on a mossy branch"
-    },
-    {
      "type": "heading",
      "level": 3,
      "text": "Songbirds and Garden Birds"
@@ -4008,8 +5854,8 @@
  "pairs": {
   "landmarks": [
    {
-    "img": "/prototype/media/articles/1999aa45f9.webp",
-    "alt": "Lit Parliament Buildings and moored sailboats reflecting across the Inner Harbour at twilight"
+    "img": "/prototype/media/articles/21e8f7e034.webp",
+    "alt": "Stone walls, round turret, and red-tiled roofs of Craigdarroch Castle against a clear sky"
    },
    {
     "img": "/prototype/media/articles/62cad77bb5.webp",
@@ -4108,5 +5954,59 @@
    "q": "Is Victoria good for birdwatching?",
    "a": "Yes. Victoria is one of the best birdwatching areas on Vancouver Island. It has ocean shorelines, wetlands, lakes, gardens, forests, rocky points, and migratory bird sanctuaries."
   }
+ ],
+ "go": {
+  "lede": "Victoria has the comforts of a city, but life here moves at a slightly slower pace. The ocean is never far away, and gardens fill many of its neighborhoods.",
+  "reasons": [
+   {
+    "title": "A beautiful waterfront city",
+    "text": "The Inner Harbour is at the heart of the city. Watch seaplanes land on the water, take a small harbor ferry or walk past the historic Parliament Buildings in the evening.",
+    "img": "/prototype/media/victoria/image61.jpg",
+    "alt": "A floatplane taking off from Victoria's harbor"
+   },
+   {
+    "title": "Whale watching and marine wildlife",
+    "text": "The waters around southern Vancouver Island are home to orcas, humpback whales, seals, sea lions and many coastal birds. Guided tours leave from the harbor.",
+    "of": "whale-watching"
+   },
+   {
+    "title": "Local food and dining",
+    "text": "A lively food scene built around Vancouver Island seafood, locally grown produce, bakeries, coffee shops and independent restaurants.",
+    "img": "/prototype/media/articles/26ee23acda.webp",
+    "alt": "Colorful floating houses at Fisherman's Wharf in Victoria with kayaks and distant skyline"
+   },
+   {
+    "title": "Gardens and green spaces",
+    "text": "Known as the Garden City, Victoria is full of public parks, flower gardens and tree-lined streets. Spring is especially beautiful, with cherry blossoms across the city.",
+    "img": "/prototype/media/articles/34715c5ab0.webp",
+    "alt": "Curving stone path winding through vibrant manicured flower beds at Butchart Gardens"
+   },
+   {
+    "title": "Historic neighborhoods",
+    "text": "From Canada's oldest Chinatown to the heritage homes of James Bay and Rockland, there is plenty of history within a small area.",
+    "img": "/prototype/media/articles/a678bc1889.webp",
+    "alt": "Ornate red-and-gold Gate of Harmonious Interest arching over a street in Victoria's Chinatown"
+   },
+   {
+    "title": "Easy, relaxed travel",
+    "text": "Many attractions are within walking distance of downtown. Much of Victoria can be enjoyed on foot, by bicycle, by public transit or on a guided tour.",
+    "img": "/prototype/media/articles/e769b27c3c.webp",
+    "alt": "Paved coastal walking path with wooden split-rail fencing along a rocky ocean point"
+   }
+  ]
+ },
+ "bestFor": {
+  "Spring": "Cherry blossoms, gardens and spring walks",
+  "Summer": "Whale watching, patios and time outdoors",
+  "Fall": "Local food, fall colors and quieter holidays",
+  "Winter": "Holiday lights, museums and cozy city stays"
+ },
+ "best": [
+  "Inner Harbour",
+  "British Columbia Parliament Buildings",
+  "The Butchart Gardens",
+  "Royal BC Museum",
+  "Beacon Hill Park",
+  "Craigdarroch Castle"
  ]
 }

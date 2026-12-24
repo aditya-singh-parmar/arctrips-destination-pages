@@ -2,7 +2,8 @@ import type { Activity } from "./model";
 
 /* Short names for the tabs beside the map, where every activity of a town has to fit. */
 const TAB: Record<string, string> = { "whale-watching": "Whale watching", fishing: "Fishing", hiking: "Hiking", kayaking: "Kayaking", landmarks: "Landmarks", "mountain-biking": "Mountain biking", skiing: "Skiing" };
-export const tabName = (activity: string, name: string) => TAB[activity] ?? name;
+/** A name the town chose for itself ("Salmon and halibut fishing") stays; the catalog's own names get short. */
+export const tabName = (activity: string, name: string) => (name === activityById.get(activity)?.name || activity !== "fishing" ? (TAB[activity] ?? name) : name);
 
 /* The activity catalog. Restaurants are not an activity (D-50): a town's are its "Where to eat". */
 export const ACTIVITIES: Activity[] = [

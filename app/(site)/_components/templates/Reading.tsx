@@ -1,5 +1,6 @@
 /* Pages made to be read: a guide, a whale watching story, an experience. Herm's article with its own photographs in
    place, a stay button at the top, midway and at the end, and the places it names linked at the bottom. */
+import { Fragment } from "react";
 import { NotebookPen, Plus } from "lucide-react";
 import { ArticleBody, headingId, type ArticleBlock } from "../../../../ds/components/Article";
 import { DestinationCard } from "../../../../ds/components/Cards";
@@ -25,8 +26,12 @@ const titles = (blocks: readonly ArticleBlock[], level: number) => blocks.flatMa
 
 /** The article in two halves, split at the section nearest its middle, so the stay strip never lands inside one. */
 function halves(blocks: readonly ArticleBlock[]): [ArticleBlock[], ArticleBlock[]] {
-  const cuts = blocks.flatMap((b, i) => (i && b.type === "heading" && b.level === 2 ? [i] : [])), all = cuts.length ? cuts : blocks.flatMap((b, i) => (i && b.type === "heading" && b.level === 3 ? [i] : []));
-  const at = [...all].sort((a, b) => Math.abs(a - blocks.length / 2) - Math.abs(b - blocks.length / 2))[0] ?? blocks.length;
+  /* The middle of the reading, not of the block count; a smaller heading serves when no section starts near it. */
+  const size = blocks.map((b) => ("text" in b ? b.text.length : b.type === "list" ? b.items.join("").length : b.type === "table" ? b.rows.flat().join("").length : 60)), total = size.reduce((s, v) => s + v, 0);
+  const share = (i: number) => size.slice(0, i).reduce((s, v) => s + v, 0) / total;
+  const cuts = (lv: number) => blocks.flatMap((b, i) => (i && b.type === "heading" && b.level === lv ? [i] : [])).sort((a, b) => Math.abs(share(a) - 0.5) - Math.abs(share(b) - 0.5));
+  const near = (i?: number) => i !== undefined && Math.abs(share(i) - 0.5) < 0.18, [h2] = cuts(2), [h3] = cuts(3);
+  const at = near(h2) ? h2 : near(h3) ? h3 : (h2 ?? h3 ?? blocks.length);
   return [blocks.slice(0, at), blocks.slice(at)];
 }
 
@@ -57,7 +62,9 @@ function Opening({ crumbs, title, dek, actions, photos }: { crumbs: Crumb[]; tit
 }
 
 function Body({ a, place }: { a: Article; place: Pick<Destination, "id" | "name"> }) {
-  const [one, two] = halves(a.blocks), top = titles(a.blocks, 2), heads = top.length > 3 ? top : [];
+  /* A guide without a summary of its own opens on its first paragraph: it is not said twice. */
+  const first = a.blocks[0], blocks = first?.type === "paragraph" && first.text === a.dek ? a.blocks.slice(1) : a.blocks;
+  const [one, two] = halves(blocks), top = titles(a.blocks, 2), heads = top.length > 3 ? top : [];
   return (
     <Section flush="top">
       {heads.length ? (
@@ -78,7 +85,7 @@ function Body({ a, place }: { a: Article; place: Pick<Destination, "id" | "name"
           <div className="mx-auto mt-14 mb-14 max-w-[720px] [&>aside]:mb-0">
             <StayStrip town={place} />
           </div>
-          <ArticleBody blocks={two} />
+          <ArticleBody blocks={two} after={2} />
         </>
       ) : null}
     </Section>
@@ -107,7 +114,9 @@ function spare(a: Article, ...not: (Photo | undefined)[]): Photo[] {
 export function GuidePage({ article }: { article: Article }) {
   const place = getDestination(article.location)!, town = getTown(article.location);
   const fishing = /fishing/i.test(article.title), more = guidesFor(article.location).filter((g) => g.slug !== article.slug), i = guidesFor(article.location).findIndex((g) => g.slug === article.slug);
-  const next = [...more.slice(i), ...more.slice(0, i)].slice(0, 4), [ask, end] = spare(article, ...next.map((g) => g.hero));
+  /* Getting to the island is one page; the ferry guide and getting around stand below it. */
+  const below = article.slug === "vancouver-to-vancouver-island-how-to-get-there" ? ["vancouver-island-ferry-guide", "how-to-get-around-vancouver-island"] : [];
+  const next = [...below.flatMap((s) => more.find((g) => g.slug === s) ?? []), ...[...more.slice(i), ...more.slice(0, i)].filter((g) => !below.includes(g.slug))].slice(0, 4), [ask, end] = spare(article, ...next.map((g) => g.hero));
   return (
     <>
       <Opening crumbs={trail(place.id, [{ label: "Travel guides", href: route.guidesHub() }, { label: article.title.split(":")[0] }])} title={article.title} dek={article.dek} photos={[article.hero]} actions={<Actions items={[stay(place, `Find a stay ${town ? `in ${place.name}` : ""}`.trim()), ...(fishing ? [charter] : [])]} />} />
@@ -130,7 +139,8 @@ export function GuidePage({ article }: { article: Article }) {
 const crumbs = (scope: Scope, last?: string) => trail(scope, [{ label: "Experiences", href: route.experiences(scope) }, ...(last ? [{ label: last }] : [])]);
 
 export function ExperiencesPage({ scope }: { scope: Scope }) {
-  const place = getDestination(scope)!;
+  /* The stay stands between two full rows, so neither half ends short. */
+  const place = getDestination(scope)!, list = tiles(scope), mid = Math.ceil(list.length / 6) * 3;
   return (
     <>
       <Crumbs items={crumbs(scope)} />
@@ -141,13 +151,18 @@ export function ExperiencesPage({ scope }: { scope: Scope }) {
       </MonthOpening>
       <Section className="border-t border-neutral-150 pt-10">
         <h2 className="mb-9 text-heading">Every experience</h2>
-        <ul className="grid grid-cols-1 gap-x-6 gap-y-11 sm:grid-cols-2 lg:grid-cols-3">
-          {tiles(scope).map((t) => (
-            <li key={t.id}>
-              <DestinationCard photo={t.article?.hero ?? t.photo} title={t.name} meta={`Best ${t.when.replace("All year", "all year")}`} text={t.article?.dek} href={route.experience(scope, t.id)} cta={`Explore ${t.name.toLowerCase()}`} aspect="aspect-4/3" />
-            </li>
-          ))}
-        </ul>
+        {[list.slice(0, mid), list.slice(mid)].map((part, i) => (
+          <Fragment key={i}>
+            {i ? <div className="my-11 [&>aside]:my-0"><StayStrip town={place} /></div> : null}
+            <ul className="grid grid-cols-1 gap-x-6 gap-y-11 sm:grid-cols-2 lg:grid-cols-3">
+              {part.map((t) => (
+                <li key={t.id}>
+                  <DestinationCard photo={t.article?.hero ?? t.photo} title={t.name} meta={`Best ${t.when.replace("All year", "all year")}`} text={t.article?.dek} href={route.experience(scope, t.id)} cta={`Explore ${t.name.toLowerCase()}`} aspect="aspect-4/3" />
+                </li>
+              ))}
+            </ul>
+          </Fragment>
+        ))}
       </Section>
       <StayBand heading="Looking for somewhere to stay?" lede={`Discover accommodation close to your next ${SCOPE_NAME[scope]} adventure.`} photo={place.hero} href={staysIn(scope)} cta="Find a stay" />
     </>

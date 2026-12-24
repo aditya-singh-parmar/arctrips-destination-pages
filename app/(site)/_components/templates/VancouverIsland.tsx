@@ -14,7 +14,7 @@ import { crowdsOf } from "../../_lib/explore";
 import { ISLAND_BOX, islandFrame } from "../../_lib/island";
 import type { Article, Itinerary } from "../../_lib/model";
 import { trail } from "../../_lib/nav";
-import { route, staysIn } from "../../_lib/urls";
+import { SISTER_BRAND_URL, route, staysIn } from "../../_lib/urls";
 import { Actions, StayStrip, stay } from "../Booking";
 import { Crumbs } from "../PageNav";
 import { Beside, IconList, More, PhotoTiles, Questions, SeasonCards, TripCards, guideTile } from "../Parts";
@@ -55,7 +55,7 @@ const TABS = [
 
 export function VancouverIslandPage() {
   const vi = dest("vancouver-island"), frame = islandFrame();
-  const trips = TRIPS.map(getItinerary).filter((t): t is Itinerary => !!t), [lead, ...others] = trips;
+  const trips = TRIPS.map(getItinerary).filter((t): t is Itinerary => !!t);
   const guides = GUIDES.map(getGuide).filter((g): g is Article => !!g);
   const more = [town("whistler"), town("okanagan"), dest("kootenay-rockies")];
   return (
@@ -64,7 +64,7 @@ export function VancouverIslandPage() {
       <Opening crowds={crowdsOf(townsIn(vi.id))} says={ISLAND_SAYS} tiles={openingTiles("vancouver-island")}>
         <h1 className="text-display">Vancouver Island</h1>
         <p className="max-w-[44ch] text-body text-neutral-900">Wild coastlines, ancient rainforests and seaside towns.</p>
-        <Actions items={[stay(vi), { label: "Things to do", href: "#things-to-do" }]} />
+        <Actions items={[stay(vi), { label: "Things to do", href: "#things-to-do" }, { label: "Book a fishing trip", href: SISTER_BRAND_URL, external: true }]} />
       </Opening>
       <SectionTabs label="Vancouver Island" tabs={TABS} />
       <Section id="map" className="pt-7">
@@ -93,7 +93,7 @@ export function VancouverIslandPage() {
         <div className="mb-9">
           <SectionHeader heading="Best things to do on Vancouver Island" lede="From ocean adventures to mountain trails, discover activities for every kind of traveler." align="start" />
         </div>
-        <PhotoTiles tall items={tiles("vancouver-island").map((t) => ({ title: t.name, meta: `Best ${t.when.replace("All year", "all year")}`, text: t.line, photo: t.article?.hero ?? t.photo, href: route.experience("vancouver-island", t.id) }))} />
+        <PhotoTiles tall items={tiles("vancouver-island").map((t) => ({ title: t.name, meta: `Best ${t.when.replace("All year", "all year")}`, text: t.line, photo: t.id === "wildlife-watching" ? t.photo : (t.article?.hero ?? t.photo), href: route.experience("vancouver-island", t.id) }))} />
         <div className="mt-10">
           <StayStrip town={vi} />
         </div>
@@ -102,10 +102,7 @@ export function VancouverIslandPage() {
         <div className="mb-9">
           <SectionHeader heading="Road trips and itineraries" lede="Discover the island at your own pace with our suggested routes and day-by-day itineraries." align="start" />
         </div>
-        <div className="flex flex-col gap-10">
-          {lead ? <DestinationCard photo={lead.hero} meta={`Featured, ${lead.days} days`} title={lead.title} text={first(lead.paces.relaxed.intro[0] ?? "")} href={route.itinerary(lead.slug)} cta="Read the itinerary" aspect="aspect-3/2 md:aspect-5/2" sizes="(min-width: 1024px) 1120px, 100vw" /> : null}
-          <TripCards trips={others} titles />
-        </div>
+        <TripCards trips={trips} titles />
         <More href={route.itineraries()}>All itineraries</More>
       </Section>
       <Section id="when">
@@ -161,4 +158,3 @@ export function VancouverIslandPage() {
   );
 }
 
-const first = (t: string) => /^.*?[.!?](?=\s|$)/.exec(t)?.[0] ?? t;

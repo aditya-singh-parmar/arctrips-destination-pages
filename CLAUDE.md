@@ -24,6 +24,7 @@ content/articles/      guides, experiences and activity articles, one JSON each,
 content/places.json    map position of each place
 content/itineraries/   itinerary data
 scripts/content/       rebuilds articles and activities from the documents; README.md there
+scripts/gate/          the content gate: crawl, checks, clicks, and the documents against the pages
 public/prototype/media/  photos the records point at
 scripts/lib/legacy-urls.mjs  the retired static site's URLs; each must stay a page (tested)
 sources/               gitignored, read-only: the team's article .docx set and review PDFs
@@ -47,6 +48,7 @@ sources/               gitignored, read-only: the team's article .docx set and r
 npx tsc --noEmit -p . && npm run lint && npm test && npm run build
 npm start              # then, in another shell:
 QA_BASE=http://127.0.0.1:3000 npm run qa:runtime
+QA_BASE=http://127.0.0.1:3000 npm run gate   # what every page has to carry, and the controls pressed for real
 ```
 Then branch, PR, merge to `main`, and check the change on the live URL. Not done until it shows there. The merge is the production deploy and is pre-approved (D-39).
 

@@ -7,7 +7,7 @@
  "hero": {
   "img": "/prototype/media/nanoose/image9.jpg",
   "alt": "A wooden bench on a grassy bluff above the water",
-    "caption": "Above the water, Nanoose Bay",
+  "caption": "Above the water, Nanoose Bay",
   "standfirst": "A quiet seaside community between Nanaimo and Parksville, with a sheltered bay, forested hills and a scenic shoreline, far from busy city life."
  },
  "why": {
@@ -311,8 +311,112 @@
    "a": "Roughly 15 to 25 minutes north of Nanaimo and 10 to 20 minutes south of Parksville, depending on the park or attraction."
   }
  ],
- "nearby": ["parksville", "nanaimo"],
+ "nearby": [
+  "parksville",
+  "nanaimo"
+ ],
  "sources": [
   "Nanoose.docx"
+ ],
+ "go": {
+  "lede": "Nanoose Bay is less about big attractions and more about scenic parks and ocean views, a short drive from some of the island's larger centers.",
+  "reasons": [
+   {
+    "title": "A sheltered shoreline",
+    "text": "Tide pools, coves and rocky points make this a coast to explore slowly.",
+    "img": "/prototype/media/nanoose/image8.jpg",
+    "alt": "Green sandstone shelves holding tide pools at low tide"
+   },
+   {
+    "title": "Easy parks with big views",
+    "text": "Moorecroft Regional Park and Notch Hill look out over the bay and the islands.",
+    "img": "/prototype/media/nanoose/image6.jpg",
+    "alt": "Arbutus trees on a rocky summit above the water"
+   },
+   {
+    "title": "Birds and sea lions",
+    "text": "Brant geese feed in the estuary in March and April, and the herring spawn draws huge flocks.",
+    "img": "/prototype/media/nanoose/image1.jpg",
+    "alt": "Birds over a low rocky islet off Nanoose Bay"
+   },
+   {
+    "title": "Calm water for paddling",
+    "text": "Summer mornings are the calmest time to kayak around the Winchelsea Islands.",
+    "img": "/prototype/media/nanoose/image4.jpg",
+    "alt": "A sheltered blue cove among forested points near Nanoose Bay, from the air"
+   }
+  ]
+ },
+ "bestFor": {
+  "Spring": "Birdwatching and wildflowers",
+  "Summer": "Golf, boating and kayaking",
+  "Fall": "Coho fishing and the first waterfalls",
+  "Winter": "Diving, swans and waterfall walks"
+ },
+ "best": [
+  "Moorecroft Regional Park",
+  "Notch Hill Park",
+  "Shorelines and tide pools",
+  {
+   "name": "Schooner Cove",
+   "img": "/prototype/media/nanoose/image7.jpg",
+   "alt": "Clear green water between rocky islets at Nanoose Bay, from above",
+   "activity": "whale-watching"
+  }
+ ],
+ "getting": {
+  "text": "Nanoose Bay is between Nanaimo and Parksville, off the Island Highway (Highway 19).",
+  "ways": [
+   {
+    "icon": "car",
+    "term": "From Nanaimo",
+    "value": "Most spots are 15 to 25 minutes north by car."
+   },
+   {
+    "icon": "car",
+    "term": "From Parksville",
+    "value": "10 to 20 minutes south by car."
+   }
+  ]
+ },
+ "photoOf": {
+  "Spring": {
+   "img": "/prototype/media/nanoose/image1.jpg",
+   "alt": "Birds over a low rocky islet off Nanoose Bay"
+  },
+  "Summer": {
+   "img": "/prototype/media/nanoose/image3.jpg",
+   "alt": "Flowers and firs above the calm water of Nanoose Bay"
+  },
+  "Fall": {
+   "img": "/prototype/media/nanoose/image10.jpg",
+   "alt": "Evening light on the rocky shore at Nanoose Bay"
+  },
+  "Winter": {
+   "img": "/prototype/media/nanoose/image9.jpg",
+   "alt": "A bench on a grassy point below heavy clouds at Nanoose Bay"
+  }
+ },
+ "photos": [
+  {
+   "img": "/prototype/media/nanoose/image8.jpg",
+   "alt": "Tide pools among mossy rocks at low tide"
+  },
+  {
+   "img": "/prototype/media/nanoose/image6.jpg",
+   "alt": "Arbutus trees on the open slopes of Notch Hill"
+  },
+  {
+   "img": "/prototype/media/nanoose/image2.jpg",
+   "alt": "Rounded boulders on a beach at sunset"
+  },
+  {
+   "img": "/prototype/media/nanoose/image4.jpg",
+   "alt": "A sheltered blue cove among forested points"
+  },
+  {
+   "img": "/prototype/media/nanoose/image3.jpg",
+   "alt": "Flowers and firs above calm water"
+  }
  ]
 }

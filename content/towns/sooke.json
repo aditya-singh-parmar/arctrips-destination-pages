@@ -7,7 +7,7 @@
  "hero": {
   "img": "/prototype/media/sooke/image28.jpg",
   "alt": "Sooke Harbour marina below forested hills, with the Olympic Mountains in the distance",
-    "caption": "Sooke Harbour",
+  "caption": "Sooke Harbour",
   "standfirst": "A peaceful small town on Vancouver Island's southwest coast, with a rugged shoreline, forested hills and a relaxed west coast character, close enough to Victoria for an easy getaway."
  },
  "why": {
@@ -147,15 +147,15 @@
     },
     {
      "name": "French Beach Provincial Park",
-     "img": null,
-     "alt": null,
+     "img": "/prototype/media/articles/d3b70fcebc.webp",
+     "alt": "Looping strand of bull kelp lying on wet sand at French Beach Provincial Park",
      "text": "French Beach Provincial Park is a 59-hectare coastal park about 20 kilometers west of Sooke, widely recognized for its long pebble-and-sand beach. The 1,600-meter beach suits beachcombing and walking with views to the Olympic Mountains, and short trails wind through Douglas fir and Western Red cedar. Gray whales often migrate past in spring.",
      "note": "Day-use parking can fill quickly in summer and on holiday weekends. Arrive early."
     },
     {
      "name": "China Beach",
-     "img": null,
-     "alt": null,
+     "img": "/prototype/media/articles/c492eb9473.webp",
+     "alt": "Wide sandy beach curving along tall evergreen forest under wispy blue sky clouds",
      "text": "China Beach is a coastal destination in Juan de Fuca Provincial Park, roughly 35 kilometers west of Sooke, and the eastern terminus of the 47-kilometer Juan de Fuca Marine Trail. A 15 to 20 minute walk through mature forest leads to a wide beach, where a small waterfall spills down the sandstone cliffs.",
      "note": "Sections near the cliffs can be cut off at extremely high tides, so check a tide table. There are no food services."
     },
@@ -308,8 +308,95 @@
    "a": "Highway 14 is a 70-kilometer winding coastal highway. It is paved but has many sharp curves and narrow bridges, and in winter or heavy rain you should watch for debris or washouts."
   }
  ],
- "nearby": ["victoria", "shawnigan-lake"],
+ "nearby": [
+  "victoria",
+  "shawnigan-lake"
+ ],
  "sources": [
   "Sooke.docx"
+ ],
+ "go": {
+  "lede": "Peaceful and rural, yet close enough to Victoria to make an easy and rewarding getaway.",
+  "reasons": [
+   {
+    "title": "River pools",
+    "text": "The Sooke Potholes are clear, rock-carved pools for swimming on a hot day.",
+    "img": "/prototype/media/sooke/image18.jpg",
+    "alt": "The Sooke River rushing over dark rock in the forest"
+   },
+   {
+    "title": "Coastal trails",
+    "text": "From a flat railway trail to the challenging shoreline of East Sooke Regional Park.",
+    "img": "/prototype/media/sooke/image9.jpg",
+    "alt": "Rocky points and islands off East Sooke, from the air"
+   },
+   {
+    "title": "A walk out to sea",
+    "text": "Whiffin Spit is an easy gravel spit between Sooke Harbour and the strait.",
+    "img": "/prototype/media/sooke/image10.jpg",
+    "alt": "The gravel path along Whiffin Spit between the harbor and the sea"
+   },
+   {
+    "title": "Whales and fishing",
+    "text": "Whale watching, charter fishing and paddling run from the harbor and the Sooke Basin.",
+    "img": "/prototype/media/sooke/image4.jpg",
+    "alt": "Fishing boats moored side by side in Sooke Harbour"
+   }
+  ]
+ },
+ "bestFor": {
+  "Spring": "Gray whales and halibut",
+  "Summer": "River swimming and whale tours",
+  "Fall": "Salmon runs and the hawk migration",
+  "Winter": "Storm watching and cozy stays"
+ },
+ "best": [
+  "Sooke Potholes Provincial Park",
+  "Whiffin Spit",
+  "East Sooke Regional Park",
+  "Sheringham Point Lighthouse",
+  "Matheson Lake Regional Park",
+  "Galloping Goose Regional Trail"
+ ],
+ "getting": {
+  "text": "Sooke is on the southwest coast, west of Victoria.",
+  "ways": [
+   {
+    "icon": "car",
+    "term": "By car",
+    "value": "Close enough to Victoria for an easy trip, on Highway 14 (West Coast Road)."
+   },
+   {
+    "icon": "route",
+    "term": "Farther along the coast",
+    "value": "Highway 14 continues 70 km west to Port Renfrew."
+   }
+  ]
+ },
+ "photos": [
+  {
+   "img": "/prototype/media/sooke/image34.jpg",
+   "alt": "Sandcut Beach waterfall at sunset"
+  },
+  {
+   "img": "/prototype/media/sooke/image42.jpg",
+   "alt": "A waterfall over mossy rocks near Sooke"
+  },
+  {
+   "img": "/prototype/media/sooke/image26.jpg",
+   "alt": "People exploring tide pools at low tide"
+  },
+  {
+   "img": "/prototype/media/sooke/image38.jpg",
+   "alt": "A boardwalk leading into tall trees"
+  },
+  {
+   "img": "/prototype/media/sooke/image5.jpg",
+   "alt": "A pebble beach curving below forested hills"
+  },
+  {
+   "img": "/prototype/media/sooke/image19.jpg",
+   "alt": "A suspension bridge in the forest"
+  }
  ]
 }

@@ -7,7 +7,7 @@
  "hero": {
   "img": "/prototype/media/nelson/image7.jpg",
   "alt": "Riders resting on a lookout above Nelson and the West Arm of Kootenay Lake",
-    "caption": "Nelson and Kootenay Lake",
+  "caption": "Nelson and Kootenay Lake",
   "standfirst": "Nelson is perched above Kootenay Lake and backed by the Selkirk Mountains, with steep old-school singletrack, big trout and a serious local trail culture."
  },
  "why": {
@@ -124,8 +124,8 @@
    "places": [
     {
      "name": "Mountain Station",
-     "img": null,
-     "alt": null,
+     "img": "/prototype/media/nelson/image9.jpg",
+     "alt": "A rider on an open trail with Kootenay Lake far below",
      "text": "Nelson's most iconic and accessible trail network, directly above the city at the top of Cherry Street. It is famously tight and bright, with intersecting trails from historic old-school gnarl to classic technical singletrack. Many riders pedal straight from downtown to the trailhead and lap the popular descent lines.",
      "note": "Some sections cross private property, so stay on marked trails. A large trail map is posted at the Mountain Station parking area."
     },
@@ -145,8 +145,8 @@
     },
     {
      "name": "Svoboda",
-     "img": null,
-     "alt": null,
+     "img": "/prototype/media/nelson/image3.jpg",
+     "alt": "Riders between giant cedars on a trail near Nelson",
      "text": "Within West Arm Provincial Park, reached by Svoboda Road near the Fairview neighborhood, this area is famous for boney, mossy and exceptionally steep terrain. Massive rock slabs and high-consequence technical lines define world-renowned trails like Paper Bag. The access is a steady gravel road grind, and the reward is advanced riding with steep rock rolls.",
      "note": "It is a Provincial Park, so stay strictly on designated paths to protect the sensitive ecosystem."
     },
@@ -191,8 +191,8 @@
    "places": [
     {
      "name": "Kootenay Lake",
-     "img": null,
-     "alt": null,
+     "img": "/prototype/media/nelson/image1.jpg",
+     "alt": "Evening light over Kootenay Lake and the mountains around Nelson",
      "text": "The region's primary draw, famous for the Gerrard rainbow trout, a predator that can exceed 30 pounds. The Main Lake near Balfour and Kaslo, about 30 minutes east of Nelson, is where the water is deepest and trophy Gerrard and bull trout are most active. The West Arm flows right past downtown Nelson and is productive for smaller rainbows, bull trout and kokanee in their seasonal runs.",
      "note": "Lakeside Park and the Prestige Marina offer easy shore casting. The rocky shorelines around Kokanee Creek Provincial Park are better."
     },
@@ -229,7 +229,7 @@
     },
     {
      "q": "What license do I need to fish near Nelson?",
-     "a": "A valid BC freshwater fishing license. As of 2026 licenses are bought through the WILD system with a Fish and Wildlife ID, for one day, eight days or a year. Nelson is in Region 4: Kootenay, where a single barbless hook is mandatory on all streams and rivers."
+     "a": "A valid BC freshwater fishing license. Licenses are bought through the WILD system with a Fish and Wildlife ID, for one day, eight days or a year. Nelson is in Region 4: Kootenay, where a single barbless hook is mandatory on all streams and rivers."
     },
     {
      "q": "Should I book a fishing charter?",
@@ -256,5 +256,124 @@
  "sources": [
   "Nelson.docx",
   "Nelson - fishing.docx"
+ ],
+ "go": {
+  "lede": "Perched above Kootenay Lake and backed by the Selkirk Mountains, Nelson has the kind of setting that makes even a quick ride memorable.",
+  "reasons": [
+   {
+    "title": "A mountain biking town",
+    "text": "Steep old-school singletrack, handcrafted trails and a serious riding community, in eight major areas around town.",
+    "img": "/prototype/media/nelson/image4.jpg",
+    "alt": "A rider rolling over a fallen log in an old cedar forest near Nelson"
+   },
+   {
+    "title": "Big fish",
+    "text": "Kootenay Lake is known for Gerrard rainbow trout and can be fished all year, because it stays ice-free.",
+    "img": "/prototype/media/nelson/image1.jpg",
+    "alt": "Evening light over Kootenay Lake and the mountains around Nelson"
+   },
+   {
+    "title": "Mountains all around",
+    "text": "The Selkirks rise straight above town, with the West Arm of the lake below.",
+    "img": "/prototype/media/nelson/image6.jpg",
+    "alt": "Two riders on a ridge with snowy mountains behind"
+   },
+   {
+    "title": "Festivals and local trail culture",
+    "text": "The multi-day Fat Tire Festival takes over town in late September.",
+    "img": "/prototype/media/nelson/image5.jpg",
+    "alt": "Riders filling a downtown Nelson street"
+   }
+  ]
+ },
+ "bestFor": {
+  "Spring": "Spring fishing and the first dry trails",
+  "Summer": "Long, dry riding days",
+  "Fall": "The Fat Tire Festival and fall fishing",
+  "Winter": "Trout fishing on an ice-free lake"
+ },
+ "best": [
+  "Giveout & Morning Mountain",
+  {
+   "name": "Mountain Station",
+   "img": "/prototype/media/nelson/image9.jpg",
+   "alt": "A rider on an open trail with Kootenay Lake far below",
+   "activity": "mountain-biking"
+  },
+  {
+   "name": "Svoboda",
+   "img": "/prototype/media/nelson/image3.jpg",
+   "alt": "Riders between giant cedars on a trail near Nelson",
+   "activity": "mountain-biking"
+  },
+  {
+   "name": "Kootenay Lake",
+   "img": "/prototype/media/nelson/image14.jpg",
+   "alt": "Kootenay Lake seen through tall trees from a trail above",
+   "activity": "fishing"
+  }
+ ],
+ "getting": {
+  "text": "Nelson is in the Kootenays, in the southeast of the province.",
+  "ways": [
+   {
+    "icon": "car",
+    "term": "By car",
+    "value": "Nelson sits on the West Arm of Kootenay Lake. Castlegar lies to the south, on the Columbia River."
+   },
+   {
+    "icon": "ferry",
+    "term": "To the main lake",
+    "value": "The Balfour Ferry Terminal is about 30 minutes east of Nelson."
+   }
+  ]
+ },
+ "photoOf": {
+  "Spring": {
+   "img": "/prototype/media/nelson/image10.jpg",
+   "alt": "A rider among old cedars and spring undergrowth near Nelson"
+  },
+  "Summer": {
+   "img": "/prototype/media/nelson/image9.jpg",
+   "alt": "A rider on an open trail with Kootenay Lake far below"
+  },
+  "Fall": {
+   "img": "/prototype/media/nelson/image12.jpg",
+   "alt": "A rider dropping down a wooden ramp in the forest near Nelson"
+  },
+  "Winter": {
+   "img": "/prototype/media/nelson/image7.jpg",
+   "alt": "Friends at a lookout above Nelson with cloud over the West Arm of Kootenay Lake"
+  },
+  "fishing": {
+   "img": "/prototype/media/nelson/image1.jpg",
+   "alt": "Evening light over Kootenay Lake and the mountains around Nelson"
+  }
+ },
+ "photos": [
+  {
+   "img": "/prototype/media/nelson/image14.jpg",
+   "alt": "Kootenay Lake seen through tall trees from a trail above"
+  },
+  {
+   "img": "/prototype/media/nelson/image2.jpg",
+   "alt": "Two riders between giant cedars near Nelson"
+  },
+  {
+   "img": "/prototype/media/nelson/image13.jpg",
+   "alt": "A rider crossing a wooden bridge in the forest"
+  },
+  {
+   "img": "/prototype/media/nelson/image11.jpg",
+   "alt": "Riders following a forest trail down toward Nelson"
+  },
+  {
+   "img": "/prototype/media/nelson/image1.jpg",
+   "alt": "Evening light over Kootenay Lake and the mountains around Nelson"
+  },
+  {
+   "img": "/prototype/media/nelson/image6.jpg",
+   "alt": "Two riders on a ridge with snowy mountains behind"
+  }
  ]
 }

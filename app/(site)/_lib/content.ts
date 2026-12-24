@@ -6,6 +6,7 @@ import type { Photo } from "../../../ds/cx";
 import type { LL } from "../../../ds/explore/map";
 import { EAT_TAB, SEASON_ROW, TAB_TO_ACTIVITY, TOWN_TAB_OVERRIDES, activityById } from "./catalog";
 import { readable, tagOf } from "./readable";
+import { route } from "./urls";
 import type {
   Article,
   CrowdLevel,
@@ -147,7 +148,7 @@ const TOWN_ORDER: Record<string, string> = {
 };
 
 type PlaceJson = { name: string; img?: string | null; alt?: string | null; tag?: string; text?: string; note?: string | null; blocks?: BlockJson[] };
-type TabJson = { id: string; label: string; name?: string; intro?: string; places?: PlaceJson[]; groups?: { title: string; places: PlaceJson[] }[]; sections?: BlockJson[]; faqs?: { q: string; a: string }[] };
+type TabJson = { id: string; hero?: { img: string; alt: string }; label: string; name?: string; intro?: string; places?: PlaceJson[]; groups?: { title: string; intro?: BlockJson[]; places: PlaceJson[] }[]; sections?: BlockJson[]; faqs?: { q: string; a: string }[] };
 type TownJson = {
   slug: string;
   name: string;
@@ -167,6 +168,10 @@ type TownJson = {
   photoOf?: Record<string, { img: string; alt: string }>;
   pairs?: Record<string, { img: string; alt: string }[]>;
   getting?: { text: string; ways: { icon: string; term: string; value: string }[]; guide?: string };
+  go?: { lede: string; reasons: { title: string; text: string; img?: string; alt?: string; of?: string }[] };
+  bestFor?: Record<string, string>;
+  /** Names of places with a photograph, places given in full, or how many to take from the activities in turn. */
+  best?: number | (string | { name: string; img: string; alt: string; activity?: string; guide?: string })[];
   tabs: TabJson[];
   planning: { q: string; a: string }[];
   faqs?: { q: string; a: string }[];
@@ -176,12 +181,15 @@ type TownJson = {
 /** A block as the records store it: a figure is flat, and a place's own prose may still be one paragraph. */
 type BlockJson = Exclude<ArticleBlock, { type: "figure" }> | { type: "figure"; src: string; w: number; h: number; alt: string } | { type: "text"; text: string; note?: string | null };
 
+/** A card that leads to another article names its record; the address is worked out here. */
+type CardJson = Extract<ArticleBlock, { type: "cards" }>["items"][number] & { to?: { kind: "guide" | "experience"; location: string; id: string } };
+
 const inSite = (src: string) => (src.startsWith("https://") ? src : `${BASE}${src}`);
 function blocksFrom(list: BlockJson[]): ArticleBlock[] {
   return list.flatMap((b): ArticleBlock[] => {
     if (b.type === "figure") return [{ type: "figure", photo: { src: inSite(b.src), alt: b.alt, width: b.w, height: b.h } }];
     if (b.type === "text") return readable(clean(b.text), b.note ? clean(b.note) : undefined);
-    if (b.type === "cards") return [{ ...b, items: b.items.map((i) => ({ ...i, photo: i.photo ? { ...i.photo, src: inSite(i.photo.src) } : undefined })) }];
+    if (b.type === "cards") return [{ ...b, items: b.items.map(({ to, ...i }: CardJson) => ({ ...i, href: to ? (to.kind === "guide" ? route.article({ section: "travel-guides", location: to.location, slug: to.id }) : route.experience(to.location, to.id)) : undefined, photo: i.photo ? { ...i.photo, src: inSite(i.photo.src) } : undefined })) }];
     return [b];
   });
 }
@@ -200,7 +208,7 @@ function slugify(text: string): string {
 }
 
 function faqs(list: { q: string; a: string }[] | undefined, prefix: string): Faq[] {
-  return (list ?? []).map((f, i) => ({ id: `${prefix}-${i}`, question: clean(f.q, true), answer: clean(f.a) }));
+  return (list ?? []).map((f, i) => ({ id: `${prefix}-${i}`, question: clean(f.q, true), answer: f.a.split("\n").map((l) => clean(l)).filter(Boolean).join("\n") }));
 }
 
 function activityFrom(d: TownJson, tabs: TabJson[], activity: string): TownActivity {
@@ -209,7 +217,7 @@ function activityFrom(d: TownJson, tabs: TabJson[], activity: string): TownActiv
     const blocks = p.blocks ? blocksFrom(p.blocks) : readable(clean(p.text ?? ""), p.note ? clean(p.note) : undefined);
     return { id: slugify(p.name), name: clean(p.name, true), town: d.slug, activity, photo: p.img ? local(p.img, p.alt ?? p.name) : undefined, tag: p.tag ?? tagOf(blocks), blocks, at: at[p.name] };
   };
-  const groups = tabs.flatMap((t) => t.groups?.map((g) => ({ title: g.title || undefined, places: g.places.map(place) })) ?? [{ title: undefined, places: (t.places ?? []).map(place) }]);
+  const groups = tabs.flatMap((t) => t.groups?.map((g) => ({ title: g.title || undefined, intro: blocksFrom(g.intro ?? []), places: g.places.map(place) })) ?? [{ title: undefined, intro: [], places: (t.places ?? []).map(place) }]);
   /* Two tabs of one activity can name the same place: one card, and one anchor, each. */
   const seen = new Set<string>();
   for (const g of groups) g.places = g.places.filter((p) => !seen.has(p.id) && seen.add(p.id));
@@ -220,6 +228,7 @@ function activityFrom(d: TownJson, tabs: TabJson[], activity: string): TownActiv
     activity,
     name: first.name ?? activityById.get(activity)?.name ?? first.label,
     intro: first.intro ? clean(first.intro) : undefined,
+    hero: first.hero ? local(first.hero.img, first.hero.alt) : undefined,
     groups: groups.filter((g) => g.places.length),
     places: groups.flatMap((g) => g.places),
     sections: tabs.flatMap((t) => blocksFrom(t.sections ?? [])),
@@ -255,14 +264,29 @@ function townFromJson(d: TownJson, order: number): Town {
      opens with are already on the page, so they come last. */
   const lead = new Set(activities.flatMap((a) => activityPhotos(a).slice(0, 2)).map((p) => p.src));
   const taken = new Set<string>();
+  /* Pictures already promised to Why go and to the best places. */
+  const names = new Set(Array.isArray(d.best) ? d.best.flatMap((b) => (typeof b === "string" ? [clean(b, true)] : [])) : []);
+  const promised = new Set([...(d.go?.reasons ?? []).flatMap((r) => (r.img ? [local(r.img, "").src] : [])), ...activities.flatMap((a) => a.places.filter((p) => names.has(p.name)).flatMap((p) => p.photo?.src ?? []))]);
   const seasonCards = SEASONS.flatMap(([name, months, m]) => {
     const text = d.cards?.find((c) => c.name === name)?.text ?? d.when.seasons.find((x) => x.h.startsWith(name))?.p;
     const by = [...activities].sort((a, b) => m.filter((x) => b.best.includes(x)).length - m.filter((x) => a.best.includes(x)).length || a.best.length - b.best.length);
-    const all = by.flatMap(activityPhotos), photo = photoOf[name] ?? all.find((p) => !taken.has(p.src) && !lead.has(p.src)) ?? photos.find((p) => !taken.has(p.src)) ?? all.find((p) => !taken.has(p.src));
+    const all = by.flatMap(activityPhotos), photo = photoOf[name] ?? [...all, ...photos].find((p) => !taken.has(p.src) && !lead.has(p.src) && !promised.has(p.src)) ?? all.find((p) => !taken.has(p.src) && !lead.has(p.src)) ?? photos.find((p) => !taken.has(p.src)) ?? all.find((p) => !taken.has(p.src));
     if (!text || !photo) return [];
     taken.add(photo.src);
-    return [{ name, months, text: clean(text), photo }];
+    return [{ name, months, text: clean(text), photo, bestFor: d.bestFor?.[name] }];
   });
+  /* Why go: a reason names its photograph, or the activity it is about, whose photographs the page has not used yet. */
+  const spent = new Set([...taken, ...lead]);
+  const reasons = (d.go?.reasons ?? []).map((r) => {
+    const L = r.of ? activityPhotos(activities.find((a) => a.activity === r.of) ?? activities[0]) : [], photo = r.img ? local(r.img, r.alt!) : (L.find((p) => !spent.has(p.src)) ?? L.at(-1));
+    if (photo) spent.add(photo.src);
+    return { title: r.title, text: r.text, photo };
+  });
+  const turns = Array.from({ length: 12 }, (_, i) => activities.flatMap((a) => a.places.filter((p) => p.photo).slice(i, i + 1))).flat();
+  const at = new Map(activities.flatMap((a) => a.places.filter((p) => p.photo).map((p) => [p.name, p] as const)).reverse());
+  /* The list beside the map shows a place's first photograph, so here it is another one when the place has it. */
+  const pick = (p: Place) => ({ name: p.name, photo: p.blocks.flatMap((b) => (b.type === "figure" ? [b.photo] : [])).at(-1) ?? p.photo!, activity: p.activity, place: p.id });
+  const best: Town["best"] = typeof d.best === "number" ? turns.filter((p, i) => turns.findIndex((q) => q.photo!.src === p.photo!.src || q.name === p.name) === i).slice(0, d.best).map(pick) : (d.best ?? []).flatMap((b): Town["best"] => (typeof b === "string" ? (at.has(clean(b, true)) ? [pick(at.get(clean(b, true))!)] : []) : [{ name: b.name, photo: local(b.img, b.alt), activity: b.activity, guide: b.guide }]));
   return {
     id: d.slug,
     kind: "town",
@@ -293,6 +317,8 @@ function townFromJson(d: TownJson, order: number): Town {
     glance: d.why.facts.map((f) => ({ icon: GLANCE[f.k] ?? "star", term: f.k, value: clean(f.v) })),
     seasonCards: seasonCards.length === 4 ? seasonCards : [],
     getting: d.getting,
+    go: d.go ? { lede: d.go.lede, reasons } : undefined,
+    best,
     at: PLACES()[d.slug]?.[""],
   };
 }
@@ -443,13 +469,16 @@ function paceFrom(r: PacedJson): ItineraryPace {
 let itineraries: Itinerary[] | null = null;
 export function allItineraries(): Itinerary[] {
   if (!itineraries) {
-    const rows = [...readJson<PacedJson[]>("content/itineraries/itineraries-paced.json"), ...readJson<PacedJson[]>("content/itineraries/hermelie.json")];
+    const rows = [...readJson<PacedJson[]>("content/itineraries/itineraries-paced.json"), ...readJson<PacedJson[]>("content/itineraries/itineraries-more.json")];
     const alts = readJson<Record<string, string>>("content/itineraries/heroes.json");
     const heroes = new Set(fs.readdirSync(path.join(ROOT, "public/prototype/media/itineraries")).map((f) => f.replace(/\.jpg$/, "")));
     const photos = readJson<Record<string, { src: string; alt: string }>>("content/itineraries/photos.json");
     const own = (slug: string, title: string) => (photos[slug] ? local(photos[slug].src, photos[slug].alt) : heroes.has(slug) ? local(`/prototype/media/itineraries/${slug}.jpg`, alts[slug] ?? title) : undefined);
     /* A title names its towns; Kelowna and the wine country are the Okanagan. "Mount" and "Port" alone name nothing. */
     const townsIn = (t: string) => townNames.filter(([id, n]) => t.includes(n) || (!/^(Mount|Port) /.test(n) && t.includes(n.split(" ")[0])) || (id === "okanagan" && /Kelowna|Penticton|Osoyoos/.test(t))).sort((a, b) => at(t, a[1]) - at(t, b[1])).map(([id]) => id);
+    /* Where a trip sleeps says which towns it is in; "the west coast" is both of its towns. */
+    const nights = (p: ItineraryPace) => [p.overview.find((f) => f.term === "Base")?.value ?? "", ...p.days.flatMap((d) => [d.overnight ?? "", d.heading])].join(" | ").replace(/west coast/gi, "Tofino, Ucluelet").replace(/Vancouver Island|North Vancouver|Tofino-Long Beach/g, "");
+    const inOrder = (title: string, p: ItineraryPace) => [...new Set([...townsIn(nights(p)), ...townsIn(title)])];
     const at = (t: string, n: string) => (t.indexOf(n) + 1 || t.indexOf(n.split(" ")[0]) + 1 || 1e3);
     const townNames = allTowns().map((t) => [t.id, t.name] as const);
     const bySlug = new Map<string, Partial<Record<"relaxed" | "fast", PacedJson>>>();
@@ -464,41 +493,12 @@ export function allItineraries(): Itinerary[] {
       const w = /^(one|two|three|four|five|six|seven|eight|nine|ten) days?/i.exec(title);
       const days = m ? Number(m[1]) : w ? NUMBER_WORDS[w[1].toLowerCase()] : /weekend/i.test(title) ? 3 : /two weeks/i.test(title) ? 14 : r.days.length;
       const bare = title.replace(/Vancouver Island/g, "");
-      const towns = townsIn(bare);
+      const relaxed = paceFrom(r), towns = inOrder(bare, relaxed);
       const interest = Object.entries(THEME_BY_SLUG).find(([frag]) => slug.includes(frag))?.[1];
       const fallbackTown = getTown(towns[0] ?? "victoria")!;
       const hero = own(slug, title) ?? fallbackTown.hero!;
-      return { slug, title, days, interest, towns, hero, paces: { relaxed: paceFrom(r), fast: v.fast ? paceFrom(v.fast) : undefined } };
+      return { slug, title, days, interest, towns, hero, paces: { relaxed, fast: v.fast ? paceFrom(v.fast) : undefined } };
     });
-    const have = new Set(itineraries.map((i) => i.slug));
-    const single = (slug: string, title: string, days: number, meta: string, intro: string[], plan: ItineraryDay[], tips: string[], faqList: Faq[], extra: Itinerary["towns"] = []): Itinerary => {
-      const bare = title.replace(/Vancouver Island/g, "");
-      const towns = [...new Set([...townsIn(bare), ...extra])];
-      const interest = Object.entries(THEME_BY_SLUG).find(([frag]) => slug.includes(frag))?.[1];
-      const hero = own(slug, title) ?? getTown(towns[0] ?? "victoria")!.hero!;
-      const pace: ItineraryPace = { pace: "relaxed", name: meta, meta, intro, overview: [{ term: "Length", value: `${days} ${days === 1 ? "day" : "days"}` }], days: plan, alts: [], tips, faqs: faqList };
-      return { slug, title, days, interest, towns, hero, paces: { relaxed: pace } };
-    };
-    type DocJson = { title: string; slug: string; meta: string; intro: string[]; days: { heading: string; paras: string[] }[]; tips: string[]; faqs: { q: string; a: string | string[] }[] };
-    for (const d of readJson<DocJson[]>("content/itineraries/itineraries.json")) {
-      if (have.has(d.slug)) continue;
-      const plan: ItineraryDay[] = d.days.map((x) => ({ heading: clean(x.heading, true), slots: [{ slot: "", items: x.paras.map((t) => ({ type: "stop" as const, name: "", text: [clean(t)], notes: [] })) }] }));
-      const n = Number(/^(\d+)-day/i.exec(d.slug)?.[1] ?? d.days.length);
-      const faqList = d.faqs.map((f, i) => ({ id: `${d.slug}-faq-${i}`, question: clean(f.q, true), answer: clean(Array.isArray(f.a) ? f.a.join(" ") : f.a) }));
-      itineraries.push(single(d.slug, clean(d.title, true), n, clean(d.meta), d.intro.map((t) => clean(t)), plan, d.tips.map((t) => clean(t)), faqList));
-      have.add(d.slug);
-    }
-    type TripsJson = { groups: { towns: string[]; trips: { id: string; days: number; title: string; summary: string; season?: string; plan: { title: string; stops: { name: string; what: string }[] }[] }[] }[] };
-    for (const g of readJson<TripsJson>("content/itineraries/town-trips.json").groups) {
-      for (const t of g.trips) {
-        const slug = slugify(t.title);
-        if (have.has(slug)) continue;
-        const plan: ItineraryDay[] = t.plan.map((x) => ({ heading: clean(x.title, true), slots: [{ slot: "", items: x.stops.map((st) => ({ type: "stop" as const, name: clean(st.name, true), text: [clean(st.what)], notes: [] })) }] }));
-        const title = clean(t.title, true).replace(/^./, (c) => c.toUpperCase());
-        itineraries.push(single(slug, title.replace(/\b(west coast)\b/, "West Coast"), t.days, clean(t.summary), t.season ? [clean(t.season)] : [], plan, [], [], g.towns));
-        have.add(slug);
-      }
-    }
     itineraries.sort((a, b) => a.days - b.days || a.title.localeCompare(b.title));
   }
   return itineraries;

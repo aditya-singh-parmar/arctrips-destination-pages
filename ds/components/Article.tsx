@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Image from "next/image";
 import type { ReactNode } from "react";
 import type { Photo } from "../cx";
@@ -10,7 +11,7 @@ export type ArticleBlock =
   | { type: "figure"; photo: Photo }
   | { type: "fact"; label: string; text: string }
   | { type: "table"; head: readonly string[]; rows: readonly (readonly string[])[] }
-  | { type: "cards"; title: string; items: readonly { name: string; text?: string; photo?: Photo }[] };
+  | { type: "cards"; title: string; items: readonly { name: string; text?: string; photo?: Photo; /** Where the card leads, when it is another page. */ href?: string }[] };
 
 /** A heading's anchor: lowercase words joined by hyphens. */
 export const headingId = (text: string, prefix = "") =>
@@ -79,21 +80,21 @@ function Table({ head, rows }: { head: readonly string[]; rows: readonly (readon
   );
 }
 
-function Cards({ title, items }: { title: string; items: readonly { name: string; text?: string; photo?: Photo }[] }) {
+function Cards({ title, items }: { title: string; items: readonly { name: string; text?: string; photo?: Photo; href?: string }[] }) {
   const shown = items.filter((i) => i.photo), rest = items.filter((i) => !i.photo);
   return (
     <div data-wide className="flex flex-col gap-5">
-      <h3 className="text-subheading">{title}</h3>
-      <div className="grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3">
+      {title ? <h3 className="text-subheading">{title}</h3> : null}
+      <div className={cx("grid gap-x-4 gap-y-6", shown.length === 2 ? "grid-cols-1 sm:grid-cols-2" : shown[0]?.href ? "grid-cols-1 sm:grid-cols-3" : "grid-cols-2 sm:grid-cols-3")}>
         {shown.map((it) => (
-          <figure key={it.name} className="flex flex-col gap-2">
+          <figure key={it.name} className="group relative flex flex-col gap-2">
             {it.photo ? (
               <div className={cx(frame, "aspect-4/3")}>
                 <Image src={it.photo.src} alt={it.photo.alt} fill sizes="(min-width: 640px) 310px, 50vw" className="object-cover" />
               </div>
             ) : null}
             <figcaption>
-              <span className="block font-semibold text-neutral-900">{it.name}</span>
+              {it.href ? <Link href={it.href} className="block font-semibold text-neutral-900 group-hover:text-azure-700 after:absolute after:inset-0 after:rounded-card focus-visible:outline-0 focus-visible:after:outline-2 focus-visible:after:outline-azure-600">{it.name}</Link> : <span className="block font-semibold text-neutral-900">{it.name}</span>}
               {it.text ? <span className="block text-neutral-600">{it.text}</span> : null}
             </figcaption>
           </figure>
@@ -105,10 +106,10 @@ function Cards({ title, items }: { title: string; items: readonly { name: string
 }
 
 /** Blocks as elements. Neighboring photos share a row; neighboring facts share one list, each on its own line. */
-export function renderBlocks(blocks: readonly ArticleBlock[], { idPrefix = "", bleed = false, base = 2 }: { idPrefix?: string; bleed?: boolean; base?: 2 | 3 } = {}): ReactNode[] {
+export function renderBlocks(blocks: readonly ArticleBlock[], { idPrefix = "", bleed = false, base = 2, after = base === 2 ? 1 : base }: { idPrefix?: string; bleed?: boolean; base?: 2 | 3; after?: number } = {}): ReactNode[] {
   const out: ReactNode[] = [];
-  /* Levels go down one at a time, whatever the document did. */
-  let last = base === 2 ? 1 : base;
+  /* Levels go down one at a time, whatever the document did; `after` is the level of the heading these blocks stand under. */
+  let last = after;
   const ids = new Set<string>();
   const once = (id: string) => (ids.has(id) ? undefined : (ids.add(id), id));
   for (let i = 0; i < blocks.length; i++) {
@@ -152,10 +153,10 @@ export const flow = cx(
 );
 
 /** A guide's body: one centered column of words, with its photographs a step wider than the words. */
-export function ArticleBody({ blocks, idPrefix = "", children }: { blocks: readonly ArticleBlock[]; idPrefix?: string; children?: ReactNode }) {
+export function ArticleBody({ blocks, idPrefix = "", after, children }: { blocks: readonly ArticleBlock[]; idPrefix?: string; after?: number; children?: ReactNode }) {
   return (
     <div className={cx(flow, "mx-auto w-full max-w-[720px] lg:[&>[data-wide]]:-mx-[120px] [&>[data-wide]]:my-9")}>
-      {renderBlocks(blocks, { idPrefix, bleed: true })}
+      {renderBlocks(blocks, { idPrefix, bleed: true, after })}
       {children}
     </div>
   );

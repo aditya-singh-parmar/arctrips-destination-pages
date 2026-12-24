@@ -1,8 +1,8 @@
 /* A town, its things to do, one activity, planning and best time: the living map design (D-50), every town through
    the same code. */
 import Image from "next/image";
-import { Route } from "lucide-react";
-import { ArticleBody, flow, renderBlocks } from "../../../../ds/components/Article";
+import { Plus, Route } from "lucide-react";
+import { ArticleBody, flow, renderBlocks, type ArticleBlock } from "../../../../ds/components/Article";
 import { ArrowLink } from "../../../../ds/components/Button";
 import { DestinationCard } from "../../../../ds/components/Cards";
 import { EmptyState } from "../../../../ds/components/Content";
@@ -18,8 +18,8 @@ import type { Article, Destination, Place, Town, TownActivity } from "../../_lib
 import { activityTabs, trail } from "../../_lib/nav";
 import { route } from "../../_lib/urls";
 import { Actions, BookingPath, StayStrip, charter, stay, townActions, inPlace, placeName } from "../Booking";
-import { Beside, IconList, More, Pair, PhotoTiles, Questions, SeasonCards, TripCards, guideTile } from "../Parts";
-import SeasonCalendar from "../SeasonCalendar";
+import { Beside, IconList, More, Pair, PhotoTiles, Questions, Reasons, SeasonCards, TripCards, guideTile, townGuides } from "../Parts";
+import SeasonCalendar, { ActivityCalendar } from "../SeasonCalendar";
 import { Crumbs } from "../PageNav";
 
 const lower = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
@@ -126,7 +126,7 @@ export function TownPage({ town }: { town: Town }) {
     const L = activityPhotos(ta), photo = town.photoOf[ta.activity] ?? town.pairs[ta.activity]?.[0] ?? L[Math.min(1, L.length - 1)];
     return photo ? [{ id: ta.activity, name: ta.name, best: ta.best, good: ta.good, photo: { src: photo.src, alt: photo.alt } }] : [];
   });
-  pics.use(...tiles.map((t) => t.photo), town.photoOf.getting, ...town.activities.flatMap((ta) => (ta.places.some((p) => p.photo) ? ta.places.flatMap((p) => p.photo ?? []) : activityPhotos(ta)).slice(0, 5)), ...town.seasonCards.map((c) => c.photo));
+  pics.use(...tiles.map((t) => t.photo), town.photoOf.getting, ...town.activities.flatMap((ta) => (ta.places.some((p) => p.photo) ? ta.places.flatMap((p) => p.photo ?? []) : activityPhotos(ta)).slice(0, 5)), ...town.seasonCards.map((c) => c.photo), ...(town.go?.reasons ?? []).map((r) => r.photo), ...town.best.map((b) => b.photo));
   const trips = itinerariesFor(town.id), shown = trips.slice(0, 3), guides = guidesFor(town.id).filter((a) => a.slug !== "wildlife-tours-in-tofino");
   pics.use(town.hero, ...shown.map((t) => t.hero), ...guides.map((g) => g.hero), ...town.nearby.map((id) => getDestination(id)?.hero));
   const about = pics.take(4), way = town.photoOf.getting ?? pics.take(1)[0], ask = pics.take(1)[0];
@@ -139,7 +139,8 @@ export function TownPage({ town }: { town: Town }) {
       <Crumbs items={trail(town.id)} />
       <Opening crowds={town.seasons?.crowds ?? Array(12).fill(1)} says={says(town)} tiles={tiles}>
         <h1 className="text-display">{town.name}</h1>
-        <p className="max-w-[44ch] text-body text-neutral-900">{town.standfirst}</p>
+        <p className="max-w-[52ch] text-body text-neutral-900">{town.standfirst}</p>
+        <p className="max-w-[60ch] text-neutral-700">{town.why?.paras[0]}</p>
         <Actions items={townActions(town)} />
       </Opening>
       <Wrap>
@@ -155,7 +156,7 @@ export function TownPage({ town }: { town: Town }) {
       <Section ground="sunken" id="about">
         <Beside photos={about}>
           <SectionHeader heading={`Discover ${placeName(town.name)}`} align="start" />
-          <div className="flex flex-col gap-4 text-neutral-700">{town.why?.paras.map((p, i) => <p key={i}>{p}</p>)}</div>
+          <div className="flex flex-col gap-4 text-neutral-700">{town.why?.paras.slice(1).map((p, i) => <p key={i}>{p}</p>)}</div>
           <div>
             <h3 className="mb-4 text-subheading">{`${town.name} at a glance`}</h3>
             <IconList items={town.glance} />
@@ -163,18 +164,39 @@ export function TownPage({ town }: { town: Town }) {
         </Beside>
       </Section>
 
+      {town.go ? (
+        <Section id="why-go">
+          <div className="mb-9">
+            <SectionHeader heading={`Why go to ${placeName(town.name)}`} lede={town.go.lede} align="start" />
+          </div>
+          <Reasons items={town.go.reasons} />
+        </Section>
+      ) : null}
+
+      {town.best.length ? (
+        <Section id="best-places" className="border-t border-neutral-150">
+          <div className="mb-9">
+            <SectionHeader heading={`Best places to visit in ${placeName(town.name)}`} lede="Where to start, if it is your first time." align="start" />
+          </div>
+          <PhotoTiles items={town.best.map((b) => ({ title: b.name, photo: b.photo, href: b.guide ? route.article(getGuide(b.guide)!) : `${route.activity(town.id, b.activity!)}${b.place ? `#${b.place}` : ""}` }))} />
+        </Section>
+      ) : null}
+
       {town.seasonCards.length ? (
-        <Section id="when">
+        <Section id="when" ground="sunken">
           <div className="mb-9">
             <SectionHeader heading={`When to go to ${placeName(town.name)}`} lede={town.seasons?.intro} align="start" />
           </div>
           <SeasonCards cards={town.seasonCards} />
+          <div className="mt-12">
+            <SeasonCalendar seasons={town.seasons!} level={3} />
+          </div>
           <More href={route.bestTime(town.id)}>{`Best time to visit ${town.name}`}</More>
         </Section>
       ) : null}
 
       {town.getting ? (
-        <Section ground="sunken" id="getting-there">
+        <Section id="getting-there">
           <Beside photos={way ? [way] : []}>
             <SectionHeader heading={`Getting to ${placeName(town.name)}`} lede={town.getting.text} align="start" />
             <IconList items={town.getting.ways} />
@@ -184,7 +206,7 @@ export function TownPage({ town }: { town: Town }) {
       ) : null}
 
       {shown.length ? (
-        <Section id="itineraries" className={town.getting ? undefined : "border-t border-neutral-150"}>
+        <Section id="itineraries" ground="sunken">
           <div className="mb-9">
             <SectionHeader heading="Plan your trip" lede="Itineraries we have already worked out, day by day." align="start" />
           </div>
@@ -194,11 +216,11 @@ export function TownPage({ town }: { town: Town }) {
       ) : null}
 
       {guides.length ? (
-        <Section id="guides" className="border-t border-neutral-150">
+        <Section id="guides">
           <div className="mb-9">
             <SectionHeader heading={`${town.name} travel guides`} lede={`Local guides for making the most of your visit to ${placeName(town.name)}.`} align="start" />
           </div>
-          <PhotoTiles items={guides.map(guideTile)} />
+          <PhotoTiles items={townGuides(town, guides)} />
         </Section>
       ) : null}
 
@@ -241,21 +263,23 @@ export function AreaPage({ area }: { area: Destination }) {
           <Pair photos={photos} />
         </div>
       </Section>
-      {beach.map(({ ta, p }, i) => (
+      {beach.flatMap(({ ta, p }, i) => [
+        i === 1 ? <Wrap key="stay" className="pt-10"><StayStrip town={parent} /></Wrap> : null,
         <Section key={ta.activity} ground={i % 2 ? "paper" : "sunken"}>
           <Beside photos={[p.photo, ...activityPhotos(ta).filter((x) => x.src !== p.photo?.src)].filter((x): x is Photo => !!x).slice(0, 1)}>
             <SectionHeader heading={`${ta.name} at ${area.name}`} align="start" />
             <div className={flow}>{renderBlocks(p.blocks)}</div>
             <ArrowLink href={route.activity(parent.id, ta.activity)}>{`${ta.name} in ${parent.name}`}</ArrowLink>
           </Beside>
-        </Section>
-      ))}
+        </Section>,
+      ])}
       <BookingPath town={parent} />
     </>
   );
 }
 
 /** A place's text without a photograph right at its top, where its own already stands. */
+const second = (p: Place) => (p.photo && p.blocks[0]?.type === "figure" && p.blocks[0].photo.src !== p.photo.src ? p.blocks[0].photo : undefined);
 const own = (p: Place) => (p.photo && p.blocks[0]?.type === "figure" ? p.blocks.slice(1) : p.blocks);
 
 /* Which guides belong under an activity, by their titles. */
@@ -263,12 +287,34 @@ const READ: Record<string, RegExp> = { hiking: /trail|hik/i, "whale-watching": /
 
 /* ── One activity ─────────────────────────────────────────────────────────── */
 
+/** What a place is, then the rest: a long account of what to see, tips and times folds behind one line. */
+function PlaceText({ blocks, name, after }: { blocks: ArticleBlock[]; name: string; after: number }) {
+  const at = blocks.findIndex((b) => b.type === "heading"), rest = at < 0 ? [] : blocks.slice(at);
+  const long = rest.reduce((n, b) => n + (b.type === "list" ? b.items.join("").length : "text" in b ? b.text.length : 0), 0) > 1400;
+  if (!long) return <div className={`${flow} mt-3`}>{renderBlocks(blocks, { base: 3, after })}</div>;
+  return (
+    <>
+      <div className={`${flow} mt-3`}>{renderBlocks(blocks.slice(0, at), { base: 3, after })}</div>
+      <details data-more className="group/more mt-4">
+        <summary className="flex min-h-tap cursor-pointer items-center justify-between gap-4 font-semibold text-azure-700 hover:text-azure-800 [&::-webkit-details-marker]:hidden">
+          <span>What to see, tips and best times<span className="sr-only">{` for ${name}`}</span></span>
+          <Plus aria-hidden size={20} strokeWidth={1.75} className="shrink-0 transition-transform group-open/more:rotate-45 motion-reduce:transition-none" />
+        </summary>
+        <div className={`${flow} pt-3`}>{renderBlocks(rest, { base: 3, after })}</div>
+      </details>
+    </>
+  );
+}
+
 export function ActivityPage({ town, ta }: { town: Town; ta: TownActivity }) {
   const activity = activityById.get(ta.activity)!, map = hasMap(ta), all = activityPhotos(ta);
   const trees = ta.activity === "trees", title = trees ? `Giant trees near ${placeName(town.name)}` : `${ta.name} ${inPlace(town.name)}`;
   /* The opening has photographs of its own; a town without them borrows from the end of the list. */
-  const duo = town.pairs[ta.activity] ?? (all.length > 4 ? all.slice(-2) : all.slice(0, 1));
+  const chosen = town.pairs[ta.activity] ?? (all.length > 4 ? all.slice(-2) : all.slice(0, 1)), duo = ta.hero ? [ta.hero, ...chosen.filter((p) => p.src !== ta.hero!.src)].slice(0, 2) : chosen;
   const i = town.activities.indexOf(ta), shown = new Set([...duo, ...all].map((p) => p.src)), ask = town.photos.filter((p) => !shown.has(p.src))[i % Math.max(1, town.photos.length)] ?? (town.photos.length ? undefined : all.at(-3));
+  /* The stay stands before the group nearest the middle, or at the foot of a list without groups. */
+  const count = ta.groups.map((g) => g.places.length), all0 = count.reduce((a, b) => a + b, 0), before = (k: number) => count.slice(0, k).reduce((a, b) => a + b, 0);
+  const mid = ta.groups.length > 1 && all0 > 8 ? ta.groups.map((_, k) => k).slice(1).sort((a, b) => Math.abs(before(a) - all0 / 2) - Math.abs(before(b) - all0 / 2))[0] : 0;
   const row = ta.best.length ? `Best ${span(ta.best)}.` : "";
   const note = ta.note;
   const next = town.activities[(i + 1) % town.activities.length];
@@ -276,7 +322,7 @@ export function ActivityPage({ town, ta }: { town: Town; ta: TownActivity }) {
   const about = (g: Article) => (READ[ta.activity] ?? new RegExp(ta.activity.split("-")[0], "i")).test(g.title), all4 = guidesFor(town.id).filter((a) => a.slug !== "wildlife-tours-in-tofino");
   const guides = [...all4.filter(about), ...all4.filter((g) => !about(g))];
   /* Places without a position (a species, a tour) read as the article does. */
-  const loose = map ? [] : ta.groups.flatMap((g) => [...(g.title ? [{ type: "heading" as const, level: 2 as const, text: g.title }] : []), ...g.places.flatMap((p) => [{ type: "heading" as const, level: g.title ? (3 as const) : (2 as const), text: p.name }, ...(p.photo ? [{ type: "figure" as const, photo: p.photo }] : []), ...own(p)])]);
+  const loose = map ? [] : ta.groups.flatMap((g) => [...(g.title ? [{ type: "heading" as const, level: 2 as const, text: g.title }] : []), ...g.intro, ...g.places.flatMap((p) => [{ type: "heading" as const, level: g.title ? (3 as const) : (2 as const), text: p.name }, ...(p.photo ? [{ type: "figure" as const, photo: p.photo }] : []), ...(second(p) ? [{ type: "figure" as const, photo: second(p)! }] : []), ...own(p)])]);
   return (
     <>
       <Crumbs items={trail(town.id, [{ label: "Things to do", href: route.thingsToDo(town.id) }, { label: ta.name }])} />
@@ -295,29 +341,43 @@ export function ActivityPage({ town, ta }: { town: Town; ta: TownActivity }) {
         <Explorer each {...activityExplorer(town, ta)} towns={townSpots(town.id)} tabs={activityTabs(town.id)} current={ta.activity}>
           <div className="lm-fulls pb-14">
             {ta.groups.flatMap((g, k) => [
-              g.title ? <h2 key={g.title} className={`text-heading ${k ? "border-t border-neutral-150 pt-10" : ""} pb-7`}>{g.title}</h2> : null,
+              k > 0 && k === mid ? <StayStrip key="stay" town={town} /> : null,
+              g.title ? <h2 key={g.title} className={`text-heading ${k ? "border-t border-neutral-150 pt-10" : ""} ${g.intro.length ? "pb-4" : "pb-7"}`}>{g.title}</h2> : null,
+              g.intro.length ? <div key={`${g.title}-intro`} className={`lm-span ${flow} pb-7`}>{renderBlocks(g.intro, { base: 3 })}</div> : null,
               ...g.places.map((p) => (
                 <article key={p.id} id={p.id} data-p={spotId(p.activity, p.id)} className="lm-full">
                   {p.photo ? (
-                    <div className="lm-pic">
-                      <Image src={p.photo.src} alt={p.photo.alt} fill sizes="(min-width: 860px) 600px, 100vw" />
+                    <div className={second(p) ? "grid grid-cols-2 gap-3" : undefined}>
+                      {[p.photo, second(p)].map((x) => (x ? (
+                        <div key={x.src} className="lm-pic">
+                          <Image src={x.src} alt={x.alt} fill sizes="(min-width: 860px) 600px, 100vw" />
+                        </div>
+                      ) : null))}
                     </div>
                   ) : null}
                   <div>
                     {g.title ? <h3 className="text-subheading">{p.name}</h3> : <h2 className="text-subheading">{p.name}</h2>}
-                    <div className={`${flow} mt-3`}>{renderBlocks(own(p), { base: 3 })}</div>
+                    <PlaceText blocks={own(p)} name={p.name} after={g.title ? 3 : 2} />
                   </div>
                 </article>
               )),
             ])}
-            <StayStrip town={town} />
+            {mid ? null : <StayStrip town={town} />}
           </div>
         </Explorer>
       ) : (
         <Explorerless tabs={activityTabs(town.id)} current={ta.activity} />
       )}
+      {town.seasons && ta.best.length ? (
+        <Section ground="sunken" id="when">
+          <div className="mb-9">
+            <SectionHeader heading={`When to go ${trees ? "to see the giant trees" : `for ${lower(ta.name)} ${inPlace(town.name)}`}`} align="start" />
+          </div>
+          <ActivityCalendar seasons={town.seasons} name={tabName(ta.activity, ta.name)} best={ta.best} good={ta.good} note={ta.note} />
+        </Section>
+      ) : null}
       {loose.length || ta.sections.length ? (
-        <Section className={map ? "border-t border-neutral-150" : undefined}>
+        <Section>
           <ArticleBody blocks={[...loose, ...ta.sections]} />
           {map ? null : (
             <div className="mx-auto mt-12 max-w-[720px]">
@@ -366,7 +426,7 @@ function Explorerless({ tabs, current }: { tabs: { id: string; label: string; hr
 /* ── Things to do ─────────────────────────────────────────────────────────── */
 
 export function ThingsToDoPage({ town }: { town: Town }) {
-  const questions = town.activities.flatMap((ta) => ta.faqs.slice(0, 2)), pics = picker(town), lead = (ta: TownActivity) => town.pairs[ta.activity]?.[0] ?? town.photoOf[ta.activity] ?? activityPhotos(ta)[0];
+  const asked = new Set<string>(), questions = town.activities.flatMap((ta) => ta.faqs.filter((f) => !asked.has(f.question) && asked.add(f.question)).slice(0, 2)), pics = picker(town), lead = (ta: TownActivity) => town.pairs[ta.activity]?.[0] ?? town.photoOf[ta.activity] ?? activityPhotos(ta)[0];
   pics.use(town.hero, ...town.activities.map(lead));
   return (
     <>
@@ -391,6 +451,9 @@ export function ThingsToDoPage({ town }: { town: Town }) {
           </ul>
         ) : null}
       </Section>
+      <Wrap>
+        <StayStrip town={town} />
+      </Wrap>
       <Questions heading={`Questions about things to do ${inPlace(town.name)}`} items={questions} photo={pics.take(1)[0]} schema={false} />
       <BookingPath town={town} />
     </>
@@ -401,6 +464,8 @@ export function ThingsToDoPage({ town }: { town: Town }) {
 
 export function PlanPage({ town }: { town: Town }) {
   const trips = itinerariesFor(town.id), guides = guidesFor(town.id).filter((a) => a.slug !== "wildlife-tours-in-tofino"), pics = picker(town);
+  /* Many trips and no guides after them: the stay stands between two rows of trips. */
+  const split = !guides.length && trips.length > 8 ? 6 : 0;
   pics.use(town.hero, ...trips.map((t) => t.hero), ...guides.map((g) => g.hero));
   const [one, two, ask, end] = pics.take(4);
   return (
@@ -420,14 +485,25 @@ export function PlanPage({ town }: { town: Town }) {
         <div className="mb-9">
           <SectionHeader heading="Itineraries" lede={trips.length ? `Day by day plans that include ${town.name}.` : undefined} align="start" />
         </div>
-        {trips.length ? <TripCards trips={trips} /> : <EmptyState icon={Route} level={3} heading={`No itinerary includes ${town.name} yet`} body="The province-wide trips may still pass close by." action={{ label: "All itineraries", href: route.itineraries() }} />}
+        {split ? (
+          <>
+            <TripCards trips={trips.slice(0, split)} />
+            <div className="my-11 [&>aside]:mb-0"><StayStrip town={town} /></div>
+            <TripCards trips={trips.slice(split)} />
+          </>
+        ) : trips.length ? <TripCards trips={trips} /> : <EmptyState icon={Route} level={3} heading={`No itinerary includes ${town.name} yet`} body="The province-wide trips may still pass close by." action={{ label: "All itineraries", href: route.itineraries() }} />}
       </Section>
+      {split ? null : (
+        <Wrap className="pb-section [&>aside]:mb-0">
+          <StayStrip town={town} />
+        </Wrap>
+      )}
       {guides.length ? (
         <Section id="guides" className="border-t border-neutral-150">
           <div className="mb-9">
             <SectionHeader heading="Travel guides" align="start" />
           </div>
-          <PhotoTiles items={guides.map(guideTile)} />
+          <PhotoTiles items={townGuides(town, guides)} />
         </Section>
       ) : null}
       <Questions heading={`Planning questions about ${placeName(town.name)}`} items={town.planning} photo={ask} />
@@ -450,6 +526,9 @@ export function BestTimePage({ town }: { town: Town }) {
       </Section>
       <Section flush="top">
         <SeasonCalendar seasons={s} />
+        <div className="mt-10 [&>aside]:mb-0">
+          <StayStrip town={town} />
+        </div>
       </Section>
       <Section ground="sunken">
         <div className="mb-9">

@@ -73,6 +73,7 @@ DOCS = {
     "Tofino - Wildlife tours": (A, "whale-watching", "tofino", None, None),
     "Tofino - Seabirds": (A, "birding", "tofino", None, None),
     # Ucluelet
+    "Farmers Markets in Vancouver_": (G, "farmers-markets-in-vancouver", "vancouver", "Food guide", "Farmers Markets in Vancouver: Where to Shop Local in the City and Nearby"),
     "Ucluelet - Restaurants": (G, "best-restaurants-in-ucluelet", "ucluelet", "Food guide", None),
     "A Guide to the Wild Pacific Trail in Ucluelet": (G, "wild-pacific-trail", "ucluelet", "Outdoor guide", None),
     "Best Things to Do in Ucluelet, BC": (G, "best-things-to-do-in-ucluelet", "ucluelet", "Travel guide", "15 Best Things to Do in Ucluelet"),

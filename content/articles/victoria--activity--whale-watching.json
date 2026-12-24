@@ -4,7 +4,7 @@
  "location": "victoria",
  "label": null,
  "title": "Whale Watching in Victoria, BC: Best Time to Go, What You'll See & Helpful Tips",
- "dek": "Victoria is one of the best places in British Columbia to go whale watching. Set on the southern tip of Vancouver Island, the city has direct access to the Salish Sea, where tours regularly search for orcas, humpbacks, gray whales, and minke whales, along with porpoises, seals, sea lions, and seabirds. That combination of marine wildlife and beautiful coastal scenery is a big reason whale watching has become one of Victoria's signature experiences.",
+ "dek": "Victoria is one of the best places in British Columbia to go whale watching. Set on the southern tip of Vancouver Island, the city has direct access to the Salish Sea, where tours regularly search for orcas, humpbacks, gray whales, and minke whales, along with porpoises, seals, sea lions, and seabirds.",
  "source": "Whale Watching Victoria",
  "hero": {
   "src": "/prototype/media/articles/0410260397.webp",
@@ -15,11 +15,19 @@
  "blocks": [
   {
    "type": "paragraph",
-   "text": "Victoria is one of the best places in British Columbia to go whale watching. Set on the southern tip of Vancouver Island, the city has direct access to the Salish Sea, where tours regularly search for orcas, humpbacks, gray whales, and minke whales, along with porpoises, seals, sea lions, and seabirds. That combination of marine wildlife and beautiful coastal scenery is a big reason whale watching has become one of Victoria's signature experiences."
+   "text": "Victoria is one of the best places in British Columbia to go whale watching. Set on the southern tip of Vancouver Island, the city has direct access to the Salish Sea, where tours regularly search for orcas, humpbacks, gray whales, and minke whales, along with porpoises, seals, sea lions, and seabirds."
   },
   {
    "type": "paragraph",
-   "text": "What makes Victoria especially appealing is that whale watching here feels easy to add to almost any trip. Tours leave from the Inner Harbour and nearby waterfront areas, so you do not have to travel far to get out on the water. At the same time, the experience still feels dramatic and wild, with open-sea views, island scenery, and the possibility of seeing some of the west coast's most iconic animals in their natural environment."
+   "text": "That combination of marine wildlife and beautiful coastal scenery is a big reason whale watching has become one of Victoria's signature experiences."
+  },
+  {
+   "type": "paragraph",
+   "text": "What makes Victoria especially appealing is that whale watching here feels easy to add to almost any trip. Tours leave from the Inner Harbour and nearby waterfront areas, so you do not have to travel far to get out on the water."
+  },
+  {
+   "type": "paragraph",
+   "text": "At the same time, the experience still feels dramatic and wild, with open-sea views, island scenery, and the possibility of seeing some of the west coast's most iconic animals in their natural environment."
   },
   {
    "type": "heading",
@@ -63,6 +71,20 @@
    "alt": "A humpback whale lifting its dripping black tail fluke above rippled ocean water"
   },
   {
+   "type": "figure",
+   "src": "/prototype/media/articles/6b7b76cb8d.webp",
+   "w": 1200,
+   "h": 744,
+   "alt": "Several brown sea lions resting and interacting on a rocky coastal outcrop"
+  },
+  {
+   "type": "figure",
+   "src": "/prototype/media/articles/a25d060537.webp",
+   "w": 1200,
+   "h": 960,
+   "alt": "Three seabirds gliding above curling ocean waves against a pale dusk sky"
+  },
+  {
    "type": "paragraph",
    "text": "The big three of Victoria's waters are the Orca (Killer Whale), the Humpback Whale, and the Gray Whale."
   },
@@ -71,6 +93,7 @@
    "items": [
     "**Orcas:** You may encounter two distinct types: the mammal-hunting Bigg's orcas and the salmon-eating Southern Residents.",
     "**Humpbacks:** Known for their acrobatic breaches and massive tail slaps, humpbacks have made a spectacular comeback in the Salish Sea over the last decade.",
+    "**Gray Whales:** Most often seen in spring, from March to May, on their migration.",
     "**Other Wildlife:** Keep your binoculars ready for minke whales, harbor seals, Steller and California sea lions, porpoises, and a vast array of seabirds, including bald eagles and puffins."
    ]
   },
@@ -125,7 +148,11 @@
   },
   {
    "type": "paragraph",
-   "text": "Well-known Victoria operators include Orca Spirit Adventures, Eagle Wing Whale & Wildlife Tours, Prince of Whales, and SpringTide Whale Watching & Eco Tours. Each offers slightly different vessel styles and trip formats, so comparing comfort level and departure style matters as much as comparing price. Most top-tier companies offer a 95% or higher sighting success rate. If you do not see a whale during your trip, these operators typically provide a complimentary voucher for a future tour."
+   "text": "Well-known Victoria operators include Orca Spirit Adventures, Eagle Wing Whale & Wildlife Tours, Prince of Whales, and SpringTide Whale Watching & Eco Tours. Each offers slightly different vessel styles and trip formats, so comparing comfort level and departure style matters as much as comparing price."
+  },
+  {
+   "type": "paragraph",
+   "text": "Most top-tier companies offer a 95% or higher sighting success rate. If you do not see a whale during your trip, these operators typically provide a complimentary voucher for a future tour."
   },
   {
    "type": "heading",
@@ -133,10 +160,12 @@
    "text": "Top-Rated Tour Operators"
   },
   {
-   "type": "list",
-   "items": [
-    "Eagle Wing Tours is a carbon-neutral industry leader known for its high-performance catamarans and strong educational focus. Their tours typically last 3 to 3.5 hours, though they also offer extended Wildlife Safaris during peak season. Vessel options include open-air catamarans for a more immersive experience and semi-covered boats for added protection from the elements. Onboard naturalists provide detailed scientific insight into the local ecosystem and marine conservation, and guests are given access to high-end optics and binoculars."
-   ]
+   "type": "paragraph",
+   "text": "Eagle Wing Tours is a carbon-neutral industry leader known for its high-performance catamarans and strong educational focus. Their tours typically last 3 to 3.5 hours, though they also offer extended Wildlife Safaris during peak season."
+  },
+  {
+   "type": "paragraph",
+   "text": "Vessel options include open-air catamarans for a more immersive experience and semi-covered boats for added protection from the elements. Onboard naturalists provide detailed scientific insight into the local ecosystem and marine conservation, and guests are given access to high-end optics and binoculars."
   },
   {
    "type": "figure",
@@ -146,10 +175,16 @@
    "alt": "White whale watching boat cruising past a smaller Zodiac near a coastal shoreline"
   },
   {
-   "type": "list",
-   "items": [
-    "Prince of Whales is a long-established operator that received a Viator Experience Award in 2023. It features the Salish Sea Eclipse, a custom-built, environmentally friendly catamaran with three viewing levels. Tour options include the standard 3.5-hour whale-watching trip as well as full-day Ultimate Day Tours connecting Victoria and Vancouver. Guests can choose between high-speed Zodiacs for a more thrilling ride or large, stable catamarans with multiple viewing decks. A complimentary professional photo package is often included, featuring high-quality images from the specific trip. Their flagship vessel is designed for both environmental efficiency and passenger comfort across all age groups."
-   ]
+   "type": "paragraph",
+   "text": "Prince of Whales is a long-established operator that received a Viator Experience Award in 2023. It features the Salish Sea Eclipse, a custom-built, environmentally friendly catamaran with three viewing levels."
+  },
+  {
+   "type": "paragraph",
+   "text": "Tour options include the standard 3.5-hour whale-watching trip as well as full-day Ultimate Day Tours connecting Victoria and Vancouver. Guests can choose between high-speed Zodiacs for a more thrilling ride or large, stable catamarans with multiple viewing decks."
+  },
+  {
+   "type": "paragraph",
+   "text": "A complimentary professional photo package is often included, featuring high-quality images from the specific trip. Their flagship vessel is designed for both environmental efficiency and passenger comfort across all age groups."
   },
   {
    "type": "figure",
@@ -159,10 +194,12 @@
    "alt": "Yellow-and-black whale watching catamaran crossing calm water beneath hazy mountains at dusk"
   },
   {
-   "type": "list",
-   "items": [
-    "Orca Spirit Adventures is known for offering both high-speed Zodiac adventures and comfortable covered boat tours. The company is carbon-neutral and includes a hydrophone on its Zodiac tours, allowing passengers to listen to whale calls in real time. Tours usually last around 3 hours, with both morning and afternoon departures, as well as seasonal sunset tours during the summer. Their fleet includes open-air Zodiacs and large heated cruisers with indoor seating and washrooms. Covered boat options also make them a comfortable choice for winter excursions."
-   ]
+   "type": "paragraph",
+   "text": "Orca Spirit Adventures is known for offering both high-speed Zodiac adventures and comfortable covered boat tours. The company is carbon-neutral and includes a hydrophone on its Zodiac tours, allowing passengers to listen to whale calls in real time."
+  },
+  {
+   "type": "paragraph",
+   "text": "Tours usually last around 3 hours, with both morning and afternoon departures, as well as seasonal sunset tours during the summer. Their fleet includes open-air Zodiacs and large heated cruisers with indoor seating and washrooms. Covered boat options also make them a comfortable choice for winter excursions."
   },
   {
    "type": "figure",
@@ -172,10 +209,12 @@
    "alt": "Tour boats watching two orcas surfacing near a rocky forested island shoreline"
   },
   {
-   "type": "list",
-   "items": [
-    "SpringTide Whale Watching & Eco Tours offers a more boutique-style experience, with 3-hour tours focused on speed, comfort, and maximizing viewing time. The company specializes in high-speed cruisers that can reach sightings quickly while still providing a smooth ride. In addition to whale-watching trips, they also offer dedicated eco-tours that highlight seals, sea lions, and local birdlife. Their smaller-group approach allows for more personal interaction with the captain and onboard naturalists, giving the experience a more intimate and informative feel."
-   ]
+   "type": "paragraph",
+   "text": "SpringTide Whale Watching & Eco Tours offers a more boutique-style experience, with 3-hour tours focused on speed, comfort, and maximizing viewing time. The company specializes in high-speed cruisers that can reach sightings quickly while still providing a smooth ride."
+  },
+  {
+   "type": "paragraph",
+   "text": "In addition to whale-watching trips, they also offer dedicated eco-tours that highlight seals, sea lions, and local birdlife. Their smaller-group approach allows for more personal interaction with the captain and onboard naturalists, giving the experience a more intimate and informative feel."
   },
   {
    "type": "figure",
@@ -225,7 +264,15 @@
   },
   {
    "type": "paragraph",
-   "text": "Whale watching in Victoria comes with important wildlife-protection rules. Boats must keep minimum approach distances from marine mammals. Current federal guidance includes staying 100 m from most whales, dolphins, and porpoises, 200 m from killer whales in Pacific Canadian waters, and 200 m from whales, dolphins, and porpoises when they are resting or with a calf. There are also stronger protection measures in southern BC waters for Southern Resident killer whales."
+   "text": "Whale watching in Victoria comes with important wildlife-protection rules. Boats must keep minimum approach distances from marine mammals."
+  },
+  {
+   "type": "paragraph",
+   "text": "Current federal guidance includes staying 100 m from most whales, dolphins, and porpoises, 200 m from killer whales in Pacific Canadian waters, and 200 m from whales, dolphins, and porpoises when they are resting or with a calf."
+  },
+  {
+   "type": "paragraph",
+   "text": "There are also stronger protection measures in southern BC waters for Southern Resident killer whales."
   },
   {
    "type": "paragraph",
@@ -257,7 +304,11 @@
   },
   {
    "type": "paragraph",
-   "text": "Bring binoculars if you have them, and do not rely only on your phone camera. Whale sightings can happen at varying distances, and sometimes the overall moment matters more than trying to capture the perfect photo. Several companies (like Prince of Whales and Eagle Wing) have professional photographers on board who share a high-quality photo gallery of your specific trip for free, allowing you to focus on the experience rather than your camera."
+   "text": "Bring binoculars if you have them, and do not rely only on your phone camera. Whale sightings can happen at varying distances, and sometimes the overall moment matters more than trying to capture the perfect photo."
+  },
+  {
+   "type": "paragraph",
+   "text": "Several companies (like Prince of Whales and Eagle Wing) have professional photographers on board who share a high-quality photo gallery of your specific trip for free, allowing you to focus on the experience rather than your camera."
   },
   {
    "type": "heading",
@@ -266,7 +317,11 @@
   },
   {
    "type": "paragraph",
-   "text": "Whale watching in Victoria is popular for good reason. It combines wildlife, scenery, and a real sense of being on the west coast in a way that few other activities do. Whether you choose a covered cruiser or an open zodiac, go in summer or shoulder season, or see humpbacks, orcas, or simply a mix of marine life, it is the kind of experience that often becomes one of the highlights of a Vancouver Island trip."
+   "text": "Whale watching in Victoria is popular for good reason. It combines wildlife, scenery, and a real sense of being on the west coast in a way that few other activities do."
+  },
+  {
+   "type": "paragraph",
+   "text": "Whether you choose a covered cruiser or an open zodiac, go in summer or shoulder season, or see humpbacks, orcas, or simply a mix of marine life, it is the kind of experience that often becomes one of the highlights of a Vancouver Island trip."
   }
  ],
  "faqs": [],

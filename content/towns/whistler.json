@@ -495,5 +495,65 @@
    "img": "/prototype/media/whistler/image30.jpg",
    "alt": "Hikers beside an alpine lake with a snow-covered mountain behind"
   }
- }
+ },
+ "go": {
+  "lede": "Whistler is a mountain town for all four seasons, with a village you can explore without a car.",
+  "reasons": [
+   {
+    "title": "Skiing and snowboarding",
+    "text": "Whistler Blackcomb is one of the best-known ski resorts in North America.",
+    "img": "/prototype/media/whistler/image11.jpg",
+    "alt": "Skiers on an open slope above Whistler with peaks behind"
+   },
+   {
+    "title": "Trails and alpine views",
+    "text": "Hikes run from flat lakeside loops to high alpine routes.",
+    "of": "hiking"
+   },
+   {
+    "title": "The bike park",
+    "text": "Lift-accessed trails bring riders from around the world in summer.",
+    "img": "/prototype/media/itineraries/3-day-whistler-mountain-biking-trip.jpg",
+    "alt": "Mountain bikers riding a rocky trail above Whistler"
+   },
+   {
+    "title": "Sights without skis",
+    "text": "The Peak 2 Peak Gondola, museums and the village itself fill a slower day.",
+    "of": "sights-and-culture"
+   }
+  ]
+ },
+ "bestFor": {
+  "Spring": "Late skiing and the first trails",
+  "Summer": "Hiking, biking and lake days",
+  "Fall": "Quieter trails and fall color",
+  "Winter": "Skiing, snowboarding and village lights"
+ },
+ "best": 6,
+ "getting": {
+  "text": "Whistler is at the top of the Sea to Sky Highway.",
+  "ways": [
+   {
+    "icon": "car",
+    "term": "By car",
+    "value": "About two to two and a half hours from Vancouver, passing Squamish on the way."
+   },
+   {
+    "icon": "route",
+    "term": "From Squamish",
+    "value": "Whistler Blackcomb is 45 minutes north of Squamish."
+   },
+   {
+    "icon": "place",
+    "term": "On foot",
+    "value": "The village is easy to explore without a car."
+   }
+  ]
+ },
+ "photos": [
+  {
+   "img": "/prototype/media/whistler/image16.jpg",
+   "alt": "Whistler Village under fresh snow at dusk"
+  }
+ ]
 }

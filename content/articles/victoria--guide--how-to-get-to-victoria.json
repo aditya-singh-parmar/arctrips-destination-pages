@@ -7,10 +7,10 @@
  "dek": "Learn how to get to Victoria, BC, from Vancouver, Seattle, Nanaimo and other destinations by ferry, plane, seaplane, bus or car.",
  "source": "How to Get to Victoria",
  "hero": {
-  "src": "/prototype/media/articles/21bbfddb50.webp",
+  "src": "/prototype/media/articles/eadbc3ad5d.webp",
   "w": 1200,
   "h": 800,
-  "alt": "A BC Ferries passenger ship crossing deep blue water past forested coastal islands"
+  "alt": "A blue-and-yellow floatplane gliding across rippled harbor water toward Victoria's downtown shoreline"
  },
  "blocks": [
   {
@@ -20,6 +20,13 @@
   {
    "type": "paragraph",
    "text": "Because the city is located on Vancouver Island, visitors from mainland British Columbia and Washington State need to cross the water by ferry or fly."
+  },
+  {
+   "type": "figure",
+   "src": "/prototype/media/articles/259ec2fdf4.webp",
+   "w": 1200,
+   "h": 800,
+   "alt": "Stone BC Parliament Buildings behind rows of red and yellow blooming tulips in Victoria"
   },
   {
    "type": "paragraph",
@@ -74,6 +81,13 @@
    "text": "Option 1: BC Ferries"
   },
   {
+   "type": "figure",
+   "src": "/prototype/media/articles/21bbfddb50.webp",
+   "w": 1200,
+   "h": 800,
+   "alt": "A BC Ferries passenger ship crossing deep blue water past forested coastal islands"
+  },
+  {
    "type": "paragraph",
    "text": "The main ferry route connects Tsawwassen Ferry Terminal, south of Vancouver, with Swartz Bay on Vancouver Island."
   },
@@ -125,13 +139,6 @@
    "type": "heading",
    "level": 3,
    "text": "Option 2: Downtown Seaplane"
-  },
-  {
-   "type": "figure",
-   "src": "/prototype/media/articles/eadbc3ad5d.webp",
-   "w": 1200,
-   "h": 800,
-   "alt": "A blue-and-yellow floatplane gliding across rippled harbor water toward Victoria's downtown shoreline"
   },
   {
    "type": "paragraph",
@@ -373,11 +380,6 @@
    "type": "heading",
    "level": 3,
    "text": "Explore Victoria Accommodation"
-  },
-  {
-   "type": "fact",
-   "label": "Related guides",
-   "text": "Visiting Victoria Without a Car · Where to Stay in Victoria · Best Time to Visit Victoria"
   }
  ],
  "faqs": [

@@ -8,7 +8,8 @@
     "start": "node node_modules/next/dist/bin/next start -H 127.0.0.1",
     "lint": "eslint",
     "test": "vitest run",
-    "qa:runtime": "node scripts/qa-runtime.mjs"
+    "qa:runtime": "node scripts/qa-runtime.mjs",
+    "gate": "node scripts/gate/crawl.mjs .gate && node scripts/gate/checks.mjs .gate && python3 scripts/gate/sources.py .gate && node scripts/gate/clicks.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.49.0",

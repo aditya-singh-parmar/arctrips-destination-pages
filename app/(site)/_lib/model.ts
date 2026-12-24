@@ -57,8 +57,10 @@ export type TownActivity = {
   /** The name this town uses, when it is not the catalog's ("Salmon and halibut fishing"). */
   name: string;
   intro?: string;
+  /** The photograph the article opens with. */
+  hero?: Photo;
   /** Places under their subheadings (easy, moderate, multi-day). One untitled group when there are none. */
-  groups: { title?: string; places: Place[] }[];
+  groups: { title?: string; /** What the article says of the group before its first place. */ intro: ArticleBlock[]; places: Place[] }[];
   /** Every place, in order. */
   places: Place[];
   /** What the article says beyond the places: seasons, safety, what to wear. */
@@ -102,7 +104,11 @@ export type Town = Destination & {
   faqs: Faq[];
   glance: Glance[];
   /** The four seasons as cards; empty for a town whose record has none. */
-  seasonCards: { name: string; months: string; text: string; photo: Photo }[];
+  seasonCards: { name: string; months: string; text: string; photo: Photo; bestFor?: string }[];
+  /** Why go: a line, then the reasons, each with its photograph. */
+  go?: { lede: string; reasons: { title: string; text: string; photo?: Photo }[] };
+  /** The places to see first, each opening its place on an activity's page, or a guide. */
+  best: { name: string; photo: Photo; activity?: string; place?: string; guide?: string }[];
   getting?: { text: string; ways: { icon: string; term: string; value: string }[]; guide?: string };
   at?: LL;
 };
@@ -135,6 +141,7 @@ export type Itinerary = {
   title: string;
   days: number;
   interest?: string;
+  /** Towns the trip visits, in the order it sleeps in them. */
   towns: string[];
   hero: Photo;
   /** Older trips have one plan only; the pace switch hides for them. */

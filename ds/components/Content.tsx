@@ -109,7 +109,7 @@ export function Footer({ note, columns, home = "/" }: { note: string; columns: {
           <div className="flex flex-col items-start gap-4">
             <Link href={home} className="-m-2 rounded-control p-2">
               {/* eslint-disable-next-line @next/next/no-img-element -- an SVG lockup, drawn at its own size */}
-              <img src="/logo/arctrips-lockup-white.svg" alt="ArcTrips" width={713} height={116} className="h-8 w-auto" />
+              <img src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/logo/arctrips-lockup-white.svg`} alt="ArcTrips" width={713} height={116} className="h-8 w-auto" />
             </Link>
             <p className="max-w-xs text-body text-azure-200">{note}</p>
           </div>

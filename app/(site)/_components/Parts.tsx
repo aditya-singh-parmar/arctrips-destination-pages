@@ -8,7 +8,7 @@ import { Accordion } from "../../../ds/components/Content";
 import { JsonLd } from "../../../ds/components/JsonLd";
 import { Section, SectionHeader } from "../../../ds/components/Section";
 import { cx, type Photo } from "../../../ds/cx";
-import type { Article, Itinerary } from "../_lib/model";
+import type { Article, Itinerary, Town } from "../_lib/model";
 import { route } from "../_lib/urls";
 
 export const ICON: Record<string, LucideIcon> = { place: MapPin, route: Route, star: Sparkles, calendar: CalendarDays, clock: Clock, people: Users, rain: CloudRain, car: Car, ferry: Ship, plane: Plane, bus: Bus };
@@ -62,7 +62,7 @@ export function Beside({ children, photos, className }: { children: React.ReactN
   );
 }
 
-export function SeasonCards({ cards }: { cards: { name: string; months: string; text: string; photo: Photo; href?: string }[] }) {
+export function SeasonCards({ cards }: { cards: { name: string; months: string; text: string; photo: Photo; href?: string; bestFor?: string }[] }) {
   return (
     <ul className="grid grid-cols-1 gap-x-5 gap-y-9 sm:grid-cols-2 lg:grid-cols-4">
       {cards.map((c) => (
@@ -74,12 +74,51 @@ export function SeasonCards({ cards }: { cards: { name: string; months: string; 
             <h3 className="text-subheading">{c.href ? <Link href={c.href} className="after:absolute after:inset-0 after:content-[''] group-hover:underline focus-visible:outline-none">{c.name}</Link> : c.name}</h3>
             <p className="text-neutral-600">{c.months}</p>
             <p className="mt-2 text-neutral-700">{c.text}</p>
+            {c.bestFor ? <p className="mt-2 text-neutral-900">{`Best for: ${c.bestFor.charAt(0).toLowerCase()}${c.bestFor.slice(1)}`}</p> : null}
           </div>
         </li>
       ))}
     </ul>
   );
 }
+
+const REASONS: Record<number, string> = { 3: "lg:grid-cols-3", 4: "sm:grid-cols-2 lg:grid-cols-4", 5: "sm:grid-cols-2 lg:grid-cols-5", 6: "sm:grid-cols-2 lg:grid-cols-3" };
+/** Reasons to go: photographs side by side, each with its words beneath. */
+export function Reasons({ items }: { items: { title: string; text: string; photo?: Photo }[] }) {
+  return (
+    <ul className={cx("grid grid-cols-1 gap-x-5 gap-y-9", REASONS[items.length])}>
+      {items.map((r, i) => (
+        <li key={r.title} className={cx("flex flex-col gap-3", items.length === 5 && i === 0 && "sm:max-lg:col-span-2")}>
+          {r.photo ? (
+            <div className={cx("lm-pic", items.length === 5 && i === 0 && "sm:max-lg:aspect-2/1")}>
+              <Image src={r.photo.src} alt={r.photo.alt} fill sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw" />
+            </div>
+          ) : null}
+          <h3 className="text-subheading">{r.title}</h3>
+          <p className="text-neutral-700">{r.text}</p>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** An answer as it was written: paragraphs, and lists where it has them. */
+export function Answer({ text }: { text: string }) {
+  const L = text.split("\n"), out: React.ReactNode[] = [];
+  for (let i = 0; i < L.length; i++) {
+    if (!L[i].startsWith("- ")) {
+      out.push(<p key={i}>{L[i]}</p>);
+      continue;
+    }
+    const items: string[] = [];
+    while (L[i]?.startsWith("- ")) items.push(L[i++].slice(2));
+    i--;
+    out.push(<ul key={i} className="flex list-disc flex-col gap-1.5 pl-5 marker:text-azure-600">{items.map((t) => <li key={t}>{t}</li>)}</ul>);
+  }
+  return <div className="flex flex-col gap-3 text-body text-neutral-700">{out}</div>;
+}
+/** The same answer in one line, for search engines. */
+export const flat = (t: string) => t.replace(/\n- /g, " ").replace(/\n/g, " ");
 
 /** Photographs that carry their own title: guides, activities. When a row would end short, the first tiles take two
     places each, so every row is full. */
@@ -110,6 +149,16 @@ export function PhotoTiles({ items, tall = false }: { items: { title: string; me
 const SHORT: Record<string, string> = { "how-to-plan-a-bc-trip-from-the-us": "Plan a BC Vacation from the US", "vancouver-island-travel-tips": "15 Travel Tips for Vancouver Island", "how-to-choose-a-vacation-rental-on-vancouver-island": "How to Choose a Vacation Rental" };
 /** A guide's name without its subtitle: "Best Restaurants in Tofino: Where to Eat..." is a mouthful on a tile. */
 export const shortTitle = (t: string) => t.replace(/^(How to Get to .+?) from .*/, "$1").split(/[:?] /)[0].replace(/^(Do You Need .*Tofino|Tofino vs Ucluelet)$/, "$1") + (/^[^:]*\? /.test(t) ? "?" : "");
+/** Pages that read as a guide to a town but live with its activities (one URL per subject). */
+const ALSO: Record<string, { title: string; activity: string }[]> = { tofino: [{ title: "Best Beaches in Tofino", activity: "beaches" }] };
+/** A town's guides as tiles. */
+export const townGuides = (town: Town, guides: Article[]) => [
+  ...guides.map(guideTile),
+  ...(ALSO[town.id] ?? []).flatMap((x) => {
+    const ta = town.activities.find((a) => a.activity === x.activity), photo = ta?.hero ?? ta?.places.find((p) => p.photo)?.photo;
+    return photo ? [{ title: x.title, photo, href: route.activity(town.id, x.activity) }] : [];
+  }),
+];
 export const guideTile = (a: Article) => ({ title: SHORT[a.slug] ?? shortTitle(a.title), photo: a.hero, href: route.article(a) });
 
 /** The trip's own name ("Highlights of Victoria"). A plan without one, or whose name counts other days than the trip has, uses its title. */
@@ -121,10 +170,10 @@ export const tripName = (t: Itinerary) => {
 
 export function TripCards({ trips, titles = false }: { trips: Itinerary[]; titles?: boolean }) {
   return (
-    <ul className={cx("grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2", trips.length % 3 === 0 && "lg:grid-cols-3", trips.length === 4 && "lg:grid-cols-4")}>
-      {trips.map((i) => (
-        <li key={i.slug}>
-          <DestinationCard photo={i.hero} title={titles ? i.title : tripName(i)} meta={days(i.days)} href={route.itinerary(i.slug)} cta="Read the itinerary" />
+    <ul className={cx("grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2", trips.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-6")}>
+      {trips.map((i, k) => (
+        <li key={i.slug} className={trips.length === 4 ? undefined : cx(k < (3 - (trips.length % 3)) % 3 * 2 && trips.length % 3 !== 0 && trips.length !== 1 ? "lg:col-span-3" : "lg:col-span-2", trips.length % 2 === 1 && k === 0 && "sm:max-lg:col-span-2")}>
+          <DestinationCard photo={i.hero} title={titles ? i.title : tripName(i)} meta={days(i.days)} href={route.itinerary(i.slug)} cta="Read the itinerary" aspect={trips.length % 2 === 1 && k === 0 && trips.length !== 1 ? "aspect-3/2 sm:max-lg:aspect-2/1" : undefined} />
         </li>
       ))}
     </ul>
@@ -145,9 +194,9 @@ export function Questions({ heading = "Frequently asked questions", items, photo
             </div>
           ) : null}
         </div>
-        <Accordion level={3} items={items.map((f, i) => ({ id: `${id}-${i}`, title: f.question, content: <p className="text-body text-neutral-700">{f.answer}</p> }))} />
+        <Accordion level={3} items={items.map((f, i) => ({ id: `${id}-${i}`, title: f.question, content: <Answer text={f.answer} /> }))} />
       </div>
-      {schema ? <JsonLd data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: items.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })) }} /> : null}
+      {schema ? <JsonLd data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: items.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: flat(f.answer) } })) }} /> : null}
     </Section>
   );
 }

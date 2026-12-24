@@ -188,6 +188,10 @@
  "tabs": [
   {
    "id": "fishing",
+   "hero": {
+    "img": "/prototype/media/articles/135a0d6b83.webp",
+    "alt": "Two anglers on a fishing boat hoisting a net at sea under clear skies"
+   },
    "label": "Salmon and halibut fishing",
    "name": "Salmon and halibut fishing",
    "intro": "Widely regarded as the premier place for saltwater fishing on Vancouver Island, with Big Bank and the offshore reefs a short run from the harbor.",
@@ -275,7 +279,7 @@
      ],
      "rows": [
       [
-       "April - May",
+       "April to May",
        "Feeder Chinook, halibut, lingcod",
        "Quieter season and variable weather"
       ],
@@ -536,6 +540,10 @@
   },
   {
    "id": "whale-watching",
+   "hero": {
+    "img": "/prototype/media/articles/a01a88d74f.webp",
+    "alt": "Humpback whale tail fluke rising from blue water in front of dense evergreen forest"
+   },
    "label": "Whale watching",
    "intro": "Gray whales heading north from March, humpbacks through the summer, and black bears, sea lions, sea otters and bald eagles all through the year.",
    "groups": [
@@ -612,7 +620,7 @@
         {
          "type": "fact",
          "label": "Good for",
-         "text": "Easy wildlife watching, boat tour departures, seals, eagles, river otters, harbour birds"
+         "text": "Easy wildlife watching, boat tour departures, seals, eagles, river otters, harbor birds"
         },
         {
          "type": "fact",
@@ -888,7 +896,7 @@
     {
      "type": "fact",
      "label": "Best way to see them",
-     "text": "Harbour walk, kayak tour, boat tour, or shoreline viewpoint."
+     "text": "Harbor walk, kayak tour, boat tour, or shoreline viewpoint."
     },
     {
      "type": "heading",
@@ -991,7 +999,7 @@
       "Rocky shores",
       "Mudflats",
       "Beaches",
-      "Harbour areas",
+      "Harbor areas",
       "Kelp beds",
       "Protected bays"
      ]
@@ -1040,7 +1048,7 @@
       ],
       [
        "Harbor seals",
-       "Harbour, rocks, kelp areas",
+       "Harbor, rocks, kelp areas",
        "Common and easy to spot"
       ],
       [
@@ -1050,7 +1058,7 @@
       ],
       [
        "River otters",
-       "Harbour, docks, rocky shorelines",
+       "Harbor, docks, rocky shorelines",
        "Watch quietly near shore"
       ],
       [
@@ -1212,6 +1220,13 @@
      "text": "Kayaking"
     },
     {
+     "type": "figure",
+     "src": "/prototype/media/articles/c39633d4cc.webp",
+     "w": 1200,
+     "h": 799,
+     "alt": "Seals or sea lions resting on a small floating raft in a calm mountain inlet"
+    },
+    {
      "type": "paragraph",
      "text": "Kayaking is a quieter way to see wildlife. Ucluelet Harbour, Barkley Sound, and nearby sheltered waters can be good places for guided kayak trips."
     },
@@ -1367,8 +1382,16 @@
      "a": "Bring warm layers, a rain jacket, binoculars, a camera, water, sunscreen, sunglasses, and motion sickness tablets if needed."
     },
     {
-     "q": "Is Wildlife Watching in Ucluelet Ethical?",
-     "a": "Wildlife watching can be ethical when it is done with care. Choose operators that: Keep a safe distance from animals Follow marine wildlife rules Do not chase whales or bears Teach guests about local wildlife Respect Indigenous lands and local communities Avoid changing animal behavior You can help by staying quiet, keeping distance, packing out trash, and never feeding wildlife."
+     "q": "Is wildlife watching in Ucluelet ethical?",
+     "a": "Wildlife watching can be ethical when it is done with care.\nChoose operators that:\n- Keep a safe distance from animals\n- Follow marine wildlife rules\n- Do not chase whales or bears\n- Teach guests about local wildlife\n- Respect Indigenous lands and local communities\n- Avoid changing animal behavior\nYou can help by staying quiet, keeping distance, packing out trash, and never feeding wildlife."
+    },
+    {
+     "q": "How long are Ucluelet whale watching tours?",
+     "a": "Many tours are about 2.5 to 3 hours, but timing can vary. Always check the operator's current tour details."
+    },
+    {
+     "q": "When is the gray whale migration in Ucluelet?",
+     "a": "The main spring migration period is usually March to May. Early sightings may happen in February, and some whales may still be present into early summer."
     }
    ]
   },
@@ -1414,6 +1437,21 @@
      "type": "fact",
      "label": "Best way to see them",
      "text": "Guided bear watching boat tour."
+    },
+    {
+     "type": "fact",
+     "label": "Best time",
+     "text": "April to October, at mid to low tide"
+    },
+    {
+     "type": "fact",
+     "label": "Where",
+     "text": "Quiet shorelines around Ucluelet and Barkley Sound, seen from a boat"
+    },
+    {
+     "type": "fact",
+     "label": "Good for",
+     "text": "Families, photographers and first-time wildlife watchers"
     },
     {
      "type": "heading",
@@ -1470,11 +1508,51 @@
   },
   {
    "id": "hiking",
+   "hero": {
+    "img": "/prototype/media/articles/aac65b7091.webp",
+    "alt": "Wooden bench and split-rail fence overlooking calm rocky coves on Wild Pacific Trail"
+   },
    "label": "Hiking",
    "intro": "Coastal loops on the headland the town sits on, rainforest boardwalks up the highway, and two trips that need permits before you go.",
    "groups": [
     {
      "title": "Trails in Ucluelet",
+     "intro": [
+      {
+       "type": "paragraph",
+       "text": "Yes, many Ucluelet hikes are easy. The most famous trail, the Wild Pacific Trail, is known for its smooth gravel paths, ocean viewpoints, benches, and easy-to-follow route."
+      },
+      {
+       "type": "paragraph",
+       "text": "Some nearby Pacific Rim National Park trails have more stairs, roots, mud, or beach access. These can feel harder, especially after rain."
+      },
+      {
+       "type": "paragraph",
+       "text": "A good simple rule:"
+      },
+      {
+       "type": "list",
+       "items": [
+        "Choose Wild Pacific Trail for easy ocean views.",
+        "Choose Ancient Cedars for a short forest walk.",
+        "Choose Rainforest Trail for big trees and boardwalks.",
+        "Choose Willowbrae and Halfmoon Bay for a more active beach trail.",
+        "Choose West Coast Trail only if you want a serious multi-day backpacking trip."
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "Some trails are in Ucluelet town. These include the Wild Pacific Trail sections, Lighthouse Loop, Big Beach Park, Ancient Cedars, Artist Loops, and local beach access paths."
+      },
+      {
+       "type": "paragraph",
+       "text": "Other trails are nearby in Pacific Rim National Park Reserve between Ucluelet and Tofino. These are often included in Ucluelet hiking guides because they are close by and easy to visit by car."
+      },
+      {
+       "type": "paragraph",
+       "text": "A few bigger hikes are farther away or need special planning, such as the West Coast Trail or island hikes."
+      }
+     ],
      "places": [
       {
        "name": "Wild Pacific Trail",
@@ -1502,6 +1580,26 @@
          "type": "fact",
          "label": "Good to know",
          "text": "Stay on the marked trail and behind safety barriers. The ocean is powerful, especially during storms and high tide."
+        },
+        {
+         "type": "fact",
+         "label": "In short",
+         "text": "Ucluelet's main coastal trail system. Walk one short section or combine several sections for a longer outing."
+        },
+        {
+         "type": "fact",
+         "label": "Distance",
+         "text": "About 8 km total network"
+        },
+        {
+         "type": "fact",
+         "label": "Time needed",
+         "text": "1 to 3 hours, depending on sections"
+        },
+        {
+         "type": "fact",
+         "label": "Difficulty",
+         "text": "Easy"
         }
        ]
       },
@@ -1521,12 +1619,32 @@
         {
          "type": "fact",
          "label": "Good for",
-         "text": "First-time visitors, families, lighthouse views, ocean photos, storm watching, whale watching in season, short walks"
+         "text": "First-time visitors, families, Lighthouse views, ocean photos, storm watching, whale watching in season, short walks"
         },
         {
          "type": "fact",
          "label": "Good to know",
          "text": "This is one of the easiest and most rewarding walks in town. Bring a jacket because it can be windy."
+        },
+        {
+         "type": "fact",
+         "label": "In short",
+         "text": "Best first hike in Ucluelet. Includes Amphitrite Point Lighthouse, benches, viewpoints, and dramatic coast views."
+        },
+        {
+         "type": "fact",
+         "label": "Distance",
+         "text": "2.6 km loop"
+        },
+        {
+         "type": "fact",
+         "label": "Time needed",
+         "text": "45 to 60 minutes"
+        },
+        {
+         "type": "fact",
+         "label": "Difficulty",
+         "text": "Easy"
         }
        ]
       },
@@ -1559,6 +1677,26 @@
          "type": "fact",
          "label": "Good to know",
          "text": "Watch the tide and stay back from slippery rocks."
+        },
+        {
+         "type": "fact",
+         "label": "In short",
+         "text": "Good for a quick beach stop. Can connect with other Wild Pacific Trail sections."
+        },
+        {
+         "type": "fact",
+         "label": "Distance",
+         "text": "1 km"
+        },
+        {
+         "type": "fact",
+         "label": "Time needed",
+         "text": "20 to 30 minutes"
+        },
+        {
+         "type": "fact",
+         "label": "Difficulty",
+         "text": "Easy"
         }
        ]
       },
@@ -1584,6 +1722,26 @@
          "type": "fact",
          "label": "Good to know",
          "text": "These loops are short, but they make the trail feel richer and more peaceful."
+        },
+        {
+         "type": "fact",
+         "label": "In short",
+         "text": "A short side loop from the Brown's Beach Section with close-up ocean views and small viewpoint stops."
+        },
+        {
+         "type": "fact",
+         "label": "Distance",
+         "text": "0.5 km"
+        },
+        {
+         "type": "fact",
+         "label": "Time needed",
+         "text": "10 to 20 minutes"
+        },
+        {
+         "type": "fact",
+         "label": "Difficulty",
+         "text": "Easy"
         }
        ]
       },
@@ -1609,6 +1767,26 @@
          "type": "fact",
          "label": "Good to know",
          "text": "The Wild Pacific Trail Society describes a stand of trees on the trail as over 800 years old, making this a special stop for rainforest lovers."
+        },
+        {
+         "type": "fact",
+         "label": "In short",
+         "text": "A peaceful forest walk with old-growth feel. Good when you want trees more than ocean views."
+        },
+        {
+         "type": "fact",
+         "label": "Distance",
+         "text": "1 km"
+        },
+        {
+         "type": "fact",
+         "label": "Time needed",
+         "text": "30 to 45 minutes"
+        },
+        {
+         "type": "fact",
+         "label": "Difficulty",
+         "text": "Easy"
         }
        ]
       },
@@ -1634,6 +1812,26 @@
          "type": "fact",
          "label": "Good to know",
          "text": "Stay on the trail to protect fragile plants."
+        },
+        {
+         "type": "fact",
+         "label": "In short",
+         "text": "A small interpretive walk showing a different wetland habitat. Stay on the trail to protect fragile plants."
+        },
+        {
+         "type": "fact",
+         "label": "Distance",
+         "text": "Short loop"
+        },
+        {
+         "type": "fact",
+         "label": "Time needed",
+         "text": "10 to 20 minutes"
+        },
+        {
+         "type": "fact",
+         "label": "Difficulty",
+         "text": "Easy"
         }
        ]
       },
@@ -1659,6 +1857,26 @@
          "type": "fact",
          "label": "Good to know",
          "text": "Bring binoculars if you like birds."
+        },
+        {
+         "type": "fact",
+         "label": "In short",
+         "text": "Best at low tide or during migration seasons. Bring binoculars for shorebirds and herons."
+        },
+        {
+         "type": "fact",
+         "label": "Distance",
+         "text": "Short nature walk"
+        },
+        {
+         "type": "fact",
+         "label": "Time needed",
+         "text": "15 to 30 minutes"
+        },
+        {
+         "type": "fact",
+         "label": "Difficulty",
+         "text": "Easy"
         }
        ]
       },
@@ -1684,6 +1902,26 @@
          "type": "fact",
          "label": "Good to know",
          "text": "Check tide and wave conditions before exploring near rocks."
+        },
+        {
+         "type": "fact",
+         "label": "In short",
+         "text": "Good for a short beach visit near town. Check tide and avoid slippery rocks."
+        },
+        {
+         "type": "fact",
+         "label": "Distance",
+         "text": "Short access walk"
+        },
+        {
+         "type": "fact",
+         "label": "Time needed",
+         "text": "10 to 30 minutes"
+        },
+        {
+         "type": "fact",
+         "label": "Difficulty",
+         "text": "Easy"
         }
        ]
       },
@@ -1709,6 +1947,57 @@
          "type": "fact",
          "label": "Good to know",
          "text": "Like all west coast beaches, watch the tide and stay away from slippery rocks."
+        },
+        {
+         "type": "fact",
+         "label": "In short",
+         "text": "Simple beach access close to town. Best for a relaxed stop, not a long hike."
+        },
+        {
+         "type": "fact",
+         "label": "Distance",
+         "text": "Short access walk"
+        },
+        {
+         "type": "fact",
+         "label": "Time needed",
+         "text": "10 to 20 minutes"
+        },
+        {
+         "type": "fact",
+         "label": "Difficulty",
+         "text": "Easy"
+        }
+       ]
+      },
+      {
+       "name": "Brown's Beach",
+       "img": null,
+       "alt": null,
+       "blocks": [
+        {
+         "type": "paragraph",
+         "text": "Starts near Black Rock Oceanfront Resort area and leads into a wilder coastal trail feel."
+        },
+        {
+         "type": "fact",
+         "label": "Distance",
+         "text": "3 km"
+        },
+        {
+         "type": "fact",
+         "label": "Time needed",
+         "text": "45 to 75 minutes"
+        },
+        {
+         "type": "fact",
+         "label": "Difficulty",
+         "text": "Easy"
+        },
+        {
+         "type": "fact",
+         "label": "Best for",
+         "text": "Coast views, rainforest, quieter walking"
         }
        ]
       }
@@ -1716,6 +2005,16 @@
     },
     {
      "title": "Nearby hikes in Pacific Rim National Park",
+     "intro": [
+      {
+       "type": "paragraph",
+       "text": "These trails are not in Ucluelet town, but they are close enough to include in a Ucluelet hiking guide. Most are in the Long Beach Unit of Pacific Rim National Park Reserve."
+      },
+      {
+       "type": "paragraph",
+       "text": "You may need a Parks Canada pass when stopping in the national park."
+      }
+     ],
      "places": [
       {
        "name": "Rainforest Trail",
@@ -1746,6 +2045,26 @@
          "type": "fact",
          "label": "Good to know",
          "text": "The boardwalk can be slippery when wet. Wear shoes with good grip."
+        },
+        {
+         "type": "fact",
+         "label": "In short",
+         "text": "One of two rainforest loops. Expect stairs, boardwalks, moss, ferns, cedar, and hemlock."
+        },
+        {
+         "type": "fact",
+         "label": "Distance",
+         "text": "1 km loop"
+        },
+        {
+         "type": "fact",
+         "label": "Time needed",
+         "text": "20 to 40 minutes"
+        },
+        {
+         "type": "fact",
+         "label": "Difficulty",
+         "text": "Easy to moderate"
         }
        ]
       },
@@ -1771,6 +2090,26 @@
          "type": "fact",
          "label": "Good to know",
          "text": "Stay on the boardwalk to protect the fragile bog."
+        },
+        {
+         "type": "fact",
+         "label": "In short",
+         "text": "One of the easiest nearby walks. Very different from the deep rainforest trails."
+        },
+        {
+         "type": "fact",
+         "label": "Distance",
+         "text": "Short flat loop"
+        },
+        {
+         "type": "fact",
+         "label": "Time needed",
+         "text": "15 to 30 minutes"
+        },
+        {
+         "type": "fact",
+         "label": "Difficulty",
+         "text": "Easy"
         }
        ]
       },
@@ -1796,6 +2135,26 @@
          "type": "fact",
          "label": "Good to know",
          "text": "South Beach is better for viewing than swimming. Stay back from waves and wet rocks."
+        },
+        {
+         "type": "fact",
+         "label": "In short",
+         "text": "Starts near the Kwisitis Visitor Centre area. Better for viewing waves than swimming."
+        },
+        {
+         "type": "fact",
+         "label": "Distance",
+         "text": "Short coastal trail"
+        },
+        {
+         "type": "fact",
+         "label": "Time needed",
+         "text": "30 to 45 minutes"
+        },
+        {
+         "type": "fact",
+         "label": "Difficulty",
+         "text": "Easy to moderate"
         }
        ]
       },
@@ -1821,6 +2180,26 @@
          "type": "fact",
          "label": "Good to know",
          "text": "Expect stairs, boardwalks, and uneven sections. Take your time."
+        },
+        {
+         "type": "fact",
+         "label": "In short",
+         "text": "Connects the Kwisitis Visitor Centre area with Florencia Bay North. Includes boardwalk, stairs, muddy sections, and interpretive learning."
+        },
+        {
+         "type": "fact",
+         "label": "Distance",
+         "text": "2.5 km one way / 5 km return"
+        },
+        {
+         "type": "fact",
+         "label": "Time needed",
+         "text": "1.5 to 2.5 hours"
+        },
+        {
+         "type": "fact",
+         "label": "Difficulty",
+         "text": "Moderate"
         }
        ]
       },
@@ -1840,12 +2219,32 @@
         {
          "type": "fact",
          "label": "Good for",
-         "text": "Forest walking, beach access, florencia Bay, halfmoon Bay, photography, a quieter national park hike"
+         "text": "Forest walking, beach access, Florencia Bay, Halfmoon Bay, photography, a quieter national park hike"
         },
         {
          "type": "fact",
          "label": "Good to know",
          "text": "Check tide times before spending time on the beach."
+        },
+        {
+         "type": "fact",
+         "label": "In short",
+         "text": "Historic forest trail with stairs and muddy sections. Leads toward Halfmoon Bay and Florencia Bay South."
+        },
+        {
+         "type": "fact",
+         "label": "Distance",
+         "text": "About 1.3 km to Halfmoon Bay junction"
+        },
+        {
+         "type": "fact",
+         "label": "Time needed",
+         "text": "30 to 45 minutes one way"
+        },
+        {
+         "type": "fact",
+         "label": "Difficulty",
+         "text": "Moderate"
         }
        ]
       },
@@ -1871,6 +2270,26 @@
          "type": "fact",
          "label": "Good to know",
          "text": "Be careful near driftwood and waves. Do not get trapped by rising tide."
+        },
+        {
+         "type": "fact",
+         "label": "In short",
+         "text": "Leads to a small remote beach. Expect long staircases and a harder walk back up."
+        },
+        {
+         "type": "fact",
+         "label": "Distance",
+         "text": "1.8 km one way / 3.6 km return, including Willowbrae"
+        },
+        {
+         "type": "fact",
+         "label": "Time needed",
+         "text": "1.5 to 2 hours"
+        },
+        {
+         "type": "fact",
+         "label": "Difficulty",
+         "text": "Moderate"
         }
        ]
       },
@@ -1896,6 +2315,26 @@
          "type": "fact",
          "label": "Good to know",
          "text": "The stairs can feel harder on the way back up. Wear comfortable shoes."
+        },
+        {
+         "type": "fact",
+         "label": "In short",
+         "text": "A scenic beach access trail with stairs. Best at low tide for walking and photos."
+        },
+        {
+         "type": "fact",
+         "label": "Distance",
+         "text": "Short beach access trail"
+        },
+        {
+         "type": "fact",
+         "label": "Time needed",
+         "text": "30 to 60 minutes"
+        },
+        {
+         "type": "fact",
+         "label": "Difficulty",
+         "text": "Moderate"
         }
        ]
       },
@@ -1921,6 +2360,26 @@
          "type": "fact",
          "label": "Good to know",
          "text": "This is more of a viewpoint walk than a full hike."
+        },
+        {
+         "type": "fact",
+         "label": "In short",
+         "text": "A short paved or easy walk to a high viewpoint in the Long Beach Unit. Good if you have limited time."
+        },
+        {
+         "type": "fact",
+         "label": "Distance",
+         "text": "Short viewpoint walk"
+        },
+        {
+         "type": "fact",
+         "label": "Time needed",
+         "text": "10 to 20 minutes"
+        },
+        {
+         "type": "fact",
+         "label": "Difficulty",
+         "text": "Easy"
         }
        ]
       },
@@ -1946,6 +2405,57 @@
          "type": "fact",
          "label": "Good to know",
          "text": "The path is paved, but there are hills and curves. Share the route with cyclists and other users."
+        },
+        {
+         "type": "fact",
+         "label": "In short",
+         "text": "Paved path through the Long Beach Unit. Best for biking or longer walks, not a wilderness hike."
+        },
+        {
+         "type": "fact",
+         "label": "Distance",
+         "text": "25 km one way / 50 km return"
+        },
+        {
+         "type": "fact",
+         "label": "Time needed",
+         "text": "Varies"
+        },
+        {
+         "type": "fact",
+         "label": "Difficulty",
+         "text": "Easy to moderate"
+        }
+       ]
+      },
+      {
+       "name": "Combers Beach Trail",
+       "img": null,
+       "alt": null,
+       "blocks": [
+        {
+         "type": "paragraph",
+         "text": "Short trail to a wide beach. Beach access can change after storms, and dog rules are seasonal."
+        },
+        {
+         "type": "fact",
+         "label": "Distance",
+         "text": "500 m one way / 1 km return"
+        },
+        {
+         "type": "fact",
+         "label": "Time needed",
+         "text": "20 to 40 minutes"
+        },
+        {
+         "type": "fact",
+         "label": "Difficulty",
+         "text": "Moderate"
+        },
+        {
+         "type": "fact",
+         "label": "Best for",
+         "text": "Wild beach access, shorebirds"
         }
        ]
       }
@@ -1976,6 +2486,26 @@
          "type": "fact",
          "label": "Good to know",
          "text": "You need permits, reservations, fitness, gear, and tide knowledge. This is not a beginner trail."
+        },
+        {
+         "type": "fact",
+         "label": "In short",
+         "text": "A serious coastal trek with permits, tides, ladders, mud, and remote camping. Not a casual Ucluelet day hike."
+        },
+        {
+         "type": "fact",
+         "label": "Distance",
+         "text": "Multi-day route"
+        },
+        {
+         "type": "fact",
+         "label": "Time needed",
+         "text": "Several days"
+        },
+        {
+         "type": "fact",
+         "label": "Difficulty",
+         "text": "Hard"
         }
        ]
       },
@@ -2001,6 +2531,26 @@
          "type": "fact",
          "label": "Good to know",
          "text": "These areas need planning, proper permits, and respect for park rules."
+        },
+        {
+         "type": "fact",
+         "label": "In short",
+         "text": "Not drive-up hiking. Short walks may be possible during kayak or boat-supported trips."
+        },
+        {
+         "type": "fact",
+         "label": "Distance",
+         "text": "Varies by island"
+        },
+        {
+         "type": "fact",
+         "label": "Time needed",
+         "text": "Varies"
+        },
+        {
+         "type": "fact",
+         "label": "Difficulty",
+         "text": "Moderate planning"
         }
        ]
       }
@@ -2261,12 +2811,16 @@
     },
     {
      "q": "Do you need a park pass?",
-     "a": "You do not need a Parks Canada pass for the Wild Pacific Trail in Ucluelet town. You may need a Parks Canada pass when stopping in Pacific Rim National Park Reserve. This includes trails like Rainforest Trail, Shorepine Bog Trail, South Beach Trail, Nuu-chah-nulth Trail, Willowbrae Trail, Florencia Bay, Halfmoon Bay, Radar Hill, and other Long Beach Unit stops."
+     "a": "You do not need a Parks Canada pass for the Wild Pacific Trail in Ucluelet town.\nYou may need a Parks Canada pass when stopping in Pacific Rim National Park Reserve. This includes trails like Rainforest Trail, Shorepine Bog Trail, South Beach Trail, Nuu-chah-nulth Trail, Willowbrae Trail, Florencia Bay, Halfmoon Bay, Radar Hill, and other Long Beach Unit stops."
     }
    ]
   },
   {
    "id": "kayaking",
+   "hero": {
+    "img": "/prototype/media/articles/87e77bc483.webp",
+    "alt": "Two red sea kayaks paddling across calm water beneath steep forested mountains"
+   },
    "label": "Kayaking",
    "intro": "Places to paddle, ordered by how much water you are taking on: from the sheltered harbor out to multi-day trips in the Broken Group Islands.",
    "groups": [
@@ -2345,6 +2899,11 @@
          "type": "fact",
          "label": "Good to know",
          "text": "Do not launch from rocky or rough areas unless you know what you are doing. Ask a local operator where to launch safely."
+        },
+        {
+         "type": "fact",
+         "label": "Level",
+         "text": "Easy to moderate: more exposed than the harbor, so better with a guide or some experience"
         }
        ]
       }
@@ -2461,7 +3020,7 @@
      ]
     },
     {
-     "title": "Moderate to advanced",
+     "title": "Advanced",
      "places": [
       {
        "name": "Secret Beach and Toquaht Bay",
@@ -2479,7 +3038,7 @@
         {
          "type": "fact",
          "label": "Good for",
-         "text": "Kayak launching, barkley Sound trips, broken Group Islands access, camping before or after a paddle, multi-day kayaking, more experienced paddlers"
+         "text": "Kayak launching, Barkley Sound trips, Broken Group Islands access, camping before or after a paddle, multi-day kayaking, more experienced paddlers"
         },
         {
          "type": "fact",
@@ -2604,7 +3163,7 @@
         {
          "type": "fact",
          "label": "Good for",
-         "text": "Experienced paddlers, route planning, broken Group access, guided expeditions, strong sea kayaking skills"
+         "text": "Experienced paddlers, route planning, Broken Group access, guided expeditions, strong sea kayaking skills"
         },
         {
          "type": "fact",
@@ -2659,7 +3218,7 @@
     {
      "type": "fact",
      "label": "Best for",
-     "text": "First-time paddlers, families, harbour tours, broken Group Islands trips, kayak camping, wildlife watching"
+     "text": "First-time paddlers, families, harbor tours, Broken Group Islands trips, kayak camping, wildlife watching"
     },
     {
      "type": "heading",
@@ -3069,12 +3628,12 @@
      "a": "Ucluelet Harbour is best for beginners. Barkley Sound is best for scenic sea kayaking. The Broken Group Islands are best for multi-day kayaking and island camping."
     },
     {
-     "q": "Should You Take a Guided Kayak Tour in Ucluelet?",
-     "a": "For most visitors, yes. A guided kayak tour is the best way to enjoy Ucluelet safely. A guide can help with: Choosing the best route Reading tide and wind Avoiding unsafe areas Spotting wildlife Sharing local history Teaching paddle skills Managing boat traffic Handling changing weather Guided trips can be short and easy, or longer and more adventurous. You can choose a harbor tour, a Barkley Sound tour, or a multi-day Broken Group Islands trip."
+     "q": "Should you take a guided kayak tour in Ucluelet?",
+     "a": "For most visitors, yes. A guided kayak tour is the best way to enjoy Ucluelet safely.\nA guide can help with:\n- Choosing the best route\n- Reading tide and wind\n- Avoiding unsafe areas\n- Spotting wildlife\n- Sharing local history\n- Teaching paddle skills\n- Managing boat traffic\n- Handling changing weather\nGuided trips can be short and easy, or longer and more adventurous. You can choose a harbor tour, a Barkley Sound tour, or a multi-day Broken Group Islands trip."
     },
     {
-     "q": "Is Kayaking in Ucluelet Good for Kids?",
-     "a": "Yes, kayaking in Ucluelet can be good for kids when the route is short, calm, and guided. The best choice for families is usually a harbor tour or sheltered water route. Tandem kayaks are often easier for families because an adult and child can paddle together. For kids, choose: Shorter tours Calm weather A guided trip Tandem kayaks Warm clothing Snacks and water A patient pace Ask the tour company about minimum ages before booking."
+     "q": "Is kayaking in Ucluelet good for kids?",
+     "a": "Yes, kayaking in Ucluelet can be good for kids when the route is short, calm, and guided.\nThe best choice for families is usually a harbor tour or sheltered water route. Tandem kayaks are often easier for families because an adult and child can paddle together.\nFor kids, choose:\n- Shorter tours\n- Calm weather\n- A guided trip\n- Tandem kayaks\n- Warm clothing\n- Snacks and water\n- A patient pace\nAsk the tour company about minimum ages before booking."
     },
     {
      "q": "Can you kayak to the Broken Group Islands from Ucluelet?",
@@ -3240,6 +3799,10 @@
   },
   {
    "id": "birding",
+   "hero": {
+    "img": "/prototype/media/articles/dde3c83007.webp",
+    "alt": "Large group of dark cormorants and seabirds perched across rocky coastal outcrops"
+   },
    "label": "Birdwatching",
    "name": "Birdwatching",
    "intro": "Birds from shore, on the trails, from a kayak or offshore by boat, with more than 300 species recorded in the national park next door.",
@@ -4640,15 +5203,15 @@
      "places": [
       {
        "name": "Pluvio Restaurant + Rooms",
-       "img": null,
-       "alt": null,
+       "img": "/prototype/media/ucluelet/restaurants-pluvio.webp",
+       "alt": "The lit entrance and sign of Pluvio Restaurant and Rooms",
        "text": "Pluvio is one of the best-known restaurants in Ucluelet. It is a fine dining restaurant and small boutique inn on Peninsula Road. This is the place to choose for a special dinner, anniversary meal, date night, or food-focused trip. The restaurant celebrates local products, seasonal ingredients, and the natural setting of Ucluelet and Vancouver Island. The menu is creative and refined, with a strong sense of place. Expect a slower, more thoughtful dining experience rather than a quick casual meal. Good for: fine dining, special occasions, seasonal tasting menus, local and wild ingredients, date night, food lovers.",
        "note": "Reservations are strongly recommended. This is one of the most sought-after dining experiences in Ucluelet."
       },
       {
        "name": "Currents Restaurant",
-       "img": null,
-       "alt": null,
+       "img": "/prototype/media/ucluelet/restaurants-currents.webp",
+       "alt": "Set tables and sunset windows at Currents Restaurant",
        "text": "Currents Restaurant is another dining option connected with Black Rock Oceanfront Resort. It is a good choice for travelers looking for a more polished meal with west coast views and a quieter atmosphere. Good for: resort dining, ocean views, dinner, couples, special meals, west coast atmosphere.",
        "note": "Check current hours and seasonal openings before planning your meal."
       },
@@ -4668,15 +5231,15 @@
       },
       {
        "name": "Ucluelet Brewing Company",
-       "img": null,
-       "alt": null,
+       "img": "/prototype/media/ucluelet/restaurants-ucluelet-brewing-company.webp",
+       "alt": "A full house under the timber beams of Ucluelet Brewing Company",
        "text": "Ucluelet Brewing Company is a fun stop for craft beer, casual food, and harbor views. It is located in a former church, which gives it a unique local feel. This is a good place to relax after hiking the Wild Pacific Trail, kayaking, fishing, or beach exploring. Good for: craft beer, casual meals, snacks, harbor views, groups, relaxed evenings.",
        "note": "It has a lively but relaxed feel and is a good choice for people who want drinks with a local touch."
       },
       {
        "name": "Heartwood Kitchen",
-       "img": null,
-       "alt": null,
+       "img": "/prototype/media/ucluelet/restaurants-heartwood-kitchen.webp",
+       "alt": "The orange house and sign of Heartwood Kitchen in Ucluelet",
        "text": "Heartwood Kitchen is a cozy Ucluelet favorite for breakfast, brunch, and comfort food made with care. It is a good choice if you want a relaxed meal in town before hiking, kayaking, or exploring the coast. The menu focuses on scratch-made food and local ingredients. It is especially good for people who want a warm, welcoming meal rather than something too formal. Good for: breakfast, brunch, coffee, casual lunch, comfort food, families, rainy mornings.",
        "note": "This is a popular local spot, so it can get busy during peak travel season."
       },
@@ -4696,8 +5259,8 @@
       },
       {
        "name": "Cedar Grill",
-       "img": null,
-       "alt": null,
+       "img": "/prototype/media/ucluelet/restaurants-cedar-grill.webp",
+       "alt": "Fried chicken with coleslaw, dips and cornbread on a slate board at Cedar Grill",
        "text": "Cedar Grill is a casual restaurant in Ucluelet with a menu that works for many types of travelers. It is a practical choice for families, groups, and visitors who want a reliable sit-down meal. It is often a good option when you want something easy, filling, and central. Good for: casual dinner, families, groups, comfort food, pizza and pub-style meals, easy town dining.",
        "note": "This is a useful choice when you need a flexible menu that works for different tastes."
       },
@@ -4869,6 +5432,10 @@
   {
    "q": "Can you swim at Ucluelet's beaches?",
    "a": "The ocean is cold throughout the year, and strong currents and waves can make swimming dangerous."
+  },
+  {
+   "q": "Where can you camp near Ucluelet?",
+   "a": "Ucluelet Campground is the most convenient if you want to be in town. Wya Point is quieter and beachfront, outside town. Reservations are strongly recommended, and summer sites can book months ahead."
   }
  ],
  "photos": [
@@ -4986,5 +5553,59 @@
     "alt": "Bald eagle perched on a golden seaweed-covered rock surrounded by deep blue ocean"
    }
   ]
- }
+ },
+ "go": {
+  "lede": "Ucluelet's coast is rocky and rugged where Tofino's is long and sandy. The town is small enough to explore without rushing, with plenty to do if you stay for several days.",
+  "reasons": [
+   {
+    "title": "Wild coastal scenery",
+    "text": "Follow forest trails to rocky headlands with wide views of the Pacific Ocean.",
+    "img": "/prototype/media/articles/f67573f3c1.webp",
+    "alt": "Aerial view of Amphitrite Point Lighthouse on rocky cliffs beside evergreen forest"
+   },
+   {
+    "title": "Oceanfront accommodation",
+    "text": "Stay in a private cabin, coastal vacation home or comfortable oceanfront resort.",
+    "img": "/prototype/media/articles/979ca5be9d.webp",
+    "alt": "Bright pine-paneled cabin interior with wooden dining table, kitchen, and living area"
+   },
+   {
+    "title": "Exceptional fishing",
+    "text": "Head out with a local fishing guide to look for salmon, halibut and other saltwater fish.",
+    "img": "/prototype/media/articles/47fee82346.webp",
+    "alt": "Aluminum charter fishing boat idling across calm gray water below foggy forested shore"
+   },
+   {
+    "title": "Coastal wildlife",
+    "text": "Discover whales, sea otters, seals, black bears and coastal birds.",
+    "img": "/prototype/media/articles/b90471f17e.webp",
+    "alt": "Gray whale tail fluke lifting above calm water near a misty forested shore"
+   },
+   {
+    "title": "Outdoor adventures",
+    "text": "Explore sheltered waterways, ancient forests and nearby national park beaches.",
+    "img": "/prototype/media/articles/3aae6c5ff5.webp",
+    "alt": "A paddler from behind lifting a blade in the mist of the Broken Group Islands"
+   },
+   {
+    "title": "Winter storm watching",
+    "text": "Experience the power of the Pacific during Vancouver Island's winter storm season.",
+    "of": "storm-watching"
+   }
+  ]
+ },
+ "bestFor": {
+  "Spring": "Gray whale migration, forest walks and quieter stays",
+  "Summer": "Fishing, kayaking and wildlife tours",
+  "Fall": "Coastal walks and fewer crowds",
+  "Winter": "Storm watching and oceanfront retreats"
+ },
+ "best": [
+  "Lighthouse Loop",
+  "Wild Pacific Trail",
+  "Ancient Cedars Trail",
+  "Rainforest Trail",
+  "South Beach Trail",
+  "Broken Group Islands"
+ ]
 }

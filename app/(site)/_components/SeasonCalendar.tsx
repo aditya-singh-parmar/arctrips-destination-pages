@@ -39,7 +39,37 @@ function Row({ name, note, label, children }: { name: string; note?: string; lab
   );
 }
 
-export default function SeasonCalendar({ seasons, rows = true }: { seasons: Seasons; rows?: boolean }) {
+/** One activity beside how busy the town is, month by month: for the activity's own page. */
+export function ActivityCalendar({ seasons, name, best, good, note }: { seasons: Seasons; name: string; best: number[]; good: number[]; note?: string }) {
+  const key = "mt-2 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-neutral-150 pt-4 text-small text-neutral-600";
+  return (
+    <div className="rounded-card p-4 ring-1 ring-neutral-150 md:p-6">
+      <Row name={name} note={note} label={`${name}: best ${months(best)}${good.length ? `, also ${months(good)}` : ""}`}>
+        {MON.map((m, i) => (
+          <span key={i} className={`flex h-8 min-w-0 flex-1 items-center justify-center rounded-control text-small font-semibold ${seasonCell[best.includes(i + 1) ? 2 : good.includes(i + 1) ? 1 : 0]}`}>{m}</span>
+        ))}
+      </Row>
+      <p className={key}>
+        {([[2, "Best"], [1, "Good"], [0, "Off season"]] as const).map(([k, l]) => (
+          <span key={k} className="inline-flex items-center gap-2"><span aria-hidden="true" className={`size-3 rounded-control ${seasonCell[k]}`} />{l}</span>
+        ))}
+      </p>
+      <Row name="Visitors" note={seasons.crowdsNote} label="Visitors by month">
+        {seasons.crowds.map((c, i) => (
+          <span key={i} title={`${MONTH[i]}: ${CROWD[c].toLowerCase()}`} className={`flex h-8 min-w-0 flex-1 items-center justify-center rounded-control text-small font-semibold ${crowdCell[c]}`}>{MON[i]}</span>
+        ))}
+      </Row>
+      <p className={key}>
+        {([1, 2, 3, 4] as CrowdLevel[]).map((c) => (
+          <span key={c} className="inline-flex items-center gap-2"><span aria-hidden="true" className={`size-3 rounded-control ${crowdCell[c]}`} />{CROWD[c]}</span>
+        ))}
+      </p>
+    </div>
+  );
+}
+
+export default function SeasonCalendar({ seasons, rows = true, level = 2 }: { seasons: Seasons; rows?: boolean; level?: 2 | 3 }) {
+  const H = `h${level}` as "h2" | "h3";
   const max = Math.max(...seasons.crowds);
   const min = Math.min(...seasons.crowds);
   const busiest = seasons.crowds.flatMap((c, i) => (c === max ? [i + 1] : []));
@@ -48,7 +78,7 @@ export default function SeasonCalendar({ seasons, rows = true }: { seasons: Seas
   return (
     <div className="flex flex-col gap-10">
       <section>
-        <h2 className="mb-4 text-subheading">When it is busy</h2>
+        <H className="mb-4 text-subheading">When it is busy</H>
         <div className={card}>
           <Row name="Visitors" note={seasons.crowdsNote} label={`Visitors by month. Busiest ${months(busiest)}, quietest ${months(quietest)}.`}>
             {seasons.crowds.map((c, i) => (
@@ -69,7 +99,7 @@ export default function SeasonCalendar({ seasons, rows = true }: { seasons: Seas
       </section>
       {rows && seasons.rows.length ? (
         <section>
-          <h2 className="mb-4 text-subheading">When each activity is at its best</h2>
+          <H className="mb-4 text-subheading">When each activity is at its best</H>
           <div className={card}>
             {seasons.rows.map((r) => (
               <Row key={r.name} name={r.name} note={r.note} label={`${r.name}: best ${months(r.best)}${r.shoulder.length ? `, also ${months(r.shoulder)}` : ""}`}>

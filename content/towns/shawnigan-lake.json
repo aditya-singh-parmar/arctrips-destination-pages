@@ -7,7 +7,7 @@
  "hero": {
   "img": "/prototype/media/shawnigan-lake/image10.jpg",
   "alt": "Shawnigan Lake at dusk with forested hills on the far shore",
-    "caption": "Shawnigan Lake at dusk",
+  "caption": "Shawnigan Lake at dusk",
   "standfirst": "A peaceful freshwater getaway in the South Cowichan region, known for lake days, forested trails and a relaxed small-community feel, a short drive from Victoria."
  },
  "why": {
@@ -233,8 +233,8 @@
     },
     {
      "name": "Cowichan Bay",
-     "img": null,
-     "alt": null,
+     "img": "/prototype/media/articles/66bdda8aba.webp",
+     "alt": "Line of birds flying above an anchored boat and grassy island in calm estuary",
      "text": "A historic waterfront village about 15 minutes north, famous for colorful buildings on stilts and an active fishing harbor. Stroll a 1-kilometer oceanfront strip of artisan shops, seafood restaurants and a maritime museum, and rent kayaks or book whale-watching tours to see orcas, eagles and river otters.",
      "note": null
     },
@@ -247,8 +247,8 @@
     },
     {
      "name": "Goldstream Provincial Park",
-     "img": null,
-     "alt": null,
+     "img": "/prototype/media/articles/930dfffac7.webp",
+     "alt": "Leaf-covered trail winding through tall mossy trees in Goldstream Provincial Park",
      "text": "About 20 minutes south and renowned for 600-year-old Douglas fir and Western Red Cedar trees. A short, flat walk reaches a 47-meter waterfall in a narrow rock canyon, and in late autumn the park is one of the best places on the island to see the annual salmon run.",
      "note": null
     }
@@ -275,8 +275,88 @@
    "a": "Summer is the most popular time, when the lake is at its liveliest. Spring and early fall are also beautiful, with fewer crowds and a quieter atmosphere."
   }
  ],
- "nearby": ["victoria", "chemainus", "sooke"],
+ "nearby": [
+  "victoria",
+  "chemainus",
+  "sooke"
+ ],
  "sources": [
   "Shawnigan Lake.docx"
+ ],
+ "go": {
+  "lede": "People come to slow down, spend time outdoors and enjoy the quieter side of the island, a short drive from Victoria.",
+  "reasons": [
+   {
+    "title": "A lake for swimming",
+    "text": "About 7 kilometers long, and loved for swimming, paddling, boating and fishing.",
+    "img": "/prototype/media/shawnigan-lake/image1.jpg",
+    "alt": "Boats at a marina on Shawnigan Lake below forested hills"
+   },
+   {
+    "title": "The Kinsol Trestle",
+    "text": "The 44-meter trestle is one of the region's most recognizable historic landmarks.",
+    "img": "/prototype/media/shawnigan-lake/image15.jpg",
+    "alt": "The wooden deck of the Kinsol Trestle curving into the forest"
+   },
+   {
+    "title": "Flat trails",
+    "text": "The Cowichan Valley Trail is wide, flat and good for cycling.",
+    "img": "/prototype/media/shawnigan-lake/image9.jpg",
+    "alt": "A wide gravel rail trail running through forest"
+   },
+   {
+    "title": "Views without a long climb",
+    "text": "Old Baldy Mountain looks down on the lake, and the Malahat SkyWalk is 23 minutes south.",
+    "img": "/prototype/media/shawnigan-lake/image2.jpg",
+    "alt": "The Malahat SkyWalk tower above a forested mountainside"
+   }
+  ]
+ },
+ "bestFor": {
+  "Spring": "Cycling and the river at its fullest",
+  "Summer": "Swimming and paddling",
+  "Fall": "Maple color at the trestle",
+  "Winter": "Quiet cafes and the museum"
+ },
+ "best": [
+  "Kinsol Trestle",
+  "Shawnigan Lake",
+  "Old Baldy Mountain",
+  "Malahat SkyWalk",
+  "Cowichan Valley Trail",
+  "Shawnigan Wharf Park"
+ ],
+ "getting": {
+  "text": "Shawnigan Lake is in the South Cowichan region, a short drive from Victoria.",
+  "ways": [
+   {
+    "icon": "car",
+    "term": "By car",
+    "value": "Cowichan Bay is 15 minutes north and the Malahat SkyWalk 23 minutes south."
+   },
+   {
+    "icon": "ferry",
+    "term": "By ferry",
+    "value": "The Mill Bay ferry is 10 minutes east."
+   }
+  ]
+ },
+ "photos": [
+  {
+   "img": "/prototype/media/shawnigan-lake/image13.jpg",
+   "alt": "The Koksilah River in its forested canyon"
+  },
+  {
+   "img": "/prototype/media/shawnigan-lake/image8.jpg",
+   "alt": "A dock on the lake under evening cloud"
+  },
+  {
+   "img": "/prototype/media/shawnigan-lake/image6.jpg",
+   "alt": "Wide tidal flats under a blue sky near Cowichan Bay"
+  },
+  {
+   "img": "/prototype/media/shawnigan-lake/image19.jpg",
+   "alt": "The Kinsol Trestle from directly above"
+  }
  ]
 }
