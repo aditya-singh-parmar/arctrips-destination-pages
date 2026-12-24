@@ -1,0 +1,2 @@
+/** Hides an opening that still shows the month the page was built in, until the reader's month is set (Opening.tsx). */
+export const OPENING_SCRIPT = `(function(){var o='.lm-open:not([data-month="'+(new Date().getMonth()+1)+'"]) ',s=document.createElement("style");s.textContent=[".lm-mark",".lm-months",".lm-say",".lm-tiles"].map(function(c){return o+c}).join()+"{visibility:hidden}";document.head.appendChild(s)})()`;

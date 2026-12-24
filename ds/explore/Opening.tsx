@@ -1,17 +1,25 @@
 "use client";
-import { useState, type ReactNode } from "react";
+import { useState, useSyncExternalStore, type ReactNode } from "react";
 import { MONTHS, span } from "./span";
 
 const CROWD = ["", "quiet", "moderate", "busy", "the busiest time"];
 
 export type OpeningTile = { id: string; name: string; best: number[]; good: number[]; photo: { src: string; alt: string }; href?: string };
 
+/* The page is built once and read all year: it is built on the month of the build (next.config.ts), then the browser
+   sets the reader's own. OPENING_SCRIPT, run before the opening is painted, hides the month parts while the two differ. */
+const BUILT = Number(process.env.NEXT_PUBLIC_BUILD_MONTH);
+const never = () => () => {};
+const useThisMonth = () => useSyncExternalStore(never, () => new Date().getMonth() + 1, () => BUILT);
+
 /**
  * A town's opening: its name and line, the curve of busy months a reader picks from, and photographs of what is best
  * in that month. A photograph takes the reader to that activity below, or to its page when it has an href.
  */
 export function Opening({ children, crowds, says, tiles }: { children: ReactNode; crowds: number[]; says: string[]; tiles: OpeningTile[] }) {
-  const [m, setM] = useState(6);
+  const now = useThisMonth();
+  const [picked, setM] = useState<number>();
+  const m = picked ?? now;
   const x = (i: number) => (i + 0.5) * 100, y = (v: number) => 84 - v * 18;
   const p = [[0, y(crowds[0])], ...crowds.map((v, i) => [x(i), y(v)]), [1200, y(crowds[11])]];
   const d = p.slice(1).reduce((s, q, i) => `${s}C${(p[i][0] + q[0]) / 2} ${p[i][1]} ${(p[i][0] + q[0]) / 2} ${q[1]} ${q[0]} ${q[1]}`, `M${p[0][0]} ${p[0][1]}`);
@@ -20,7 +28,7 @@ export function Opening({ children, crowds, says, tiles }: { children: ReactNode
   const note = (t: OpeningTile) => (t.best.length === 12 ? "Best all year" : t.best.includes(m) ? `Best in ${MONTHS[m - 1]}` : t.good.includes(m) ? `Good in ${MONTHS[m - 1]}` : t.best.length ? `Best ${span(t.best)}` : "");
   const c = crowds[m - 1];
   return (
-    <section className="lm-open mx-auto w-full max-w-wrap px-gutter">
+    <section data-month={now} className="lm-open mx-auto w-full max-w-wrap px-gutter">
       <div className="lm-intro">
         {children}
         <div className="mt-5">

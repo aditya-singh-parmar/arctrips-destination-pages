@@ -68,7 +68,7 @@ Rules: one h1 per page; every component takes `level` so the outline never skips
 
 | Component | File | For |
 |---|---|---|
-| `Opening` | `ds/explore/Opening.tsx` | A town's top: name, line, buttons, the busy-months curve, and activity photographs that reorder by month |
+| `Opening` | `ds/explore/Opening.tsx` | A town's top: name, line, buttons, the busy-months curve, and activity photographs that reorder by month. Opens on the reader's current month |
 | `Explorer` | `ds/explore/Explorer.tsx` | A list of activity sections with the map beside it. The map follows the section in view |
 | `IslandFrame` | `ds/explore/IslandFrame.tsx` | The whole island in a frame, its towns listed at the right |
 | `MapBox` | `ds/explore/MapBox.tsx` | The map itself, with zoom, full screen and "Follow the page" |

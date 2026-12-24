@@ -17,6 +17,9 @@ const MOVED: Record<string, string> = {
 const nextConfig: NextConfig = {
   allowedDevOrigins: ["192.168.0.3", "localhost"],
 
+  /* The month a page opens on until the browser sets the reader's own (ds/explore/Opening.tsx). */
+  env: { NEXT_PUBLIC_BUILD_MONTH: String(new Date().getMonth() + 1) },
+
   /* Only for serving the site under a path on the tailnet; production leaves it unset. */
   basePath: process.env.PROTO_BASE_PATH || undefined,
 
