@@ -9,7 +9,6 @@ export function sectionOf(path: string): string {
   if (EXPERIENCE.test(path)) return route.experiences("bc");
   if (path.includes("/itineraries")) return route.itineraries();
   if (path.startsWith("/travel-guides") || path.startsWith("/blog") || path.startsWith("/fishing/blog")) return route.guidesHub();
-  if (path.startsWith("/search")) return "";
   return route.destinationsHub();
 }
 

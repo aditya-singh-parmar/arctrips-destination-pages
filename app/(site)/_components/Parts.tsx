@@ -1,0 +1,165 @@
+/* Sections the town, island and province pages share, from the approved living map design (D-50). */
+import Image from "next/image";
+import Link from "next/link";
+import { Bus, CalendarDays, Car, Clock, CloudRain, MapPin, Plane, Route, Ship, Sparkles, Users, type LucideIcon } from "lucide-react";
+import { ArrowLink } from "../../../ds/components/Button";
+import { DestinationCard } from "../../../ds/components/Cards";
+import { Accordion } from "../../../ds/components/Content";
+import { JsonLd } from "../../../ds/components/JsonLd";
+import { Section, SectionHeader } from "../../../ds/components/Section";
+import { cx, type Photo } from "../../../ds/cx";
+import type { Article, Itinerary } from "../_lib/model";
+import { route } from "../_lib/urls";
+
+export const ICON: Record<string, LucideIcon> = { place: MapPin, route: Route, star: Sparkles, calendar: CalendarDays, clock: Clock, people: Users, rain: CloudRain, car: Car, ferry: Ship, plane: Plane, bus: Bus };
+
+export const days = (n: number) => `${n} ${n === 1 ? "day" : "days"}`;
+
+/** Up to four photographs set together, filling the height of the words beside them. */
+export function Mosaic({ photos }: { photos: Photo[] }) {
+  const L = photos.slice(0, 4);
+  if (!L.length) return null;
+  return (
+    <div className={`lm-mosaic lm-n${L.length}`}>
+      {L.map((p) => (
+        <div key={p.src} className="lm-pic">
+          <Image src={p.src} alt={p.alt} fill sizes="(min-width: 1080px) 290px, 50vw" />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** Facts one under another, each with its icon. */
+export function IconList({ items }: { items: { icon: string; term: string; value: string }[] }) {
+  return (
+    <dl>
+      {items.map((f) => {
+        const I = ICON[f.icon] ?? Sparkles;
+        return (
+          <div key={f.term} className="flex gap-4 border-t border-neutral-150 py-4 last:pb-0">
+            <span aria-hidden className="flex size-10 shrink-0 items-center justify-center rounded-control bg-azure-100 text-azure-700">
+              <I size={20} strokeWidth={1.75} />
+            </span>
+            <div>
+              <dt className="font-semibold text-neutral-900">{f.term}</dt>
+              <dd className="text-neutral-700">{f.value}</dd>
+            </div>
+          </div>
+        );
+      })}
+    </dl>
+  );
+}
+
+/** Words in one column, photographs in the other. */
+export function Beside({ children, photos, className }: { children: React.ReactNode; photos: Photo[]; className?: string }) {
+  return (
+    <div className={cx("grid grid-cols-1 gap-8", photos.length > 0 && "lg:grid-cols-2 lg:gap-14", className)}>
+      <div className="flex min-w-0 flex-col gap-6">{children}</div>
+      <Mosaic photos={photos} />
+    </div>
+  );
+}
+
+export function SeasonCards({ cards }: { cards: { name: string; months: string; text: string; photo: Photo; href?: string }[] }) {
+  return (
+    <ul className="grid grid-cols-1 gap-x-5 gap-y-9 sm:grid-cols-2 lg:grid-cols-4">
+      {cards.map((c) => (
+        <li key={c.name} className={cx("group relative flex flex-col gap-3 rounded-card", c.href && "has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-4 has-[a:focus-visible]:outline-azure-600")}>
+          <div className="lm-pic">
+            <Image src={c.photo.src} alt={c.photo.alt} fill sizes="(min-width: 1024px) 285px, (min-width: 640px) 50vw, 100vw" className="motion-safe:group-hover:scale-[1.04]" />
+          </div>
+          <div>
+            <h3 className="text-subheading">{c.href ? <Link href={c.href} className="after:absolute after:inset-0 after:content-[''] group-hover:underline focus-visible:outline-none">{c.name}</Link> : c.name}</h3>
+            <p className="text-neutral-600">{c.months}</p>
+            <p className="mt-2 text-neutral-700">{c.text}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Photographs that carry their own title: guides, activities. When a row would end short, the first tiles take two
+    places each, so every row is full. */
+export function PhotoTiles({ items, tall = false }: { items: { title: string; meta?: string; text?: string; photo: Photo; href: string }[]; tall?: boolean }) {
+  const n = items.length, c = n < 4 ? n : ((tall ? [4, 3] : [5, 4, 3]).find((x) => n % x === 0) ?? 4), wide = (c - (n % c)) % c;
+  const cols: Record<number, string> = { 1: "lg:grid-cols-1", 2: "lg:grid-cols-2", 3: "lg:grid-cols-3", 4: "lg:grid-cols-4", 5: "lg:grid-cols-5" };
+  return (
+    <ul className={cx("grid grid-cols-2 gap-2 sm:gap-3", cols[c])}>
+      {items.map((it, i) => {
+        const big = i < wide, odd = n % 2 === 1 && i === 0;
+        return (
+          <li key={it.href} className={cx(odd && "max-lg:col-span-2", big && "lg:col-span-2")}>
+            <Link href={it.href} className={cx("lm-tile h-full", odd ? "max-lg:aspect-2/1" : "max-lg:aspect-square", n < 3 ? "lg:aspect-2/1" : big ? (tall ? "lg:aspect-3/2" : "lg:aspect-8/5") : n === 3 ? "lg:aspect-4/3" : tall ? "lg:aspect-3/4" : "lg:aspect-4/5")}>
+              <Image src={it.photo.src} alt={it.photo.alt} fill sizes={big ? "(min-width: 1024px) 560px, 100vw" : "(min-width: 1024px) 300px, 50vw"} />
+              <span>
+                {it.title}
+                {it.meta ? <small>{it.meta}</small> : null}
+                {it.text ? <small className="mt-1 max-lg:hidden">{it.text}</small> : null}
+              </span>
+            </Link>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+/** A guide's name without its subtitle: "Best Restaurants in Tofino: Where to Eat..." is a mouthful on a tile. */
+export const shortTitle = (t: string) => t.split(/[:?] /)[0].replace(/^(Do You Need .*Tofino|Tofino vs Ucluelet)$/, "$1") + (/^[^:]*\? /.test(t) ? "?" : "");
+export const guideTile = (a: Article) => ({ title: shortTitle(a.title), photo: a.hero, href: route.article(a) });
+
+export function TripCards({ trips }: { trips: Itinerary[] }) {
+  return (
+    <ul className={cx("grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2", trips.length % 3 === 0 && "lg:grid-cols-3", trips.length === 4 && "lg:grid-cols-4")}>
+      {trips.map((i) => (
+        <li key={i.slug}>
+          <DestinationCard photo={i.hero} title={i.title} meta={days(i.days)} href={route.itinerary(i.slug)} cta="Read the itinerary" />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Heading and photograph at the left, questions at the right; every answer is in the page. */
+export function Questions({ heading = "Frequently asked questions", items, photo, schema = true, id = "questions" }: { heading?: string; items: { question: string; answer: string }[]; photo?: Photo; schema?: boolean; id?: string }) {
+  if (!items.length) return null;
+  return (
+    <Section id={id} ground="sunken">
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-16">
+        <div className="flex flex-col gap-6">
+          <SectionHeader heading={heading} align="start" />
+          {photo && items.length > 3 ? (
+            <div className={cx("relative overflow-hidden rounded-card bg-neutral-100 max-lg:aspect-2/1 lg:sticky lg:top-32 lg:max-h-[560px]", items.length < 8 ? "lg:aspect-4/3" : "lg:aspect-4/5")}>
+              <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 1024px) 400px, 100vw" className="object-cover" />
+            </div>
+          ) : null}
+        </div>
+        <Accordion level={3} items={items.map((f, i) => ({ id: `${id}-${i}`, title: f.question, content: <p className="text-body text-neutral-700">{f.answer}</p> }))} />
+      </div>
+      {schema ? <JsonLd data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: items.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })) }} /> : null}
+    </Section>
+  );
+}
+
+/** Two photographs beside a page's title. */
+export function Pair({ photos }: { photos: Photo[] }) {
+  if (!photos.length) return null;
+  return (
+    <div className={cx("grid min-h-75 gap-3 lg:min-h-90", photos.length > 1 && "grid-cols-[3fr_2fr]")}>
+      {photos.slice(0, 2).map((p) => (
+        <div key={p.src} className="relative overflow-hidden rounded-card bg-neutral-100">
+          <Image src={p.src} alt={p.alt} fill priority sizes="(min-width: 1080px) 360px, 60vw" className="object-cover" />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export const More = ({ href, children }: { href: string; children: string }) => (
+  <p className="mt-8">
+    <ArrowLink href={href}>{children}</ArrowLink>
+  </p>
+);

@@ -1,15 +1,16 @@
 "use client";
 
+import Image from "next/image";
 import { useState, useSyncExternalStore } from "react";
 import { Clock, Route, Utensils } from "lucide-react";
-import { FactGrid } from "../../../../ds/components/Content";
 import { Segmented } from "../../../../ds/components/Controls";
+import type { Photo } from "../../../../ds/cx";
 import type { ItineraryPace } from "../../_lib/model";
 
 const noop = () => () => {};
 
 /* The pace switch and the timed days (D-23). One URL; ?pace=fast-paced opens the fast plan. */
-export default function ItineraryDetail({ paces }: { paces: { relaxed: ItineraryPace; fast?: ItineraryPace } }) {
+export default function ItineraryDetail({ paces, photos, children }: { paces: { relaxed: ItineraryPace; fast?: ItineraryPace }; photos: Record<string, Photo>; children?: React.ReactNode }) {
   const fromUrl = useSyncExternalStore(
     noop,
     () => (new URLSearchParams(window.location.search).get("pace") === "fast-paced" ? "fast" : "relaxed"),
@@ -26,113 +27,119 @@ export default function ItineraryDetail({ paces }: { paces: { relaxed: Itinerary
     window.history.replaceState(null, "", url);
   };
   const p = (pace === "fast" && paces.fast) || paces.relaxed;
+  /* A photograph shows once in a plan, at the first stop that names its place. */
+  const seen = new Set<string>();
+  const shot = (name: string) => {
+    const f = photos[name];
+    return f && !seen.has(f.src) && seen.add(f.src) ? f : undefined;
+  };
+  const half = Math.ceil(p.days.length / 2);
   return (
-    <div className="flex flex-col gap-12">
-      <div className="flex flex-col gap-6 rounded-card p-6 ring-1 ring-neutral-900/10">
+    <div className="mx-auto flex max-w-[720px] flex-col gap-12">
+      <div className="flex flex-col gap-5">
         {paces.fast ? (
-        <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-          <p className="text-small font-medium text-neutral-900">Pace</p>
-          <Segmented
-            label="Pace"
-            value={pace}
-            onChange={choose}
-            options={[
-              { value: "relaxed", label: "Relaxed" },
-              { value: "fast", label: "Fast-paced" },
-            ]}
-          />
-        </div>
-        ) : null}
-        <p className="text-body text-neutral-800">{p.meta}</p>
-        <FactGrid items={p.overview.map((f) => ({ term: f.term, value: f.value }))} />
-      </div>
-      {p.intro.length ? (
-        <div className="flex max-w-measure flex-col gap-4">
-          {p.intro.map((t, i) => (
-            <p key={i} className="text-body text-neutral-800">
-              {t}
-            </p>
-          ))}
-        </div>
-      ) : null}
-      {p.days.map((d, di) => (
-        <section key={di} aria-labelledby={`day-${di}`} className="flex flex-col gap-8 border-t border-neutral-150 pt-12">
-          <div className="flex flex-col gap-2">
-            <h2 id={`day-${di}`} className="text-heading text-neutral-900">
-              {d.heading}
-            </h2>
-            {d.overnight ? <p className="text-small text-neutral-600">Overnight: {d.overnight}</p> : null}
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p className="font-semibold text-neutral-900">Choose a pace</p>
+            <Segmented
+              label="Pace"
+              value={pace}
+              onChange={choose}
+              options={[
+                { value: "relaxed", label: "Relaxed" },
+                { value: "fast", label: "Fast-paced" },
+              ]}
+            />
           </div>
-          {d.slots.map((s) => (
-            <div key={s.slot} className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,10rem)_minmax(0,1fr)] lg:gap-12">
-              {s.slot ? <h3 className="text-body font-semibold text-neutral-900">{s.slot}</h3> : <span aria-hidden="true" />}
-              <ol className="flex max-w-measure flex-col gap-6">
-                {s.items.map((it, ii) => (
-                  <li key={ii}>
-                    {it.type === "stop" ? (
-                      <div className="flex flex-col gap-2">
-                        {it.name ? <h4 className="text-body font-semibold text-neutral-900">{it.name}</h4> : null}
-                        {it.text.map((t, ti) => (
-                          <p key={ti} className="text-body text-neutral-800">
-                            {t}
-                          </p>
-                        ))}
-                        {it.notes.map((n, ni) => (
-                          <p key={ni} className="text-body text-neutral-800">
-                            {n.label ? <span className="font-semibold text-neutral-900">{n.label}. </span> : null}
-                            {n.text}
-                          </p>
-                        ))}
-                        {it.allow ? (
-                          <p className="inline-flex items-center gap-2 text-small text-neutral-600">
-                            <Clock aria-hidden="true" size={16} strokeWidth={2} />
-                            Allow {it.allow.replace(/\.$/, "").toLowerCase()}
-                          </p>
-                        ) : null}
-                      </div>
-                    ) : it.type === "travel" ? (
-                      <p className="flex items-start gap-2 text-small text-neutral-600">
-                        <Route aria-hidden="true" size={16} strokeWidth={2} className="mt-0.5 shrink-0" />
-                        {it.text}
-                      </p>
-                    ) : (
-                      <p className="flex items-start gap-2 text-body text-neutral-800">
-                        <Utensils aria-hidden="true" size={16} strokeWidth={2} className="mt-1 shrink-0 text-neutral-600" />
-                        <span>
-                          <span className="font-semibold text-neutral-900">{it.label}. </span>
-                          {it.text}
-                        </span>
-                      </p>
-                    )}
-                  </li>
-                ))}
-              </ol>
+        ) : null}
+        {p.meta !== p.name ? <p className="text-neutral-800">{p.meta}</p> : null}
+        <dl className="border-t border-neutral-150">
+          {p.overview.map((f) => (
+            <div key={f.term} className="border-b border-neutral-150 py-2.5 sm:grid sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-5">
+              <dt className="font-semibold text-neutral-900">{f.term}</dt>
+              <dd className="text-neutral-700">{f.value}</dd>
             </div>
           ))}
-        </section>
+        </dl>
+        {p.intro.map((t, i) => (
+          <p key={i} className="text-neutral-800">{t}</p>
+        ))}
+      </div>
+      {p.days.map((d, di) => (
+        <div key={di} className="contents">
+          {di === half && p.days.length > 1 ? children : null}
+          <section aria-labelledby={`day-${di}`} className="flex flex-col gap-7 border-t border-neutral-150 pt-10">
+            <div className="flex flex-col gap-1.5">
+              <h2 id={`day-${di}`} className="text-heading">{d.heading}</h2>
+              {d.overnight ? <p className="text-neutral-600">{`Overnight: ${d.overnight}`}</p> : null}
+            </div>
+            {d.slots.map((s, si) => (
+              <div key={si} className="flex flex-col gap-5">
+                {s.slot ? <h3 className="text-subheading">{s.slot}</h3> : null}
+                <ol className="flex flex-col gap-6">
+                  {s.items.map((it, ii) => {
+                    const photo = it.type === "stop" ? shot(it.name) : undefined, Name = s.slot ? "h4" : "h3";
+                    return (
+                      <li key={ii}>
+                        {it.type === "stop" ? (
+                          <div className="flex flex-col gap-2.5">
+                            {photo ? (
+                              <div className="lm-pic mb-1">
+                                <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 760px) 720px, 100vw" />
+                              </div>
+                            ) : null}
+                            {it.name ? <Name className="font-semibold text-neutral-900">{it.name}</Name> : null}
+                            {it.text.map((t, ti) => (
+                              <p key={ti} className="text-neutral-800">{t}</p>
+                            ))}
+                            {it.notes.map((n, ni) => (
+                              <p key={ni} className="text-neutral-800">
+                                {n.label ? <span className="font-semibold text-neutral-900">{n.label}. </span> : null}
+                                {n.text}
+                              </p>
+                            ))}
+                            {it.allow ? (
+                              <p className="flex items-center gap-2 text-neutral-600">
+                                <Clock aria-hidden size={17} strokeWidth={1.75} className="shrink-0 text-azure-600" />
+                                {`Allow ${it.allow.replace(/\.$/, "").toLowerCase()}`}
+                              </p>
+                            ) : null}
+                          </div>
+                        ) : (
+                          <p className="flex items-start gap-3 rounded-control bg-neutral-50 px-4 py-3 text-neutral-700">
+                            {it.type === "travel" ? <Route aria-hidden size={18} strokeWidth={1.75} className="mt-1 shrink-0 text-azure-600" /> : <Utensils aria-hidden size={18} strokeWidth={1.75} className="mt-1 shrink-0 text-azure-600" />}
+                            <span>
+                              {it.type === "meal" ? <span className="font-semibold text-neutral-900">{it.label}. </span> : null}
+                              {it.text}
+                            </span>
+                          </p>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ol>
+              </div>
+            ))}
+          </section>
+        </div>
       ))}
       {p.alts.length ? (
-        <section aria-labelledby="other-places" className="flex flex-col gap-6 border-t border-neutral-150 pt-12">
-          <h2 id="other-places" className="text-heading text-neutral-900">
-            Other places
-          </h2>
-          <ul className="grid grid-cols-1 gap-6 md:grid-cols-2">
+        <section aria-labelledby="other-places" className="border-t border-neutral-150 pt-10">
+          <h2 id="other-places" className="mb-6 text-heading">Other places to visit</h2>
+          <ul>
             {p.alts.map((a) => (
-              <li key={a.name} className="flex flex-col gap-1">
-                <p className="text-body font-semibold text-neutral-900">{a.name}</p>
-                <p className="text-body text-neutral-800">{a.text}</p>
-                {a.allow ? <p className="text-small text-neutral-600">Allow {a.allow.replace(/\.$/, "").toLowerCase()}</p> : null}
+              <li key={a.name} className="border-t border-neutral-150 py-4 first:border-0 first:pt-0">
+                <p className="font-semibold text-neutral-900">{a.name}</p>
+                <p className="text-neutral-800">{a.text}</p>
+                {a.allow ? <p className="text-neutral-600">{`Allow ${a.allow.replace(/\.$/, "").toLowerCase()}`}</p> : null}
               </li>
             ))}
           </ul>
         </section>
       ) : null}
       {p.tips.length ? (
-        <section aria-labelledby="tips" className="flex flex-col gap-6 border-t border-neutral-150 pt-12">
-          <h2 id="tips" className="text-heading text-neutral-900">
-            Tips
-          </h2>
-          <ul className="flex max-w-measure list-disc flex-col gap-2 pl-6 text-body text-neutral-800">
+        <section aria-labelledby="tips" className="border-t border-neutral-150 pt-10">
+          <h2 id="tips" className="mb-6 text-heading">Tips</h2>
+          <ul className="flex list-disc flex-col gap-2 pl-5 text-neutral-800 marker:text-azure-600">
             {p.tips.map((t) => (
               <li key={t}>{t}</li>
             ))}

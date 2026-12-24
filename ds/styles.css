@@ -6,6 +6,7 @@
  * Scanning is explicit (source(none)): the system and the site built on it (app/) generate classes.
  */
 @import "tailwindcss" source(none);
+@import "./explore/explore.css" layer(components);
 @source "./";
 @source "../app";
 
@@ -27,12 +28,8 @@
   --color-azure-700: #21639e;
   --color-azure-800: #1a4f7e;
   --color-azure-deep: #0a4b83;
-  /* Navy: the deep water past the kelp line. Footer and the darkest map zone. */
+  /* Navy: the deep water past the kelp line. The footer. */
   --color-navy: #0b3356;
-  /* Ocean: the ArcTrips emerald. Wildlife and availability only, never navigation. */
-  --color-ocean-100: #e8f4f0;
-  --color-ocean-600: #2f7d64;
-  --color-ocean-800: #1c4d3c;
   /* Neutrals. 900 is ink, 800 running copy, 600 the quietest readable text, 150 every hairline. */
   --color-paper: #ffffff;
   --color-neutral-50: #f9f9f9;

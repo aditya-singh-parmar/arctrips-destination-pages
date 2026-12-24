@@ -1,54 +1,137 @@
-import { DestinationCard, ListRow } from "../../../../ds/components/Cards";
-import { PageIntro } from "../../../../ds/components/Hero";
+/* Lists over the records: every guide by place, every town by region, and a region of the mainland. */
+import Image from "next/image";
+import Link from "next/link";
+import { DestinationCard } from "../../../../ds/components/Cards";
+import { StayBand } from "../../../../ds/components/Content";
 import { Grid, Section, SectionHeader } from "../../../../ds/components/Section";
-import { allArticles, allItineraries, allTowns, getDestination } from "../../_lib/content";
-import { route } from "../../_lib/urls";
-import SearchBox, { type SearchEntry } from "./SearchBox";
+import { SectionTabs } from "../../../../ds/components/SectionTabs";
+import { allItineraries, allTowns, getDestination, guidesFor, regions, townsIn } from "../../_lib/content";
+import type { Destination } from "../../_lib/model";
+import { trail } from "../../_lib/nav";
+import { STAYS_URL, route } from "../../_lib/urls";
+import { Actions, StayStrip } from "../Booking";
+import { Crumbs } from "../PageNav";
+import { More, PhotoTiles, TripCards, guideTile } from "../Parts";
+
+const crumb = (label: string) => [{ label: "British Columbia", href: route.home() }, { label }];
 
 export function GuidesHub() {
-  const articles = allArticles();
-  const planned = allTowns().filter((t) => t.planning.length || t.seasons);
+  /* By place, the island first (Herm): the province, the island, then each town that has guides. */
+  const places = ["bc", "vancouver-island", ...allTowns().map((t) => t.id)].map((id) => ({ d: getDestination(id)!, list: guidesFor(id) })).filter((x) => x.list.length);
   return (
     <>
-      <PageIntro heading="Travel guides" lede="Wildlife, the seasons and the questions people ask before they go, for the towns of British Columbia." />
-      <Section flush="top">
-        <div className="flex flex-col gap-8">
-          <SectionHeader heading="Latest guides" align="start" />
-          <Grid cols={3}>
-            {articles.map((a, i) => (
-              <li key={a.slug}>
-                <DestinationCard photo={a.hero} priority={i === 0} title={a.title} meta={getDestination(a.location)?.name} text={a.dek} href={route.article(a)} cta="Read the guide" />
-              </li>
-            ))}
-          </Grid>
+      <Crumbs items={crumb("Travel guides")} />
+      <Section className="pt-6 pb-8">
+        <div className="flex flex-col gap-4">
+          <h1 className="text-display">Travel guides</h1>
+          <p className="max-w-lede text-neutral-600">Where to go, when to come, how to get there and where to eat, written place by place.</p>
         </div>
       </Section>
-      <Section className="border-t border-neutral-150">
-        <div className="flex flex-col gap-8">
-          <SectionHeader heading="Plan a trip to a town" lede="When to go, itineraries and planning questions, town by town." align="start" />
-          <ul className="grid grid-cols-1 gap-x-12 border-t border-neutral-150 md:grid-cols-2">
-            {planned.map((t) => (
-              <ListRow key={t.id} photo={t.hero} title={`Plan a trip to ${t.name}`} text={t.summary} href={route.plan(t.id)} />
-            ))}
-          </ul>
-        </div>
-      </Section>
+      <SectionTabs label="Travel guides by place" tabs={places.map((x) => ({ id: x.d.id, label: x.d.name }))} />
+      {places.map((x, i) => (
+        <Section key={x.d.id} id={x.d.id} ground={i % 2 ? "sunken" : "paper"}>
+          <div className="mb-9">
+            <SectionHeader heading={x.d.name} align="start" />
+          </div>
+          <PhotoTiles items={x.list.map(guideTile)} />
+          {x.d.kind === "town" ? <More href={route.destination(x.d)}>{`Explore ${x.d.name}`}</More> : null}
+        </Section>
+      ))}
+      <StayBand heading="Looking for somewhere to stay?" lede="Vacation rentals, cabins and beautiful places to stay across British Columbia with ArcTrips Stays." photo={getDestination("sooke")!.hero} href={STAYS_URL} cta="Find a stay" />
     </>
   );
 }
 
-export function SearchPage() {
-  const entries: SearchEntry[] = [
-    ...allTowns().map((t) => ({ kind: "Town" as const, title: t.name, text: t.summary ?? "", href: route.destination(t) })),
-    ...allArticles().map((a) => ({ kind: "Guide" as const, title: a.title, text: a.dek, href: route.article(a) })),
-    ...allItineraries().map((i) => ({ kind: "Itinerary" as const, title: i.title, text: `${i.days} ${i.days === 1 ? "day" : "days"}`, href: route.itinerary(i.slug) })),
-  ];
+function TownCards({ towns }: { towns: Destination[] }) {
+  return (
+    <Grid cols={towns.length < 3 ? 2 : 3}>
+      {towns.map((t) => (
+        <li key={t.id}>
+          <DestinationCard photo={t.hero!} title={t.name} text={t.summary} href={route.destination(t)} />
+        </li>
+      ))}
+    </Grid>
+  );
+}
+
+export function DestinationsHub() {
   return (
     <>
-      <PageIntro heading="Search" lede="Towns, guides and itineraries by name." />
-      <Section flush="top">
-        <SearchBox entries={entries} />
+      <Crumbs items={crumb("Destinations")} />
+      <Section className="pt-6 pb-8">
+        <div className="flex flex-col gap-4">
+          <h1 className="text-display">Destinations</h1>
+          <p className="max-w-lede text-neutral-600">British Columbia by region, with the towns in each in the order you travel them.</p>
+        </div>
       </Section>
+      <SectionTabs label="Regions" tabs={regions().map((r) => ({ id: r.id, label: r.name }))} />
+      {regions().map((r, i) => (
+        <Section key={r.id} id={r.id} ground={i % 2 ? "sunken" : "paper"}>
+          <div className="mb-9">
+            <SectionHeader heading={r.name} lede={r.summary} align="start" />
+          </div>
+          <TownCards towns={townsIn(r.id)} />
+          <More href={route.destination(r)}>{`Explore ${r.name === "The Mainland" ? "the Mainland" : r.name}`}</More>
+        </Section>
+      ))}
+    </>
+  );
+}
+
+export function RegionPage({ region }: { region: Destination }) {
+  const towns = townsIn(region.id), ids = new Set(towns.map((t) => t.id)), name = region.name === "The Mainland" ? "the Mainland" : region.name;
+  const trips = allItineraries().filter((i) => i.towns.some((t) => ids.has(t))).slice(0, 6), guides = towns.flatMap((t) => guidesFor(t.id)), wide = guides.length ? guides : guidesFor("bc").slice(0, 4);
+  const lead = towns.filter((t) => t.hero).slice(0, 4);
+  return (
+    <>
+      <Crumbs items={trail(region.id)} />
+      <section className="lm-open mx-auto w-full max-w-wrap px-gutter">
+        <div className="lm-intro">
+          <h1 className="text-display">{region.name}</h1>
+          <p className="max-w-[44ch] text-neutral-900">{region.standfirst}</p>
+          <Actions items={[{ label: "Book a stay", href: STAYS_URL, external: true }, { label: "Itineraries", href: "#plan" }]} />
+        </div>
+        {lead.length > 1 ? (
+          <div className={`lm-tiles lm-n${lead.length}`}>
+            {lead.map((t) => (
+              <Link key={t.id} href={route.destination(t)} className="lm-tile">
+                <Image src={t.hero!.src} alt={t.hero!.alt} fill priority sizes="(min-width: 1080px) 340px, 50vw" />
+                <span>{t.name}</span>
+              </Link>
+            ))}
+          </div>
+        ) : (
+          <div className="relative min-h-90 overflow-hidden rounded-card bg-neutral-100">
+            <Image src={region.hero!.src} alt={region.hero!.alt} fill priority sizes="(min-width: 1080px) 680px, 100vw" className="object-cover" />
+          </div>
+        )}
+      </section>
+      <Section id="towns" ground="sunken">
+        <div className="mb-9">
+          <SectionHeader heading={`Towns in ${name}`} lede={region.summary} align="start" />
+        </div>
+        <TownCards towns={towns} />
+        <div className="mt-12 [&>aside]:mb-0">
+          <StayStrip town={{ id: "bc", name }} />
+        </div>
+      </Section>
+      {trips.length ? (
+        <Section id="plan">
+          <div className="mb-9">
+            <SectionHeader heading="Plan your trip" lede="Itineraries that pass through these towns." align="start" />
+          </div>
+          <TripCards trips={trips} />
+          <More href={route.itineraries()}>All itineraries</More>
+        </Section>
+      ) : null}
+      <Section id="guides" className="border-t border-neutral-150">
+        <div className="mb-9">
+          <SectionHeader heading="Travel guides" align="start" />
+        </div>
+        <PhotoTiles items={wide.map(guideTile)} />
+        <More href={route.guidesHub()}>All travel guides</More>
+      </Section>
+      <StayBand heading={`Stay in ${name}`} lede="Vacation rentals, cabins and beautiful places to stay across British Columbia with ArcTrips Stays." photo={towns[1]?.hero ?? region.hero} href={STAYS_URL} cta="Find a stay" />
     </>
   );
 }

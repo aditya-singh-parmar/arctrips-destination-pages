@@ -1,4 +1,4 @@
-/* Every URL is computed from a record (docs/rebuild.md section 4), never typed into a page.
+/* Every URL is computed from a record never typed into a page.
    URLs follow the PRD "URL Structure & Site Taxonomy" (Confluence ADS 117735426). */
 import { activityById } from "./catalog";
 import type { Article, Destination } from "./model";
@@ -9,10 +9,9 @@ export const route = {
   home: () => `/destinations${BC}`,
   destinationsHub: () => "/destinations",
   guidesHub: () => "/travel-guides",
-  search: () => "/search",
   destination(d: Destination): string {
     if (d.kind === "province") return `/destinations${BC}`;
-    if (d.kind === "area" || d.kind === "subregion") return `/destinations${BC}/${d.parent}/${d.slug}`;
+    if (d.kind === "area") return `/destinations${BC}/${d.parent}/${d.slug}`;
     return `/destinations${BC}/${d.slug}`;
   },
   thingsToDo: (town: string) => `/destinations${BC}/${town}/things-to-do`,

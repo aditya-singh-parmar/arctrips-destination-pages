@@ -1,0 +1,182 @@
+/* Pages made to be read: a guide, a whale watching story, an experience. Herm's article with its own photographs in
+   place, a stay button at the top, midway and at the end, and the places it names linked at the bottom. */
+import { NotebookPen, Plus } from "lucide-react";
+import { ArticleBody, headingId, type ArticleBlock } from "../../../../ds/components/Article";
+import { DestinationCard } from "../../../../ds/components/Cards";
+import { EmptyState, StayBand } from "../../../../ds/components/Content";
+import { Section, SectionHeader } from "../../../../ds/components/Section";
+import type { Photo } from "../../../../ds/cx";
+import { activityById } from "../../_lib/catalog";
+import { allArticles, allTowns, getDestination, getTown, guidesFor } from "../../_lib/content";
+import { SCOPE_NAME, tiles, type Scope } from "../../_lib/experiences";
+import type { Article, Destination } from "../../_lib/model";
+import { trail } from "../../_lib/nav";
+import { route, staysIn } from "../../_lib/urls";
+import { Actions, BookingPath, Soon, StayStrip, charter, stay } from "../Booking";
+import { Crumbs } from "../PageNav";
+import { Pair, PhotoTiles, Questions, guideTile } from "../Parts";
+import type { Crumb } from "../../../../ds/components/Navigation";
+
+const titles = (blocks: readonly ArticleBlock[], level: number) => blocks.flatMap((b) => (b.type === "heading" && b.level === level ? [b.text] : []));
+
+/** The article in two halves, split at the section nearest its middle, so the stay strip never lands inside one. */
+function halves(blocks: readonly ArticleBlock[]): [ArticleBlock[], ArticleBlock[]] {
+  const cuts = blocks.flatMap((b, i) => (i && b.type === "heading" && b.level === 2 ? [i] : [])), all = cuts.length ? cuts : blocks.flatMap((b, i) => (i && b.type === "heading" && b.level === 3 ? [i] : []));
+  const at = [...all].sort((a, b) => Math.abs(a - blocks.length / 2) - Math.abs(b - blocks.length / 2))[0] ?? blocks.length;
+  return [blocks.slice(0, at), blocks.slice(at)];
+}
+
+/** The towns an article sends people to: the ones its headings name, then the ones its text does. */
+function named(a: Article): Destination[] {
+  const heads = a.blocks.flatMap((b) => (b.type === "heading" ? [b.text] : [])).join(" | "), text = a.blocks.flatMap((b) => (b.type === "paragraph" ? [b.text] : [])).join(" ");
+  const key = (t: Destination) => (t.id === "saanich-oak-bay" ? /Saanich|Oak Bay/ : t.id === "okanagan" ? /Okanagan|Kelowna/ : t.id === "nanoose" ? /Nanoose/ : new RegExp(`\\b${t.name}\\b`));
+  const L = allTowns().filter((t) => t.id !== a.location && t.hero);
+  return [...L.filter((t) => key(t).test(heads)), ...L.filter((t) => !key(t).test(heads) && key(t).test(text))].slice(0, 4);
+}
+
+function Opening({ crumbs, title, dek, actions, photos }: { crumbs: Crumb[]; title: string; dek: string; actions: React.ReactNode; photos: Photo[] }) {
+  return (
+    <>
+      <Crumbs items={crumbs} />
+      <Section className="pt-6">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-14">
+          <div className="flex flex-col justify-center gap-4">
+            <h1 className="text-display">{title}</h1>
+            <p className="max-w-lede text-neutral-900">{dek}</p>
+            {actions}
+          </div>
+          <Pair photos={photos} />
+        </div>
+      </Section>
+    </>
+  );
+}
+
+function Body({ a, place }: { a: Article; place: Pick<Destination, "id" | "name"> }) {
+  const [one, two] = halves(a.blocks), top = titles(a.blocks, 2), heads = top.length > 3 ? top : [];
+  return (
+    <Section flush="top">
+      {heads.length ? (
+        <details className="group/toc mx-auto mb-12 max-w-[720px] border-y border-neutral-200">
+          <summary className="flex min-h-14 cursor-pointer items-center justify-between font-semibold text-neutral-900 hover:text-azure-700 [&::-webkit-details-marker]:hidden">In this guide<Plus aria-hidden size={20} strokeWidth={1.75} className="shrink-0 text-azure-600 transition-transform duration-300 ease-out-expo group-open/toc:rotate-45" /></summary>
+          <ul className="flex flex-col pb-4">
+            {heads.map((h) => (
+              <li key={h}>
+                <a href={`#${headingId(h)}`} className="flex min-h-tap items-center text-azure-700 hover:underline">{h}</a>
+              </li>
+            ))}
+          </ul>
+        </details>
+      ) : null}
+      <ArticleBody blocks={one} />
+      {two.length ? (
+        <>
+          <div className="mx-auto mt-14 mb-14 max-w-[720px] [&>aside]:mb-0">
+            <StayStrip town={place} />
+          </div>
+          <ArticleBody blocks={two} />
+        </>
+      ) : null}
+    </Section>
+  );
+}
+
+function Named({ a }: { a: Article }) {
+  const L = named(a);
+  return L.length > 1 ? (
+    <Section className="border-t border-neutral-150">
+      <div className="mb-9">
+        <SectionHeader heading="Places in this guide" align="start" />
+      </div>
+      <PhotoTiles items={L.map((t) => ({ title: t.name, photo: t.hero!, href: route.destination(t) }))} />
+    </Section>
+  ) : null;
+}
+
+const firstPhoto = (a: Article) => a.blocks.find((b): b is Extract<ArticleBlock, { type: "figure" }> => b.type === "figure" && b.photo.src !== a.hero.src)?.photo;
+/* The opening's second photograph moves up from the body rather than showing twice. */
+const without = (a: Article, p?: Photo): Article => (p ? { ...a, blocks: a.blocks.filter((b) => b.type !== "figure" || b.photo.src !== p.src) } : a);
+const enough = (a: Article) => a.blocks.filter((b) => b.type === "figure").length > 3;
+
+export function GuidePage({ article }: { article: Article }) {
+  const place = getDestination(article.location)!, town = getTown(article.location), second = enough(article) ? firstPhoto(article) : undefined, a = without(article, second);
+  const fishing = /fishing/i.test(article.title), more = guidesFor(article.location).filter((g) => g.slug !== article.slug), i = guidesFor(article.location).findIndex((g) => g.slug === article.slug);
+  const next = [...more.slice(i), ...more.slice(0, i)].slice(0, 4);
+  return (
+    <>
+      <Opening crumbs={trail(place.id, [{ label: "Travel guides", href: route.guidesHub() }, { label: article.title.split(":")[0] }])} title={article.title} dek={article.dek} photos={[article.hero, ...(second ? [second] : [])]} actions={<Actions items={[stay(place, `Find a stay ${town ? `in ${place.name}` : ""}`.trim()), ...(fishing ? [charter] : [])]} />} />
+      <Body a={a} place={place} />
+      <Questions items={article.faqs} photo={town?.hero ?? article.hero} />
+      <Named a={article} />
+      {next.length > 1 ? (
+        <Section className="border-t border-neutral-150">
+          <div className="mb-9">
+            <SectionHeader heading="Read next" align="start" />
+          </div>
+          <PhotoTiles items={next.map(guideTile)} />
+        </Section>
+      ) : null}
+      <BookingPath town={place} activity={article.section === "whale-watching" ? "whale-watching" : undefined} />
+    </>
+  );
+}
+
+const crumbs = (scope: Scope, last?: string) => trail(scope, [{ label: "Experiences", href: route.experiences(scope) }, ...(last ? [{ label: last }] : [])]);
+
+export function ExperiencesPage({ scope }: { scope: Scope }) {
+  const place = getDestination(scope)!;
+  return (
+    <>
+      <Crumbs items={crumbs(scope)} />
+      <Section className="pt-6 pb-10">
+        <div className="flex flex-col gap-4">
+          <h1 className="text-display">{`Experiences ${scope === "bc" ? "in British Columbia" : "on Vancouver Island"}`}</h1>
+          <p className="max-w-lede text-neutral-600">{scope === "bc" ? "Discover exciting activities and experiences across British Columbia." : "From ocean adventures to mountain trails, discover activities for every kind of traveler."}</p>
+        </div>
+      </Section>
+      <Section flush="top">
+        <ul className="grid grid-cols-1 gap-x-6 gap-y-11 sm:grid-cols-2 lg:grid-cols-3">
+          {tiles(scope).map((t) => (
+            <li key={t.id}>
+              <DestinationCard photo={t.photo} title={t.name} meta={`Best ${t.when.replace("All year", "all year")}`} text={t.article?.dek} href={route.experience(scope, t.id)} cta={`Explore ${t.name.toLowerCase()}`} aspect="aspect-4/3" />
+            </li>
+          ))}
+        </ul>
+      </Section>
+      <StayBand heading="Looking for somewhere to stay?" lede={`Discover accommodation close to your next ${SCOPE_NAME[scope]} adventure.`} photo={place.hero} href={staysIn(scope)} cta="Find a stay" />
+    </>
+  );
+}
+
+export function ExperiencePage({ scope, id, name, article }: { scope: Scope; id: string; name: string; article?: Article }) {
+  const tile = tiles(scope).find((t) => t.id === id)!, place = getDestination(scope)!, where = SCOPE_NAME[scope];
+  if (!article)
+    return (
+      <>
+        <Crumbs items={crumbs(scope, name)} />
+        <Section>
+          <EmptyState level={1} icon={NotebookPen} heading={`${name} ${scope === "bc" ? "in" : "on"} ${where}`} body="This guide is being written." action={{ label: "All experiences", href: route.experiences(scope) }} />
+        </Section>
+      </>
+    );
+  const second = enough(article) ? firstPhoto(article) : undefined, a = without(article, second), booking = activityById.get(id)?.booking;
+  const rx = new RegExp(id.split("-")[0].replace(/ing$/, ""), "i"), related = allArticles().filter((g) => rx.test(g.title)).sort((x, y) => Number(y.location === scope) - Number(x.location === scope)).slice(0, 4);
+  return (
+    <>
+      <Opening crumbs={crumbs(scope, name)} title={article.title} dek={article.dek} photos={[article.hero ?? tile.photo, ...(second ? [second] : [])]} actions={<Actions items={[...(id === "fishing" ? [charter] : []), stay(place), ...(booking === "coming-soon" ? [{ label: `Book ${name.toLowerCase()}`, href: "#book" }] : [])]} />} />
+      <Body a={a} place={place} />
+      <Questions items={article.faqs} photo={tile.photo} />
+      <Named a={article} />
+      {related.length > 1 ? (
+        <Section className="border-t border-neutral-150">
+          <div className="mb-9">
+            <SectionHeader heading="Related travel guides" align="start" />
+          </div>
+          <PhotoTiles items={related.map(guideTile)} />
+        </Section>
+      ) : null}
+      {booking === "coming-soon" ? <Soon what={name.toLowerCase()} where={where} /> : null}
+      <StayBand heading="Looking for somewhere to stay?" lede={`Discover accommodation close to your next ${where} adventure.`} photo={getTown("ucluelet")!.hero!} href={staysIn(scope)} cta="Find a stay" />
+    </>
+  );
+}

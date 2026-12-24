@@ -1,14 +1,16 @@
 import Image from "next/image";
+import type { ReactNode } from "react";
 import type { Photo } from "../cx";
 import { cx } from "../cx";
 
 export type ArticleBlock =
   | { type: "paragraph"; text: string }
-  | { type: "heading"; level: 2 | 3; text: string }
+  | { type: "heading"; level: 2 | 3 | 4; text: string }
   | { type: "list"; ordered?: boolean; items: readonly string[] }
-  | { type: "figure"; photo: Photo; caption?: string; credit?: string }
-  | { type: "quote"; text: string; cite?: { name: string; place?: string } }
-  | { type: "callout"; title?: string; text: string };
+  | { type: "figure"; photo: Photo }
+  | { type: "fact"; label: string; text: string }
+  | { type: "table"; head: readonly string[]; rows: readonly (readonly string[])[] }
+  | { type: "cards"; title: string; items: readonly { name: string; text?: string; photo?: Photo }[] };
 
 /** A heading's anchor: lowercase words joined by hyphens. */
 export const headingId = (text: string, prefix = "") =>
@@ -18,67 +20,138 @@ export const headingId = (text: string, prefix = "") =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "")}`;
 
-function Block({ block, idPrefix }: { block: ArticleBlock; idPrefix: string }) {
-  switch (block.type) {
-    case "paragraph":
-      return <p>{block.text}</p>;
-    case "heading":
-      return block.level === 2 ? <h2 id={headingId(block.text, idPrefix)}>{block.text}</h2> : <h3 id={headingId(block.text, idPrefix)}>{block.text}</h3>;
-    case "list": {
-      const Tag = block.ordered ? "ol" : "ul";
-      return (
-        <Tag>
-          {block.items.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </Tag>
-      );
-    }
-    case "figure":
-      return (
-        <figure className="flex flex-col gap-3">
-          <div className="relative aspect-3/2 overflow-hidden rounded-card bg-neutral-100">
-            <Image src={block.photo.src} alt={block.photo.alt} fill sizes="(min-width: 768px) 680px, 100vw" className="object-cover" />
-          </div>
-          {block.caption || block.credit ? (
-            <figcaption className="text-small text-neutral-600">
-              {block.caption}
-              {block.credit ? <span className="text-neutral-600">{block.caption ? ". " : ""}{block.credit}</span> : null}
-            </figcaption>
-          ) : null}
-        </figure>
-      );
-    case "quote":
-      return (
-        <blockquote className="border-l-2 border-azure-400 pl-5">
-          <p className="text-subheading text-neutral-900">{block.text}</p>
-          {block.cite ? <footer className="mt-2 text-small text-neutral-600">{[block.cite.name, block.cite.place].filter(Boolean).join(", ")}</footer> : null}
-        </blockquote>
-      );
-    case "callout":
-      return (
-        <div role="note" className="rounded-card bg-azure-100 p-6">
-          {block.title ? <p className="font-semibold text-neutral-900">{block.title}</p> : null}
-          <p className={cx(block.title && "mt-1")}>{block.text}</p>
-        </div>
-      );
-  }
+/** "**Label:** the rest" is the one piece of markup the records carry. */
+export function Rich({ text }: { text: string }) {
+  const m = /^\*\*(.+?)\*\*\s*(.*)$/.exec(text);
+  return m ? (
+    <>
+      <strong>{m[1]}</strong> {m[2]}
+    </>
+  ) : (
+    <>{text}</>
+  );
 }
 
-/** A guide's body from its blocks, set as Prose: reading measure, headings that belong to what follows. */
-export function ArticleBody({ blocks, idPrefix = "" }: { blocks: readonly ArticleBlock[]; idPrefix?: string }) {
+const frame = "relative overflow-hidden rounded-card bg-neutral-100";
+
+function Figures({ photos, bleed }: { photos: Photo[]; bleed: boolean }) {
+  /* Photographs may sit side by side; words never do. */
+  const one = photos.length === 1;
   return (
-    <div
-      className={cx(
-        "max-w-measure min-w-0 text-body text-neutral-800",
-        "[&>*+*]:mt-5 [&>h2]:mt-14 [&>h2]:scroll-mt-40 [&>h2]:text-heading [&>h2+*]:mt-4 [&>h3]:mt-10 [&>h3]:text-subheading [&>h3+*]:mt-3 [&>figure]:my-10",
-        "[&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_li+li]:mt-2 [&_li]:marker:text-azure-400",
-        "[&>*:first-child]:mt-0",
-      )}
-    >
-      {blocks.map((b, i) => (
-        <Block key={`${b.type}-${i}`} block={b} idPrefix={idPrefix} />
+    <div data-wide={bleed || undefined} className={cx("grid gap-3", one ? "" : photos.length % 3 === 0 ? "grid-cols-2 sm:grid-cols-3" : "grid-cols-2")}>
+      {photos.map((p, i) => (
+        <div key={p.src} className={cx(frame, one ? "aspect-3/2" : "aspect-4/3", photos.length === 3 && i === 0 && "max-sm:col-span-2")}>
+          <Image src={p.src} alt={p.alt} fill sizes="(min-width: 1000px) 960px, 100vw" className="object-cover" />
+        </div>
       ))}
+    </div>
+  );
+}
+
+function Table({ head, rows }: { head: readonly string[]; rows: readonly (readonly string[])[] }) {
+  /* On a phone each row becomes its own block, so nothing is cut off or scrolls sideways. */
+  return (
+    <table className="w-full border-collapse text-start">
+      <thead className="max-sm:sr-only">
+        <tr className="border-b border-neutral-300">
+          {head.map((h, i) => (
+            <th key={i} scope="col" className="py-3 pr-5 text-start align-bottom font-semibold text-neutral-900">{h}</th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((r, i) => (
+          <tr key={i} className="border-b border-neutral-150 max-sm:block max-sm:py-3">
+            {r.map((c, k) =>
+              c ? (
+                <td key={k} className={cx("align-top max-sm:block sm:py-3 sm:pr-5", k === 0 && "font-semibold text-neutral-900")}>
+                  {k ? <span className="text-neutral-600 sm:hidden">{`${head[k] ?? ""}: `}</span> : null}
+                  {c}
+                </td>
+              ) : (
+                <td key={k} className="max-sm:hidden" />
+              ),
+            )}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
+function Cards({ title, items }: { title: string; items: readonly { name: string; text?: string; photo?: Photo }[] }) {
+  const shown = items.filter((i) => i.photo), rest = items.filter((i) => !i.photo);
+  return (
+    <div data-wide className="flex flex-col gap-5">
+      <h3 className="text-subheading">{title}</h3>
+      <div className="grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3">
+        {shown.map((it) => (
+          <figure key={it.name} className="flex flex-col gap-2">
+            {it.photo ? (
+              <div className={cx(frame, "aspect-4/3")}>
+                <Image src={it.photo.src} alt={it.photo.alt} fill sizes="(min-width: 640px) 310px, 50vw" className="object-cover" />
+              </div>
+            ) : null}
+            <figcaption>
+              <span className="block font-semibold text-neutral-900">{it.name}</span>
+              {it.text ? <span className="block text-neutral-600">{it.text}</span> : null}
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+      {rest.length ? <p className="text-neutral-700">{`Also ${rest.map((r) => (r.text ? `${r.name.toLowerCase()} (${r.text.charAt(0).toLowerCase()}${r.text.slice(1).replace(/\.$/, "")})` : r.name.toLowerCase())).join(", ")}.`}</p> : null}
+    </div>
+  );
+}
+
+/** Blocks as elements. Neighboring photos share a row; neighboring facts share one list, each on its own line. */
+export function renderBlocks(blocks: readonly ArticleBlock[], { idPrefix = "", bleed = false, base = 2 }: { idPrefix?: string; bleed?: boolean; base?: 2 | 3 } = {}): ReactNode[] {
+  const out: ReactNode[] = [];
+  for (let i = 0; i < blocks.length; i++) {
+    const b = blocks[i];
+    if (b.type === "figure") {
+      const L = [b.photo];
+      while (blocks[i + 1]?.type === "figure" && L.length < 6) L.push((blocks[++i] as { photo: Photo }).photo);
+      out.push(<Figures key={i} photos={L} bleed={bleed} />);
+    } else if (b.type === "fact") {
+      const L = [b];
+      while (blocks[i + 1]?.type === "fact") L.push(blocks[++i] as typeof b);
+      out.push(
+        <dl key={i} className="border-t border-neutral-150">
+          {L.map((f, k) => (
+            <div key={k} className="border-b border-neutral-150 py-2.5 sm:grid sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-5">
+              <dt className="font-semibold text-neutral-900">{f.label}</dt>
+              <dd className="text-neutral-700">{f.text}</dd>
+            </div>
+          ))}
+        </dl>,
+      );
+    } else if (b.type === "heading") {
+      const n = Math.min(4, b.level + base - 2), id = b.level < 4 ? headingId(b.text, idPrefix) : undefined;
+      out.push(n === 2 ? <h2 key={i} id={id}>{b.text}</h2> : n === 3 ? <h3 key={i} id={id}>{b.text}</h3> : <h4 key={i} id={id}>{b.text}</h4>);
+    } else if (b.type === "list") {
+      const Tag = b.ordered ? "ol" : "ul";
+      out.push(<Tag key={i}>{b.items.map((t, k) => <li key={k}><Rich text={t} /></li>)}</Tag>);
+    } else if (b.type === "table") out.push(<Table key={i} head={b.head} rows={b.rows} />);
+    else if (b.type === "cards") out.push(<Cards key={i} title={b.title} items={b.items} />);
+    else out.push(<p key={i}><Rich text={b.text} /></p>);
+  }
+  return out;
+}
+
+export const flow = cx(
+  "min-w-0 text-body text-neutral-800 [&>*+*]:mt-5",
+  "[&>h2]:mt-14 [&>h2]:scroll-mt-40 [&>h2]:text-heading [&>h2+*]:mt-5 [&>h3]:mt-10 [&>h3]:scroll-mt-40 [&>h3]:text-subheading [&>h3+*]:mt-3 [&>h4]:mt-7 [&>h4]:font-semibold [&>h4+*]:mt-2",
+  "[&>ul]:list-disc [&>ul]:pl-5 [&>ol]:list-decimal [&>ol]:pl-5 [&_li+li]:mt-2 [&_li]:marker:text-azure-600 [&_strong]:font-semibold [&_strong]:text-neutral-900",
+  "[&>*:first-child]:mt-0",
+);
+
+/** A guide's body: one centered column of words, with its photographs a step wider than the words. */
+export function ArticleBody({ blocks, idPrefix = "", children }: { blocks: readonly ArticleBlock[]; idPrefix?: string; children?: ReactNode }) {
+  return (
+    <div className={cx(flow, "mx-auto w-full max-w-[720px] lg:[&>[data-wide]]:-mx-[120px] [&>[data-wide]]:my-9")}>
+      {renderBlocks(blocks, { idPrefix, bleed: true })}
+      {children}
     </div>
   );
 }
