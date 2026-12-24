@@ -19,14 +19,14 @@ export function Explorer({ groups, spots, towns = [], tabs, current, where, each
   const root = useRef<HTMLElement>(null), row = useRef<HTMLElement>(null), map = useRef<MapHandle>(null);
   const [wide, setWide] = useState(false), [lost, setLost] = useState(false), [at, setAt] = useState(current ?? groups[0]?.id ?? "");
   const now = useRef({ focus: each ? "" : (groups[0]?.id ?? ""), hold: 0, follow: true, full: false, wide: false });
-  const byId = useMemo(() => new Map([...spots, ...towns].map((s) => [s.id, s])), [spots, towns]);
+  const byId = useMemo(() => new Map([...towns, ...spots].map((s) => [s.id, s])), [spots, towns]);
   const byGroup = useMemo(() => new Map(groups.map((g) => [g.id, g])), [groups]);
-  const dots = useMemo(() => spots.filter((s) => s.at && !s.town).map((s) => ({ id: s.id, at: s.at! })), [spots]);
+  const dots = useMemo(() => spots.filter((s) => s.at && !s.town && s.icon !== "town").map((s) => ({ id: s.id, at: s.at! })), [spots]);
 
   const look = useCallback((id: string, move = true) => {
     const g = byGroup.get(id) ?? groups[0], m = map.current;
     if (!g || !m) return;
-    m.show([...g.pins.map((p) => byId.get(p)).filter((s): s is Spot => !!s?.at), ...towns.filter((t) => t.at)].map(toPin), dots);
+    m.show([...g.pins.map((p) => byId.get(p)).filter((s): s is Spot => !!s?.at), ...towns.filter((t) => t.at && !g.pins.includes(t.id))].map(toPin), dots);
     if (move) m.fit(g.at, g.max, g.pad);
   }, [byGroup, byId, dots, groups, towns]);
 
@@ -81,7 +81,7 @@ export function Explorer({ groups, spots, towns = [], tabs, current, where, each
       const n = now.current, el = root.current;
       if (!el || Date.now() < n.hold || n.full) return;
       const tools = el.querySelector<HTMLElement>(".lm-tools")!, box = el.querySelector<HTMLElement>(".lm-slot")!;
-      const line = window.innerWidth < 861 && !n.wide ? tools.getBoundingClientRect().bottom + box.offsetHeight + 90 : window.innerHeight * 0.42;
+      const line = window.innerWidth < 861 && !n.wide ? tools.getBoundingClientRect().bottom + box.offsetHeight + 90 : window.innerHeight * 0.52;
       let f = n.focus;
       if (each) {
         f = "";

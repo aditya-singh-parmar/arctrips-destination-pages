@@ -78,7 +78,7 @@ export async function createMap(box: HTMLElement, o: { font: string; start: LL[]
   const ids: Record<string, number> = Object.fromEntries(reg.features.map((f: { id: number; properties: { r: string } }) => [f.properties.r, f.id]));
   const bounds = (L: LL[]) => L.reduce((b, p) => b.extend(p as LngLatLike), new gl.LngLatBounds());
   const small = () => box.clientHeight < 360;
-  const pad = () => (small() ? { top: 40, bottom: 74, left: 40, right: 40 } : { top: 84, bottom: 76, left: 64, right: 76 });
+  const pad = () => (small() ? { top: 56, bottom: 74, left: 40, right: 56 } : { top: 84, bottom: 76, left: 64, right: 76 });
   const map: GLMap = new gl.Map({
     container: box,
     attributionControl: false,
@@ -148,7 +148,7 @@ export async function createMap(box: HTMLElement, o: { font: string; start: LL[]
     }
     if (!still) return;
     /* The map's own label steps aside where a pin says the name, and stays where the pin is only a dot. */
-    const said = pins.filter((p) => !p.el.classList.contains("nl")).flatMap((p) => (p.name === "Comox Valley" ? [p.name, "Courtenay"] : [p.label ?? p.name])), key = said.join("|");
+    const said = pins.filter((p) => !p.el.classList.contains("nl")).flatMap((p) => (p.name === "Comox Valley" ? [p.name, "Courtenay"] : /^(Victoria|Saanich)/.test(p.name) ? ["Victoria", "Saanich", "Oak Bay"] : [p.label ?? p.name, p.name.split(" ")[0]])), key = said.join("|");
     if (key === shown) return;
     shown = key;
     map.setFilter("n-place", ["all", names, ["!", ["in", ["coalesce", ["get", "name:en"], ["get", "name"]], ["literal", said]]]] as unknown as FilterSpecification);

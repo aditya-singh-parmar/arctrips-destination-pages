@@ -1,8 +1,11 @@
 /* Experiences for the province and Vancouver Island: one page per activity, from Herm's articles in content/articles.
    Order and names are Herm's (notes of 2026-12-16). Server only. */
 import type { Photo } from "../../../ds/cx";
+import type { OpeningTile } from "../../../ds/explore/Opening";
+import { MONTHS } from "../../../ds/explore/span";
 import { cloudinary, experienceArticle, local } from "./content";
 import type { Article } from "./model";
+import { route } from "./urls";
 
 export type Scope = "bc" | "vancouver-island";
 export type Tile = { id: string; name: string; when: string; line: string; photo: Photo; article?: Article };
@@ -82,3 +85,16 @@ export const scopes = Object.keys(TILES) as Scope[];
 export function tiles(scope: Scope): Tile[] {
   return TILES[scope].map(([id, name]) => ({ id, name, when: WHEN[scope][id], line: LINE[id], photo: (scope === "vancouver-island" ? ISLAND_PHOTO[id] : undefined) ?? PHOTO[id], article: experienceArticle(scope, id) }));
 }
+
+/** "May to October" as month numbers. */
+const FULL = MONTHS.map((m) => m.toLowerCase());
+const monthsOf = (when: string) => {
+  const [a, b] = when.toLowerCase().split(/ to | and /).map((m) => FULL.indexOf(m) + 1);
+  if (!a) return MONTHS.map((_, i) => i + 1);
+  const out = [a];
+  while (b && out[out.length - 1] !== b) out.push((out[out.length - 1] % 12) + 1);
+  return out;
+};
+
+/** The month opening of the province and the island: what is best then, each opening its own page. */
+export const openingTiles = (scope: Scope): OpeningTile[] => tiles(scope).map((t) => ({ id: t.id, name: t.name, best: monthsOf(t.when), good: [], photo: { src: t.photo.src, alt: t.photo.alt }, href: route.experience(scope, t.id) }));

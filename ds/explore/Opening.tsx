@@ -4,20 +4,20 @@ import { MONTHS, span } from "./span";
 
 const CROWD = ["", "quiet", "moderate", "busy", "the busiest time"];
 
-export type OpeningTile = { id: string; name: string; best: number[]; good: number[]; photo: { src: string; alt: string } };
+export type OpeningTile = { id: string; name: string; best: number[]; good: number[]; photo: { src: string; alt: string }; href?: string };
 
 /**
  * A town's opening: its name and line, the curve of busy months a reader picks from, and photographs of what is best
- * in that month. A photograph takes the reader to that activity below.
+ * in that month. A photograph takes the reader to that activity below, or to its page when it has an href.
  */
 export function Opening({ children, crowds, says, tiles }: { children: ReactNode; crowds: number[]; says: string[]; tiles: OpeningTile[] }) {
   const [m, setM] = useState(6);
   const x = (i: number) => (i + 0.5) * 100, y = (v: number) => 84 - v * 18;
   const p = [[0, y(crowds[0])], ...crowds.map((v, i) => [x(i), y(v)]), [1200, y(crowds[11])]];
   const d = p.slice(1).reduce((s, q, i) => `${s}C${(p[i][0] + q[0]) / 2} ${p[i][1]} ${(p[i][0] + q[0]) / 2} ${q[1]} ${q[0]} ${q[1]}`, `M${p[0][0]} ${p[0][1]}`);
-  const rank = (t: OpeningTile) => (t.best.includes(m) ? 0 : t.good.includes(m) ? 1 : t.best.length ? 3 : 2);
+  const rank = (t: OpeningTile) => (t.href && t.best.length === 12 ? 0.5 : t.best.includes(m) ? 0 : t.good.includes(m) ? 1 : t.best.length ? 3 : 2);
   const show = tiles.map((t, i) => ({ t, k: rank(t) * 100 + i })).sort((a, b) => a.k - b.k).slice(0, 5).map((o) => o.t);
-  const note = (t: OpeningTile) => (t.best.includes(m) ? `Best in ${MONTHS[m - 1]}` : t.good.includes(m) ? `Good in ${MONTHS[m - 1]}` : t.best.length ? `Best ${span(t.best)}` : "");
+  const note = (t: OpeningTile) => (t.best.length === 12 ? "Best all year" : t.best.includes(m) ? `Best in ${MONTHS[m - 1]}` : t.good.includes(m) ? `Good in ${MONTHS[m - 1]}` : t.best.length ? `Best ${span(t.best)}` : "");
   const c = crowds[m - 1];
   return (
     <section className="lm-open mx-auto w-full max-w-wrap px-gutter">
@@ -40,14 +40,14 @@ export function Opening({ children, crowds, says, tiles }: { children: ReactNode
               ))}
             </div>
           </div>
-          <p aria-live="polite" className="lm-say mt-2.5 max-w-[52ch] text-body text-neutral-700">
+          <p aria-live="polite" className={`lm-say${says.every((s) => s.length < 110) ? " lm-short" : ""} mt-2.5 max-w-[52ch] text-body text-neutral-700`}>
             <b className="font-semibold text-neutral-900">{`${MONTHS[m - 1]} is ${CROWD[c]}.`}</b> {says[m - 1]}
           </p>
         </div>
       </div>
       <div className={`lm-tiles lm-n${show.length}`}>
         {show.map((t, i) => (
-          <a key={t.id} href={`#${t.id}`} className="lm-tile" onClick={(e) => (e.preventDefault(), window.dispatchEvent(new CustomEvent("lm:go", { detail: t.id })))}>
+          <a key={t.id} href={t.href ?? `#${t.id}`} className="lm-tile" onClick={(e) => t.href ? undefined : (e.preventDefault(), window.dispatchEvent(new CustomEvent("lm:go", { detail: t.id })))}>
             {/* eslint-disable-next-line @next/next/no-img-element -- sized by the tile; the source is already resized */}
             <img src={t.photo.src} alt={t.photo.alt} fetchPriority={i < 2 ? "high" : undefined} />
             <span>

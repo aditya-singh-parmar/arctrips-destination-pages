@@ -6,8 +6,11 @@ import { StayBand } from "../../../../ds/components/Content";
 import { Grid, Section, SectionHeader } from "../../../../ds/components/Section";
 import { SectionTabs } from "../../../../ds/components/SectionTabs";
 import { IslandFrame } from "../../../../ds/explore/IslandFrame";
-import { getGuide, getItinerary, local } from "../../_lib/content";
-import { tiles } from "../../_lib/experiences";
+import { Opening } from "../../../../ds/explore/Opening";
+import { MONTHS } from "../../../../ds/explore/span";
+import { getGuide, getItinerary, local, townsIn } from "../../_lib/content";
+import { openingTiles, tiles } from "../../_lib/experiences";
+import { crowdsOf } from "../../_lib/explore";
 import { ISLAND_BOX, islandFrame } from "../../_lib/island";
 import type { Article, Itinerary } from "../../_lib/model";
 import { trail } from "../../_lib/nav";
@@ -32,6 +35,9 @@ const SEASONS = [
   { name: "Winter", months: "December to February", text: "Storm watching, skiing and cozy coastal escapes.", slug: "vancouver-island-in-winter", photo: local("/prototype/media/articles/55a5796b91.webp", "White surf crashing on dark headlands below misty evergreens") },
 ];
 
+/* A month in the words of its season. */
+export const ISLAND_SAYS = MONTHS.map((_, i) => SEASONS[Math.floor(((i + 10) % 12) / 3)].text);
+
 /* Herm's five itineraries and guides for this page, in order. */
 const TRIPS = ["7-day-family-road-trip-around-vancouver-island", "wild-west-coast-journey", "three-days-in-victoria-and-the-cowichan-valley", "five-day-ucluelet-fishing-adventure", "ten-days-from-victoria-to-ucluelet"];
 const GUIDES = ["best-places-to-visit-on-vancouver-island", "best-beaches-on-vancouver-island", "pacific-rim-whale-festival", "where-to-stay-on-vancouver-island", "best-scenic-drives-on-vancouver-island"];
@@ -55,16 +61,17 @@ export function VancouverIslandPage() {
   return (
     <>
       <Crumbs items={trail(vi.id)} />
-      <Section className="pt-6 pb-8">
-        <div className="flex flex-col gap-4">
-          <h1 className="text-display">Vancouver Island</h1>
-          <p className="max-w-lede text-neutral-900">Wild coastlines, ancient rainforests and seaside towns. Choose a region on the map, or a town from the list.</p>
-          <Actions items={[stay(vi), { label: "Things to do", href: "#things-to-do" }]} />
-        </div>
-      </Section>
+      <Opening crowds={crowdsOf(townsIn(vi.id))} says={ISLAND_SAYS} tiles={openingTiles("vancouver-island")}>
+        <h1 className="text-display">Vancouver Island</h1>
+        <p className="max-w-[44ch] text-body text-neutral-900">Wild coastlines, ancient rainforests and seaside towns.</p>
+        <Actions items={[stay(vi), { label: "Things to do", href: "#things-to-do" }]} />
+      </Opening>
       <SectionTabs label="Vancouver Island" tabs={TABS} />
       <Section id="map" className="pt-7">
-        <h2 className="sr-only">Map of Vancouver Island</h2>
+        <div className="grid gap-3 pb-6">
+          <h2 className="text-heading">Find your way around Vancouver Island</h2>
+          <p className="max-w-lede text-neutral-600">Choose a region on the map, or a town from the list.</p>
+        </div>
         <IslandFrame {...frame} island={ISLAND_BOX} />
       </Section>
       <Section id="about" ground="sunken">
@@ -86,7 +93,7 @@ export function VancouverIslandPage() {
         <div className="mb-9">
           <SectionHeader heading="Best things to do on Vancouver Island" lede="From ocean adventures to mountain trails, discover activities for every kind of traveler." align="start" />
         </div>
-        <PhotoTiles tall items={tiles("vancouver-island").map((t) => ({ title: t.name, meta: `Best ${t.when.replace("All year", "all year")}`, text: t.line, photo: t.photo, href: route.experience("vancouver-island", t.id) }))} />
+        <PhotoTiles tall items={tiles("vancouver-island").map((t) => ({ title: t.name, meta: `Best ${t.when.replace("All year", "all year")}`, text: t.line, photo: t.article?.hero ?? t.photo, href: route.experience("vancouver-island", t.id) }))} />
         <div className="mt-10">
           <StayStrip town={vi} />
         </div>

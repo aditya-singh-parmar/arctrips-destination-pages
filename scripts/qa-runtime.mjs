@@ -36,6 +36,8 @@ for (const width of [375, 1440]) {
     const overflow = await pg.evaluate(() => document.documentElement.scrollWidth - innerWidth).catch(() => 0);
     const hrefs = await pg.evaluate(() => [...document.querySelectorAll("a[href]")].map((a) => a.getAttribute("href"))).catch(() => []);
     const broken = [...new Set(hrefs.filter((h) => h && h[0] === "/" && !h.startsWith("//") && !VALID.has(h.split(/[?#]/)[0])))];
+    /* Every destination page is the living map (D-50, D-51): the province, the hub, regions and towns. */
+    if (/^\/destinations(\/canada\/bc(\/[a-z-]+)?)?$/.test(p) && !p.endsWith("/things-to-do") && !(await pg.locator(".lm-map").count())) errs.push("NO LIVING MAP");
     if (errs.length || overflow > 0 || broken.length) {
       bad++;
       console.log(`### ${width} ${p}`);

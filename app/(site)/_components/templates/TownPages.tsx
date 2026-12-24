@@ -26,7 +26,7 @@ const lower = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 
 /* What a month is like, from the town's own seasons: "Summer, June to August". */
 const MONTH = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
-function says(town: Town): string[] {
+export function says(town: Town): string[] {
   const covers = (h: string) => {
     const t = h.toLowerCase(), named = MONTH.flatMap((m, i) => (t.includes(m) ? [{ i, p: t.indexOf(m) }] : [])).sort((a, b) => a.p - b.p).map((x) => x.i), r = / to /.test(t) && named.length === 2;
     if (!r) return named;
@@ -143,7 +143,7 @@ export function TownPage({ town }: { town: Town }) {
         <Actions items={townActions(town)} />
       </Opening>
       <Wrap>
-        <div className="grid gap-3 border-t border-neutral-150 pt-section pb-6">
+        <div className="grid gap-3 border-t border-neutral-150 pt-10 pb-6">
           <h2 className="text-heading">{`Find your way around ${placeName(town.name)}`}</h2>
           <p className="max-w-lede text-neutral-600">The map follows as you read. Select a place to see where it is.</p>
         </div>

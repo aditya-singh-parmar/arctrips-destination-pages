@@ -1,6 +1,6 @@
 /* The living map page (D-50): the approved artifact's styles on this site's tokens. Prefix lm-. The map's own
    chrome (pins, popup, controls) is drawn outside React, so it is styled here rather than with utilities. */
-.lm-open{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,4vw,56px);padding-top:20px;padding-bottom:var(--spacing-section)}
+.lm-open{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,4vw,56px);padding-top:20px;padding-bottom:40px}
 .lm-intro{display:flex;flex-direction:column;justify-content:center;gap:16px}
 .lm-tide{position:relative;height:116px;margin-top:14px}
 .lm-tide svg{position:absolute;inset:0 0 auto;width:100%;height:78px;overflow:visible}
@@ -8,7 +8,7 @@
 .lm-months{position:absolute;inset:0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
 .lm-months button{display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;border-radius:var(--radius-control);font-size:var(--text-small);font-weight:500;color:var(--color-neutral-600);cursor:pointer}
 .lm-months [aria-pressed=true]{color:var(--color-navy);font-weight:600}
-.lm-say{min-height:6.4em}
+.lm-say{min-height:6.4em}.lm-short{min-height:3.2em}
 .lm-tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:12px;height:min(580px,calc(100dvh - 190px));min-height:460px}
 .lm-tile{position:relative;overflow:hidden;border-radius:var(--radius-card);background:var(--color-neutral-100);color:var(--color-paper);text-align:start;grid-column:span 2;cursor:pointer;display:block}
 .lm-tiles .lm-tile:nth-child(-n+2),.lm-n4 .lm-tile{grid-column:span 3}.lm-n3 .lm-tile:nth-child(3){grid-column:span 6}.lm-n1 .lm-tile{grid-column:1/-1}
@@ -104,7 +104,7 @@
   .lm-towns a:hover,.lm-towns a.hot{color:var(--color-azure-700);text-decoration:underline}
 }
 @media(max-width:1080px){
-  .lm-open{grid-template-columns:1fr;gap:32px}.lm-tiles{height:480px}.lm-say{min-height:0}
+  .lm-open{grid-template-columns:1fr;gap:32px}.lm-tiles{height:480px}.lm-say,.lm-short{min-height:0}
   .lm-where span{display:none}.lm-where{padding-right:18px}
   .lm-wide .lm-fulls,.lm-wide .lm-group .lm-pair{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
