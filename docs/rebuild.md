@@ -75,7 +75,7 @@ Every current URL keeps working at the same address (the PRD allows no redirects
 | Article, fishing | `/fishing/blog/canada/bc/{town}/{slug}` | PRD fishing exception |
 | Travel guides hub | `/travel-guides` | All articles, filter by place and topic |
 | Itineraries | `/travel-guides/canada/bc/itineraries`, `/travel-guides/canada/bc/itineraries/{slug}` | Itinerary (today's slugs) |
-| Search | `/search` | All published records |
+| Search | `/search` | Removed (D-42, D-50); redirects to `/destinations` |
 | Dashboard | `/admin` | noindex |
 
 Slug rule: a slug is editable until first publish. After that only an owner can change it, and the old slug keeps serving the page with a canonical tag naming the new URL (a rewrite, not a redirect).
