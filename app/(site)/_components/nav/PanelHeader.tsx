@@ -168,7 +168,7 @@ export default function PanelHeader({ regions, path, active }: { regions: Region
       <div className={barRow}>
         <Link href={route.home()} className="-m-2 inline-flex shrink-0 items-center rounded-control p-2">
           {/* eslint-disable-next-line @next/next/no-img-element -- an SVG lockup, drawn at its own size */}
-          <img src="/logo/arctrips-lockup-deep-sea.svg" alt="ArcTrips" width={713} height={116} className="h-6 w-auto sm:h-7 md:h-8" />
+          <img src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/logo/arctrips-lockup-deep-sea.svg`} alt="ArcTrips" width={713} height={116} className="h-6 w-auto sm:h-7 md:h-8" />
         </Link>
         <nav aria-label="Main" className="hidden @5xl:block">
           <ul className="flex items-center gap-1">
