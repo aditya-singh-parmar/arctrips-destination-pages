@@ -7,7 +7,7 @@ import { Button } from "../../../../ds/components/Button";
 import { EmptyState } from "../../../../ds/components/Content";
 import type { Photo } from "../../../../ds/cx";
 
-export type IndexTrip = { slug: string; name: string; place: string; towns: string[]; days: number; interest?: string; paces: string[]; hero: Photo; href: string };
+export type IndexTrip = { slug: string; name: string; place: string; towns: string[]; days: number; interest?: string; region: string; paces: string[]; hero: Photo; href: string };
 export type PlaceOption = { region: string; towns: { id: string; name: string }[] };
 
 const LENGTHS: [string, string, (d: number) => boolean][] = [
@@ -16,6 +16,9 @@ const LENGTHS: [string, string, (d: number) => boolean][] = [
   ["4-6", "4 to 6 days", (d) => d >= 4 && d <= 6],
   ["7", "A week or more", (d) => d >= 7],
 ];
+
+/* Three to a row; when the last row would end short, the last cards stand two to a row, so no row has a hole. */
+const half = (i: number, n: number) => i >= n - (n % 3 === 2 ? 2 : n % 3 === 1 ? Math.min(4, n) : 0);
 
 function Pick({ label, value, onChange, children }: { label: string; value: string; onChange: (v: string) => void; children: React.ReactNode }) {
   const id = useId();
@@ -37,9 +40,11 @@ export default function ItineraryIndex({ trips, interests, places }: { trips: In
   const [place, setPlace] = useState(""), [interest, setInterest] = useState(""), [len, setLen] = useState(""), [pace, setPace] = useState("");
   const shown = useMemo(() => trips.filter((t) => (!place || t.towns.includes(place)) && (!interest || t.interest === interest) && (!len || LENGTHS.find((l) => l[0] === len)![2](t.days)) && (!pace || t.paces.includes(pace))), [trips, place, interest, len, pace]);
   const on = place || interest || len || pace;
+  /* Until something is chosen, the trips stand by region, the west coast first. */
+  const groups = on ? [{ name: "", list: shown }] : [...new Set([...places.map((p) => p.region), "Around Vancouver Island", "Across British Columbia"])].map((name) => ({ name, list: shown.filter((t) => t.region === name) })).filter((g) => g.list.length);
   const clear = () => (setPlace(""), setInterest(""), setLen(""), setPace(""));
   return (
-    <div className="flex flex-col gap-9">
+    <div className="flex flex-col gap-14">
       <div className="rounded-card bg-azure-100 p-5 md:p-6">
         <div className="flex min-h-tap items-center justify-between gap-4">
           <h2 className="text-subheading">Find your next journey</h2>
@@ -70,11 +75,13 @@ export default function ItineraryIndex({ trips, interests, places }: { trips: In
         </div>
       </div>
       <p aria-live="polite" className="sr-only">{`${shown.length} itineraries shown`}</p>
-      {shown.length ? (
-        <ul className="grid grid-cols-1 gap-x-6 gap-y-11 sm:grid-cols-2 lg:grid-cols-3">
-          {shown.map((t) => (
-            <li key={t.slug} className="group relative flex flex-col gap-4 rounded-card has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-4 has-[a:focus-visible]:outline-azure-600">
-              <div className="lm-pic">
+      {shown.length ? groups.map((g) => (
+        <section key={g.name} aria-label={g.name || "Itineraries"}>
+        {g.name ? <h2 className="mb-6 text-heading">{g.name}</h2> : null}
+        <ul className="grid grid-cols-1 gap-x-6 gap-y-11 sm:grid-cols-2 lg:grid-cols-6">
+          {g.list.map((t, i) => (
+            <li key={t.slug} className={`${half(i, g.list.length) ? "lg:col-span-3" : "lg:col-span-2"} ${g.list.length % 2 && !i ? "sm:max-lg:col-span-2" : ""} group relative flex flex-col gap-4 rounded-card has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-4 has-[a:focus-visible]:outline-azure-600`}>
+              <div className={`lm-pic ${half(i, g.list.length) ? "lg:aspect-2/1" : ""} ${g.list.length % 2 && !i ? "sm:max-lg:aspect-2/1" : ""}`}>
                 <Image src={t.hero.src} alt={t.hero.alt} fill sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw" className="motion-safe:group-hover:scale-[1.04]" />
               </div>
               <div className="flex flex-col gap-0.5">
@@ -87,7 +94,8 @@ export default function ItineraryIndex({ trips, interests, places }: { trips: In
             </li>
           ))}
         </ul>
-      ) : (
+        </section>
+      )) : (
         <EmptyState icon={SearchX} heading="No itineraries match" body="Try another destination, a different length or any pace.">
           <Button onClick={clear}>Show all itineraries</Button>
         </EmptyState>

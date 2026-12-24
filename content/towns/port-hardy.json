@@ -112,7 +112,7 @@
    },
    {
     "h": "Spring, March to May",
-    "p": "Quiet, with tours starting up again towards summer."
+    "p": "Quiet, with tours starting up again toward summer."
    }
   ]
  },
@@ -305,5 +305,52 @@
    "img": "/prototype/media/articles/0c826a8a8c.webp",
    "alt": "Orca dorsal fin gliding close to rocky shore as distant kayakers paddle nearby"
   }
- ]
+ ],
+ "go": {
+  "lede": "This is a practical base for the far north of the island: for fishing, for wild beaches and for the ferries to northern coastal communities.",
+  "reasons": [
+   {
+    "title": "Fishing",
+    "text": "Salmon and halibut in the waters of Queen Charlotte Strait, with Winter Harbour and Quatsino Sound within reach.",
+    "of": "fishing"
+   },
+   {
+    "title": "Cape Scott",
+    "text": "Remote beaches and forest trails at the tip of the island, for travelers ready for rough roads.",
+    "of": "hiking"
+   },
+   {
+    "title": "Whales and wildlife",
+    "text": "The wildlife-rich waters of Queen Charlotte Strait are at their best in summer.",
+    "of": "whale-watching"
+   }
+  ]
+ },
+ "bestFor": {
+  "Spring": "Quiet days before the season",
+  "Summer": "Whales, salmon and Cape Scott",
+  "Fall": "Wildlife with fewer people about",
+  "Winter": "The quietest months, for a stay by the harbor"
+ },
+ "best": 2,
+ "getting": {
+  "text": "Port Hardy is where the island highway ends.",
+  "ways": [
+   {
+    "icon": "car",
+    "term": "By car",
+    "value": "2.5 to 3 hours by road from Campbell River."
+   },
+   {
+    "icon": "plane",
+    "term": "By air",
+    "value": "The town has an airport."
+   },
+   {
+    "icon": "ferry",
+    "term": "By ferry",
+    "value": "Ferries leave for northern coastal communities."
+   }
+  ]
+ }
 }

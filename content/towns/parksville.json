@@ -7,7 +7,7 @@
  "hero": {
   "img": "/prototype/media/parksville/image11.jpg",
   "alt": "Wide sandy tidal flats at low tide stretching toward the mainland mountains",
-    "caption": "Parksville tidal flats",
+  "caption": "Parksville tidal flats",
   "standfirst": "Parksville and neighboring Qualicum sit on Vancouver Island's central east coast, known for long sandy beaches, warm shallow water and an easygoing small-town feel."
  },
  "why": {
@@ -282,7 +282,7 @@
      "name": "Summer by the Sea Market",
      "img": null,
      "alt": null,
-     "text": "A Tuesday evening tradition that fills four blocks of Craig Street in downtown Parksville with over 150 vendors, food trucks, multiple stages and buskers. Food ranges from savoury international dishes to locally made donuts and fresh-baked pastries, and nearby Memorial Plaza is a good spot to picnic.",
+     "text": "A Tuesday evening tradition that fills four blocks of Craig Street in downtown Parksville with over 150 vendors, food trucks, multiple stages and buskers. Food ranges from savory international dishes to locally made donuts and fresh-baked pastries, and nearby Memorial Plaza is a good spot to picnic.",
      "note": "Tuesdays, 6:00 PM to 9:00 PM, mid-June through August. Rain or shine; arrive early to beat food truck lines."
     },
     {
@@ -322,8 +322,99 @@
    "a": "The forest parks stay much cooler than the beaches. The deep shade of the Qualicum heritage forest and the canyon at Little Qualicum Falls keep temperatures well below the shoreline."
   }
  ],
- "nearby": ["nanoose", "nanaimo"],
+ "nearby": [
+  "nanoose",
+  "nanaimo"
+ ],
  "sources": [
   "The Parksville and Qualicum.docx"
+ ],
+ "go": {
+  "lede": "When the tide goes out, the beaches seem to stretch forever. It suits travelers who want to do very little and those who want to fill their days exploring.",
+  "reasons": [
+   {
+    "title": "Sand and shallow water",
+    "text": "Wide tidal flats and warm, shallow water make these some of the island's favorite family beaches.",
+    "img": "/prototype/media/parksville/image4.jpg",
+    "alt": "A sculptor carving a sand castle at the Parksville exhibition"
+   },
+   {
+    "title": "Old-growth giants",
+    "text": "Cathedral Grove is a short drive inland, among waterfalls, canyons and caves.",
+    "img": "/prototype/media/parksville/image15.jpg",
+    "alt": "Two walkers dwarfed by giant firs in Cathedral Grove"
+   },
+   {
+    "title": "Waterfalls",
+    "text": "Englishman River Falls and Little Qualicum Falls run strongest in late autumn and spring.",
+    "img": "/prototype/media/parksville/image44.jpg",
+    "alt": "A waterfall pouring over rock into a mossy canyon"
+   },
+   {
+    "title": "Goats on the roof",
+    "text": "The Old Country Market in Coombs is one of the island's best-loved stops.",
+    "img": "/prototype/media/parksville/image20.jpg",
+    "alt": "Flowers and lanterns outside the Old Country Market in Coombs"
+   }
+  ]
+ },
+ "bestFor": {
+  "Spring": "Brant geese, herring spawn and rhododendrons",
+  "Summer": "Beach days and sand sculpting",
+  "Fall": "Waterfalls and salmon runs",
+  "Winter": "Storm watching and quiet beaches"
+ },
+ "best": [
+  "Rathtrevor Beach Provincial Park",
+  "Cathedral Grove",
+  "Little Qualicum Falls Provincial Park",
+  "The Old Country Market, Coombs",
+  "Milner Gardens and Woodland",
+  "Parksville Beach and the Sand Sculpting Exhibition"
+ ],
+ "getting": {
+  "text": "Parksville is on the central east coast of the island, where the road to Tofino turns west.",
+  "ways": [
+   {
+    "icon": "car",
+    "term": "By car",
+    "value": "Highway 19A runs along the waterfront."
+   },
+   {
+    "icon": "route",
+    "term": "To the west coast",
+    "value": "Highway 4 heads west past Cathedral Grove and Little Qualicum Falls toward Port Alberni."
+   }
+  ]
+ },
+ "photos": [
+  {
+   "img": "/prototype/media/parksville/image42.jpg",
+   "alt": "Tide pools among mossy rocks at low tide"
+  },
+  {
+   "img": "/prototype/media/parksville/image43.jpg",
+   "alt": "A green forest path near Parksville"
+  },
+  {
+   "img": "/prototype/media/parksville/image28.jpg",
+   "alt": "Sunset over the water at Parksville"
+  },
+  {
+   "img": "/prototype/media/parksville/image33.jpg",
+   "alt": "Brant geese over the sea below snowy mountains"
+  },
+  {
+   "img": "/prototype/media/parksville/image9.jpg",
+   "alt": "A picnic table under a tree by the beach"
+  },
+  {
+   "img": "/prototype/media/parksville/image38.jpg",
+   "alt": "The main street of Qualicum Beach"
+  },
+  {
+   "img": "/prototype/media/parksville/image18.jpg",
+   "alt": "A boardwalk over a marsh at dawn"
+  }
  ]
 }

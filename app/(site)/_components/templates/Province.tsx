@@ -2,6 +2,7 @@
    words (D-32). The month opening, then the list with the map beside it, then the sections. */
 import fs from "node:fs";
 import path from "node:path";
+import { ArrowLink } from "../../../../ds/components/Button";
 import { StayBand } from "../../../../ds/components/Content";
 import { Section, SectionHeader } from "../../../../ds/components/Section";
 import type { Photo } from "../../../../ds/cx";
@@ -63,6 +64,7 @@ const legs = (): Leg[] => [
     stops: [townStop("whistler"), townStop("squamish")],
     of: ["whistler", "squamish"],
     max: 9.4,
+    more: { label: "Explore the Mainland", href: to(dest("mainland")) },
   },
   { id: "okanagan", tab: "Okanagan", name: "Okanagan", text: "Sunny lakeside towns, vineyards, orchards and relaxing countryside escapes.", stops: placeStops("okanagan", 4), of: ["okanagan"], more: { label: "Explore the Okanagan", href: to(town("okanagan")) } },
   { id: "kootenay-rockies", tab: "Kootenay Rockies", name: "Kootenay Rockies", text: "Mountain towns, natural hot springs, beautiful lakes and outdoor adventures.", stops: [townStop("nelson"), ...placeStops("nelson", 3)], of: ["nelson"], max: 9.4, more: { label: "Explore the Kootenay Rockies", href: to(dest("kootenay-rockies")) } },
@@ -85,7 +87,7 @@ const WAYS = [
   { icon: "plane", term: "Flying in", value: "Vancouver is the main gateway. On the island, Victoria International Airport is near Sidney, and floatplanes land in Victoria's harbor." },
 ];
 
-const TRIPS = ["wild-west-coast-journey", "one-day-in-victoria", "three-days-from-squamish-to-whistler"];
+const TRIPS = ["wild-west-coast-journey", "one-day-in-victoria", "three-days-from-squamish-to-whistler", "winter-by-the-pacific"];
 const GUIDES = ["best-places-to-visit-in-british-columbia", "best-time-to-visit-vancouver-island", "where-to-stay-on-vancouver-island", "top-20-ski-mountains-in-bc", "visiting-bc-without-a-car", "how-to-plan-a-bc-trip-from-the-us", "renting-a-car-in-bc", "what-to-pack-for-a-bc-road-trip"];
 const SEASONS: [string, string, string, string][] = [
   ["Spring", "March to May", "Gardens and wildlife", "best-places-to-visit-in-bc-in-spring"],
@@ -136,6 +138,13 @@ export function ProvincePage() {
         <Beside photos={[local("/prototype/media/victoria/image61.jpg", "A floatplane taking off from Victoria's harbor")]}>
           <SectionHeader heading="Getting to British Columbia, and around it" align="start" />
           <IconList items={WAYS} />
+          <ul className="flex flex-col gap-1">
+            {[["visiting-bc-without-a-car", "Exploring BC without a car"], ["renting-a-car-in-bc", "Renting a car in BC"], ["vancouver-to-vancouver-island-how-to-get-there", "Getting from Vancouver to Vancouver Island"]].map(([s, t]) => (
+              <li key={s}>
+                <ArrowLink href={guide(s)!} className="min-h-tap">{t}</ArrowLink>
+              </li>
+            ))}
+          </ul>
         </Beside>
       </Section>
       <Section id="itineraries" ground="sunken">

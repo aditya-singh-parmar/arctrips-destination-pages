@@ -27,6 +27,9 @@ export function Opening({ children, crowds, says, tiles }: { children: ReactNode
   const show = tiles.map((t, i) => ({ t, k: rank(t) * 100 + i })).sort((a, b) => a.k - b.k).slice(0, 5).map((o) => o.t);
   const note = (t: OpeningTile) => (t.best.length === 12 ? "Best all year" : t.best.includes(m) ? `Best in ${MONTHS[m - 1]}` : t.good.includes(m) ? `Good in ${MONTHS[m - 1]}` : t.best.length ? `Best ${span(t.best)}` : "");
   const c = crowds[m - 1];
+  /* "December is quiet." and what it brings; where the text opens on the same word, the two are one sentence. */
+  const say = says[m - 1], own = /^(Quieter|Quiet|Busy)(?=[.,]| (for|on|and|with)\b)/.exec(say)?.[0];
+  const lead = own ? `${MONTHS[m - 1]} is ${own.toLowerCase()}` : /^(Quiet|Busy|The (quiet|busi))/.test(say) ? `${MONTHS[m - 1]}.` : `${MONTHS[m - 1]} is ${CROWD[c]}.`, rest = own ? say.slice(own.length) : ` ${say}`;
   return (
     <section data-month={now} className="lm-open mx-auto w-full max-w-wrap px-gutter">
       <div className="lm-intro">
@@ -49,7 +52,7 @@ export function Opening({ children, crowds, says, tiles }: { children: ReactNode
             </div>
           </div>
           <p aria-live="polite" className={`lm-say${says.every((s) => s.length < 110) ? " lm-short" : ""} mt-2.5 max-w-[52ch] text-body text-neutral-700`}>
-            <b className="font-semibold text-neutral-900">{`${MONTHS[m - 1]} is ${CROWD[c]}.`}</b> {says[m - 1]}
+            <b className="font-semibold text-neutral-900">{lead}</b>{rest}
           </p>
         </div>
       </div>

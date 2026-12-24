@@ -35,23 +35,88 @@
    "text": "Best Areas to Stay on Vancouver Island at a Glance"
   },
   {
-   "type": "list",
-   "items": [
-    "Victoria: best for: First-time visitors and city breaks; suggested stay: 2 to 4 nights",
-    "Saanich and Oak Bay: best for: Quiet coastal neighborhoods and gardens; suggested stay: 2 to 4 nights",
-    "Sidney and North Saanich: best for: Waterfront stays and ferry access; suggested stay: 2 to 3 nights",
-    "Sooke and Southwest Coast: best for: Coastal walks and peaceful escapes; suggested stay: 2 to 3 nights",
-    "Tofino: best for: Beaches, surfing and storm watching; suggested stay: 3 to 5 nights",
-    "Ucluelet: best for: Fishing, hiking and wildlife; suggested stay: 3 to 5 nights",
-    "Port Renfrew: best for: Wilderness and remote coastal stays; suggested stay: 2 to 3 nights",
-    "Cowichan Valley and Cowichan Lake: best for: Wineries and countryside stays; suggested stay: 2 to 4 nights",
-    "Nanaimo: best for: Ferry access and central location; suggested stay: 1 to 3 nights",
-    "Parksville, Qualicum Beach and Nanoose Bay: best for: Family beach holidays; suggested stay: 3 to 5 nights",
-    "Comox Valley: best for: Mountain biking, beaches and local food; suggested stay: 3 to 4 nights",
-    "Mount Washington: best for: Skiing and mountain retreats; suggested stay: 2 to 4 nights",
-    "Campbell River and Discovery Islands: best for: Fishing and marine wildlife; suggested stay: 3 to 5 nights",
-    "Port McNeill and Telegraph Cove: best for: Wildlife and northern wilderness; suggested stay: 2 to 4 nights",
-    "Port Hardy: best for: Remote beaches and northern adventures; suggested stay: 2 to 4 nights"
+   "type": "table",
+   "head": [
+    "",
+    "Best for",
+    "Suggested stay"
+   ],
+   "rows": [
+    [
+     "Victoria",
+     "First-time visitors and city breaks",
+     "2 to 4 nights"
+    ],
+    [
+     "Saanich and Oak Bay",
+     "Quiet coastal neighborhoods and gardens",
+     "2 to 4 nights"
+    ],
+    [
+     "Sidney and North Saanich",
+     "Waterfront stays and ferry access",
+     "2 to 3 nights"
+    ],
+    [
+     "Sooke and Southwest Coast",
+     "Coastal walks and peaceful escapes",
+     "2 to 3 nights"
+    ],
+    [
+     "Tofino",
+     "Beaches, surfing and storm watching",
+     "3 to 5 nights"
+    ],
+    [
+     "Ucluelet",
+     "Fishing, hiking and wildlife",
+     "3 to 5 nights"
+    ],
+    [
+     "Port Renfrew",
+     "Wilderness and remote coastal stays",
+     "2 to 3 nights"
+    ],
+    [
+     "Cowichan Valley and Cowichan Lake",
+     "Wineries and countryside stays",
+     "2 to 4 nights"
+    ],
+    [
+     "Nanaimo",
+     "Ferry access and central location",
+     "1 to 3 nights"
+    ],
+    [
+     "Parksville, Qualicum Beach and Nanoose Bay",
+     "Family beach holidays",
+     "3 to 5 nights"
+    ],
+    [
+     "Comox Valley",
+     "Mountain biking, beaches and local food",
+     "3 to 4 nights"
+    ],
+    [
+     "Mount Washington",
+     "Skiing and mountain retreats",
+     "2 to 4 nights"
+    ],
+    [
+     "Campbell River and Discovery Islands",
+     "Fishing and marine wildlife",
+     "3 to 5 nights"
+    ],
+    [
+     "Port McNeill and Telegraph Cove",
+     "Wildlife and northern wilderness",
+     "2 to 4 nights"
+    ],
+    [
+     "Port Hardy",
+     "Remote beaches and northern adventures",
+     "2 to 4 nights"
+    ]
    ]
   },
   {
@@ -64,13 +129,38 @@
    "text": "Vancouver Island can be divided into five broad travel areas for the purpose of choosing accommodation."
   },
   {
-   "type": "list",
-   "items": [
-    "South Vancouver Island: main destinations: Victoria, Saanich, Oak Bay, Sidney, Sooke; accommodation highlights: City hotels, waterfront homes and coastal cottages",
-    "West Coast: main destinations: Tofino, Ucluelet, Port Renfrew; accommodation highlights: Oceanfront resorts, cabins and rainforest retreats",
-    "Central Vancouver Island: main destinations: Cowichan Valley, Nanaimo, Parksville, Qualicum Beach; accommodation highlights: Countryside homes, beach resorts and lakeside cottages",
-    "North Central Vancouver Island: main destinations: Comox Valley, Mount Washington, Campbell River; accommodation highlights: Mountain chalets, waterfront homes and fishing lodges",
-    "North Vancouver Island: main destinations: Port McNeill, Telegraph Cove, Port Hardy; accommodation highlights: Wilderness lodges, cabins and small coastal accommodations"
+   "type": "table",
+   "head": [
+    "",
+    "Main destinations",
+    "Accommodation highlights"
+   ],
+   "rows": [
+    [
+     "South Vancouver Island",
+     "Victoria, Saanich, Oak Bay, Sidney, Sooke",
+     "City hotels, waterfront homes and coastal cottages"
+    ],
+    [
+     "West Coast",
+     "Tofino, Ucluelet, Port Renfrew",
+     "Oceanfront resorts, cabins and rainforest retreats"
+    ],
+    [
+     "Central Vancouver Island",
+     "Cowichan Valley, Nanaimo, Parksville, Qualicum Beach",
+     "Countryside homes, beach resorts and lakeside cottages"
+    ],
+    [
+     "North Central Vancouver Island",
+     "Comox Valley, Mount Washington, Campbell River",
+     "Mountain chalets, waterfront homes and fishing lodges"
+    ],
+    [
+     "North Vancouver Island",
+     "Port McNeill, Telegraph Cove, Port Hardy",
+     "Wilderness lodges, cabins and small coastal accommodations"
+    ]
    ]
   },
   {
@@ -332,7 +422,7 @@
    "src": "/prototype/media/articles/eb969765a1.webp",
    "w": 1200,
    "h": 767,
-   "alt": "Gray whale leaping high out of calm coastal water off Tofino"
+   "alt": "A whale leaping high out of calm coastal water off Tofino"
   },
   {
    "type": "paragraph",
@@ -352,7 +442,7 @@
     "Downtown Tofino: Dining, shopping and guided tours",
     "Chesterman Beach: Couples, beach walks and oceanfront stays",
     "Cox Bay: Surfing and dramatic ocean views",
-    "MacKenzie Beach: Families and quieter beach holidays",
+    "Mackenzie Beach: Families and quieter beach holidays",
     "Middle Beach: Peaceful coastal escapes",
     "Inlet and forest areas: Privacy and nature-focused stays"
    ]
@@ -458,17 +548,58 @@
    "text": "Should You Stay in Tofino or Ucluelet?"
   },
   {
-   "type": "list",
-   "items": [
-    "Beaches: tofino: Long sandy beaches; ucluelet: Rocky coastline and smaller beaches",
-    "Surfing: tofino: Excellent access; ucluelet: Nearby surf beaches",
-    "Fishing: tofino: Guided trips available; ucluelet: Particularly popular for fishing holidays",
-    "Hiking: tofino: Rainforest and beach trails; ucluelet: Wild Pacific Trail and coastal walks",
-    "Dining: tofino: Wider choice of restaurants; ucluelet: Smaller village dining scene",
-    "Atmosphere: tofino: Lively coastal resort town; ucluelet: Generally quieter fishing community",
-    "Accommodation: tofino: Beach resorts, cabins and homes; ucluelet: Oceanfront cabins, suites and homes",
-    "Winter activities: tofino: Storm watching and surfing; ucluelet: Storm watching and coastal walks",
-    "Best for: tofino: Beach lovers and surfers; ucluelet: Fishing enthusiasts and hikers"
+   "type": "table",
+   "head": [
+    "",
+    "Tofino",
+    "Ucluelet"
+   ],
+   "rows": [
+    [
+     "Beaches",
+     "Long sandy beaches",
+     "Rocky coastline and smaller beaches"
+    ],
+    [
+     "Surfing",
+     "Excellent access",
+     "Nearby surf beaches"
+    ],
+    [
+     "Fishing",
+     "Guided trips available",
+     "Particularly popular for fishing holidays"
+    ],
+    [
+     "Hiking",
+     "Rainforest and beach trails",
+     "Wild Pacific Trail and coastal walks"
+    ],
+    [
+     "Dining",
+     "Wider choice of restaurants",
+     "Smaller village dining scene"
+    ],
+    [
+     "Atmosphere",
+     "Lively coastal resort town",
+     "Generally quieter fishing community"
+    ],
+    [
+     "Accommodation",
+     "Beach resorts, cabins and homes",
+     "Oceanfront cabins, suites and homes"
+    ],
+    [
+     "Winter activities",
+     "Storm watching and surfing",
+     "Storm watching and coastal walks"
+    ],
+    [
+     "Best for",
+     "Beach lovers and surfers",
+     "Fishing enthusiasts and hikers"
+    ]
    ]
   },
   {
@@ -1003,7 +1134,7 @@
    "type": "list",
    "items": [
     "First-time visit: Victoria, Tofino, Ucluelet",
-    "Family beach holiday: Parksville, Qualicum Beach, MacKenzie Beach",
+    "Family beach holiday: Parksville, Qualicum Beach, Mackenzie Beach",
     "Romantic getaway: Tofino, Ucluelet, Oak Bay, Sooke",
     "Fishing holiday: Ucluelet, Campbell River, Port Renfrew",
     "Whale watching: Victoria, Tofino, Ucluelet, Telegraph Cove",
@@ -1297,18 +1428,63 @@
    "text": "Many attractions are within walking distance of downtown, and public buses connect the city with surrounding areas."
   },
   {
-   "type": "list",
-   "items": [
-    "Downtown Victoria: car-free suitability: Excellent; what to consider: Walkable attractions and public transportation",
-    "Sidney: car-free suitability: Good; what to consider: Compact town with regional bus connections",
-    "Downtown Nanaimo: car-free suitability: Good; what to consider: Local buses and walkable waterfront",
-    "Downtown Tofino: car-free suitability: Moderate; what to consider: Beaches are farther from town",
-    "Downtown Ucluelet: car-free suitability: Moderate; what to consider: Some trails and attractions require longer walks",
-    "Parksville: car-free suitability: Moderate; what to consider: Choose accommodation close to the beach or town center",
-    "Courtenay and Comox: car-free suitability: Moderate; what to consider: Local transit is available",
-    "Campbell River: car-free suitability: Moderate; what to consider: Tour departure points may be spread out",
-    "Port Renfrew: car-free suitability: Limited; what to consider: Few transportation options",
-    "North Vancouver Island: car-free suitability: Limited; what to consider: Long distances and limited services"
+   "type": "table",
+   "head": [
+    "",
+    "Car-free suitability",
+    "What to consider"
+   ],
+   "rows": [
+    [
+     "Downtown Victoria",
+     "Excellent",
+     "Walkable attractions and public transportation"
+    ],
+    [
+     "Sidney",
+     "Good",
+     "Compact town with regional bus connections"
+    ],
+    [
+     "Downtown Nanaimo",
+     "Good",
+     "Local buses and walkable waterfront"
+    ],
+    [
+     "Downtown Tofino",
+     "Moderate",
+     "Beaches are farther from town"
+    ],
+    [
+     "Downtown Ucluelet",
+     "Moderate",
+     "Some trails and attractions require longer walks"
+    ],
+    [
+     "Parksville",
+     "Moderate",
+     "Choose accommodation close to the beach or town center"
+    ],
+    [
+     "Courtenay and Comox",
+     "Moderate",
+     "Local transit is available"
+    ],
+    [
+     "Campbell River",
+     "Moderate",
+     "Tour departure points may be spread out"
+    ],
+    [
+     "Port Renfrew",
+     "Limited",
+     "Few transportation options"
+    ],
+    [
+     "North Vancouver Island",
+     "Limited",
+     "Long distances and limited services"
+    ]
    ]
   },
   {
@@ -1385,16 +1561,53 @@
    "text": "Hotels or Vacation Rentals: Which Is Better?"
   },
   {
-   "type": "list",
-   "items": [
-    "Short stays: hotels: Convenient; vacation rentals: Depends on minimum stay",
-    "Families: hotels: Family rooms may be available; vacation rentals: Often more space and bedrooms",
-    "Kitchen: hotels: Usually limited; vacation rentals: Often fully equipped",
-    "Privacy: hotels: Shared facilities; vacation rentals: Often more private",
-    "Daily housekeeping: hotels: May be available; vacation rentals: Usually limited",
-    "Large groups: hotels: May require several rooms; vacation rentals: Can stay together in one property",
-    "Dining: hotels: On-site dining may be available; vacation rentals: Self-catering is often possible",
-    "Longer stays: hotels: Convenient services; vacation rentals: More space for daily living"
+   "type": "table",
+   "head": [
+    "",
+    "Hotels",
+    "Vacation rentals"
+   ],
+   "rows": [
+    [
+     "Short stays",
+     "Convenient",
+     "Depends on minimum stay"
+    ],
+    [
+     "Families",
+     "Family rooms may be available",
+     "Often more space and bedrooms"
+    ],
+    [
+     "Kitchen",
+     "Usually limited",
+     "Often fully equipped"
+    ],
+    [
+     "Privacy",
+     "Shared facilities",
+     "Often more private"
+    ],
+    [
+     "Daily housekeeping",
+     "May be available",
+     "Usually limited"
+    ],
+    [
+     "Large groups",
+     "May require several rooms",
+     "Can stay together in one property"
+    ],
+    [
+     "Dining",
+     "On-site dining may be available",
+     "Self-catering is often possible"
+    ],
+    [
+     "Longer stays",
+     "Convenient services",
+     "More space for daily living"
+    ]
    ]
   },
   {
@@ -1553,7 +1766,7 @@
   },
   {
    "question": "Where is the best place to stay on Vancouver Island with children?",
-   "answer": "Parksville and Qualicum Beach are excellent choices because of their wide beaches and family-friendly attractions. Victoria, the Comox Valley and Tofino's MacKenzie Beach area are also good options."
+   "answer": "Parksville and Qualicum Beach are excellent choices because of their wide beaches and family-friendly attractions. Victoria, the Comox Valley and Tofino's Mackenzie Beach area are also good options."
   },
   {
    "question": "Where should I stay for whale watching?",

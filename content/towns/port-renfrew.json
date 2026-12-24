@@ -314,7 +314,7 @@
      "img": null,
      "alt": null,
      "text": "Coho run in the San Juan River in fall and are fished from the bay, from the bridge and in the river during the first big rains. Shore anglers work the pool below the bridge, best in the early morning around tide changes. The river also holds steelhead and cutthroat trout.",
-     "note": "The BC Outdoors article behind these details dates from 2021, so check current runs and rules."
+     "note": "Runs and rules change from year to year, so check the current ones before you book."
     }
    ],
    "faqs": [
@@ -324,7 +324,7 @@
     },
     {
      "q": "Is fishing allowed at Botanical Beach?",
-     "a": "No. Fishing is prohibited at Botanical Beach and on Parkinson Creek from Little Kuitsche Creek to about Payzant Creek. Elsewhere in the park saltwater fishing follows provincial and federal regulations and needs a valid licence."
+     "a": "No. Fishing is prohibited at Botanical Beach and on Parkinson Creek from Little Kuitsche Creek to about Payzant Creek. Elsewhere in the park saltwater fishing follows provincial and federal regulations and needs a valid license."
     },
     {
      "q": "What can you catch from Port Renfrew?",
@@ -374,5 +374,63 @@
   "https://ancientforestalliance.org/ancient-forests/hiking-guides/old-growth-forest-hikes-port-renfrew/",
   "https://britishcolumbia.com/plan-your-trip/regions-and-towns/vancouver-island-bc-islands/port-renfrew/",
   "https://www.bcoutdoorsmagazine.com/fishing-port-renfrew/"
- ]
+ ],
+ "go": {
+  "lede": "A small place with a big landscape around it, at the end of the road from Victoria.",
+  "reasons": [
+   {
+    "title": "Tide pools",
+    "text": "Botanical Beach is known for its rock pools, uncovered at low tide.",
+    "img": "/prototype/media/port-renfrew/image2.jpg",
+    "alt": "Tide pools and rock shelves at Botanical Beach with a hiker in the distance"
+   },
+   {
+    "title": "Two famous trails",
+    "text": "The West Coast Trail and the Juan de Fuca Marine Trail both start here.",
+    "img": "/prototype/media/port-renfrew/image6.jpg",
+    "alt": "A green suspension bridge crossing through forest on the Juan de Fuca Marine Trail"
+   },
+   {
+    "title": "Wild beaches",
+    "text": "Sombrio, Mystic and China Beach are reached on foot from Highway 14.",
+    "img": "/prototype/media/port-renfrew/image4.jpg",
+    "alt": "Driftwood and a boulder on Mystic Beach with a waterfall dropping from the far cliff"
+   },
+   {
+    "title": "Salmon and halibut",
+    "text": "Boats head for Swiftsure Bank, and coho run in the San Juan River in fall.",
+    "img": "/prototype/media/articles/b28b05eb42.webp",
+    "alt": "Fishing rod rigged on a boat rail aimed across calm inlet water toward hills"
+   }
+  ]
+ },
+ "bestFor": {
+  "Spring": "Gray whales and the first trail days",
+  "Summer": "Trails and tide pools",
+  "Fall": "Coho in the river and quieter trails",
+  "Winter": "Storms and quiet beaches"
+ },
+ "best": [
+  "Botanical Beach",
+  "Sombrio Beach",
+  "Mystic Beach",
+  "China Beach",
+  "Juan de Fuca Marine Trail",
+  "West Coast Trail"
+ ],
+ "getting": {
+  "text": "Port Renfrew is at the end of Highway 14, 107 km northwest of Victoria.",
+  "ways": [
+   {
+    "icon": "car",
+    "term": "By car",
+    "value": "About 2 hours from Victoria. A car is needed, and Sooke is the last major stop for fuel and groceries."
+   },
+   {
+    "icon": "bus",
+    "term": "To the trailhead",
+    "value": "The Pacheedaht run a shuttle from the federal wharf to the West Coast Trail, April to September."
+   }
+  ]
+ }
 }

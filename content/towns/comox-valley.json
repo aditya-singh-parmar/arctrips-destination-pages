@@ -13,7 +13,7 @@
  "why": {
   "h2": "Mountains to sea on the east coast",
   "paras": [
-   "The Comox Valley runs from mountains to sea on the east coast of Vancouver Island, below the Comox Glacier, Forbidden Plateau and Mount Washington. Its three main communities are Courtenay, the largest urban centre, the seaside town of Comox with its marina, and Cumberland, a village known for its coal-mining past and its mountain biking.",
+   "The Comox Valley runs from mountains to sea on the east coast of Vancouver Island, below the Comox Glacier, Forbidden Plateau and Mount Washington. Its three main communities are Courtenay, the largest urban center, the seaside town of Comox with its marina, and Cumberland, a village known for its coal-mining past and its mountain biking.",
    "Skiing, swimming and golfing are all possible on the same day here, and the valley is known for local food made with locally grown ingredients. It sits on the unceded traditional territory of the K'ómoks First Nation, made up of the Puntledge, E'iksan and K'ómoks peoples."
   ],
   "facts": [
@@ -121,8 +121,8 @@
    "places": [
     {
      "name": "Goose Spit Park",
-     "img": null,
-     "alt": null,
+     "img": "/prototype/media/articles/702aa57348.webp",
+     "alt": "Driftwood resting in front of calm bay water with sailboats and distant hills",
      "text": "Goose Spit is a sand spit that, with Gartley Point, forms Comox Harbour. It has views south, east and west and a sheltered lagoon used by waterfowl. The outer shore is sand and rock with driftwood, and there are ten dedicated beach fire pits. It is also where kite boarding and paddles to Little Mexico begin.",
      "note": "Brant geese stop here from March to May, and pets must be leashed during that period."
     },
@@ -195,8 +195,8 @@
     },
     {
      "name": "Mount Washington",
-     "img": null,
-     "alt": null,
+     "img": "/prototype/media/articles/43988ae2b6.webp",
+     "alt": "Chairlift ascending a steep snow-covered slope crowded with heavily frosted evergreens",
      "text": "Mount Washington is a year-round alpine resort about 30 minutes from Courtenay, noted for heavy snowfall. Winter brings skiing, snowboarding, tubing and snowshoeing. In summer you can ride chairlifts for valley views, try lift-accessed mountain biking and ziplining, or start the Paradise Meadows hike from Raven Lodge.",
      "note": "In winter the resort runs a shuttle from Courtenay, so you can leave the car in the valley."
     },
@@ -216,8 +216,8 @@
     },
     {
      "name": "Mount Albert Edward",
-     "img": null,
-     "alt": null,
+     "img": "/prototype/media/articles/22975937d0.webp",
+     "alt": "Elevated rocky ridge looking over dark forested valleys and distant hazy peaks",
      "text": "Mount Albert Edward is a big alpine route in Strathcona Provincial Park, usually approached from the Paradise Meadows area. It is a long hike for strong, experienced hikers: many do it as an overnight trip, camping at Circlet Lake, and the summit looks across Strathcona's mountains.",
      "note": "Weather can shift quickly. Bring warm layers and navigation."
     },
@@ -410,5 +410,115 @@
   "Top 20 Ski Mountains in BC (Google Doc)",
   "Best Scenic Drives on Vancouver Island (Google Doc)",
   "https://commons.wikimedia.org/wiki/File:Mack_laing_nature_park.jpg"
+ ],
+ "go": {
+  "lede": "Skiing, swimming and golfing are all possible on the same day here, between the alpine of Mount Washington and the beaches of the Strait of Georgia.",
+  "reasons": [
+   {
+    "title": "Mountains above town",
+    "text": "Strathcona Provincial Park and Mount Washington bring alpine boardwalks in summer and deep snow in winter.",
+    "img": "/prototype/media/comox-valley/image1.jpg",
+    "alt": "Chairlift towers above the mountains at sunset on Mount Washington"
+   },
+   {
+    "title": "Beaches and calm water",
+    "text": "Goose Spit, Kye Bay and Miracle Beach have sand and sheltered water for paddling and swimming.",
+    "img": "/prototype/media/articles/702aa57348.webp",
+    "alt": "Driftwood resting in front of calm bay water with sailboats and distant hills"
+   },
+   {
+    "title": "Forest close to town",
+    "text": "Seal Bay, Nymph Falls and Mack Laing Nature Park are easy walks, and Cumberland is known for its mountain bike trails.",
+    "img": "/prototype/media/comox-valley/image3.jpg",
+    "alt": "Brooklyn Creek flowing beneath maples in autumn colors in Mack Laing Nature Park"
+   },
+   {
+    "title": "Fall color and local food",
+    "text": "Fall brings cooler days and bright foliage, and the valley is known for food made with locally grown ingredients.",
+    "img": "/prototype/media/articles/7631f2c5f1.webp",
+    "alt": "Low wooden dock extending into golden morning mist over calm water near evergreens"
+   }
+  ]
+ },
+ "bestFor": {
+  "Spring": "Late skiing, spring flowers and birds",
+  "Summer": "Alpine hikes, beaches and paddling",
+  "Fall": "Foliage, biking and seaside walks",
+  "Winter": "Skiing and quiet oceanfront stays"
+ },
+ "best": [
+  "Mack Laing Nature Park",
+  "Paradise Meadows",
+  {
+   "name": "Goose Spit Park",
+   "img": "/prototype/media/articles/702aa57348.webp",
+   "alt": "Driftwood resting in front of calm bay water with sailboats and distant hills",
+   "activity": "beaches"
+  },
+  {
+   "name": "Mount Washington",
+   "img": "/prototype/media/articles/43988ae2b6.webp",
+   "alt": "Chairlift ascending a steep snow-covered slope crowded with heavily frosted evergreens",
+   "activity": "hiking"
+  }
+ ],
+ "getting": {
+  "text": "The Comox Valley has its own airport and sits on the island highway.",
+  "ways": [
+   {
+    "icon": "plane",
+    "term": "By air",
+    "value": "Comox Valley Airport (YQQ) has flights via Vancouver, Calgary and Edmonton."
+   },
+   {
+    "icon": "car",
+    "term": "By car",
+    "value": "About 1 hour 15 minutes from Nanaimo, or 2 hours 30 minutes from Victoria."
+   }
+  ]
+ },
+ "photoOf": {
+  "Spring": {
+   "img": "/prototype/media/articles/702aa57348.webp",
+   "alt": "Driftwood resting in front of calm bay water with sailboats and distant hills"
+  },
+  "Summer": {
+   "img": "/prototype/media/articles/2ad974ada4.webp",
+   "alt": "Clear alpine lake mirroring steep evergreen-covered slopes with fallen logs in foreground"
+  },
+  "Fall": {
+   "img": "/prototype/media/articles/7631f2c5f1.webp",
+   "alt": "Low wooden dock extending into golden morning mist over calm water near evergreens"
+  },
+  "Winter": {
+   "img": "/prototype/media/articles/f586b2c12d.webp",
+   "alt": "Piles of driftwood blanketed in fresh white snow along a sunny blue shore"
+  },
+  "beaches": {
+   "img": "/prototype/media/articles/702aa57348.webp",
+   "alt": "Driftwood resting in front of calm bay water with sailboats and distant hills"
+  }
+ },
+ "photos": [
+  {
+   "img": "/prototype/media/articles/6e9fc6e510.webp",
+   "alt": "Bald eagle landing with wings raised on a floating log over calm inlet water"
+  },
+  {
+   "img": "/prototype/media/comox-valley/image3.jpg",
+   "alt": "Brooklyn Creek flowing beneath maples in autumn colors"
+  },
+  {
+   "img": "/prototype/media/articles/702aa57348.webp",
+   "alt": "Driftwood resting in front of calm bay water with sailboats and distant hills"
+  },
+  {
+   "img": "/prototype/media/comox-valley/image1.jpg",
+   "alt": "Chairlift towers above the mountains at sunset on Mount Washington"
+  },
+  {
+   "img": "/prototype/media/articles/7631f2c5f1.webp",
+   "alt": "Low wooden dock extending into golden morning mist over calm water near evergreens"
+  }
  ]
 }

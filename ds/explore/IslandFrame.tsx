@@ -63,13 +63,12 @@ export function IslandFrame({ regions, spots, island }: { regions: FrameRegion[]
                     <span>
                       <i aria-hidden />
                       {t.name}
-                      <small>No guide yet</small>
                     </span>
                   )}
                 </li>
               ))}
             </ul>
-            {r.towns.some((t) => !t.href) ? <p className="lm-none">{`No guide yet: ${r.towns.filter((t) => !t.href).map((t) => t.name).join(", ")}`}</p> : null}
+            {r.towns.some((t) => !t.href) ? <p className="lm-none">{`Also worth exploring: ${r.towns.filter((t) => !t.href).map((t) => t.name).join(", ")}`}</p> : null}
           </section>
         ))}
       </div>

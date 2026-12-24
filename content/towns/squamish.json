@@ -7,7 +7,7 @@
  "hero": {
   "img": "/prototype/media/squamish/image2.jpg",
   "alt": "The Stawamus Chief above the town and the Squamish River",
-    "caption": "The Stawamus Chief",
+  "caption": "The Stawamus Chief",
   "standfirst": "Squamish sits at the north end of Howe Sound, between Vancouver and Whistler, below the granite face of the Stawamus Chief."
  },
  "why": {
@@ -410,11 +410,98 @@
    "a": "Yes. Squamish is 45 minutes south of Whistler Blackcomb and is a more relaxed, budget-friendly base. From October 1 to March 31, winter tires are legally required on the Sea-to-Sky Highway."
   }
  ],
- "nearby": ["whistler", "vancouver"],
+ "nearby": [
+  "whistler",
+  "vancouver"
+ ],
  "sources": [
   "Top 15 Things to See and Do in Squamish.docx",
   "Best Hikes in Squamish.docx",
   "Mountain Biking in Squamish.docx",
   "Squamish - Sports Capital.docx"
+ ],
+ "go": {
+  "lede": "You do not need to be an expert hiker or climber to enjoy Squamish. There is enough here for a full day, a weekend or a longer outdoor trip.",
+  "reasons": [
+   {
+    "title": "Big views with little effort",
+    "text": "The Sea to Sky Gondola and the Sky Pilot Suspension Bridge look out over Howe Sound.",
+    "img": "/prototype/media/squamish/image3.jpg",
+    "alt": "A gondola cabin above Howe Sound"
+   },
+   {
+    "title": "The Stawamus Chief",
+    "text": "A granite peak above town, loved by hikers and climbers.",
+    "img": "/prototype/media/squamish/image27.jpg",
+    "alt": "A hiker climbing the bare granite of the Stawamus Chief"
+   },
+   {
+    "title": "Waterfalls and lakes",
+    "text": "Shannon Falls is a short walk from the highway, and Alice Lake has easy forest trails.",
+    "img": "/prototype/media/squamish/image22.jpg",
+    "alt": "A walker beside a mossy creek in the forest near Squamish"
+   },
+   {
+    "title": "Bald eagles in winter",
+    "text": "Eagles gather in Brackendale from late fall into winter.",
+    "img": "/prototype/media/squamish/image11.jpg",
+    "alt": "Two bald eagles perched on a log in a river"
+   }
+  ]
+ },
+ "bestFor": {
+  "Spring": "Hiking, climbing and waterfalls",
+  "Summer": "Kiteboarding, rafting and long days outside",
+  "Fall": "Biking and quieter trails",
+  "Winter": "Bald eagles and a base for Whistler Blackcomb"
+ },
+ "best": [
+  "Stawamus Chief",
+  "Ride the Sea to Sky Gondola",
+  "Shannon Falls Viewpoint",
+  "Alice Lake Four Lakes Trail",
+  "Garibaldi Lake",
+  "Visit Britannia Mine Museum"
+ ],
+ "getting": {
+  "text": "Squamish is on the Sea-to-Sky Highway, between Vancouver and Whistler.",
+  "ways": [
+   {
+    "icon": "car",
+    "term": "By car",
+    "value": "Drive the Sea-to-Sky Highway from Vancouver. It works as a day trip."
+   },
+   {
+    "icon": "route",
+    "term": "To Whistler",
+    "value": "Whistler Blackcomb is 45 minutes north."
+   }
+  ]
+ },
+ "photos": [
+  {
+   "img": "/prototype/media/squamish/image26.jpg",
+   "alt": "Kiteboarders on Howe Sound below forested slopes"
+  },
+  {
+   "img": "/prototype/media/squamish/image30.jpg",
+   "alt": "An alpine pond with snowy peaks behind"
+  },
+  {
+   "img": "/prototype/media/squamish/image25.jpg",
+   "alt": "A climber on a granite wall among trees"
+  },
+  {
+   "img": "/prototype/media/squamish/image32.jpg",
+   "alt": "Skiers on a bright snow slope"
+  },
+  {
+   "img": "/prototype/media/squamish/image24.jpg",
+   "alt": "A mountain biker in misty forest"
+  },
+  {
+   "img": "/prototype/media/squamish/image28.jpg",
+   "alt": "A windsurfer crossing Howe Sound"
+  }
  ]
 }

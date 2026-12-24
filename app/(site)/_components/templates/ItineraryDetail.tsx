@@ -63,7 +63,7 @@ export default function ItineraryDetail({ paces, photos, children }: { paces: { 
             </div>
           ))}
         </dl>
-        {p.intro.map((t, i) => (
+        {p.intro.filter((t) => t !== p.meta).map((t, i) => (
           <p key={i} className="text-neutral-800">{t}</p>
         ))}
       </div>

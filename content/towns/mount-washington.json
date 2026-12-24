@@ -191,8 +191,8 @@
    "places": [
     {
      "name": "Nordic Skiing at Raven Lodge",
-     "img": null,
-     "alt": null,
+     "img": "/prototype/media/articles/e91ab489a4.webp",
+     "alt": "Groomed snowy cross-country ski trail winding past evergreens toward peaks at pink dusk",
      "text": "Raven Lodge is the starting point for a network of well-groomed Nordic trails, suited to everyone from first-timers to seasoned skate skiers. The lodge has ski rentals, lessons, a lounge and a cafe, and its quiet setting looks out toward Strathcona Park.",
      "note": "Trail conditions change daily, so check the Nordic report before you go."
     },
@@ -448,5 +448,90 @@
   "https://www.mountwashington.ca/play/hiking/",
   "https://www.mountwashington.ca/play/ziptour/",
   "https://bcparks.ca/strathcona-park/"
+ ],
+ "go": {
+  "lede": "The feel is laid-back and unpretentious, with views over the Salish Sea on one side and Strathcona Provincial Park on the other.",
+  "reasons": [
+   {
+    "title": "Deep coastal snow",
+    "text": "One of the deepest snowpacks in North America, with skiing that often lasts into April.",
+    "img": "/prototype/media/mount-washington/image1.jpg",
+    "alt": "Snow-covered slopes and trees on Mount Washington under a blue sky"
+   },
+   {
+    "title": "More than skiing",
+    "text": "Nordic trails, snowshoeing, tubing and fat biking suit rest days, families and a slower pace.",
+    "img": "/prototype/media/articles/e91ab489a4.webp",
+    "alt": "Groomed snowy cross-country ski trail winding past evergreens toward peaks at pink dusk"
+   },
+   {
+    "title": "Alpine trails in summer",
+    "text": "Boardwalk loops and lake walks start at Paradise Meadows, with bigger Strathcona routes beyond.",
+    "img": "/prototype/media/mount-washington/image3.jpg",
+    "alt": "A wooden boardwalk crossing a subalpine meadow and pond"
+   },
+   {
+    "title": "Lifts that run in summer",
+    "text": "A scenic chairlift, a ZipTour and Vancouver Island's only lift-accessed bike park.",
+    "img": "/prototype/media/mount-washington/image2.jpg",
+    "alt": "An empty chairlift above forested valleys and distant mountains"
+   }
+  ]
+ },
+ "bestFor": {
+  "Spring": "Long days on the deepest snow",
+  "Summer": "Alpine hiking and the bike park",
+  "Fall": "Fall colors at Paradise Meadows",
+  "Winter": "Skiing, snowboarding and snowshoeing"
+ },
+ "best": [
+  "Paradise Meadows",
+  "Lake Helen Mackenzie",
+  "Forbidden Plateau",
+  "Mount Albert Edward",
+  {
+   "name": "Nordic Skiing at Raven Lodge",
+   "img": "/prototype/media/articles/e91ab489a4.webp",
+   "alt": "Groomed snowy cross-country ski trail winding past evergreens toward peaks at pink dusk",
+   "activity": "skiing"
+  },
+  "Scenic Chairlift Ride"
+ ],
+ "getting": {
+  "text": "The resort is above the Comox Valley, on the edge of Strathcona Provincial Park.",
+  "ways": [
+   {
+    "icon": "car",
+    "term": "By car",
+    "value": "About 30 minutes from the Comox Valley and 2 hours from the Nanaimo ferry terminals."
+   },
+   {
+    "icon": "plane",
+    "term": "By air",
+    "value": "Comox Valley Airport (YQQ) is 40 minutes away."
+   }
+  ]
+ },
+ "photos": [
+  {
+   "img": "/prototype/media/mount-washington/image6.jpg",
+   "alt": "A blue alpine lake below bare peaks"
+  },
+  {
+   "img": "/prototype/media/mount-washington/image5.jpg",
+   "alt": "A boardwalk across the meadows of Paradise Meadows"
+  },
+  {
+   "img": "/prototype/media/articles/e91ab489a4.webp",
+   "alt": "Groomed snowy cross-country ski trail winding past evergreens toward peaks at pink dusk"
+  },
+  {
+   "img": "/prototype/media/mount-washington/image4.jpg",
+   "alt": "A forest lake with driftwood on the shore"
+  },
+  {
+   "img": "/prototype/media/mount-washington/image2.jpg",
+   "alt": "Chairlift towers above the mountains at sunset"
+  }
  ]
 }

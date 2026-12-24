@@ -112,7 +112,7 @@
    },
    {
     "h": "Spring, March to May",
-    "p": "Quiet, with tours starting up again towards summer."
+    "p": "Quiet, with tours starting up again toward summer."
    }
   ]
  },
@@ -298,5 +298,47 @@
    "img": "/prototype/media/articles/b329340e7f.webp",
    "alt": "Backpack hiker crossing a narrow wooden suspension bridge in dense mossy coastal forest"
   }
- ]
+ ],
+ "go": {
+  "lede": "Larger and more practical than Telegraph Cove, Port McNeill works as a hub for several trips rather than one tour.",
+  "reasons": [
+   {
+    "title": "Whales in the straits",
+    "text": "The straits off town are home to orcas, humpbacks, dolphins and porpoises.",
+    "of": "whale-watching"
+   },
+   {
+    "title": "Fishing",
+    "text": "Sheltered waterways and open grounds for Chinook, coho, halibut and lingcod.",
+    "of": "fishing"
+   },
+   {
+    "title": "Grizzly bears",
+    "text": "Boat tours cross to the mainland inlets, where grizzlies feed along the shore.",
+    "of": "bear-watching"
+   }
+  ]
+ },
+ "bestFor": {
+  "Spring": "Quiet days before the season",
+  "Summer": "Whales, bears and salmon",
+  "Fall": "Wildlife with fewer people about",
+  "Winter": "The quietest months, for a stay by the water"
+ },
+ "best": 3,
+ "getting": {
+  "text": "Port McNeill is on the northeastern coast, between Telegraph Cove and Port Hardy.",
+  "ways": [
+   {
+    "icon": "car",
+    "term": "By car",
+    "value": "Drive north from Campbell River through Sayward and Woss."
+   },
+   {
+    "icon": "ferry",
+    "term": "By ferry",
+    "value": "Ferries connect the town with Malcolm Island and Alert Bay."
+   }
+  ]
+ }
 }

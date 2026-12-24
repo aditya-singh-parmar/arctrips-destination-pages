@@ -18,7 +18,7 @@ export const charter: Action = { label: "Find a fishing charter", href: SISTER_B
 
 /** "Stay in Tofino", "Stay on Vancouver Island", "Stay in the Okanagan". */
 export const placeName = (name: string) => (/^(Okanagan|Kootenay Rockies|Comox Valley|Cowichan Valley)/.test(name) ? `the ${name}` : name);
-export const inPlace = (name: string) => `${/Vancouver Island|Mainland/.test(name) ? "on" : "in"} ${placeName(name)}`;
+export const inPlace = (name: string) => `${/Vancouver Island|Mainland/.test(name) ? "on" : "in"} ${placeName(name).replace(/^The /, "the ")}`;
 export const stayAt = (name: string) => `Stay ${inPlace(name)}`;
 
 /** The buttons under a town's name. The west coast towns, where people come to go out on the water, get all four. */

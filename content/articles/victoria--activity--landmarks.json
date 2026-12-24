@@ -4,7 +4,7 @@
  "location": "victoria",
  "label": null,
  "title": "Victoria",
- "dek": "Victoria, the capital city of British Columbia, is known for its charming blend of old-world charm and modern beauty. The city boasts a rich history, with colonial-era buildings and lush gardens, making it a popular destination for those who love nature and culture. With its scenic harbor, mild climate, and vibrant arts scene, Victoria offers a peaceful yet exciting atmosphere for travelers looking to explore both history and outdoor adventures.",
+ "dek": "Victoria, the capital city of British Columbia, is known for its charming blend of old-world charm and modern beauty. The city boasts a rich history, with colonial-era buildings and lush gardens, making it a popular destination for those who love nature and culture.",
  "source": "Victoria - Agent Trek",
  "hero": {
   "src": "/prototype/media/articles/31e85df9d7.webp",
@@ -15,7 +15,11 @@
  "blocks": [
   {
    "type": "paragraph",
-   "text": "Victoria, the capital city of British Columbia, is known for its charming blend of old-world charm and modern beauty. The city boasts a rich history, with colonial-era buildings and lush gardens, making it a popular destination for those who love nature and culture. With its scenic harbor, mild climate, and vibrant arts scene, Victoria offers a peaceful yet exciting atmosphere for travelers looking to explore both history and outdoor adventures."
+   "text": "Victoria, the capital city of British Columbia, is known for its charming blend of old-world charm and modern beauty. The city boasts a rich history, with colonial-era buildings and lush gardens, making it a popular destination for those who love nature and culture."
+  },
+  {
+   "type": "paragraph",
+   "text": "With its scenic harbor, mild climate, and vibrant arts scene, Victoria offers a peaceful yet exciting atmosphere for travelers looking to explore both history and outdoor adventures."
   },
   {
    "type": "table",
@@ -153,8 +157,23 @@
    "text": "2. British Columbia Parliament Buildings"
   },
   {
+   "type": "figure",
+   "src": "/prototype/media/articles/259ec2fdf4.webp",
+   "w": 1200,
+   "h": 800,
+   "alt": "Stone BC Parliament Buildings behind rows of red and yellow blooming tulips in Victoria"
+  },
+  {
    "type": "paragraph",
-   "text": "The British Columbia Parliament Buildings are the city's premier architectural landmark, anchoring the Inner Harbour with a grand Neo-baroque presence that feels more like a European palace than a government office. While many historic sites in Victoria require a guided tour to appreciate, the Leg offers an immediate, high-impact visual experience the moment you step onto its sprawling front lawns. At the heart of the capital, you'll find a massive stone complex topped with a copper dome that has weathered to a regal green, complete with intricate stained glass, a gold-leafed rotunda, and a series of grand corridors that house the province's political history."
+   "text": "The British Columbia Parliament Buildings are the city's premier architectural landmark, anchoring the Inner Harbour with a grand Neo-baroque presence that feels more like a European palace than a government office."
+  },
+  {
+   "type": "paragraph",
+   "text": "While many historic sites in Victoria require a guided tour to appreciate, the Leg offers an immediate, high-impact visual experience the moment you step onto its sprawling front lawns."
+  },
+  {
+   "type": "paragraph",
+   "text": "At the heart of the capital, you'll find a massive stone complex topped with a copper dome that has weathered to a regal green, complete with intricate stained glass, a gold-leafed rotunda, and a series of grand corridors that house the province's political history."
   },
   {
    "type": "heading",
@@ -196,7 +215,7 @@
     "For the full experience: Weekdays between 9:00 AM and 4:30 PM when the buildings are fully open to the public and tours run frequently.",
     "For the atmosphere: Late afternoon, just before the sun sets, so you can see the stone glow in the golden hour and stay to watch the lights flicker on.",
     "For holiday spirit: Early December, when a massive Christmas tree is erected in the rotunda and local choirs often perform on the grand staircase.",
-    "Despite being over 130 years old, the buildings are remarkably accessible. There is a dedicated accessible entrance located on the side of the building (Belleville Street level).",
+    "Despite being over 125 years old, the buildings are remarkably accessible. There is a dedicated accessible entrance located on the side of the building (Belleville Street level).",
     "While there is no formal dress code for visitors, most people opt for casual chic. If you plan on dining in the Parliamentary Dining Room, avoid gym wear to fit the refined vibe.",
     "As the seat of power, the front lawn is a popular spot for rallies and public celebrations. Check the local news; you might stumble upon a vibrant cultural festival or a peaceful demonstration."
    ]
@@ -215,7 +234,11 @@
   },
   {
    "type": "paragraph",
-   "text": "Fairmont Empress is Victoria's luxury landmark, a grand Chateau-style hotel that has anchored the Inner Harbour since 1908. While many historic hotels feel like relics of the past, The Empress is a living legend of Edwardian architecture that has hosted royalty, celebrities, and dignitaries for over a century. It serves as the sophisticated centerpiece of British Columbia's capital, characterized by its iconic ivy-covered stone walls and a refined atmosphere that remains the gold standard for high-tea culture in North America."
+   "text": "Fairmont Empress is Victoria's luxury landmark, a grand Chateau-style hotel that has anchored the Inner Harbour since 1908. While many historic hotels feel like relics of the past, The Empress is a living legend of Edwardian architecture that has hosted royalty, celebrities, and dignitaries for over a century."
+  },
+  {
+   "type": "paragraph",
+   "text": "It serves as the sophisticated centerpiece of British Columbia's capital, characterized by its iconic ivy-covered stone walls and a refined atmosphere that remains the gold standard for high-tea culture in North America."
   },
   {
    "type": "heading",
@@ -242,7 +265,7 @@
     "While there is no strict tuxedo requirement, the hotel maintains a sophisticated vibe. For Afternoon Tea, smart casual is encouraged, think of it as an excuse to dress up for a special occasion.",
     "Don't leave without trying a cocktail made with their signature indigo-hued gin. It changes color when citrus is added and has become a global sensation, but tasting it at its birthplace is a unique Victoria ritual.",
     "Keep an eye out for heritage displays in the hallways. The hotel often features exhibits on its royal history and its role as a grand railway hotel for the Canadian Pacific Railway.",
-    "If you have your heart set on Afternoon Tea or a table at Q, book weeks (or even months) in advance. In 2026, it remains one of the most sought-after reservations in the city."
+    "If you have your heart set on Afternoon Tea or a table at Q, book weeks (or even months) in advance. It is one of the most sought-after reservations in the city."
    ]
   },
   {
@@ -275,7 +298,11 @@
   },
   {
    "type": "paragraph",
-   "text": "The Butchart Gardens is a 55-acre horticultural masterpiece that grew from a former limestone quarry. Known globally as a National Historic Site of Canada, it offers a lush, immersive experience where the rugged landscape of Brentwood Bay has been transformed into a series of themed paradises. It provides a world-class atmosphere characterized by its dramatic floral displays, cascading fountains, and meticulous landscaping that shifts with the seasons."
+   "text": "The Butchart Gardens is a 55-acre horticultural masterpiece that grew from a former limestone quarry. Known globally as a National Historic Site of Canada, it offers a lush, immersive experience where the rugged landscape of Brentwood Bay has been transformed into a series of themed paradises."
+  },
+  {
+   "type": "paragraph",
+   "text": "It provides a world-class atmosphere characterized by its dramatic floral displays, cascading fountains, and meticulous landscaping that shifts with the seasons."
   },
   {
    "type": "heading",
@@ -335,7 +362,11 @@
   },
   {
    "type": "paragraph",
-   "text": "Craigdarroch Castle is Victoria's historic mansion, a bonanza castle built by coal baron Robert Dunsmuir between 1887 and 1890. This four-story landmark is a masterclass in Gilded Age opulence, featuring 39 rooms filled with intricate woodwork and one of North America's finest collections of residential stained glass. Perched on a hill in the Rockland neighborhood, the 20,000-square-foot estate offers a vertical journey through Victorian luxury, culminating in a tower with 360-degree views of the city and the Olympic Mountains."
+   "text": "Craigdarroch Castle is Victoria's historic mansion, a bonanza castle built by coal baron Robert Dunsmuir between 1887 and 1890. This four-story landmark is a masterclass in Gilded Age opulence, featuring 39 rooms filled with intricate woodwork and one of North America's finest collections of residential stained glass."
+  },
+  {
+   "type": "paragraph",
+   "text": "Perched on a hill in the Rockland neighborhood, the 20,000-square-foot estate offers a vertical journey through Victorian luxury, culminating in a tower with 360-degree views of the city and the Olympic Mountains."
   },
   {
    "type": "heading",
@@ -378,7 +409,7 @@
     "For holiday splendor: December, when the rooms are decked out in traditional Victorian Christmas decor, complete with massive trees and period-accurate toys.",
     "You will be asked to wear shoe covers (provided) to protect the historic floors. Avoid wearing complicated boots that are hard to take off.",
     "Non-flash photography is encouraged, but tripods and selfie sticks are strictly prohibited inside the narrow rooms to protect the artifacts.",
-    "There is a free parking lot on-site for visitors, which is a rarity in Victoria. However, it can fill up quickly during peak hours (11:00 AM, 2:00 PM)."
+    "There is a free parking lot on-site for visitors, which is a rarity in Victoria. However, it can fill up quickly during peak hours (11:00 AM to 2:00 PM)."
    ]
   },
   {
@@ -455,7 +486,11 @@
   },
   {
    "type": "paragraph",
-   "text": "Victoria's Chinatown National Historic Site is Canada's oldest Chinatown and the destination for those seeking to walk through 19th-century history. While many modern Chinatowns have sprawled into sprawling commercial districts, Victoria's remains a remarkably preserved enclave of narrow alleys and vibrant heritage buildings. It serves as a living museum of the Chinese-Canadian experience, characterized by the iconic Gate of Harmonious Interest and the hidden courtyards that once housed a bustling community of merchants and residents."
+   "text": "Victoria's Chinatown National Historic Site is Canada's oldest Chinatown and the destination for those seeking to walk through 19th-century history. While many modern Chinatowns have sprawled into sprawling commercial districts, Victoria's remains a remarkably preserved enclave of narrow alleys and vibrant heritage buildings."
+  },
+  {
+   "type": "paragraph",
+   "text": "It serves as a living museum of the Chinese-Canadian experience, characterized by the iconic Gate of Harmonious Interest and the hidden courtyards that once housed a bustling community of merchants and residents."
   },
   {
    "type": "heading",
@@ -515,7 +550,15 @@
   },
   {
    "type": "paragraph",
-   "text": "Government House is Victoria's ceremonial estate, the official residence of the Lieutenant Governor and a 36-acre sanctuary of rare Garry Oak ecosystems and manicured gardens. While it serves as a high-profile venue for royal visits and state functions, the grounds are open to the public as a massive urban park that feels worlds away from the city. It is a masterclass in horticultural diversity, offering a seamless transition from formal English rose gardens to rugged, windswept viewpoints overlooking the Juan de Fuca Strait."
+   "text": "Government House is Victoria's ceremonial estate, the official residence of the Lieutenant Governor and a 36-acre sanctuary of rare Garry Oak ecosystems and manicured gardens."
+  },
+  {
+   "type": "paragraph",
+   "text": "While it serves as a high-profile venue for royal visits and state functions, the grounds are open to the public as a massive urban park that feels worlds away from the city."
+  },
+  {
+   "type": "paragraph",
+   "text": "It is a masterclass in horticultural diversity, offering a seamless transition from formal English rose gardens to rugged, windswept viewpoints overlooking the Juan de Fuca Strait."
   },
   {
    "type": "heading",
@@ -575,7 +618,15 @@
   },
   {
    "type": "paragraph",
-   "text": "Bastion Square is Victoria's historic plaza, a pedestrian-only square that marks the site of the original Fort Victoria. While many urban squares feel like modern thoroughfares, Bastion Square retains a hauntingly beautiful Old World atmosphere, characterized by its gas-lamp-style lighting and the grand Victorian architecture of the former law courts. It serves as a social and cultural anchor for the city, bridging the gap between the bustling Inner Harbour and the historic commerce of Government Street."
+   "text": "Bastion Square is Victoria's historic plaza, a pedestrian-only square that marks the site of the original Fort Victoria."
+  },
+  {
+   "type": "paragraph",
+   "text": "While many urban squares feel like modern thoroughfares, Bastion Square retains a hauntingly beautiful Old World atmosphere, characterized by its gas-lamp-style lighting and the grand Victorian architecture of the former law courts."
+  },
+  {
+   "type": "paragraph",
+   "text": "It serves as a social and cultural anchor for the city, bridging the gap between the bustling Inner Harbour and the historic commerce of Government Street."
   },
   {
    "type": "heading",
@@ -635,7 +686,11 @@
   },
   {
    "type": "paragraph",
-   "text": "Beacon Hill Park is Victoria's urban greenspace, a 200-acre landscape that serves as the backyard of the capital city. While many city parks are just a patch of grass, Beacon Hill is a diverse ecosystem of Garry Oak meadows, manicured floral gardens, and rugged coastline. It offers an immediate escape from the downtown bustle, providing a sanctuary where you can transition from watching a cricket match on a traditional pitch to standing at the Mile 0 marker of the Trans-Canada Highway in a single afternoon."
+   "text": "Beacon Hill Park is Victoria's urban greenspace, a 200-acre landscape that serves as the backyard of the capital city. While many city parks are just a patch of grass, Beacon Hill is a diverse ecosystem of Garry Oak meadows, manicured floral gardens, and rugged coastline."
+  },
+  {
+   "type": "paragraph",
+   "text": "It offers an immediate escape from the downtown bustle, providing a sanctuary where you can transition from watching a cricket match on a traditional pitch to standing at the Mile 0 marker of the Trans-Canada Highway in a single afternoon."
   },
   {
    "type": "heading",
@@ -661,7 +716,7 @@
    "items": [
     "Don't be surprised if you hear a loud, piercing cry, the park is home to a famous population of free-roaming peacocks. They are most active (and vocal) near the petting zoo and the central fountains.",
     "On the southwest corner of the park, you'll find the Terry Fox statue and the Mile 0 monument. It's a must-visit photo spot marking the official start of the 8,000km highway that spans the country.",
-    "If you are driving through the park, be aware of the extremely low speed limits and the frequent presence of pedestrians and wildlife. In 2026, many of the park's interior roads remain pedestrian-focused or restricted to local traffic to maintain the quiet atmosphere.",
+    "If you are driving through the park, be aware of the extremely low speed limits and the frequent presence of pedestrians and wildlife. Many of the park's interior roads remain pedestrian-focused or restricted to local traffic to maintain the quiet atmosphere.",
     "For a touch of old-world charm, check the schedule at the Beacon Hill Cricket Club. Watching a match on a sunny Saturday afternoon is a classic Victorian experience."
    ]
   },
@@ -700,7 +755,15 @@
   },
   {
    "type": "paragraph",
-   "text": "The Royal BC Museum is Victoria's premier cultural institution, a world-class facility that brings the natural and human history of British Columbia to life. It is an immersive environment where you can walk through a replica 19th-century town, stand beneath a towering Woolly Mammoth, and explore the deep traditions of Indigenous cultures. It serves as the province's memory bank, located directly across from the Parliament Buildings, and offers a high-impact educational journey that spans millions of years."
+   "text": "The Royal BC Museum is Victoria's premier cultural institution, a world-class facility that brings the natural and human history of British Columbia to life."
+  },
+  {
+   "type": "paragraph",
+   "text": "It is an immersive environment where you can walk through a replica 19th-century town, stand beneath a towering Woolly Mammoth, and explore the deep traditions of Indigenous cultures."
+  },
+  {
+   "type": "paragraph",
+   "text": "It serves as the province's memory bank, located directly across from the Parliament Buildings, and offers a high-impact educational journey that spans millions of years."
   },
   {
    "type": "heading",
@@ -760,7 +823,15 @@
   },
   {
    "type": "paragraph",
-   "text": "Christ Church Cathedral is Victoria's Anglican landmark, a soaring 20th-century masterpiece that serves as one of Canada's largest cathedrals. The Cathedral has a grand display of Gothic architecture, featuring massive stone walls, a world-class pipe organ, and an interior that feels like a quiet sanctuary in the heart of the city. It serves as both a vibrant community hub and a historic monument, known for its incredible acoustics and its role as a spiritual anchor for the province."
+   "text": "Christ Church Cathedral is Victoria's Anglican landmark, a soaring 20th-century masterpiece that serves as one of Canada's largest cathedrals."
+  },
+  {
+   "type": "paragraph",
+   "text": "The Cathedral has a grand display of Gothic architecture, featuring massive stone walls, a world-class pipe organ, and an interior that feels like a quiet sanctuary in the heart of the city."
+  },
+  {
+   "type": "paragraph",
+   "text": "It serves as both a vibrant community hub and a historic monument, known for its incredible acoustics and its role as a spiritual anchor for the province."
   },
   {
    "type": "heading",
@@ -807,7 +878,11 @@
   },
   {
    "type": "paragraph",
-   "text": "Carr House National Historic Site is Victoria's heritage landmark dedicated to the life of Emily Carr, one of Canada's most significant painters and authors. A beautifully preserved example of Italianate architecture, this 1863 residence was Carr's childhood home and remains a powerful portal into the Victorian era that shaped her unconventional spirit. It serves as both a museum and a cultural hub, nestled in the historic James Bay neighborhood just steps away from Beacon Hill Park."
+   "text": "Carr House National Historic Site is Victoria's heritage landmark dedicated to the life of Emily Carr, one of Canada's most significant painters and authors."
+  },
+  {
+   "type": "paragraph",
+   "text": "A beautifully preserved example of Italianate architecture, this 1863 residence was Carr's childhood home and remains a powerful portal into the Victorian era that shaped her unconventional spirit. It serves as both a museum and a cultural hub, nestled in the historic James Bay neighborhood just steps away from Beacon Hill Park."
   },
   {
    "type": "heading",
@@ -867,7 +942,15 @@
   },
   {
    "type": "paragraph",
-   "text": "Hatley Park National Historic Site is Victoria's Edwardian estate, a sprawling 565-acre sanctuary that serves as one of the most complete and intact examples of an early 20th-century bonanza property. Built for coal baron James Dunsmuir, the estate is centered around the majestic Hatley Castle, a 40-room stone mansion that looks so much like a cinematic fantasy it has served as the filming location for the X-Men film series. It offers a stunning blend of architectural grandeur and ecological diversity, ranging from formal heritage gardens to old-growth forests and saltwater marshes."
+   "text": "Hatley Park National Historic Site is Victoria's Edwardian estate, a sprawling 565-acre sanctuary that serves as one of the most complete and intact examples of an early 20th-century bonanza property."
+  },
+  {
+   "type": "paragraph",
+   "text": "Built for coal baron James Dunsmuir, the estate is centered around the majestic Hatley Castle, a 40-room stone mansion that looks so much like a cinematic fantasy it has served as the filming location for the X-Men film series."
+  },
+  {
+   "type": "paragraph",
+   "text": "It offers a stunning blend of architectural grandeur and ecological diversity, ranging from formal heritage gardens to old-growth forests and saltwater marshes."
   },
   {
    "type": "heading",
@@ -927,7 +1010,11 @@
   },
   {
    "type": "paragraph",
-   "text": "Fan Tan Alley is a record-breaking destination known as the narrowest street in Canada. While it originated in the 19th century as a hub for gambling and opium dens within Victoria's Chinatown National Historic Site, it has transformed into a vibrant, high-character micro-district. Measuring only 0.9 meters (about 3 feet) at its tightest point, the alley offers an immediate sense of intrigue, with red-brick walls that seem to lean inward, housing a curated collection of local boutiques and art galleries."
+   "text": "Fan Tan Alley is a record-breaking destination known as the narrowest street in Canada. While it originated in the 19th century as a hub for gambling and opium dens within Victoria's Chinatown National Historic Site, it has transformed into a vibrant, high-character micro-district."
+  },
+  {
+   "type": "paragraph",
+   "text": "Measuring only 0.9 meters (about 3 feet) at its tightest point, the alley offers an immediate sense of intrigue, with red-brick walls that seem to lean inward, housing a curated collection of local boutiques and art galleries."
   },
   {
    "type": "heading",
@@ -951,7 +1038,7 @@
   {
    "type": "list",
    "items": [
-    "Because it is so narrow, the alley can feel quite cramped during peak tourist hours (11:00 AM, 3:00 PM). Arrive right at 10:00 AM when the shops open to enjoy the space without the shoulder-to-shoulder crowds.",
+    "Because it is so narrow, the alley can feel quite cramped during peak tourist hours (11:00 AM to 3:00 PM). Arrive right at 10:00 AM when the shops open to enjoy the space without the shoulder-to-shoulder crowds.",
     "The alley runs between Fisgard Street and Pandora Avenue. Most people enter from Fisgard, but starting at the Pandora side often provides a slightly quieter entry point.",
     "While the alley itself is a public thoroughfare, the individual shops typically close by 5:00 PM or 6:00 PM. After hours, the gates at either end are often locked for security, so plan your visit for the daytime.",
     "To understand the depth of the area, look for the interpretive plaques near the Fisgard entrance that explain the alley's transition from a restricted zone to a celebrated historic landmark.",
@@ -975,7 +1062,15 @@
   },
   {
    "type": "paragraph",
-   "text": "St. Andrew's Cathedral is Victoria's Catholic landmark, a stunning example of High Victorian Gothic architecture that has served as the seat of the Diocese of Victoria since 1892. While the city's skyline has modernized around it, the cathedral remains a dramatic presence with its asymmetrical towers and intricate brickwork, modeled after the medieval churches of Europe. It serves as a spiritual and architectural sanctuary in the heart of the downtown core, offering a high-impact interior that contrasts the busy commercial streets outside."
+   "text": "St. Andrew's Cathedral is Victoria's Catholic landmark, a stunning example of High Victorian Gothic architecture that has served as the seat of the Diocese of Victoria since 1892."
+  },
+  {
+   "type": "paragraph",
+   "text": "While the city's skyline has modernized around it, the cathedral remains a dramatic presence with its asymmetrical towers and intricate brickwork, modeled after the medieval churches of Europe."
+  },
+  {
+   "type": "paragraph",
+   "text": "It serves as a spiritual and architectural sanctuary in the heart of the downtown core, offering a high-impact interior that contrasts the busy commercial streets outside."
   },
   {
    "type": "heading",
@@ -1027,7 +1122,11 @@
   },
   {
    "type": "paragraph",
-   "text": "The Scenic Marine Route in Victoria offers one of the most breathtaking drives along Vancouver Island's southern coast. Stretching from the Inner Harbour through the posh neighborhoods of Oak Bay and up toward the Saanich Peninsula, this route offers an immediate connection to the Pacific Ocean. While many coastal drives are obscured by trees or buildings, the Marine Route provides unobstructed, 360-degree views of the Olympic Mountains and the Salish Sea, making it the ultimate way to see Victoria's wild side without ever leaving the comfort of your car."
+   "text": "The Scenic Marine Route in Victoria offers one of the most breathtaking drives along Vancouver Island's southern coast. Stretching from the Inner Harbour through the posh neighborhoods of Oak Bay and up toward the Saanich Peninsula, this route offers an immediate connection to the Pacific Ocean."
+  },
+  {
+   "type": "paragraph",
+   "text": "While many coastal drives are obscured by trees or buildings, the Marine Route provides unobstructed, 360-degree views of the Olympic Mountains and the Salish Sea, making it the ultimate way to see Victoria's wild side without ever leaving the comfort of your car."
   },
   {
    "type": "heading",
@@ -1147,7 +1246,11 @@
   },
   {
    "type": "paragraph",
-   "text": "Abkhazi Garden, a 1.4-acre heritage estate, is a hidden gem in Victoria, offering a peaceful escape with its stunning blend of natural beauty and rich history. This place's history dates back to 1946 when Prince and Princess Abkhazi, exiled from Russia, began creating the garden, transforming a rough landscape into a beautiful space over decades. The garden is known for its unique design, combining traditional European garden elements with the wild charm of the Pacific Northwest."
+   "text": "Abkhazi Garden, a 1.4-acre heritage estate, is a hidden gem in Victoria, offering a peaceful escape with its stunning blend of natural beauty and rich history."
+  },
+  {
+   "type": "paragraph",
+   "text": "This place's history dates back to 1946 when Prince and Princess Abkhazi, exiled from Russia, began creating the garden, transforming a rough landscape into a beautiful space over decades. The garden is known for its unique design, combining traditional European garden elements with the wild charm of the Pacific Northwest."
   },
   {
    "type": "heading",
@@ -1207,7 +1310,11 @@
   },
   {
    "type": "paragraph",
-   "text": "Dallas Road Beach is a rugged stretch of shoreline that serves as the city's favorite outdoor social hub. While many beaches are tucked-away coves, this beach is actually a series of pebbly inlets and rocky outcrops linked by the iconic 4km Dallas Road waterfront path. It offers an immediate connection to the wild Salish Sea, providing a high-energy atmosphere where you can watch paragliders soar from the bluffs, kite surfers battle the waves, and cruise ships glide toward the horizon against the backdrop of the snow-capped Olympic Mountains."
+   "text": "Dallas Road Beach is a rugged stretch of shoreline that serves as the city's favorite outdoor social hub. While many beaches are tucked-away coves, this beach is actually a series of pebbly inlets and rocky outcrops linked by the iconic 4km Dallas Road waterfront path."
+  },
+  {
+   "type": "paragraph",
+   "text": "It offers an immediate connection to the wild Salish Sea, providing a high-energy atmosphere where you can watch paragliders soar from the bluffs, kite surfers battle the waves, and cruise ships glide toward the horizon against the backdrop of the snow-capped Olympic Mountains."
   },
   {
    "type": "heading",
@@ -1267,7 +1374,11 @@
   },
   {
    "type": "paragraph",
-   "text": "Mount Tolmie Park is a 45-acre hilltop sanctuary that serves as the city's premier 360-degree lookout. While many local peaks require a grueling trek, this mountain is actually a highly accessible municipal park that allows you to drive or walk to the very top. It offers an immediate, panoramic connection to the Greater Victoria landscape, providing a serene atmosphere where you can watch the city transition from day to night against a massive backdrop of the Olympic Mountains, the San Juan Islands, and the distant, snowy peak of Mount Baker."
+   "text": "Mount Tolmie Park is a 45-acre hilltop sanctuary that serves as the city's premier 360-degree lookout. While many local peaks require a grueling trek, this mountain is actually a highly accessible municipal park that allows you to drive or walk to the very top."
+  },
+  {
+   "type": "paragraph",
+   "text": "It offers an immediate, panoramic connection to the Greater Victoria landscape, providing a serene atmosphere where you can watch the city transition from day to night against a massive backdrop of the Olympic Mountains, the San Juan Islands, and the distant, snowy peak of Mount Baker."
   },
   {
    "type": "heading",
@@ -1327,7 +1438,11 @@
   },
   {
    "type": "paragraph",
-   "text": "Clover Point Park is a 10-acre promontory that serves as the city's waterfront viewing platform. While much of the Dallas Road shoreline is defined by high bluffs, this low-lying point juts out directly into the Strait of Juan de Fuca, offering an immediate, front-row seat to the Salish Sea. It provides a high-energy atmosphere where the wind is a constant companion, attracting kite flyers and paragliders who paint the sky with color against a massive backdrop of the Olympic Mountains."
+   "text": "Clover Point Park is a 10-acre promontory that serves as the city's waterfront viewing platform. While much of the Dallas Road shoreline is defined by high bluffs, this low-lying point juts out directly into the Strait of Juan de Fuca, offering an immediate, front-row seat to the Salish Sea."
+  },
+  {
+   "type": "paragraph",
+   "text": "It provides a high-energy atmosphere where the wind is a constant companion, attracting kite flyers and paragliders who paint the sky with color against a massive backdrop of the Olympic Mountains."
   },
   {
    "type": "heading",
@@ -1387,7 +1502,11 @@
   },
   {
    "type": "paragraph",
-   "text": "Westsong Walkway is a 3km seaside passage that serves as Victoria's premier harbor-side stroll. While the Dallas Road bluffs offer rugged ocean views, the Westsong (also known as the Songhees Walkway) provides an intimate, winding tour of the working harbor. It offers a refined and peaceful atmosphere where the path hugs the shoreline of the Songhees Peninsula, allowing you to watch the delicate dance of colorful harbor ferries and seaplanes against the sophisticated backdrop of the Fairmont Empress and the Parliament Buildings."
+   "text": "Westsong Walkway is a 3km seaside passage that serves as Victoria's premier harbor-side stroll. While the Dallas Road bluffs offer rugged ocean views, the Westsong (also known as the Songhees Walkway) provides an intimate, winding tour of the working harbor."
+  },
+  {
+   "type": "paragraph",
+   "text": "It offers a refined and peaceful atmosphere where the path hugs the shoreline of the Songhees Peninsula, allowing you to watch the delicate dance of colorful harbor ferries and seaplanes against the sophisticated backdrop of the Fairmont Empress and the Parliament Buildings."
   },
   {
    "type": "heading",
@@ -1447,7 +1566,15 @@
   },
   {
    "type": "paragraph",
-   "text": "Thunderbird Park is Victoria's outdoor gallery of Indigenous monumental art, a small but high-impact urban space that serves as a powerful tribute to the living cultures of the First Nations of the Pacific Northwest. Established in 1941 to preserve the region's carving traditions, the park is characterized by its dramatic collection of totem poles and the iconic Wawadit'la (Mungo Martin House), a traditional Kwakwaka'wakw big house. It offers a solemn and respectful atmosphere nestled between the Royal BC Museum and the historic Helmcken House, creating a unique intersection of natural history and colonial architecture."
+   "text": "Thunderbird Park is Victoria's outdoor gallery of Indigenous monumental art, a small but high-impact urban space that serves as a powerful tribute to the living cultures of the First Nations of the Pacific Northwest."
+  },
+  {
+   "type": "paragraph",
+   "text": "Established in 1941 to preserve the region's carving traditions, the park is characterized by its dramatic collection of totem poles and the iconic Wawadit'la (Mungo Martin House), a traditional Kwakwaka'wakw big house."
+  },
+  {
+   "type": "paragraph",
+   "text": "It offers a solemn and respectful atmosphere nestled between the Royal BC Museum and the historic Helmcken House, creating a unique intersection of natural history and colonial architecture."
   },
   {
    "type": "heading",
@@ -1512,7 +1639,15 @@
   },
   {
    "type": "paragraph",
-   "text": "Market Square is Victoria's historic shopping destination, a vibrant open-air courtyard carved out of 19th-century brick warehouses. While newer malls offer modern convenience, this site provides a tangible connection to the city's boomtown past, with three levels of independent boutiques and eateries encircling a sun-drenched central square. It offers a relaxed yet energetic atmosphere in the heart of Old Town, characterized by its original ironwork, hidden staircases, and one of the best people-watching spots in the city."
+   "text": "Market Square is Victoria's historic shopping destination, a vibrant open-air courtyard carved out of 19th-century brick warehouses."
+  },
+  {
+   "type": "paragraph",
+   "text": "While newer malls offer modern convenience, this site provides a tangible connection to the city's boomtown past, with three levels of independent boutiques and eateries encircling a sun-drenched central square."
+  },
+  {
+   "type": "paragraph",
+   "text": "It offers a relaxed yet energetic atmosphere in the heart of Old Town, characterized by its original ironwork, hidden staircases, and one of the best people-watching spots in the city."
   },
   {
    "type": "heading",
@@ -1536,7 +1671,7 @@
   {
    "type": "list",
    "items": [
-    "The square is accessible through several narrow brick alleyways from Johnson, Pandora, and Store Streets..",
+    "The square is accessible through several narrow brick alleyways from Johnson, Pandora, and Store Streets.",
     "The open-air nature of the courtyard makes it a favorite spot for locals with pets. Many of the individual shops are also pet-friendly, though it's always polite to ask before bringing a four-legged friend inside.",
     "While the shops are covered by the historic overhangs, the central square is fully exposed. If it's raining, you can still browse the boutiques, but you'll want to move to the indoor sections of the adjacent buildings for dining.",
     "Market Square is directly connected to Fan Tan Alley, making it easy to combine a visit with a tour of North America's narrowest street and the surrounding Chinatown district."
@@ -1572,7 +1707,15 @@
   },
   {
    "type": "paragraph",
-   "text": "Victoria Bug Zoo is Victoria's interactive insectarium, a two-room mini-zoo that houses an incredible collection of live tropical insects from around the world. While larger zoos focus on mammals, this site provides an intimate, up-close look at the planet's smallest giants, from giant walking sticks to glow-in-the-dark scorpions. It offers a high-energy and educational atmosphere in the heart of downtown, characterized by its hands-on philosophy and some of the most enthusiastic guides in the city."
+   "text": "Victoria Bug Zoo is Victoria's interactive insectarium, a two-room mini-zoo that houses an incredible collection of live tropical insects from around the world."
+  },
+  {
+   "type": "paragraph",
+   "text": "While larger zoos focus on mammals, this site provides an intimate, up-close look at the planet's smallest giants, from giant walking sticks to glow-in-the-dark scorpions."
+  },
+  {
+   "type": "paragraph",
+   "text": "It offers a high-energy and educational atmosphere in the heart of downtown, characterized by its hands-on philosophy and some of the most enthusiastic guides in the city."
   },
   {
    "type": "heading",
@@ -1622,7 +1765,11 @@
   },
   {
    "type": "paragraph",
-   "text": "Government Street is Victoria's grand boulevard, serving as the city's primary pedestrian artery and cultural showcase. While other streets are purely commercial, this historic thoroughfare acts as a ceremonial link between the Inner Harbour and the heart of Old Town. It offers a sophisticated and lively atmosphere characterized by its meticulously preserved 19th-century architecture, hanging flower baskets, and a high concentration of heritage businesses that define the classic Victoria experience."
+   "text": "Government Street is Victoria's grand boulevard, serving as the city's primary pedestrian artery and cultural showcase. While other streets are purely commercial, this historic thoroughfare acts as a ceremonial link between the Inner Harbour and the heart of Old Town."
+  },
+  {
+   "type": "paragraph",
+   "text": "It offers a sophisticated and lively atmosphere characterized by its meticulously preserved 19th-century architecture, hanging flower baskets, and a high concentration of heritage businesses that define the classic Victoria experience."
   },
   {
    "type": "heading",
@@ -1672,7 +1819,11 @@
   },
   {
    "type": "paragraph",
-   "text": "Ogden Point Terminal is a massive 30-acre facility that serves as the city's primary gateway for international cruise ships. While much of the waterfront is dedicated to leisure, this site provides a fascinating glimpse into the city's maritime industry and global connections. It offers a high-energy, bustling atmosphere where thousands of visitors arrive daily during the summer months, creating a vibrant entry point characterized by its massive concrete piers, colorful murals, and the iconic breakwater walk that extends deep into the ocean."
+   "text": "Ogden Point Terminal is a massive 30-acre facility that serves as the city's primary gateway for international cruise ships. While much of the waterfront is dedicated to leisure, this site provides a fascinating glimpse into the city's maritime industry and global connections."
+  },
+  {
+   "type": "paragraph",
+   "text": "It offers a high-energy, bustling atmosphere where thousands of visitors arrive daily during the summer months, creating a vibrant entry point characterized by its massive concrete piers, colorful murals, and the iconic breakwater walk that extends deep into the ocean."
   },
   {
    "type": "heading",
@@ -1698,7 +1849,7 @@
    "items": [
     "The breakwater is a favorite for local power walkers and photographers. Reviewers often suggest heading to the very end to reach the lighthouse, which provides an unobstructed view of the Olympic Mountains and the Victoria skyline.",
     "Take the time to read the interpretive signs near the murals. They provide essential context on the collaboration between the Greater Victoria Harbour Authority and local Indigenous artists to turn a piece of industrial infrastructure into a cultural landmark.",
-    "Located right at the entrance to the terminal, this local favorite offers a patio with a front-row seat to the action. It's the premier spot for a local craft beer or coffee after you've finished your walk along the sea wall.",
+    "The Breakwater Bistro, right at the entrance to the terminal, offers a patio with a front-row seat to the action. It's the premier spot for a local craft beer or coffee after you've finished your walk along the sea wall.",
     "The breakwater is lined with modern lighting that makes it safe and beautiful for a nighttime stroll. The glow of the path against the dark water creates one of the most serene evening atmospheres in the city.",
     "For wildlife sighting, visit on late afternoon during a rising tide. It is very common to see harbor seals playing near the piers or river otters scurrying along the lower rocks of the breakwater.",
     "Because the terminal faces west, it offers a dramatic perspective of the sun dipping behind the Esquimalt peninsula, often silhouetting the docked ships in brilliant orange and pink.",
@@ -1721,7 +1872,15 @@
   },
   {
    "type": "paragraph",
-   "text": "Cattle Point Urban Star Park is a scenic promontory in the Oak Bay neighborhood designated as one of only a handful of Urban Star Parks in Canada. While most coastal lookouts are designed for daytime vistas, this site is a carefully protected dark-sky refuge, offering an immediate connection to the cosmos without the interference of heavy city light pollution. It provides a serene and contemplative atmosphere, characterized by its rugged rocky shoreline, expansive meadows, and an unobstructed 270-degree view of the Salish Sea and the night sky."
+   "text": "Cattle Point Urban Star Park is a scenic promontory in the Oak Bay neighborhood designated as one of only a handful of Urban Star Parks in Canada."
+  },
+  {
+   "type": "paragraph",
+   "text": "While most coastal lookouts are designed for daytime vistas, this site is a carefully protected dark-sky refuge, offering an immediate connection to the cosmos without the interference of heavy city light pollution."
+  },
+  {
+   "type": "paragraph",
+   "text": "It provides a serene and contemplative atmosphere, characterized by its rugged rocky shoreline, expansive meadows, and an unobstructed 270-degree view of the Salish Sea and the night sky."
   },
   {
    "type": "heading",
@@ -1781,7 +1940,11 @@
   },
   {
    "type": "paragraph",
-   "text": "Save-On-Foods Memorial Centre is a state-of-the-art 7,000-seat facility that serves as the heartbeat of the city's major event scene. Built on the site of the historic Victoria Memorial Arena (the Barn on Blanshard), this modern venue is the home ice for the Victoria Royals of the Western Hockey League. It offers a high-energy, electric atmosphere where fans gather for everything from heavy-hitting hockey games and world-class concerts to figure skating championships and community trade shows."
+   "text": "Save-On-Foods Memorial Centre is a state-of-the-art 7,000-seat facility that serves as the heartbeat of the city's major event scene. Built on the site of the historic Victoria Memorial Arena (the Barn on Blanshard), this modern venue is the home ice for the Victoria Royals of the Western Hockey League."
+  },
+  {
+   "type": "paragraph",
+   "text": "It offers a high-energy, electric atmosphere where fans gather for everything from heavy-hitting hockey games and world-class concerts to figure skating championships and community trade shows."
   },
   {
    "type": "heading",
@@ -1805,7 +1968,7 @@
   {
    "type": "list",
    "items": [
-    "As of early 2024, the venue has moved to a cashless system. Ensure you have a debit or credit card ready for all concession and merchandise purchases.",
+    "The venue is cashless. Ensure you have a debit or credit card ready for all concession and merchandise purchases.",
     "Like many major venues, the Memorial Centre has a strict no-entry policy. Once you scan your ticket and enter, you cannot leave and return, so make sure you have everything you need from your car before heading to the gates.",
     "Avoid bringing large bags. To speed up security, only small purses are permitted; backpacks and oversized bags will be turned away at the door and must be returned to your vehicle.",
     "Security requires all water bottles to be emptied before entry. While there are limited refill stations (primarily near Gate 3), you can often ask for a cup of water at quieter concession stands to stay hydrated during a long event."
@@ -1841,7 +2004,15 @@
   },
   {
    "type": "paragraph",
-   "text": "The Bay Centre is Victoria's premier urban shopping destination, an architecturally striking multi-level mall that occupies an entire city block in the heart of the central business district. This center is a sophisticated vertical experience, blending a modern retail environment with the historic charm of Government and Douglas Streets. It offers a climate-controlled sanctuary for over 7 million guests a year, providing a diverse atmosphere where international brands like Hudson's Bay and Winners coexist with unique local boutiques and one of the city's most scenic food terraces."
+   "text": "The Bay Centre is Victoria's premier urban shopping destination, an architecturally striking multi-level mall that occupies an entire city block in the heart of the central business district."
+  },
+  {
+   "type": "paragraph",
+   "text": "This center is a sophisticated vertical experience, blending a modern retail environment with the historic charm of Government and Douglas Streets."
+  },
+  {
+   "type": "paragraph",
+   "text": "It offers a climate-controlled sanctuary for over 7 million guests a year, providing a diverse atmosphere where international brands like Winners coexist with unique local boutiques and one of the city's most scenic food terraces."
   },
   {
    "type": "heading",
@@ -1871,7 +2042,7 @@
     "For those driving electric, the parkade features several free charging stations. They are popular and operate on a first-come, first-served basis, so aim for an early morning arrival if you need a boost.",
     "This is the city's go-to spot when the Victoria mist turns into a downpour.",
     "Between 11:30 AM and 1:30 PM, the Food Terrace is the social hub for downtown office workers, providing a high-energy, authentic local atmosphere.",
-    "Visiting during holidays from late November through December is non-negotiable. Between the Festival of Trees and the elaborate window displays at the Hudson's Bay department store, it is arguably the most festive indoor space in the city.",
+    "Visiting during holidays from late November through December is non-negotiable. With the Festival of Trees, it is arguably the most festive indoor space in the city.",
     "The entrance to the underground parkade is located on View Street. Note that the parkade typically closes at 10:00 PM, so ensure you retrieve your vehicle before the gates lock for the night.",
     "High-quality public washrooms, baby-changing stations, and nursing rooms are located on the fourth floor near the Food Terrace. There is also a Service Canada office located on the upper level for those needing federal services.",
     "The mall is fully equipped with multiple elevators and escalators, making all four levels easily accessible for wheelchairs, walkers, and strollers. Designated accessible parking spots are located near the parkade elevators."

@@ -35,19 +35,68 @@
    "text": "Best Places to Visit in BC at a Glance"
   },
   {
-   "type": "list",
-   "items": [
-    "Vancouver: best for: City attractions and food; suggested stay: 3 to 4 nights",
-    "Victoria: best for: Gardens, history and whale watching; suggested stay: 2 to 3 nights",
-    "Tofino: best for: Beaches, surfing and storm watching; suggested stay: 3 to 4 nights",
-    "Ucluelet: best for: Fishing, coastal trails and wildlife; suggested stay: 3 to 4 nights",
-    "Whistler: best for: Skiing and mountain adventures; suggested stay: 3 to 4 nights",
-    "Squamish: best for: Hiking and outdoor activities; suggested stay: 1 to 2 nights",
-    "Okanagan Valley: best for: Wineries, lakes and summer holidays; suggested stay: 4 to 5 nights",
-    "Kootenay Rockies: best for: Mountains, hot springs and road trips; suggested stay: 5 to 7 nights",
-    "Sunshine Coast: best for: Coastal villages and kayaking; suggested stay: 3 to 4 nights",
-    "Gulf Islands: best for: Quiet island getaways; suggested stay: 2 to 4 nights",
-    "Northern BC: best for: Remote wilderness and wildlife; suggested stay: 7 to 14 nights"
+   "type": "table",
+   "head": [
+    "",
+    "Best for",
+    "Suggested stay"
+   ],
+   "rows": [
+    [
+     "Vancouver",
+     "City attractions and food",
+     "3 to 4 nights"
+    ],
+    [
+     "Victoria",
+     "Gardens, history and whale watching",
+     "2 to 3 nights"
+    ],
+    [
+     "Tofino",
+     "Beaches, surfing and storm watching",
+     "3 to 4 nights"
+    ],
+    [
+     "Ucluelet",
+     "Fishing, coastal trails and wildlife",
+     "3 to 4 nights"
+    ],
+    [
+     "Whistler",
+     "Skiing and mountain adventures",
+     "3 to 4 nights"
+    ],
+    [
+     "Squamish",
+     "Hiking and outdoor activities",
+     "1 to 2 nights"
+    ],
+    [
+     "Okanagan Valley",
+     "Wineries, lakes and summer holidays",
+     "4 to 5 nights"
+    ],
+    [
+     "Kootenay Rockies",
+     "Mountains, hot springs and road trips",
+     "5 to 7 nights"
+    ],
+    [
+     "Sunshine Coast",
+     "Coastal villages and kayaking",
+     "3 to 4 nights"
+    ],
+    [
+     "Gulf Islands",
+     "Quiet island getaways",
+     "2 to 4 nights"
+    ],
+    [
+     "Northern BC",
+     "Remote wilderness and wildlife",
+     "7 to 14 nights"
+    ]
    ]
   },
   {
@@ -114,7 +163,7 @@
    "src": "/prototype/media/articles/eb969765a1.webp",
    "w": 1200,
    "h": 767,
-   "alt": "Gray whale leaping high out of calm coastal water off Tofino"
+   "alt": "A whale leaping high out of calm coastal water off Tofino"
   },
   {
    "type": "paragraph",
@@ -668,6 +717,13 @@
    "text": "14. Kelowna"
   },
   {
+   "type": "figure",
+   "src": "/prototype/media/articles/a8cedb9346.webp",
+   "w": 1200,
+   "h": 900,
+   "alt": "Aerial view of a crowded marina, lakeside buildings, and hills beyond Okanagan Lake"
+  },
+  {
    "type": "paragraph",
    "text": "Best for: Wine tasting, lakeside holidays, cycling and food. Best time to visit: May to October."
   },
@@ -746,6 +802,13 @@
    "type": "heading",
    "level": 3,
    "text": "16. Osoyoos and Oliver"
+  },
+  {
+   "type": "figure",
+   "src": "/prototype/media/okanagan/image11.jpg",
+   "w": 1100,
+   "h": 688,
+   "alt": "Sagebrush above a lake and farmland in the South Okanagan"
   },
   {
    "type": "paragraph",
@@ -923,6 +986,13 @@
    "text": "20. Yoho National Park"
   },
   {
+   "type": "figure",
+   "src": "/prototype/media/articles/7623db651e.webp",
+   "w": 1200,
+   "h": 800,
+   "alt": "Clear turquoise mountain lake with people paddling canoes below rugged peaks"
+  },
+  {
    "type": "paragraph",
    "text": "Best for: Waterfalls, mountain lakes and alpine hiking. Best time to visit: June to September."
   },
@@ -963,6 +1033,13 @@
    "text": "21. Fernie"
   },
   {
+   "type": "figure",
+   "src": "/prototype/media/articles/1e0ef7c0ef.webp",
+   "w": 1200,
+   "h": 800,
+   "alt": "Timber mountain lodge and top chairlift terminal framed by snow-covered pines at Fernie"
+  },
+  {
    "type": "paragraph",
    "text": "Best for: Skiing, mountain biking, fishing and small-town mountain holidays. Best time to visit: December to March or June to September."
   },
@@ -997,6 +1074,13 @@
    "type": "heading",
    "level": 3,
    "text": "22. Nelson"
+  },
+  {
+   "type": "figure",
+   "src": "/prototype/media/nelson/image7.jpg",
+   "w": 1100,
+   "h": 733,
+   "alt": "Riders resting on a lookout above Nelson and the West Arm of Kootenay Lake"
   },
   {
    "type": "paragraph",
@@ -1075,6 +1159,13 @@
    "type": "heading",
    "level": 3,
    "text": "24. Southern Gulf Islands"
+  },
+  {
+   "type": "figure",
+   "src": "/prototype/media/articles/94622d0062.webp",
+   "w": 1200,
+   "h": 802,
+   "alt": "Orca dorsal fin exhaling mist before forested island hills and distant mountains"
   },
   {
    "type": "paragraph",
@@ -1382,10 +1473,6 @@
   {
    "question": "Can you visit British Columbia all year round?",
    "answer": "Yes. Summer is popular for beaches, hiking and lake activities, while winter is ideal for skiing and storm watching. Spring and fall offer quieter travel periods and seasonal wildlife experiences."
-  },
-  {
-   "question": "Looking for Somewhere to Stay?",
-   "answer": "From oceanfront homes and forest cabins to lakeside cottages and mountain retreats, discover beautiful places to stay across British Columbia with ArcTrips Stays."
   }
  ],
  "related": []

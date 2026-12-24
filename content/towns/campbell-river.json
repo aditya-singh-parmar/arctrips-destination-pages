@@ -7,7 +7,7 @@
  "hero": {
   "img": "/prototype/media/campbell-river/image11.jpg",
   "alt": "Campbell River waterfront and marina seen from the water",
-    "caption": "Campbell River waterfront",
+  "caption": "Campbell River waterfront",
   "standfirst": "A coastal outdoor hub on the east coast of Vancouver Island, where forest meets the sea, known for whales, salmon fishing and easy trips to waterfalls and mountains."
  },
  "why": {
@@ -198,8 +198,8 @@
     },
     {
      "name": "Strathcona Provincial Park",
-     "img": null,
-     "alt": null,
+     "img": "/prototype/media/articles/2ad974ada4.webp",
+     "alt": "Clear alpine lake mirroring steep evergreen-covered slopes with fallen logs in foreground",
      "text": "Established in 1911, Strathcona is the oldest provincial park in BC, a 250,000-hectare wilderness of snow-capped peaks, alpine meadows and clear lakes. Highlights include Lady Falls, Lower Myra Falls, Buttle Lake and the boardwalks of Paradise Meadows. It is a 45 to 60 minute drive west on Highway 28.",
      "note": "Entry is free. There are no gas stations or services before Gold River, and cell signal fades. Best July to September."
     },
@@ -304,8 +304,104 @@
    "a": "Most tours depart from the marinas in downtown Campbell River or near the famous Painter's Lodge. Most last 4 to 7 hours, so plan a half-day or full-day adventure."
   }
  ],
- "nearby": ["parksville", "nanoose"],
+ "nearby": [
+  "parksville",
+  "nanoose"
+ ],
  "sources": [
   "Campbell River.docx"
+ ],
+ "go": {
+  "lede": "The water is never far away in Campbell River, and something wild is always just beyond town: whales offshore, waterfalls inland, and mountains behind.",
+  "reasons": [
+   {
+    "title": "Salmon fishing",
+    "text": "The waters here support all five Pacific salmon species, and the town built an international reputation on giant Chinook known as Tyee.",
+    "img": "/prototype/media/campbell-river/image15.jpg",
+    "alt": "The Discovery Fishing Pier with benches and lamps at sunset"
+   },
+   {
+    "title": "Whales and wildlife",
+    "text": "Whale watching runs from April to October, and bears and spawning salmon draw visitors in September and October.",
+    "img": "/prototype/media/campbell-river/image9.jpg",
+    "alt": "A humpback whale breaching clear of the water"
+   },
+   {
+    "title": "Waterfalls and forest",
+    "text": "Elk Falls is a short drive from town, loudest in the spring melt, with old-growth forest around it.",
+    "img": "/prototype/media/campbell-river/image17.jpg",
+    "alt": "Elk Falls thundering into its forested canyon"
+   },
+   {
+    "title": "An island ten minutes away",
+    "text": "A 10-minute ferry reaches Quadra Island, across Discovery Passage.",
+    "img": "/prototype/media/campbell-river/image4.jpg",
+    "alt": "A lighthouse with red-roofed buildings on a gravel shoreline"
+   }
+  ]
+ },
+ "bestFor": {
+  "Spring": "Waterfalls and the first whales",
+  "Summer": "Fishing, whales and island trips",
+  "Fall": "Spawning salmon and bears",
+  "Winter": "Diving, sea lions and snowshoeing"
+ },
+ "best": [
+  "Elk Falls Provincial Park",
+  "Quadra Island",
+  "Discovery Fishing Pier",
+  "Ripple Rock Trail",
+  "Tyee Spit (Dick Murphy Park)",
+  "Discovery Passage Aquarium"
+ ],
+ "getting": {
+  "text": "Campbell River is on the island highway, beside Discovery Passage.",
+  "ways": [
+   {
+    "icon": "car",
+    "term": "By car",
+    "value": "Highways 19 and 19A run through town. Highway 28 leads west to Strathcona Provincial Park."
+   },
+   {
+    "icon": "ferry",
+    "term": "To Quadra Island",
+    "value": "A 10-minute ferry reaches the island."
+   },
+   {
+    "icon": "route",
+    "term": "Farther north",
+    "value": "Allow 2.5 to 3 hours by road to Port Hardy."
+   }
+  ]
+ },
+ "photos": [
+  {
+   "img": "/prototype/media/campbell-river/image8.jpg",
+   "alt": "A painted totem figure in Campbell River"
+  },
+  {
+   "img": "/prototype/media/campbell-river/image21.jpg",
+   "alt": "A swimmer beside waterfall pools near Campbell River"
+  },
+  {
+   "img": "/prototype/media/campbell-river/image14.jpg",
+   "alt": "A mountain lake seen from a high meadow in Strathcona Provincial Park"
+  },
+  {
+   "img": "/prototype/media/campbell-river/image10.jpg",
+   "alt": "Campbell River from the water at dusk"
+  },
+  {
+   "img": "/prototype/media/campbell-river/image25.jpg",
+   "alt": "A black bear at the edge of a river"
+  },
+  {
+   "img": "/prototype/media/campbell-river/image16.jpg",
+   "alt": "A whale fluke against dark mountains"
+  },
+  {
+   "img": "/prototype/media/campbell-river/image24.jpg",
+   "alt": "Sea lions resting on a buoy"
+  }
  ]
 }

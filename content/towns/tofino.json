@@ -50,6 +50,54 @@
   "intro": "Tofino works all year, but the crowds do not. Summer is the busiest and most expensive season, spring and fall are quieter, and winter is the quietest, with storm watching as the reason to come.",
   "rows": [
    {
+    "name": "Whale watching",
+    "best": [
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "shoulder": [
+     2
+    ],
+    "note": "Gray whales March to May, humpbacks July to September."
+   },
+   {
+    "name": "Fishing",
+    "best": [
+     6,
+     7,
+     8,
+     9
+    ],
+    "shoulder": [
+     4,
+     5
+    ],
+    "note": "Best June 15 to September 15; halibut picks up after June 1."
+   },
+   {
+    "name": "Surfing",
+    "best": [
+     10,
+     11,
+     12,
+     1,
+     2
+    ],
+    "shoulder": [
+     3,
+     4,
+     5,
+     9
+    ],
+    "note": "Biggest swell October to February; June to August suits a first lesson."
+   },
+   {
     "name": "Beaches",
     "best": [
      5,
@@ -82,23 +130,6 @@
     "note": "Short trails stay open all year, with more mud and wind in winter."
    },
    {
-    "name": "Surfing",
-    "best": [
-     10,
-     11,
-     12,
-     1,
-     2
-    ],
-    "shoulder": [
-     3,
-     4,
-     5,
-     9
-    ],
-    "note": "Biggest swell October to February; June to August suits a first lesson."
-   },
-   {
     "name": "Storm watching",
     "best": [
      11,
@@ -111,37 +142,6 @@
      10
     ],
     "note": "November to February bring the most frequent and dramatic storms."
-   },
-   {
-    "name": "Whale watching",
-    "best": [
-     3,
-     4,
-     5,
-     6,
-     7,
-     8,
-     9,
-     10
-    ],
-    "shoulder": [
-     2
-    ],
-    "note": "Gray whales March to May, humpbacks July to September."
-   },
-   {
-    "name": "Birding",
-    "best": [
-     4,
-     5
-    ],
-    "shoulder": [
-     3,
-     9,
-     10,
-     11
-    ],
-    "note": "Spring passage peaks late April and May; fall passage September to November."
    },
    {
     "name": "Kayaking",
@@ -159,18 +159,18 @@
     "note": "Book ahead in July and August; winter only with a local guide."
    },
    {
-    "name": "Fishing",
+    "name": "Birding",
     "best": [
-     6,
-     7,
-     8,
-     9
-    ],
-    "shoulder": [
      4,
      5
     ],
-    "note": "Best June 15 to September 15; halibut picks up after June 1."
+    "shoulder": [
+     3,
+     9,
+     10,
+     11
+    ],
+    "note": "Spring passage peaks late April and May; fall passage September to November."
    }
   ],
   "crowds": [
@@ -206,6 +206,10 @@
  "tabs": [
   {
    "id": "whale-watching",
+   "hero": {
+    "img": "/prototype/media/articles/2dd214be0f.webp",
+    "alt": "Two yellow whale watching Zodiac boats carrying passengers across calm coastal water"
+   },
    "label": "Whale watching",
    "intro": "Gray whales north from March, humpbacks all summer. Tours run March to October, most of them two and a half to three hours.",
    "groups": [],
@@ -301,7 +305,7 @@
      "src": "/prototype/media/articles/eb969765a1.webp",
      "w": 1200,
      "h": 767,
-     "alt": "Gray whale leaping high out of calm coastal water off Tofino"
+     "alt": "A whale leaping high out of calm coastal water off Tofino"
     },
     {
      "type": "paragraph",
@@ -388,28 +392,28 @@
      "rows": [
       [
        "Spring",
-       "March: May",
+       "March to May",
        "Gray whales, spring wildlife, calmer travel season",
        "Gray whales (migrating, feeding, and resting)",
        "Weather can be cool and wet; dress warmly."
       ],
       [
        "Summer",
-       "June: August",
+       "June to August",
        "Families, first-time visitors, boat tours, wildlife variety",
        "Humpback whales, gray whales, orcas, sea otters, sea lions, seals, eagles",
        "Busiest season with milder weather; book early as tours fill fast."
       ],
       [
        "Fall",
-       "September: October",
+       "September to October",
        "Fewer crowds, moody coastal views, late-season tours",
        "Humpback whales, gray whales, orcas, sea lions, seabirds",
        "Weather can be mixed (bring layers); tour schedules may be reduced later in the season."
       ],
       [
        "Winter",
-       "November: February",
+       "November to February",
        "Storm watching, eagles, beach birds, quiet travel",
        "Eagles, beach birds (Not main whale season)",
        "Ocean can be rough and most whale tours do not run; pick spring, summer, or fall if whales are your main goal."
@@ -914,12 +918,12 @@
      "a": "Yes, many whale watching tours are family-friendly. Check the tour company's age rules. For younger kids, a covered boat is often a better choice."
     },
     {
-     "q": "How Long Are Whale Watching Tours in Tofino?",
-     "a": "Many whale watching tours last about two to three hours. Some wildlife or combo tours may be longer. A bear and whale combo tour may take more time because it covers different areas. Hot Springs Cove tours with wildlife viewing can take much of the day. Before booking, check: Tour length Boat type Age limits What gear is included Cancellation rules Weather policy Wildlife sighting policy Parking and check-in time"
+     "q": "How long are whale watching tours in Tofino?",
+     "a": "Many whale watching tours last about two to three hours. Some wildlife or combo tours may be longer.\nA bear and whale combo tour may take more time because it covers different areas. Hot Springs Cove tours with wildlife viewing can take much of the day.\nBefore booking, check:\n- Tour length\n- Boat type\n- Age limits\n- What gear is included\n- Cancellation rules\n- Weather policy\n- Wildlife sighting policy\n- Parking and check-in time"
     },
     {
-     "q": "Do Whale Watching Tours Guarantee Whales?",
-     "a": "Some Tofino tour companies offer a whale sighting guarantee, but rules can vary. A guarantee may mean you can join another tour if whales are not seen. Always check the company's policy before booking. Wildlife is wild, so sightings can never be fully controlled. Even if whales are not seen, you may still see sea otters, sea lions, seals, eagles, bears, and beautiful coastal scenery."
+     "q": "Do whale watching tours guarantee whales?",
+     "a": "Some Tofino tour companies offer a whale sighting guarantee, but rules can vary. A guarantee may mean you can join another tour if whales are not seen.\nAlways check the company's policy before booking. Wildlife is wild, so sightings can never be fully controlled.\nEven if whales are not seen, you may still see sea otters, sea lions, seals, eagles, bears, and beautiful coastal scenery."
     },
     {
      "q": "Are there grizzly bears in Tofino?",
@@ -1059,60 +1063,246 @@
   },
   {
    "id": "surfing",
+   "hero": {
+    "img": "/prototype/media/articles/b52731103e.webp",
+    "alt": "Silhouette of a surfer riding golden sunset waves near dark rocky headlands"
+   },
    "label": "Surfing",
    "intro": "Something breaks here nearly every day of the year. Which beach you drive to depends on the swell, the tide and how long you have been surfing.",
    "groups": [
     {
      "title": "",
+     "intro": [
+      {
+       "type": "paragraph",
+       "text": "Tofino has several popular surf beaches, and each one feels a little different. Some are best for beginners. Others are better for longboarders, stronger surfers, or people looking for bigger, faster waves."
+      },
+      {
+       "type": "paragraph",
+       "text": "Most of the main surf beaches are not in the village center itself. They are in the Tofino area or nearby Pacific Rim National Park Reserve. Surf conditions can change quickly with tide, swell, wind, and season, so always check the forecast before going in."
+      }
+     ],
      "places": [
       {
-       "name": "North Chesterman Beach",
+       "name": "Cox Bay",
+       "img": "/prototype/media/articles/104bbca8f1.webp",
+       "alt": "A surfer in a dark wetsuit paddling a red board beneath a curling blue wave",
+       "blocks": [
+        {
+         "type": "paragraph",
+         "text": "Cox Bay is one of the most famous surf beaches in Tofino. It is wide, open, and known for steady waves. Many surf contests and surf sessions happen here. The waves here are often more powerful and faster, making it a favorite for intermediate and advanced riders."
+        },
+        {
+         "type": "fact",
+         "label": "Level",
+         "text": "Intermediate and up"
+        },
+        {
+         "type": "fact",
+         "label": "Best tide",
+         "text": "Mid to High"
+        },
+        {
+         "type": "fact",
+         "label": "Known for",
+         "text": "Most consistent swell in Canada"
+        }
+       ]
+      },
+      {
+       "name": "Chesterman Beach",
        "img": "https://res.cloudinary.com/du9doarye/image/upload/f_auto,q_auto,c_fill,w_1000,h_750/guides/tofino/beaches/chesterman-beach-2",
        "alt": "Surfers in the water at Chesterman Beach with the sun going down behind the point",
-       "text": "This is the schools' home break, and the reason most people's first wave in Canada happens here. Beginners are taken to the north end, where the whitewater is forgiving and the sand is soft. The long mellow left point unfurls better at mid to higher tides and runs about 200 yards down the beach. It favors a short to mid length groveler around 7 feet, or a nimble longboard. Less steep and far less hollow than the reef break at the southern end of the same beach. Swell window: knee-high peelers up to overhead sets of 5 to 7 feet at a long 16 to 18 second interval, arriving on a 240 to 270 degree northwesterly fetch. Level: beginner to intermediate.",
-       "note": "Alicia Bennett of Surf Sister puts the best lefts 2 to 3 hours either side of the daily high tide, between 9am and 3pm, with the most push on new and full moon cycles. Chesterman shifts end to end as its bars and channels move, so the day's peak zone is not always in the same place."
+       "blocks": [
+        {
+         "type": "paragraph",
+         "text": "Chesterman Beach is one of the best-known beaches in Tofino. It is beautiful, long, and popular with walkers, families, and surfers."
+        },
+        {
+         "type": "paragraph",
+         "text": "Many beginners take lessons here because it has a sandy bottom and lots of space. The beach is split into North and South Chesterman, and conditions can change from one end to the other."
+        },
+        {
+         "type": "paragraph",
+         "text": "South Chesterman is the ultimate beginner's classroom with its gentle, peeling waves. North Chesterman is a classic loggers' (longboarders) paradise, offering smooth rides in a stunning setting."
+        },
+        {
+         "type": "fact",
+         "label": "Level",
+         "text": "Beginner at South Chesterman, intermediate at North Chesterman"
+        },
+        {
+         "type": "fact",
+         "label": "Best tide",
+         "text": "Mid"
+        },
+        {
+         "type": "fact",
+         "label": "Known for",
+         "text": "Gentle waves at the south end, longboarding and sunset sessions at the north"
+        },
+        {
+         "type": "fact",
+         "label": "Good to know",
+         "text": "Conditions change from one end to the other, so ask a surf school which suits you that day. In a big swell the south end breaks over a shallow reef and is for experienced surfers only."
+        }
+       ]
       },
       {
        "name": "Long Beach",
        "img": "/prototype/media/articles/0828cd37a3.webp",
        "alt": "Silhouetted surfers in wetsuits wading through foamy waves beneath misty coastal conifers",
-       "text": "Long Beach runs roughly 16 km inside Pacific Rim National Park Reserve, north from Ucluelet to Grice Bay. It faces due west and gathers swell straight off the open Pacific, so there is nearly always something breaking somewhere along it. On an ordinary day it is the least crowded surf in the area for the simple reason that there is so much of it. Pick a peak, walk to it, and paddle out. Swell arrives from a due westerly direction. Its notorious break, Incinerator Rock, is listed further down: on most days it is not what you are here for. Level: all levels on an ordinary day.",
-       "note": "The same open exposure that makes it consistent makes rip currents a real hazard, and if you drift it is a long walk back along the sand. Keep a fixed point on the shore in view and check it often."
-      },
-      {
-       "name": "Cox Bay",
-       "img": "https://res.cloudinary.com/du9doarye/image/upload/f_auto,q_auto,c_fill,w_1000,h_750/guides/tofino/beaches/cox-bay-1",
-       "alt": "Cox Bay from the air, lines of swell wrapping into the bay with mountains behind",
-       "text": "Cox Bay sits just short of the Pacific Rim National Park beaches and is where the shortboards come out when a real swell shows up. Locals rate it as one of the longest rides in the region when everything aligns. Swell sweeps in from the west-southwest around 250 degrees and refracts off the islands lying offshore. The bay draws a crowd on overhead 6 to 10 ft cycles at 13 to 22 second intervals, on the falling afternoon tide after 1pm. Alicia Bennett of Surf Sister rates it highest on a lower tide of 3 to 5 ft with a moderate south-southwesterly windswell in the 8 to 10 foot range at 15 seconds. The left can run 400 yards down the point towards the creek mouth when the sandbars and rips sync up, with easy speed and open walls. October and November bring the most frequent ideal alignments, as the first winter swells arrive from a favorable angle. Level: intermediate.",
-       "note": "On smaller days the sheltered, sandy-bottomed cove is the warmest water of any break here, thin enough for a 3mm suit while the rest of the coast still wants a 4/3."
-      },
-      {
-       "name": "Florencia Beach North",
-       "img": null,
-       "alt": null,
-       "text": "About 12 minutes drive from Ucluelet, the north end of Florencia Beach refracts and grooms swell arriving from several angles into clean peaks. Alicia Bennett of Surf Sister, who has spent twenty years reading this coastline, calls it an A-frame left point that turns on with a south or westerly windswell pushing in at a moderate 6 to 8 feet at 14 to 17 second intervals, on a mid rising tide of 6 to 8 ft. Interval is what makes or breaks it. Longer groundswells over 17 seconds running bigger than 8 ft tend to close out, and short period windswell around 11 seconds does not wrap around the point coherently. It lights up several hours either side of the midday high tide, from October through April, when low pressure systems track down from the Gulf of Alaska on roughly a 260 degree line. Best for the most consistent break through storm season. Level: intermediate to advanced.",
-       "note": "This is the one to check first during a storm cycle. It is the most consistent break in the area through the peak months, which also means you will not have it to yourself."
-      },
-      {
-       "name": "South Chesterman Beach",
-       "img": "https://res.cloudinary.com/du9doarye/image/upload/f_auto,q_auto,c_fill,w_1000,h_750/guides/tofino/beaches/chesterman-beach-1",
-       "alt": "Chesterman Beach from the air at sunrise, with Frank Island sitting between its two arms",
-       "text": "The most popular high performance wave in the Tofino area, and the least forgiving. A reef and point break due west of town next to the airport, throwing thick hollow barrels and steep walls that break both left and right on swells arriving 220 to 250 degrees from several storm tracks at once. It is a magnet for advanced shortboarders and confident longboarders. Local pros Pete Devries and his brother Dan built their reputations on these walls, which demand experience with shifty peaks, strong rips and a shallow reef sitting just under the surface. Devries puts the season from September through May as the northwest storms kick in, with the most rippable sizes running 6 to 8 feet at 15 seconds up to 12 foot faces in heavier weather. Interval matters more than height: a steady pulse around 15 seconds shapes the wave best, without the long flat spells between sets that cool a wetsuit off. Aim for the mid rising tide, from 3 to 5 feet up to the daily high, between 10am and 2pm, when 220 to 250 degree swell lights the reef up in front of the beach. Level: advanced.",
-       "note": "Above 8 feet the shallow reef becomes extremely dangerous, and it is not a place to discover that. That size is for a handful of people here and nobody else."
+       "blocks": [
+        {
+         "type": "paragraph",
+         "text": "Located within the Pacific Rim National Park Reserve, this massive stretch of sand offers numerous peaks. It is iconic for its vastness and the dramatic backdrop of the temperate rainforest."
+        },
+        {
+         "type": "paragraph",
+         "text": "Surf conditions at Long Beach can change with tide, swell, and wind. Some days are gentle. Other days are too strong for beginners."
+        },
+        {
+         "type": "fact",
+         "label": "Level",
+         "text": "All Levels"
+        },
+        {
+         "type": "fact",
+         "label": "Best tide",
+         "text": "Mid to Low"
+        },
+        {
+         "type": "fact",
+         "label": "Known for",
+         "text": "Vast space and iconic park scenery"
+        },
+        {
+         "type": "fact",
+         "label": "Good to know",
+         "text": "Its open exposure makes rip currents a real hazard, and if you drift it is a long walk back along the sand. Keep a fixed point on the shore in view and check it often."
+        }
+       ]
       },
       {
        "name": "Incinerator Rock",
        "img": "https://res.cloudinary.com/du9doarye/image/upload/f_auto,q_auto,c_fill,w_1000,h_750/website-ecc97676-f115-492a-acf7-c23536b49c0b/photo-long-beach-incinerator-rock-long-beach.jpg",
        "alt": "Driftwood along the sand at Long Beach with the rock standing offshore at Incinerator Rock",
-       "text": "The rocky left point at Wolf Creek, on Long Beach. It needs one specific setup: an extreme low pressure system tracking northeast well offshore towards Haida Gwaii, sending 15 to 20 ft swell in at 270 to 290 degrees so it wraps into the point. Joe Martin, who started surfing this coast in 1971, puts that at maybe four or five days a year. On those days the faces run to 25 feet and it is one of the best big wave spots in North America. He is equally clear about the price of entry: nothing thinner than a 7mm suit, and proper safety support in the water with you. If the forecast is not showing that exact alignment, Incinerator Rock is somewhere you park and walk onto Long Beach, not somewhere you paddle out. Level: expert, a few days a year.",
-       "note": "Cold is the constraint people underestimate, not size. Martin's phrase for it is the bone chilling Pacific, and it is what ends most sessions here long before the surfer is ready to stop."
+       "blocks": [
+        {
+         "type": "paragraph",
+         "text": "Incinerator Rock is part of the Long Beach area in Pacific Rim National Park Reserve. It is not always listed as a separate beach, but surfers often use it as a landmark within the Long Beach surf zone."
+        },
+        {
+         "type": "paragraph",
+         "text": "This area can offer different peaks depending on the tide and swell. It is a good spot to know if you are exploring Long Beach and want to understand where surfers may gather."
+        },
+        {
+         "type": "fact",
+         "label": "Level",
+         "text": "Intermediate"
+        },
+        {
+         "type": "fact",
+         "label": "Best tide",
+         "text": "Mid to low"
+        },
+        {
+         "type": "fact",
+         "label": "Known for",
+         "text": "Extra peaks within the Long Beach zone"
+        },
+        {
+         "type": "fact",
+         "label": "Good to know",
+         "text": "Rip currents run strongly around the rock, and there are no lifeguards. In a big winter swell this is a place for experts only."
+        }
+       ]
       },
       {
        "name": "Wickaninnish Beach",
-       "img": "https://res.cloudinary.com/du9doarye/image/upload/f_auto,q_auto,c_fill,w_1000,h_750/website-ecc97676-f115-492a-acf7-c23536b49c0b/photo-wickaninnish-beach-wickanninnishbeach.jpg",
-       "alt": "Two surfers waiting on small waves off the wide gray sand at Wickaninnish Beach",
-       "text": "At the south end of Long Beach, past Florencia, inside Pacific Rim National Park Reserve. It gets far less attention than Tofino's main breaks and holds both beach breaks and point break opportunities for surfers who already know this coast. It comes alive a few times a season, when an intense northwest Pacific storm track sends swell directly ashore between 280 and 310 degrees. Local surfers Jeremiah Hermann and Gary Young have had 15 to 20 foot walls there, breaking over an unforgiving rocky reef along the beach. Hermann's recipe: a winter day carrying over 10 feet of swell energy at 14 to 16 second intervals, a mid rising tide stage up to 6 feet, and a light easterly offshore breeze. Level: advanced, and rarely.",
-       "note": "Some of the point access crosses private and First Nations ground. Respect the signs and the people who live here, and treat any trip out there with care. Very few surfers ever see this place at its full size."
+       "img": "https://res.cloudinary.com/du9doarye/image/upload/f_auto,q_auto,c_fill,w_1000,h_750/guides/tofino/beaches/wickaninnish-beach-1",
+       "alt": "Wickaninnish Beach, Tofino",
+       "blocks": [
+        {
+         "type": "paragraph",
+         "text": "Found at the southern end of the Long Beach unit, \"Wick\" is known for having a heavier, more challenging shore break that provides a rugged experience for experienced surfers."
+        },
+        {
+         "type": "fact",
+         "label": "Level",
+         "text": "Advanced"
+        },
+        {
+         "type": "fact",
+         "label": "Best tide",
+         "text": "Mid to Low"
+        },
+        {
+         "type": "fact",
+         "label": "Known for",
+         "text": "Heavy shore break and rugged vibe"
+        }
+       ]
+      },
+      {
+       "name": "Florencia Bay",
+       "img": "https://res.cloudinary.com/du9doarye/image/upload/f_auto,q_auto,c_fill,w_1000,h_750/guides/tofino/beaches/florencia-bay-1",
+       "alt": "Florencia Bay, Tofino",
+       "blocks": [
+        {
+         "type": "paragraph",
+         "text": "Florencia Bay is in Pacific Rim National Park Reserve, closer to Ucluelet and is reached by a trail of about 1.2 km with wooden stairs."
+        },
+        {
+         "type": "paragraph",
+         "text": "Florencia Bay is known for its sand cliffs, quieter feel, and more remote beach setting. It is less crowded than the main Tofino surf beaches, but it is also less convenient. The walk in, stairs, and more remote feel make it better for surfers who are comfortable planning ahead."
+        },
+        {
+         "type": "fact",
+         "label": "Level",
+         "text": "Intermediate"
+        },
+        {
+         "type": "fact",
+         "label": "Best tide",
+         "text": "Mid to low"
+        },
+        {
+         "type": "fact",
+         "label": "Known for",
+         "text": "Quieter surf and sand cliff scenery"
+        }
+       ]
+      },
+      {
+       "name": "Tinwis Beach (Mackenzie Beach)",
+       "img": "/prototype/media/articles/f271040636.webp",
+       "alt": "Woman and young child walking past rocks and evergreens near a sandy cove",
+       "blocks": [
+        {
+         "type": "paragraph",
+         "text": "Tinwis Beach, formerly known as Mackenzie Beach, is much more sheltered than Cox Bay, Chesterman, or Long Beach. Because of this, it is not a classic everyday surf beach."
+        },
+        {
+         "type": "paragraph",
+         "text": "However, it can sometimes work when the bigger open-ocean beaches are too rough. Some local surf guides describe Mackenzie/Tinwis as a fall-back option during large winter systems because it is more sheltered than the main surf beaches."
+        },
+        {
+         "type": "fact",
+         "label": "Level",
+         "text": "Beginner-friendly only in rare calm surf"
+        },
+        {
+         "type": "fact",
+         "label": "Best tide",
+         "text": "Varies"
+        },
+        {
+         "type": "fact",
+         "label": "Known for",
+         "text": "Sheltered backup when other beaches are too big"
+        }
+       ]
       }
      ]
     }
@@ -1154,7 +1344,7 @@
     {
      "type": "heading",
      "level": 3,
-     "text": "Spring (April-May)"
+     "text": "Spring (April to May)"
     },
     {
      "type": "list",
@@ -1328,16 +1518,16 @@
    ],
    "faqs": [
     {
-     "q": "What Is a Rip Current?",
-     "a": "A rip current is a strong flow of water that moves away from shore. It can pull swimmers and surfers farther out. If you get caught in one, do not fight it. Stay calm. Float, hold your board, and paddle or swim sideways, parallel to the beach. Once you are out of the current, come back toward shore. If you are not sure about the water, do not go in. Ask a surf school or local surf shop for advice."
+     "q": "What is a rip current?",
+     "a": "A rip current is a strong flow of water that moves away from shore. It can pull swimmers and surfers farther out.\nIf you get caught in one, do not fight it. Stay calm. Float, hold your board, and paddle or swim sideways, parallel to the beach. Once you are out of the current, come back toward shore.\nIf you are not sure about the water, do not go in. Ask a surf school or local surf shop for advice."
     },
     {
      "q": "Can beginners surf in Tofino?",
      "a": "Yes. Tofino is one of the best places in Canada for beginner surf lessons. Start with a surf school so you learn the right beach, gear, and safety steps."
     },
     {
-     "q": "Can Kids Learn to Surf in Tofino?",
-     "a": "Yes, many kids can learn to surf in Tofino. Surf schools often offer family or kid-friendly lessons. The right age depends on the child, the surf school, and the ocean conditions that day. Kids should be comfortable in water and able to listen to safety instructions. A private or family lesson may be best for younger children."
+     "q": "Can kids learn to surf in Tofino?",
+     "a": "Yes, many kids can learn to surf in Tofino. Surf schools often offer family or kid-friendly lessons. The right age depends on the child, the surf school, and the ocean conditions that day.\nKids should be comfortable in water and able to listen to safety instructions. A private or family lesson may be best for younger children."
     },
     {
      "q": "Which beach is best for beginner surfing in Tofino?",
@@ -1367,11 +1557,21 @@
   },
   {
    "id": "beaches",
+   "hero": {
+    "img": "/prototype/media/articles/9dd1b7a55e.webp",
+    "alt": "Reflective wet beach sand mirroring a glowing orange sunset beside a forested headland"
+   },
    "label": "Beaches",
    "intro": "Wide, cold and open to the Pacific, from a five minute walk out of the village to the far end of the national park.",
    "groups": [
     {
      "title": "Best Beaches in and Around Tofino",
+     "intro": [
+      {
+       "type": "paragraph",
+       "text": "Tofino has several popular beaches, and each one has its own feel. Some are better for surfing. Some are better for families. Some are better for quiet walks or tide pools, or storm watching."
+      }
+     ],
      "places": [
       {
        "name": "Chesterman Beach",
@@ -1474,6 +1674,20 @@
        "alt": "Breaking ocean waves and sea spray in front of misty Long Beach evergreens",
        "blocks": [
         {
+         "type": "figure",
+         "src": "/prototype/media/articles/a712197470.webp",
+         "w": 1200,
+         "h": 800,
+         "alt": "One walker alone on the wet sand at Long Beach in golden mist"
+        },
+        {
+         "type": "figure",
+         "src": "/prototype/media/articles/b4bb3ba73b.webp",
+         "w": 1200,
+         "h": 800,
+         "alt": "People on the rocks and the sand at Long Beach as rows of surf come in"
+        },
+        {
          "type": "paragraph",
          "text": "Long Beach is one of the most famous beaches on Vancouver Island. It is part of Pacific Rim National Park Reserve, between Tofino and Ucluelet."
         },
@@ -1513,16 +1727,23 @@
        "alt": "Sunset glowing over wet rippled sand and foamy shallows along a quiet bay",
        "blocks": [
         {
+         "type": "figure",
+         "src": "/prototype/media/articles/0a75372f6c.webp",
+         "w": 1200,
+         "h": 675,
+         "alt": "Tinwis Beach from the air, a sheltered crescent of sand backed by forest"
+        },
+        {
          "type": "paragraph",
          "text": "Tinwis Beach, formerly known as Mackenzie Beach, is a calmer and more sheltered beach near Tofino. It does not face the open ocean as directly as Cox Bay or Long Beach, so the water is often gentler."
         },
         {
          "type": "paragraph",
-         "text": "This makes tinwis a favorite for families, relaxed beach time, and people who want a softer beach experience. It is also a good place to enjoy tide pools and coastal views when conditions are safe."
+         "text": "This makes Tinwis a favorite for families, relaxed beach time, and people who want a softer beach experience. It is also a good place to enjoy tide pools and coastal views when conditions are safe."
         },
         {
          "type": "paragraph",
-         "text": "tinwis Beach is a good place for:"
+         "text": "Tinwis Beach is a good place for:"
         },
         {
          "type": "list",
@@ -1538,7 +1759,7 @@
         {
          "type": "fact",
          "label": "Good to know",
-         "text": "The beach is now officially called tinwis, pronounced \"ti-nu-wis.\" Some maps and visitors may still use the older name, Mackenzie Beach."
+         "text": "The beach is now officially called Tinwis, pronounced \"ti-nu-wis.\" Some maps and visitors may still use the older name, Mackenzie Beach."
         }
        ]
       },
@@ -1611,8 +1832,8 @@
       },
       {
        "name": "Rosie Bay",
-       "img": "https://res.cloudinary.com/du9doarye/image/upload/f_auto,q_auto,c_fill,w_1000,h_750/guides/tofino/beaches/rosie-bay-1",
-       "alt": "Rosie Bay, Tofino",
+       "img": "/prototype/media/articles/850eeb7ed6.webp",
+       "alt": "Blue water and surf seen between the boulders at Rosie Bay",
        "blocks": [
         {
          "type": "paragraph",
@@ -1646,6 +1867,16 @@
     },
     {
      "title": "Beaches Near Tofino in Pacific Rim National Park",
+     "intro": [
+      {
+       "type": "paragraph",
+       "text": "Some of the best beaches near Tofino are inside Pacific Rim National Park Reserve. These beaches are not town beaches, but they are still worth visiting if you have a car."
+      },
+      {
+       "type": "paragraph",
+       "text": "They are great for travelers who want a more wild and natural beach day. They are also good if you are visiting both Tofino and Ucluelet."
+      }
+     ],
      "places": [
       {
        "name": "Wickaninnish Beach",
@@ -1658,6 +1889,13 @@
          "w": 1200,
          "h": 800,
          "alt": "Silhouetted coastal spruce trees framing misty ocean surf and distant rock islets"
+        },
+        {
+         "type": "figure",
+         "src": "/prototype/media/articles/c75d97a190.webp",
+         "w": 1200,
+         "h": 800,
+         "alt": "A weathered wooden building above the sand at Wickaninnish Beach"
         },
         {
          "type": "paragraph",
@@ -1729,8 +1967,8 @@
       },
       {
        "name": "Combers Beach",
-       "img": "https://res.cloudinary.com/du9doarye/image/upload/f_auto,q_auto,c_fill,w_1000,h_750/guides/tofino/beaches/combers-beach-1",
-       "alt": "Combers Beach, Tofino",
+       "img": "/prototype/media/articles/dfbc9d244c.webp",
+       "alt": "Two people far out on the wet sand at Combers Beach at dusk",
        "blocks": [
         {
          "type": "paragraph",
@@ -1763,8 +2001,8 @@
       },
       {
        "name": "Schooner Cove",
-       "img": "https://res.cloudinary.com/du9doarye/image/upload/f_auto,q_auto,c_fill,w_1000,h_750/guides/tofino/beaches/schooner-cove-1",
-       "alt": "Schooner Cove, Tofino",
+       "img": "/prototype/media/articles/6470d0bdea.webp",
+       "alt": "Rocky headland and a curve of pale sand at Schooner Cove",
        "blocks": [
         {
          "type": "paragraph",
@@ -1831,8 +2069,8 @@
       },
       {
        "name": "Kennedy Lake",
-       "img": "https://res.cloudinary.com/du9doarye/image/upload/f_auto,q_auto,c_fill,w_1000,h_750/guides/tofino/beaches/kennedy-lake-1",
-       "alt": "Kennedy Lake, Tofino",
+       "img": "/prototype/media/articles/4077f8279c.webp",
+       "alt": "Clear water over red pebbles on the shore of Kennedy Lake",
        "blocks": [
         {
          "type": "paragraph",
@@ -1861,10 +2099,6 @@
          "type": "fact",
          "label": "Good to know",
          "text": "Kennedy Lake is best for calm-water activities, not surfing or storm watching. Conditions can still change, so check the weather and wind before paddling."
-        },
-        {
-         "type": "paragraph",
-         "text": "Here is a quick-reference guide to the beaches in Tofino based on your activities:"
         }
        ]
       }
@@ -1935,7 +2169,7 @@
        "Big beach views, walks, surfing"
       ],
       [
-       "tinwis Beach",
+       "Tinwis Beach",
        "Tofino area",
        "Families, calmer beach days"
       ],
@@ -2022,7 +2256,7 @@
     },
     {
      "q": "What is the best beach in Tofino for families?",
-     "a": "Tinwis Beach and Chesterman Beach are good choices for families. tinwis is more sheltered, while Chesterman has lots of space for walking and playing."
+     "a": "Tinwis Beach and Chesterman Beach are good choices for families. Tinwis is more sheltered, while Chesterman has lots of space for walking and playing."
     },
     {
      "q": "Can you swim in Tofino?",
@@ -2030,7 +2264,7 @@
     },
     {
      "q": "Are Tofino beaches sandy?",
-     "a": "Yes. Many Tofino beaches have wide sandy areas, especially Chesterman Beach, Cox Bay, Long Beach, and tinwis Beach."
+     "a": "Yes. Many Tofino beaches have wide sandy areas, especially Chesterman Beach, Cox Bay, Long Beach, and Tinwis Beach."
     },
     {
      "q": "Do you need a park pass for Tofino beaches?",
@@ -2053,8 +2287,8 @@
      "a": "Beach fire rules can change. Always check current local rules before lighting any fire. In many cases, fires may be restricted or not allowed."
     },
     {
-     "q": "Are Dogs Allowed on Tofino Beaches?",
-     "a": "Dogs are allowed in some areas, but rules can change by beach, season, wildlife activity, and park rules. In Pacific Rim National Park Reserve, dogs must be leashed where they are allowed, and some areas may be closed to dogs to protect wildlife. Before bringing a dog, check current rules for the beach you plan to visit."
+     "q": "Are dogs allowed on Tofino beaches?",
+     "a": "Dogs are allowed in some areas, but rules can change by beach, season, wildlife activity, and park rules. In Pacific Rim National Park Reserve, dogs must be leashed where they are allowed, and some areas may be closed to dogs to protect wildlife.\nBefore bringing a dog, check current rules for the beach you plan to visit."
     },
     {
      "q": "Are Tofino beaches good in winter?",
@@ -2064,16 +2298,42 @@
   },
   {
    "id": "hiking",
+   "hero": {
+    "img": "/prototype/media/articles/bee853b295.webp",
+    "alt": "Hiker in a yellow jacket crossing a wooden boardwalk through dense temperate rainforest"
+   },
    "label": "Hiking",
    "intro": "Rainforest boardwalks, beach walks and two island climbs. Most of them are short, and the muddy ones are muddy all year.",
    "groups": [
     {
      "title": "Best Trails in Tofino and Nearby",
+     "intro": [
+      {
+       "type": "paragraph",
+       "text": "Some trails are in Tofino town. These are the easiest to visit if you are staying near the village."
+      },
+      {
+       "type": "paragraph",
+       "text": "Other trails are nearby in Pacific Rim National Park Reserve, between Tofino and Ucluelet. A few bigger adventure trails are on nearby islands, such as Meares Island and Flores Island. These are often included in Tofino trail guides because most visitors explore them during the same trip."
+      },
+      {
+       "type": "paragraph",
+       "text": "A simple way to think about it:"
+      },
+      {
+       "type": "list",
+       "items": [
+        "Tofino trails are best for short walks, sunset views, and easy access from town.",
+        "Pacific Rim National Park trails are best for rainforest boardwalks, beach access, and wild coastal scenery.",
+        "Ucluelet trails are worth adding if you want rocky coast views and a longer day trip."
+       ]
+      }
+     ],
      "places": [
       {
        "name": "Tonquin Trail",
-       "img": "https://res.cloudinary.com/du9doarye/image/upload/f_auto,q_auto,c_fill,w_1000,h_750/guides/tofino/hiking/tonquin-trail-1",
-       "alt": "Tonquin Trail, Tofino",
+       "img": "/prototype/media/articles/044588be6e.webp",
+       "alt": "Wooden steps and railings descending through the forest on the Tonquin Trail",
        "blocks": [
         {
          "type": "paragraph",
@@ -2097,8 +2357,8 @@
       },
       {
        "name": "Tonquin Beach Trail",
-       "img": "https://res.cloudinary.com/du9doarye/image/upload/f_auto,q_auto,c_fill,w_1000,h_750/guides/tofino/hiking/tonquin-beach-trail-1",
-       "alt": "Tonquin Beach Trail, Tofino",
+       "img": "/prototype/media/articles/808ec38bd8.webp",
+       "alt": "Driftwood and a stream crossing the sand where the trail reaches Tonquin Beach",
        "blocks": [
         {
          "type": "paragraph",
@@ -2147,8 +2407,8 @@
       },
       {
        "name": "Multi-Use Path in Tofino",
-       "img": "https://res.cloudinary.com/du9doarye/image/upload/f_auto,q_auto,c_fill,w_1000,h_750/guides/tofino/hiking/multi-use-path-in-tofino-1",
-       "alt": "Multi-Use Path in Tofino, Tofino",
+       "img": "/prototype/media/articles/ba7f1b847e.webp",
+       "alt": "A gravel path curving into the forest beside the Multi-Use Path in Tofino",
        "blocks": [
         {
          "type": "paragraph",
@@ -2222,8 +2482,8 @@
       },
       {
        "name": "Rainforest Trail",
-       "img": "https://res.cloudinary.com/du9doarye/image/upload/f_auto,q_auto,c_fill,w_1000,h_750/guides/tofino/hiking/rainforest-trail-1",
-       "alt": "Rainforest Trail, Tofino",
+       "img": "/prototype/media/articles/a2d5c86744.webp",
+       "alt": "A hiker in an orange jacket on a boardwalk bridge of the Rainforest Trail",
        "blocks": [
         {
          "type": "paragraph",
@@ -2276,8 +2536,8 @@
       },
       {
        "name": "Spruce Fringe Trail",
-       "img": "https://res.cloudinary.com/du9doarye/image/upload/f_auto,q_auto,c_fill,w_1000,h_750/guides/tofino/hiking/spruce-fringe-trail-1",
-       "alt": "Spruce Fringe Trail, Tofino",
+       "img": "/prototype/media/articles/dfbc9d244c.webp",
+       "alt": "Two people far out on the wet sand at Combers Beach at dusk",
        "blocks": [
         {
          "type": "paragraph",
@@ -2351,8 +2611,8 @@
       },
       {
        "name": "Long Beach Hike",
-       "img": "https://res.cloudinary.com/du9doarye/image/upload/f_auto,q_auto,c_fill,w_1000,h_750/guides/tofino/hiking/long-beach-hike-1",
-       "alt": "Long Beach Hike, Tofino",
+       "img": "/prototype/media/articles/4b54c6b3e8.webp",
+       "alt": "A walker silhouetted on wet sand at sunset on Long Beach",
        "blocks": [
         {
          "type": "paragraph",
@@ -2376,8 +2636,8 @@
       },
       {
        "name": "Combers Beach Trail",
-       "img": "https://res.cloudinary.com/du9doarye/image/upload/f_auto,q_auto,c_fill,w_1000,h_750/guides/tofino/hiking/combers-beach-trail-1",
-       "alt": "Combers Beach Trail, Tofino",
+       "img": "/prototype/media/articles/d3dcfa2c8f.webp",
+       "alt": "Quiet waves under a cloudy evening sky at Combers Beach",
        "blocks": [
         {
          "type": "paragraph",
@@ -2401,8 +2661,8 @@
       },
       {
        "name": "Schooner Cove Trail",
-       "img": "https://res.cloudinary.com/du9doarye/image/upload/f_auto,q_auto,c_fill,w_1000,h_750/guides/tofino/hiking/schooner-cove-trail-1",
-       "alt": "Schooner Cove Trail, Tofino",
+       "img": "/prototype/media/articles/186016e14f.webp",
+       "alt": "Dense green rainforest beside the Schooner Cove Trail",
        "blocks": [
         {
          "type": "paragraph",
@@ -2451,8 +2711,8 @@
       },
       {
        "name": "Big Tree Trail on Meares Island",
-       "img": "https://res.cloudinary.com/du9doarye/image/upload/f_auto,q_auto,c_fill,w_1000,h_750/guides/tofino/hiking/big-tree-trail-on-meares-island-1",
-       "alt": "Big Tree Trail on Meares Island, Tofino",
+       "img": "/prototype/media/articles/c7a0bb6f28.webp",
+       "alt": "A hiker beside the trunk of a giant cedar on the Big Tree Trail",
        "blocks": [
         {
          "type": "paragraph",
@@ -2476,8 +2736,8 @@
       },
       {
        "name": "Lone Cone Trail",
-       "img": "https://res.cloudinary.com/du9doarye/image/upload/f_auto,q_auto,c_fill,w_1000,h_750/guides/tofino/hiking/lone-cone-trail-1",
-       "alt": "Lone Cone Trail, Tofino",
+       "img": "/prototype/media/articles/6d4afe29ae.webp",
+       "alt": "Islands and forest far below from the rocky top of the Lone Cone Trail",
        "blocks": [
         {
          "type": "paragraph",
@@ -2501,8 +2761,8 @@
       },
       {
        "name": "Wild Side Trail on Flores Island",
-       "img": "https://res.cloudinary.com/du9doarye/image/upload/f_auto,q_auto,c_fill,w_1000,h_750/guides/tofino/hiking/wild-side-trail-on-flores-island-1",
-       "alt": "Wild Side Trail on Flores Island, Tofino",
+       "img": "/prototype/media/articles/c5e8a6ebe9.webp",
+       "alt": "Flores Island from the air, forested points and a long beach below a mountain",
        "blocks": [
         {
          "type": "paragraph",
@@ -2745,26 +3005,36 @@
     },
     {
      "q": "Do you need a park pass for trails near Tofino?",
-     "a": "You may need a Parks Canada pass if you stop in Pacific Rim National Park Reserve. This includes many trails between Tofino and Ucluelet, such as Rainforest Trail, Shorepine Bog Trail, South Beach Trail, Nuu-chah-nulth Trail, Combers Beach Trail, Schooner Cove Trail, and Willowbrae Trail. Trails inside Tofino town, such as Tonquin Trail, do not usually need a national park pass."
+     "a": "You may need a Parks Canada pass if you stop in Pacific Rim National Park Reserve. This includes many trails between Tofino and Ucluelet, such as Rainforest Trail, Shorepine Bog Trail, South Beach Trail, Nuu-chah-nulth Trail, Combers Beach Trail, Schooner Cove Trail, and Willowbrae Trail.\nTrails inside Tofino town, such as Tonquin Trail, do not usually need a national park pass."
     },
     {
      "q": "Can you hike in Tofino in winter?",
-     "a": "Yes, you can hike in Tofino in winter. Many short trails are open year-round, but winter weather can make trails muddy, slippery, and windy. Winter is a great time for rainforest walks and storm watching from safe viewpoints. It is not a good time to take risks near waves, cliffs, or wet rocks. For winter walks, choose shorter trails and start during daylight."
+     "a": "Yes, you can hike in Tofino in winter. Many short trails are open year-round, but winter weather can make trails muddy, slippery, and windy.\nWinter is a great time for rainforest walks and storm watching from safe viewpoints. It is not a good time to take risks near waves, cliffs, or wet rocks.\nFor winter walks, choose shorter trails and start during daylight."
     }
    ]
   },
   {
    "id": "storm-watching",
+   "hero": {
+    "img": "/prototype/media/articles/3a9e831884.webp",
+    "alt": "Person in a yellow jacket watching waves crash around sea stacks under gray skies"
+   },
    "label": "Storm watching",
    "intro": "From November the Pacific throws everything it has at this coast. Watch it from the open sand, a sheltered viewing deck or behind glass.",
    "groups": [
     {
      "title": "",
+     "intro": [
+      {
+       "type": "paragraph",
+       "text": "Tofino has many good places to watch storms. Some are best for big beach views. Others are better if you want a safe and dry place."
+      }
+     ],
      "places": [
       {
        "name": "Cox Bay",
-       "img": null,
-       "alt": null,
+       "img": "/prototype/media/articles/8af11f4fc5.webp",
+       "alt": "Surfer carrying a board through shallow tide flats toward misty breaking ocean waves",
        "blocks": [
         {
          "type": "paragraph",
@@ -2779,13 +3049,18 @@
          "type": "fact",
          "label": "Good to know",
          "text": "Stay far back from the water. Waves can reach higher up the beach than expected."
+        },
+        {
+         "type": "fact",
+         "label": "Exposure",
+         "text": "High: wide, open and exposed to the Pacific"
         }
        ]
       },
       {
        "name": "Chesterman Beach",
-       "img": null,
-       "alt": null,
+       "img": "/prototype/media/articles/dbab425df3.webp",
+       "alt": "Aerial view of the sandy tombolo at Chesterman Beach linking forested islets",
        "blocks": [
         {
          "type": "paragraph",
@@ -2800,6 +3075,11 @@
          "type": "fact",
          "label": "Good to know",
          "text": "Watch the tide. Parts of the beach may be harder to walk during high tide."
+        },
+        {
+         "type": "fact",
+         "label": "Exposure",
+         "text": "High: a long beach where waves crash along the shore"
         }
        ]
       },
@@ -2821,13 +3101,18 @@
          "type": "fact",
          "label": "Good to know",
          "text": "You may need a park pass. Always follow Parks Canada safety signs and closures."
+        },
+        {
+         "type": "fact",
+         "label": "Exposure",
+         "text": "High: wide, long and open to the ocean"
         }
        ]
       },
       {
        "name": "Wickaninnish Beach and Kwisitis Visitor Centre",
-       "img": null,
-       "alt": null,
+       "img": "/prototype/media/articles/8811ccd945.webp",
+       "alt": "Rolling ocean surf and misty coastline viewed from a dark rocky headland",
        "blocks": [
         {
          "type": "paragraph",
@@ -2846,13 +3131,18 @@
          "type": "fact",
          "label": "Good to know",
          "text": "This is a good option when the beach itself feels too rough."
+        },
+        {
+         "type": "fact",
+         "label": "Exposure",
+         "text": "Low from the viewing deck, high on the beach"
         }
        ]
       },
       {
        "name": "Tonquin Beach",
-       "img": null,
-       "alt": null,
+       "img": "/prototype/media/articles/5aac87ed55.webp",
+       "alt": "Wooden staircase descending through mossy rainforest toward the coast on Tonquin Trail",
        "blocks": [
         {
          "type": "paragraph",
@@ -2871,6 +3161,11 @@
          "type": "fact",
          "label": "Good to know",
          "text": "Wear proper shoes because the trail can be muddy."
+        },
+        {
+         "type": "fact",
+         "label": "Exposure",
+         "text": "Lower: smaller and more sheltered than the surf beaches"
         }
        ]
       },
@@ -2882,6 +3177,21 @@
         {
          "type": "paragraph",
          "text": "Accessible via a trail from Cox Bay, this headland offers a spectacular vantage point where waves explode into white spray against the cliffs."
+        },
+        {
+         "type": "fact",
+         "label": "Best for",
+         "text": "Waves breaking against the cliffs"
+        },
+        {
+         "type": "fact",
+         "label": "Exposure",
+         "text": "High: a headland above the open ocean"
+        },
+        {
+         "type": "fact",
+         "label": "Good to know",
+         "text": "Stay well back from the edge. Avoid headlands that are being hit by spray."
         }
        ]
       },
@@ -3024,40 +3334,36 @@
      "a": "It can be dangerous if you get too close to the ocean. Watch from a safe distance, avoid wet rocks, and never turn your back on the waves."
     },
     {
-     "q": "What Are King Tides?",
-     "a": "King tides are extra high tides. In Tofino, they can happen around the full moon or new moon. During storm season, king tides can make the ocean rise much higher than normal. This can make beach entrances unsafe. It can also make some beach walks impossible. If you are storm watching during a king tide, choose a safe viewpoint instead of walking close to the water."
+     "q": "What are king tides?",
+     "a": "King tides are extra high tides. In Tofino, they can happen around the full moon or new moon. During storm season, king tides can make the ocean rise much higher than normal.\nThis can make beach entrances unsafe. It can also make some beach walks impossible.\nIf you are storm watching during a king tide, choose a safe viewpoint instead of walking close to the water."
     },
     {
-     "q": "What Should You Wear for Storm Watching in Tofino?",
-     "a": "To enjoy storm watching, dress for rain, wind, and cold air. You do not need fancy clothes, but you do need warm and waterproof layers. Bring or wear: Waterproof rain jacket Waterproof pants Warm sweater or fleece Hat or toque Gloves Warm socks Waterproof boots Extra dry clothes Small backpack Phone in a waterproof case Umbrellas are not very useful in strong wind. A good rain jacket is better."
+     "q": "What should you wear for storm watching in Tofino?",
+     "a": "To enjoy storm watching, dress for rain, wind, and cold air. You do not need fancy clothes, but you do need warm and waterproof layers.\nBring or wear:\n- Waterproof rain jacket\n- Waterproof pants\n- Warm sweater or fleece\n- Hat or toque\n- Gloves\n- Warm socks\n- Waterproof boots\n- Extra dry clothes\n- Small backpack\n- Phone in a waterproof case\nUmbrellas are not very useful in strong wind. A good rain jacket is better."
     },
     {
-     "q": "Can You Walk on the Beach During a Storm?",
-     "a": "Sometimes, but not always. A beach walk can be safe during light rain, low tide, and calmer conditions. But during strong storms, high tide, or large waves, it is better to watch from a safe viewpoint. Before walking on the beach, ask:"
+     "q": "Can you walk on the beach during a storm?",
+     "a": "Sometimes, but not always.\nA beach walk can be safe during light rain, low tide, and calmer conditions. But during strong storms, high tide, or large waves, it is better to watch from a safe viewpoint.\nBefore walking on the beach, ask:\n- Is the tide coming in?\n- Are waves reaching high up the beach?\n- Are there logs near the water?\n- Is the wind too strong?\n- Is this beach open?\n- Can I get back safely?\nIf you are not sure, do not go. Storm watching is still beautiful from a distance."
     },
     {
-     "q": "Can I get back safely?",
-     "a": "If you are not sure, do not go. Storm watching is still beautiful from a distance."
+     "q": "Best time of day for storm watching",
+     "a": "The best time of day depends on tide, weather, and daylight.\nIn winter, daylight hours are shorter. Plan your storm watching during the day so you can see the waves and walk safely.\nLow tide is usually better for beach walks because there is more sand. High tide can be better for dramatic wave viewing, but only from a safe, raised place.\nDo not walk on beaches in the dark during storm season. It is harder to see waves, logs, and rising water."
     },
     {
-     "q": "Best Time of Day for Storm Watching",
-     "a": "The best time of day depends on tide, weather, and daylight. In winter, daylight hours are shorter. Plan your storm watching during the day so you can see the waves and walk safely. Low tide is usually better for beach walks because there is more sand. High tide can be better for dramatic wave viewing, but only from a safe, raised place. Do not walk on beaches in the dark during storm season. It is harder to see waves, logs, and rising water."
+     "q": "Can you storm watch with kids?",
+     "a": "Yes, storm watching can be a great family activity. Kids often love seeing big waves and hearing the wind.\nBut safety matters. Keep kids close, especially near the beach. Do not let them run near the waterline. Choose safer viewing areas, such as decks, trails, or indoor ocean-view spots.\nGood family options include:\n- Kwisitis Visitor Centre viewing area\n- Oceanfront hotel rooms\n- Short beach visits at low tide\n- Rainforest trails on calmer days\nBring snacks, dry clothes, and warm drinks. This makes the trip easier for everyone."
     },
     {
-     "q": "Can You Storm Watch with Kids?",
-     "a": "Yes, storm watching can be a great family activity. Kids often love seeing big waves and hearing the wind. But safety matters. Keep kids close, especially near the beach. Do not let them run near the waterline. Choose safer viewing areas, such as decks, trails, or indoor ocean-view spots. Good family options include: Kwisitis Visitor Centre viewing area Oceanfront hotel rooms Short beach visits at low tide Rainforest trails on calmer days Bring snacks, dry clothes, and warm drinks. This makes the trip easier for everyone."
+     "q": "Can you storm watch with dogs?",
+     "a": "Yes, but check local beach rules first. Some beaches have leash rules or seasonal restrictions. During storm season, it is best to keep dogs on a leash.\nDogs can be at risk from waves, driftwood, and fast-moving water. Keep them away from the surf line.\nBring a towel for your dog and a dry blanket for the car."
     },
     {
-     "q": "Can You Storm Watch with Dogs?",
-     "a": "Yes, but check local beach rules first. Some beaches have leash rules or seasonal restrictions. During storm season, it is best to keep dogs on a leash. Dogs can be at risk from waves, driftwood, and fast-moving water. Keep them away from the surf line. Bring a towel for your dog and a dry blanket for the car."
+     "q": "What else can you do in Tofino during storm season?",
+     "a": "Storm watching is the main winter activity, but there are many other things to do.\nYou can:\n- Walk rainforest trails\n- Visit local cafes\n- Eat seafood\n- Book a spa treatment\n- Watch surfers from shore\n- Visit local shops and galleries\n- Take photos of moody beaches\n- Stay in a cabin with a fireplace\n- Visit Pacific Rim National Park Reserve\nWinter in Tofino is best enjoyed slowly. Do one or two things a day, and leave time to relax."
     },
     {
-     "q": "What Else Can You Do in Tofino During Storm Season?",
-     "a": "Storm watching is the main winter activity, but there are many other things to do. You can: Walk rainforest trails Visit local cafes Eat seafood Book a spa treatment Watch surfers from shore Visit local shops and galleries Take photos of moody beaches Stay in a cabin with a fireplace Visit Pacific Rim National Park Reserve Winter in Tofino is best enjoyed slowly. Do one or two things a day, and leave time to relax."
-    },
-    {
-     "q": "How Many Days Do You Need for Storm Watching in Tofino?",
-     "a": "Two to three days is a good amount of time. Storms do not follow a perfect schedule. If you stay for at least two nights, you have a better chance of seeing dramatic weather. You may also get a mix of stormy moments and calmer breaks for beach walks. A simple winter trip could look like this: Day 1: Arrive, check in, watch sunset or waves from the beach Day 2: Storm watch in the morning, visit cafes and shops, relax in the evening Day 3: Walk a trail or beach at low tide before leaving"
+     "q": "How many days do you need for storm watching in Tofino?",
+     "a": "Two to three days is a good amount of time.\nStorms do not follow a perfect schedule. If you stay for at least two nights, you have a better chance of seeing dramatic weather. You may also get a mix of stormy moments and calmer breaks for beach walks.\nA simple winter trip could look like this:\nDay 1: Arrive, check in, watch sunset or waves from the beach\nDay 2: Storm watch in the morning, visit cafes and shops, relax in the evening\nDay 3: Walk a trail or beach at low tide before leaving"
     },
     {
      "q": "Is storm watching better in Tofino or Ucluelet?",
@@ -3067,20 +3373,30 @@
   },
   {
    "id": "kayaking",
+   "hero": {
+    "img": "/prototype/media/articles/87e77bc483.webp",
+    "alt": "Two red sea kayaks paddling across calm water beneath steep forested mountains"
+   },
    "label": "Kayaking",
    "intro": "Sheltered inlets, island channels and one open coast that is for experts only. A guide is worth it the first time.",
    "groups": [
     {
      "title": "Easy Kayaking Spots for Beginners",
+     "intro": [
+      {
+       "type": "paragraph",
+       "text": "These spots are best for new paddlers, families, or visitors who want calm water. A guided tour is still a good idea, especially if you are new to sea kayaking."
+      }
+     ],
      "places": [
       {
        "name": "Tinwis Beach (Mackenzie Beach)",
-       "img": "https://res.cloudinary.com/du9doarye/image/upload/f_auto,q_auto,c_fill,w_1000,h_750/guides/tofino/kayaking/mackenzie-beach-tinwis-beach-1",
-       "alt": "Tinwis Beach (Mackenzie Beach), Tofino",
+       "img": "/prototype/media/articles/38c1cd59c0.webp",
+       "alt": "Pink evening clouds over the islands off Tinwis Beach",
        "blocks": [
         {
          "type": "paragraph",
-         "text": "Mackenzie Beach, also known as tinwis Beach, is one of the calmer paddling areas near Tofino. It is more sheltered than the open surf beaches, so it can be a good place for easy kayaking when conditions are calm."
+         "text": "Mackenzie Beach, also known as Tinwis Beach, is one of the calmer paddling areas near Tofino. It is more sheltered than the open surf beaches, so it can be a good place for easy kayaking when conditions are calm."
         },
         {
          "type": "paragraph",
@@ -3100,9 +3416,16 @@
       },
       {
        "name": "Kennedy Lake",
-       "img": "https://res.cloudinary.com/du9doarye/image/upload/f_auto,q_auto,c_fill,w_1000,h_750/guides/tofino/beaches/kennedy-lake-1",
-       "alt": "Kennedy Lake, Tofino",
+       "img": "/prototype/media/articles/4077f8279c.webp",
+       "alt": "Clear water over red pebbles on the shore of Kennedy Lake",
        "blocks": [
+        {
+         "type": "figure",
+         "src": "/prototype/media/articles/b6e07bfb8d.webp",
+         "w": 1200,
+         "h": 800,
+         "alt": "A paddler in an orange kayak on clear green water below pale rocks on Kennedy Lake"
+        },
         {
          "type": "paragraph",
          "text": "Kennedy Lake is not in Tofino town, but it is close enough to include in a Tofino kayaking guide. It is a freshwater lake near Tofino and Ucluelet."
@@ -3125,8 +3448,8 @@
       },
       {
        "name": "Tofino Harbour and Sheltered Inlet Waters",
-       "img": "https://res.cloudinary.com/du9doarye/image/upload/f_auto,q_auto,c_fill,w_1000,h_750/guides/tofino/kayaking/tofino-harbour-and-sheltered-inlet-waters-1",
-       "alt": "Tofino Harbour and Sheltered Inlet Waters, Tofino",
+       "img": "/prototype/media/articles/f6c65031e6.webp",
+       "alt": "Kayaks passing the dock and fishing boats in Tofino Harbour",
        "blocks": [
         {
          "type": "paragraph",
@@ -3152,11 +3475,17 @@
     },
     {
      "title": "Easy to Moderate Kayaking Spots",
+     "intro": [
+      {
+       "type": "paragraph",
+       "text": "These routes are usually still friendly for beginners if guided, but they involve more distance, tide timing, or open water awareness."
+      }
+     ],
      "places": [
       {
        "name": "Meares Island and Big Tree Trail",
-       "img": "https://res.cloudinary.com/du9doarye/image/upload/f_auto,q_auto,c_fill,w_1000,h_750/guides/tofino/kayaking/meares-island-and-big-tree-trail-1",
-       "alt": "Meares Island and Big Tree Trail, Tofino",
+       "img": "/prototype/media/articles/72cc07748d.webp",
+       "alt": "A paddler seen from behind on calm gray water near Meares Island",
        "blocks": [
         {
          "type": "paragraph",
@@ -3180,8 +3509,8 @@
       },
       {
        "name": "Lemmens Inlet",
-       "img": "https://res.cloudinary.com/du9doarye/image/upload/f_auto,q_auto,c_fill,w_1000,h_750/guides/tofino/kayaking/lemmens-inlet-1",
-       "alt": "Lemmens Inlet, Tofino",
+       "img": "/prototype/media/articles/ad6911a2fa.webp",
+       "alt": "Calm blue water and low mountains at Lemmens Inlet",
        "blocks": [
         {
          "type": "paragraph",
@@ -3269,7 +3598,7 @@
         {
          "type": "fact",
          "label": "Good for",
-         "text": "Calm paddling, guided tours, day trips from Tofino, wildlife watching, harbour views"
+         "text": "Calm paddling, guided tours, day trips from Tofino, wildlife watching, harbor views"
         },
         {
          "type": "fact",
@@ -3282,6 +3611,12 @@
     },
     {
      "title": "Moderate to Advanced Kayaking Spots",
+     "intro": [
+      {
+       "type": "paragraph",
+       "text": "These areas are better for paddlers with some experience, guided trips, or visitors planning a full-day or multi-day route."
+      }
+     ],
      "places": [
       {
        "name": "Barkley Sound",
@@ -3314,6 +3649,13 @@
        "alt": "Two people paddling a yellow tandem kayak across misty water bordered by dark evergreens",
        "blocks": [
         {
+         "type": "figure",
+         "src": "/prototype/media/articles/3aae6c5ff5.webp",
+         "w": 1200,
+         "h": 800,
+         "alt": "A paddler from behind lifting a blade in the mist of the Broken Group Islands"
+        },
+        {
          "type": "paragraph",
          "text": "The Broken Group Islands are in Barkley Sound and are part of Pacific Rim National Park Reserve. They are one of the best-known sea kayaking destinations in British Columbia."
         },
@@ -3335,8 +3677,8 @@
       },
       {
        "name": "Vargas Island and Ahous Bay",
-       "img": "https://res.cloudinary.com/du9doarye/image/upload/f_auto,q_auto,c_fill,w_1000,h_750/guides/tofino/kayaking/vargas-island-and-ahous-bay-1",
-       "alt": "Vargas Island and Ahous Bay, Tofino",
+       "img": "/prototype/media/articles/52e2de3495.webp",
+       "alt": "Rippled shallows and distant islands under a blue evening sky at Ahous Bay",
        "blocks": [
         {
          "type": "paragraph",
@@ -3366,11 +3708,17 @@
     },
     {
      "title": "Advanced and Expedition Kayaking Spots",
+     "intro": [
+      {
+       "type": "paragraph",
+       "text": "These routes are for strong paddlers, guided expeditions, or travelers with sea kayaking experience. They may include open coast exposure, remote beaches, limited services, and fast-changing weather."
+      }
+     ],
      "places": [
       {
        "name": "Flores Island / Wild Side Trail Route",
-       "img": "https://res.cloudinary.com/du9doarye/image/upload/f_auto,q_auto,c_fill,w_1000,h_750/guides/tofino/kayaking/flores-island-wild-side-trail-route-1",
-       "alt": "Flores Island / Wild Side Trail Route, Tofino",
+       "img": "/prototype/media/articles/c5e8a6ebe9.webp",
+       "alt": "Flores Island from the air, forested points and a long beach below a mountain",
        "blocks": [
         {
          "type": "paragraph",
@@ -3444,9 +3792,16 @@
       },
       {
        "name": "Long Beach and the Open Pacific Coast",
-       "img": "https://res.cloudinary.com/du9doarye/image/upload/f_auto,q_auto,c_fill,w_1000,h_750/guides/tofino/kayaking/long-beach-and-the-open-pacific-coast-1",
-       "alt": "Long Beach and the Open Pacific Coast, Tofino",
+       "img": "/prototype/media/articles/d751bacb8d.webp",
+       "alt": "A kayaker punching through a breaking wave on the open coast",
        "blocks": [
+        {
+         "type": "figure",
+         "src": "/prototype/media/articles/5a3f89650f.webp",
+         "w": 1200,
+         "h": 803,
+         "alt": "A person standing with a paddle and kayak on the misty sand of Long Beach"
+        },
         {
          "type": "paragraph",
          "text": "Long Beach is part of Pacific Rim National Park Reserve. It is famous for surfing, beach walks, and big ocean views. But for most visitors, it is not a regular kayaking spot."
@@ -3463,7 +3818,7 @@
         {
          "type": "fact",
          "label": "Good to know",
-         "text": "Most visitors should enjoy Long Beach from shore, not from a kayak. Choose sheltered areas like Lemmens Inlet, Meares Island, Grice Bay, Mackenzie/tinwis Beach, or Kennedy Lake for easier paddling."
+         "text": "Most visitors should enjoy Long Beach from shore, not from a kayak. Choose sheltered areas like Lemmens Inlet, Meares Island, Grice Bay, Mackenzie/Tinwis Beach, or Kennedy Lake for easier paddling."
         }
        ]
       }
@@ -3561,6 +3916,13 @@
      "text": "Best Time to Kayak in Tofino"
     },
     {
+     "type": "figure",
+     "src": "/prototype/media/articles/e03b062fe6.webp",
+     "w": 1183,
+     "h": 887,
+     "alt": "Kayaks lined up on a lawn beside a red building on the Tofino waterfront"
+    },
+    {
      "type": "paragraph",
      "text": "The best time for kayaking in Tofino is usually from spring to early fall."
     },
@@ -3590,7 +3952,7 @@
     {
      "type": "fact",
      "label": "Good for",
-     "text": "First-time paddlers, families, guided tours, calm morning paddles, meares Island trips"
+     "text": "First-time paddlers, families, guided tours, calm morning paddles, Meares Island trips"
     },
     {
      "type": "paragraph",
@@ -3639,7 +4001,7 @@
     },
     {
      "type": "paragraph",
-     "text": "If you are a beginner, choose Mackenzie/tinwis Beach, Kennedy Lake, Tofino Harbour, Meares Island with a guide, Lemmens Inlet with a guide, or Grice Bay."
+     "text": "If you are a beginner, choose Mackenzie/Tinwis Beach, Kennedy Lake, Tofino Harbour, Meares Island with a guide, Lemmens Inlet with a guide, or Grice Bay."
     },
     {
      "type": "paragraph",
@@ -3769,6 +4131,13 @@
      "text": "Guided Kayak Tour"
     },
     {
+     "type": "figure",
+     "src": "/prototype/media/articles/6d84e680b2.webp",
+     "w": 1200,
+     "h": 869,
+     "alt": "Green and yellow kayaks stacked at the start of a boardwalk"
+    },
+    {
      "type": "paragraph",
      "text": "Should you take a guided kayak tour? For most visitors, yes. A guided kayak tour is the best way to enjoy Tofino safely."
     },
@@ -3796,6 +4165,13 @@
      "type": "heading",
      "level": 2,
      "text": "Kayak Rentals in Tofino"
+    },
+    {
+     "type": "figure",
+     "src": "/prototype/media/articles/1d8e5aa803.webp",
+     "w": 1200,
+     "h": 795,
+     "alt": "Two loaded sea kayaks pulled up on a sandy beach"
     },
     {
      "type": "paragraph",
@@ -3900,12 +4276,19 @@
      "text": "Tips for First-Time Visitors"
     },
     {
+     "type": "figure",
+     "src": "/prototype/media/articles/cd95c4418c.webp",
+     "w": 1200,
+     "h": 800,
+     "alt": "A small forested islet off a mountain shore near Tofino"
+    },
+    {
      "type": "list",
      "items": [
       "**Book a guided tour for your first time:** Unless you are an experienced ocean navigator, hire a local outfitter. They know the complex tides, unpredictable weather, and hidden local hazards.",
       "**Opt for a tandem (double) kayak:** If you're nervous or lack upper-body stamina, a tandem kayak is highly recommended. They are much more stable, faster, and allow you to take a breather while your partner paddles.",
       "**Aim for the peak season:** The best time for beginners is between May and September, when the weather is warmer, daylight hours are longer, and marine life (like humpback whales, harbor seals, and porpoises) is most active.",
-      "**Do a Harbour Tour first:** Most local outfitters offer a gentle 2.5-hour Tofino Harbour or Meares Island tour. These are specifically tailored to beginners and provide a scenic intro without requiring extreme endurance.",
+      "**Do a harbor tour first:** Most local outfitters offer a gentle 2.5-hour Tofino Harbour or Meares Island tour. These are specifically tailored to beginners and provide a scenic intro without requiring extreme endurance.",
       "Dress for the water temperature, not the weather: The ocean in Tofino is cold year-round. Avoid cotton clothing (which holds moisture and strips body heat); instead, opt for quick-dry synthetic activewear, a windproof/waterproof jacket, and water-friendly shoes.",
       "**Stay inside the surf rocks:** If you rent a kayak to explore beaches like Mackenzie Beach, always stay close to the shore and inside the protective rock barriers. Stepping past them puts you in open ocean swells, strong currents, and shipping lanes where large boats cannot see you.",
       "**Watch out for rapid fog:** Fog banks can roll into the sound incredibly fast, dropping visibility to near zero. If you are on a self-guided paddle, always stay within sight of landmarks and carry a signaling whistle.",
@@ -3918,16 +4301,16 @@
    ],
    "faqs": [
     {
-     "q": "Is Tofino Good for Beginner Kayaking?",
-     "a": "Yes, Tofino can be great for beginner kayaking, especially with a guide. Many tours use calm, sheltered waters instead of open surf beaches. This makes the trip easier and safer for first-time paddlers. A guide can help you with paddling, steering, tide timing, wildlife rules, and local conditions. Beginners should choose: A guided tour A calm inlet route A tandem kayak if nervous A half-day trip Good weather and light wind A tandem kayak is a good choice for beginners because two people paddle together. Tourism Tofino notes that tandem kayaks are helpful for people who do not feel ready to paddle alone."
+     "q": "Is Tofino good for beginner kayaking?",
+     "a": "Yes, Tofino can be great for beginner kayaking, especially with a guide.\nMany tours use calm, sheltered waters instead of open surf beaches. This makes the trip easier and safer for first-time paddlers. A guide can help you with paddling, steering, tide timing, wildlife rules, and local conditions.\nBeginners should choose:\n- A guided tour\n- A calm inlet route\n- A tandem kayak if nervous\n- A half-day trip\n- Good weather and light wind\nA tandem kayak is a good choice for beginners because two people paddle together. Tourism Tofino notes that tandem kayaks are helpful for people who do not feel ready to paddle alone."
     },
     {
-     "q": "Is Kayaking in Tofino Good for Kids?",
-     "a": "Yes, kayaking can be good for kids when conditions are calm and the trip is guided. For families, a tandem kayak is often best. A child can sit with an adult, and the guide can choose a shorter route. Family-friendly kayak trips are usually: Shorter Guided In sheltered water Done in good weather Focused on easy paddling and wildlife Ask the tour company about age rules before booking."
+     "q": "Is kayaking in Tofino good for kids?",
+     "a": "Yes, kayaking can be good for kids when conditions are calm and the trip is guided.\nFor families, a tandem kayak is often best. A child can sit with an adult, and the guide can choose a shorter route.\nFamily-friendly kayak trips are usually:\n- Shorter\n- Guided\n- In sheltered water\n- Done in good weather\n- Focused on easy paddling and wildlife\nAsk the tour company about age rules before booking."
     },
     {
-     "q": "What Is Better: Kayaking or Paddleboarding in Tofino?",
-     "a": "Both are fun, but they are different. Kayaking is better for longer trips, wildlife viewing, and cooler weather. You sit lower in the boat, and it is often easier to travel farther. Paddleboarding is better on very calm water. It can be fun on Kennedy Lake, sheltered bays, or calm inlet areas. It is not a good choice for rough water, strong wind, or open surf beaches unless you are experienced. For most first-time visitors, kayaking with a guide is the easier choice."
+     "q": "What is better: kayaking or paddleboarding in Tofino?",
+     "a": "Both are fun, but they are different.\nKayaking is better for longer trips, wildlife viewing, and cooler weather. You sit lower in the boat, and it is often easier to travel farther.\nPaddleboarding is better on very calm water. It can be fun on Kennedy Lake, sheltered bays, or calm inlet areas. It is not a good choice for rough water, strong wind, or open surf beaches unless you are experienced.\nFor most first-time visitors, kayaking with a guide is the easier choice."
     },
     {
      "q": "Where is the best place to kayak in Tofino?",
@@ -3949,12 +4332,47 @@
   },
   {
    "id": "birding",
+   "hero": {
+    "img": "/prototype/media/articles/e6dac07e4a.webp",
+    "alt": "Dense flock of shorebirds lifting off together over shallow blue coastal water"
+   },
    "label": "Birdwatching",
    "name": "Birdwatching",
    "intro": "Two shorebird passages cross this coast every year, and for a few weeks in spring the tide line fills. Most spots are best near low tide.",
    "groups": [
     {
      "title": "",
+     "intro": [
+      {
+       "type": "paragraph",
+       "text": "You can see birds all around Tofino, but some places are better than others."
+      },
+      {
+       "type": "paragraph",
+       "text": "Good birdwatching spots include:"
+      },
+      {
+       "type": "list",
+       "items": [
+        "Chesterman Beach",
+        "Cox Bay",
+        "Long Beach",
+        "Wickaninnish Beach",
+        "Tonquin Beach",
+        "Tofino Harbour",
+        "Clayoquot Sound",
+        "Tofino Mudflats",
+        "Grice Bay",
+        "South Beach Trail",
+        "Wild Pacific Trail in nearby Ucluelet",
+        "Birdwatching or wildlife boat tours"
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "For offshore seabirds, a boat tour is often best. Some species spend most of their time away from shore, so they are hard to see from the beach."
+      }
+     ],
      "places": [
       {
        "name": "Tofino Harbour",
@@ -5641,7 +6059,7 @@
   },
   {
    "q": "What is the best campground in Tofino?",
-   "a": "Surf Grove is a top choice for Cox Bay surf access. Bella Pacifica is a classic family-friendly beach campground on tinwis/Mackenzie Beach. Crystal Cove is best for RV campers who want a resort-style stay."
+   "a": "Surf Grove is a top choice for Cox Bay surf access. Bella Pacifica is a classic family-friendly beach campground on Tinwis Beach (Mackenzie Beach). Crystal Cove is best for RV campers who want a resort-style stay."
   },
   {
    "q": "Can you camp on the beach in Tofino?",
@@ -5752,7 +6170,7 @@
   },
   {
    "q": "What is the best beach in Tofino?",
-   "a": "Chesterman Beach is a great all-around choice for walking, surfing and sunsets. Cox Bay is popular for surfing, while MacKenzie Beach is more sheltered. Long Beach is a good choice for long coastal walks."
+   "a": "Chesterman Beach is a great all-around choice for walking, surfing and sunsets. Cox Bay is popular for surfing, while Mackenzie Beach is more sheltered. Long Beach is a good choice for long coastal walks."
   },
   {
    "q": "Can you swim in Tofino?",
@@ -5928,5 +6346,59 @@
     "alt": "Silhouettes of shorebirds wading across wet reflective mudflats under soft golden morning fog"
    }
   ]
- }
+ },
+ "go": {
+  "lede": "Few places in British Columbia offer the same mix of sandy beaches, coastal wilderness and marine wildlife. Tofino is worth visiting whether you are looking for outdoor adventures or a peaceful escape by the ocean.",
+  "reasons": [
+   {
+    "title": "Beautiful Pacific beaches",
+    "text": "Walk along kilometers of sandy shoreline, watch the sunset or spend the afternoon relaxing by the ocean. Chesterman Beach, Cox Bay and nearby Long Beach are among the area's best-known beaches.",
+    "img": "/prototype/media/articles/4b54c6b3e8.webp",
+    "alt": "A walker silhouetted on wet sand at sunset on Long Beach"
+   },
+   {
+    "title": "Remarkable wildlife",
+    "text": "Join a guided whale or bear watching tour, look for seabirds along the coast and discover the rich marine life of Clayoquot Sound.",
+    "img": "/prototype/media/articles/718b8a7340.webp",
+    "alt": "Yellow inflatable whale watching boat observing a whale tail fluke in pale open water"
+   },
+   {
+    "title": "Ancient rainforests",
+    "text": "Explore towering cedar and hemlock trees, moss-covered forests and peaceful walking trails in and around Pacific Rim National Park Reserve.",
+    "img": "/prototype/media/articles/c7a0bb6f28.webp",
+    "alt": "A hiker beside the trunk of a giant cedar on the Big Tree Trail"
+   },
+   {
+    "title": "Outdoor adventures",
+    "text": "Learn to surf, go fishing, paddle through sheltered coastal waters or take a boat trip to explore remote parts of the west coast.",
+    "img": "/prototype/media/articles/72cc07748d.webp",
+    "alt": "A paddler seen from behind on calm gray water near Meares Island"
+   },
+   {
+    "title": "A slower way to travel",
+    "text": "Enjoy local seafood, independent cafes, quiet beach walks and cozy oceanfront stays. Tofino is just as rewarding when you leave time to do very little.",
+    "img": "/prototype/media/articles/e03b062fe6.webp",
+    "alt": "Kayaks lined up on a lawn beside a red building on the Tofino waterfront"
+   }
+  ]
+ },
+ "bestFor": {
+  "Spring": "Wildlife and quiet getaways",
+  "Summer": "Families and outdoor adventures",
+  "Fall": "Nature lovers and photography",
+  "Winter": "Storm watching and couples"
+ },
+ "best": [
+  "Chesterman Beach",
+  "Long Beach",
+  "Cox Bay",
+  "Tonquin Beach",
+  "Rainforest Trail",
+  {
+   "name": "Downtown Tofino",
+   "img": "/prototype/media/articles/f6c65031e6.webp",
+   "alt": "Kayaks passing the dock and fishing boats in Tofino Harbour",
+   "guide": "best-things-to-do-in-tofino"
+  }
+ ]
 }

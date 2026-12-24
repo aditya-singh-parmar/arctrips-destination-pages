@@ -98,37 +98,43 @@
   {
    "type": "heading",
    "level": 2,
-   "text": "Explore Vancouver Island Hiking Guides"
+   "text": "Hiking guides for Vancouver Island"
   },
   {
-   "type": "paragraph",
-   "text": "Designer instruction: Present the following two articles as large clickable image cards, placed side by side on desktop and stacked on mobile."
-  },
-  {
-   "type": "heading",
-   "level": 2,
-   "text": "Best Day Hikes on Vancouver Island"
-  },
-  {
-   "type": "paragraph",
-   "text": "Discover the island's best short walks and full-day hikes, including coastal trails, waterfalls, ancient forests, alpine lakes, and mountain viewpoints."
-  },
-  {
-   "type": "paragraph",
-   "text": "Explore Day Hikes →"
-  },
-  {
-   "type": "heading",
-   "level": 2,
-   "text": "Best Overnight Hikes on Vancouver Island"
-  },
-  {
-   "type": "paragraph",
-   "text": "Explore the island's best backpacking routes, from one-night mountain adventures to challenging multi-day coastal hikes and remote wilderness camping."
-  },
-  {
-   "type": "paragraph",
-   "text": "Explore Overnight Hikes →"
+   "type": "cards",
+   "title": "",
+   "items": [
+    {
+     "name": "Best Day Hikes on Vancouver Island",
+     "text": "Discover the island's best short walks and full-day hikes, including coastal trails, waterfalls, ancient forests, alpine lakes, and mountain viewpoints.",
+     "photo": {
+      "src": "/prototype/media/articles/2d7c913f49.webp",
+      "w": 1200,
+      "h": 800,
+      "alt": "Sunlit coastal grass, driftwood, and dark rocks overlooking misty evergreens and ocean"
+     },
+     "to": {
+      "kind": "guide",
+      "location": "vancouver-island",
+      "id": "best-day-hikes-on-vancouver-island"
+     }
+    },
+    {
+     "name": "Best Overnight Hikes on Vancouver Island",
+     "text": "Explore the island's best backpacking routes, from one-night mountain adventures to challenging multi-day coastal hikes and remote wilderness camping.",
+     "photo": {
+      "src": "/prototype/media/articles/cbddf4c3d2.webp",
+      "w": 1183,
+      "h": 887,
+      "alt": "Hiker exploring a wide sculpted sandstone sea cave archway above shallow pools"
+     },
+     "to": {
+      "kind": "guide",
+      "location": "vancouver-island",
+      "id": "best-overnight-hikes-on-vancouver-island"
+     }
+    }
+   ]
   },
   {
    "type": "heading",

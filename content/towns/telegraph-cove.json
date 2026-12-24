@@ -112,7 +112,7 @@
    },
    {
     "h": "Spring, March to May",
-    "p": "Quiet, with tours starting up again towards summer."
+    "p": "Quiet, with tours starting up again toward summer."
    }
   ]
  },
@@ -305,5 +305,42 @@
    "img": "/prototype/media/articles/ddb01a5b7f.webp",
    "alt": "Humpback whale splashing a large flipper above calm water before hazy mountain peaks"
   }
- ]
+ ],
+ "go": {
+  "lede": "This is not a quick stop. It rewards travelers who plan ahead and stay at least one night.",
+  "reasons": [
+   {
+    "title": "Orcas",
+    "text": "Northern resident orcas frequent Johnstone Strait in summer, with humpbacks feeding nearby.",
+    "of": "whale-watching"
+   },
+   {
+    "title": "Kayaking in whale country",
+    "text": "Guided paddles leave from the village, from a few hours to several days.",
+    "of": "kayaking"
+   },
+   {
+    "title": "Grizzly bears",
+    "text": "Tours cross to the mainland inlets, where grizzlies feed along the shore.",
+    "of": "bear-watching"
+   }
+  ]
+ },
+ "bestFor": {
+  "Spring": "Quiet days before the season",
+  "Summer": "Orcas, bears and kayaking",
+  "Fall": "Wildlife with fewer people about",
+  "Winter": "The quietest months, with some operators closed"
+ },
+ "best": 3,
+ "getting": {
+  "text": "Telegraph Cove is on Johnstone Strait, just south of Port McNeill.",
+  "ways": [
+   {
+    "icon": "car",
+    "term": "By car",
+    "value": "Drive north from Campbell River, on the way to Port McNeill."
+   }
+  ]
+ }
 }

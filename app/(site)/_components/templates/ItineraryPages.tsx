@@ -1,13 +1,14 @@
 /* Itineraries: the index with Herm's four filters, and one trip with its two paces (D-23). */
 import { StayBand } from "../../../../ds/components/Content";
-import { Section } from "../../../../ds/components/Section";
+import { Section, SectionHeader } from "../../../../ds/components/Section";
 import type { Photo } from "../../../../ds/cx";
-import { INTEREST_ORDER, activityPhotos, allItineraries, cloudinary, getTown, local, province, regions, townsIn } from "../../_lib/content";
-import type { Itinerary, Town } from "../../_lib/model";
+import { INTEREST_ORDER, activityPhotos, allItineraries, cloudinary, getGuide, getTown, local, province } from "../../_lib/content";
+import { TOWN_GROUPS } from "../../_lib/island";
+import type { Article, Itinerary, Town } from "../../_lib/model";
 import { SISTER_BRAND_URL, route, staysIn } from "../../_lib/urls";
 import { Actions, BookingPath, StayStrip, stay, inPlace } from "../Booking";
 import { Crumbs } from "../PageNav";
-import { Pair, Questions, days, tripName } from "../Parts";
+import { More, Pair, PhotoTiles, Questions, days, guideTile, tripName } from "../Parts";
 import ItineraryDetail from "./ItineraryDetail";
 import ItineraryIndex from "./ItineraryIndex";
 
@@ -20,10 +21,17 @@ const placeOf = (t: Itinerary) => {
   return L.join(" and ") || (/british columbia|okanagan/i.test(t.title) ? "British Columbia" : "Vancouver Island");
 };
 
+const INSPIRE = ["best-places-to-visit-in-british-columbia", "vancouver-island-in-summer", "best-places-to-visit-in-bc-in-fall", "top-20-ski-mountains-in-bc", "visiting-bc-without-a-car", "where-to-stay-on-vancouver-island"];
+/** The group a trip is listed under: its one region, or the whole island, or the whole province. */
+const regionOf = (t: Itinerary) => {
+  const L = [...new Set(t.towns.map((id) => TOWN_GROUPS.findIndex((g) => g.towns.includes(id))))], isle = TOWN_GROUPS.findIndex((g) => g.id === "vancouver");
+  return L.length === 1 ? TOWN_GROUPS[L[0]].name : L.length && L.every((i) => i < isle) ? "Around Vancouver Island" : "Across British Columbia";
+};
 const PAGE_PHOTOS = [local("/prototype/media/squamish/image29.jpg", "Howe Sound winding between dark mountains in evening light"), cloudinary("arcstudio/wnrrcrf4lnalgzbjvsz8", "The islands and inlets of Clayoquot Sound seen from the air above Tofino")];
 
 export function ItinerariesPage() {
-  const trips = allItineraries(), interests = INTEREST_ORDER.filter((i) => trips.some((t) => t.interest === i));
+  /* A region with one trip lists it with the island's or the province's. */
+  const trips = allItineraries(), only = (t: Itinerary) => { const r = regionOf(t); return trips.filter((x) => regionOf(x) === r).length > 1 ? r : t.towns.some((id) => getTown(id)?.parent === "vancouver-island") ? "Around Vancouver Island" : "Across British Columbia"; }, interests = INTEREST_ORDER.filter((i) => trips.some((t) => t.interest === i));
   const going = new Set(trips.flatMap((t) => t.towns));
   return (
     <>
@@ -34,6 +42,7 @@ export function ItinerariesPage() {
             <h1 className="text-display">British Columbia itineraries</h1>
             <p className="max-w-lede text-neutral-900">Discover BC, one journey at a time.</p>
             <p className="max-w-lede text-neutral-700">From one-day city breaks to week-long coastal road trips, explore British Columbia at your own pace, with local experiences and practical travel tips on the way.</p>
+            <Actions items={[stay(province(), "Book a stay"), { label: "Travel guides", href: route.guidesHub() }]} />
           </div>
           <Pair photos={PAGE_PHOTOS} />
         </div>
@@ -41,9 +50,16 @@ export function ItinerariesPage() {
       <Section flush="top">
         <ItineraryIndex
           interests={interests}
-          places={regions().map((r) => ({ region: r.name, towns: townsIn(r.id).filter((t) => going.has(t.id)).map((t) => ({ id: t.id, name: t.name })) })).filter((r) => r.towns.length)}
-          trips={trips.map((t) => ({ slug: t.slug, name: tripName(t), place: placeOf(t), towns: t.towns, days: t.days, interest: t.interest, paces: t.paces.fast ? ["relaxed", "fast"] : ["relaxed"], hero: t.hero, href: route.itinerary(t.slug) }))}
+          places={TOWN_GROUPS.map((r) => ({ region: r.name, towns: r.towns.filter((t) => going.has(t)).map((t) => ({ id: t, name: getTown(t)!.name })) })).filter((r) => r.towns.length)}
+          trips={trips.map((t) => ({ slug: t.slug, name: tripName(t), place: placeOf(t), towns: t.towns, days: t.days, interest: t.interest, region: only(t), paces: t.paces.fast ? ["relaxed", "fast"] : ["relaxed"], hero: t.hero, href: route.itinerary(t.slug) }))}
         />
+      </Section>
+      <Section id="guides" ground="sunken">
+        <div className="mb-9">
+          <SectionHeader heading="Find inspiration for your BC getaway" lede="Not sure where to go next? Discover beautiful destinations, seasonal experiences and helpful travel guides for your next British Columbia getaway." align="start" />
+        </div>
+        <PhotoTiles items={INSPIRE.map(getGuide).filter((g): g is Article => !!g).map(guideTile)} />
+        <More href={route.guidesHub()}>Explore all travel guides</More>
       </Section>
       <StayBand heading="Looking for somewhere to stay?" lede="Discover vacation rentals, cabins and beautiful places to stay across British Columbia with ArcTrips Stays." photo={getTown("sooke")!.hero!} href={staysIn("bc")} cta="Find a stay" />
     </>
@@ -64,12 +80,14 @@ function stopPhotos(t: Itinerary): Record<string, Photo> {
 
 export function ItineraryPage({ trip }: { trip: Itinerary }) {
   const towns = townsOf(trip), town = towns[0], photos = stopPhotos(trip), west = towns.some((t) => t.id === "tofino" || t.id === "ucluelet");
-  const beds = towns.slice(0, 2), ta = town?.activities.length ? town : undefined;
+  /* A trip to both west coast towns gets all five buttons; any other has up to four (one to four, by what it visits). */
+  const coast = towns.filter((t) => t.id === "tofino" || t.id === "ucluelet"), others = towns.filter((t) => !coast.includes(t)), both = coast.length === 2, fish = trip.interest === "Fishing" || /fishing/i.test(trip.title);
+  const beds = both ? coast : [...coast, ...others].slice(0, west && !others.length ? 1 : 2), ta = coast[0] ?? (town?.activities.length ? town : undefined);
+  const whales = { label: "Book whale watching", href: coast[0] ? `${route.activity(coast[0].id, "whale-watching")}#book` : "" }, boat = { label: "Book a fishing trip", href: SISTER_BRAND_URL, external: true };
   const actions = [
     ...(beds.length ? beds.map((t) => stay(t, `Book a stay ${inPlace(t.name)}`)) : [stay(province())]),
     ...(ta ? [{ label: `Things to do ${inPlace(ta.name)}`, href: route.thingsToDo(ta.id) }] : []),
-    ...(west ? [{ label: "Book whale watching", href: `${route.activity(towns.find((t) => t.id === "tofino" || t.id === "ucluelet")!.id, "whale-watching")}#book` }] : []),
-    ...(west || trip.interest === "Fishing" ? [{ label: "Book a fishing trip", href: SISTER_BRAND_URL, external: true }] : []),
+    ...(both || (west && !others.length) ? [whales, boat] : fish ? [boat] : west ? [whales] : []),
   ];
   /* One photograph, one place on the page: the opening, the stops, the questions and the stay band each have their own. */
   const taken = new Set([trip.hero.src, ...Object.values(photos).map((p) => p.src), ...(town?.hero ? [town.hero.src] : [])]);
