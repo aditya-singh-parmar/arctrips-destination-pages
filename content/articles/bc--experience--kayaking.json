@@ -1,0 +1,591 @@
+{
+ "id": "kayaking",
+ "kind": "experience",
+ "location": "bc",
+ "label": "Kayaking",
+ "title": "Kayaking in British Columbia",
+ "dek": "Discover the best kayaking destinations in BC, including Vancouver Island, the Gulf Islands, Desolation Sound and beautiful inland lakes.",
+ "source": "Kayaking in BC",
+ "hero": {
+  "src": "/prototype/media/articles/b1ba8f61d9.webp",
+  "w": 1200,
+  "h": 800,
+  "alt": "Red kayak bow following another paddler across mirror-calm water toward a steep cliff"
+ },
+ "blocks": [
+  {
+   "type": "paragraph",
+   "text": "British Columbia is a wonderful place to explore from the water. Its coastline is filled with sheltered bays, rocky islands and remote beaches, while inland lakes offer peaceful paddling surrounded by forests and mountains."
+  },
+  {
+   "type": "paragraph",
+   "text": "Kayaking allows you to discover places that cannot easily be reached by road. You may see seals resting on rocks, bald eagles flying overhead or marine wildlife swimming nearby."
+  },
+  {
+   "type": "paragraph",
+   "text": "From short guided paddles to multi-day wilderness journeys, there are kayaking experiences for different skill levels."
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "Types of Kayaking Experiences in BC"
+  },
+  {
+   "type": "table",
+   "head": [
+    "Experience",
+    "Best for"
+   ],
+   "rows": [
+    [
+     "Guided sea kayaking",
+     "Beginners and coastal explorers"
+    ],
+    [
+     "Independent sea kayaking",
+     "Skilled paddlers with suitable equipment"
+    ],
+    [
+     "Lake kayaking",
+     "Recreational paddling and calmer-water experiences"
+    ],
+    [
+     "Multi-day kayaking",
+     "Experienced wilderness travelers"
+    ],
+    [
+     "Wildlife kayaking tours",
+     "Observing coastal wildlife responsibly"
+    ],
+    [
+     "Whitewater kayaking",
+     "Trained and experienced paddlers"
+    ]
+   ]
+  },
+  {
+   "type": "paragraph",
+   "text": "Ocean kayaking requires different skills from paddling on a small lake. Tides, currents, waves and cold water can make coastal conditions challenging."
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "Best Places for Kayaking in BC"
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "text": "1. Broken Group Islands, Ucluelet"
+  },
+  {
+   "type": "figure",
+   "src": "/prototype/media/articles/e805463986.webp",
+   "w": 1200,
+   "h": 820,
+   "alt": "Two people paddling a yellow tandem kayak across misty water bordered by dark evergreens"
+  },
+  {
+   "type": "paragraph",
+   "text": "The Broken Group Islands are part of Pacific Rim National Park Reserve in Barkley Sound."
+  },
+  {
+   "type": "paragraph",
+   "text": "The area is known for forested islands, small beaches and sheltered bays. It is a popular destination for guided multi-day kayaking adventures."
+  },
+  {
+   "type": "paragraph",
+   "text": "The islands are accessible only by water, and overnight visitors need to follow park camping and access requirements."
+  },
+  {
+   "type": "paragraph",
+   "text": "Pacific Rim National Park Reserve"
+  },
+  {
+   "type": "fact",
+   "label": "Best for",
+   "text": "Island exploration and guided wilderness kayaking."
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "text": "2. Tofino and Clayoquot Sound"
+  },
+  {
+   "type": "figure",
+   "src": "/prototype/media/articles/c11e444b24.webp",
+   "w": 1200,
+   "h": 800,
+   "alt": "Solo kayaker paddling away across calm gray ocean toward small forested islands"
+  },
+  {
+   "type": "paragraph",
+   "text": "Tofino offers excellent coastal kayaking opportunities through sheltered waters, forested islands and scenic inlets."
+  },
+  {
+   "type": "paragraph",
+   "text": "Guided trips may include short rainforest walks or visits to locations accessible by water."
+  },
+  {
+   "type": "fact",
+   "label": "Best for",
+   "text": "Beginners on suitable guided routes and coastal nature enthusiasts."
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "text": "3. Sidney and the Saanich Peninsula"
+  },
+  {
+   "type": "figure",
+   "src": "/prototype/media/articles/086b3c2295.webp",
+   "w": 1200,
+   "h": 810,
+   "alt": "Kayaker gliding over silver water beneath dark forested hills as a bird flies overhead"
+  },
+  {
+   "type": "paragraph",
+   "text": "The waters around Sidney provide access to smaller islands and coastal scenery."
+  },
+  {
+   "type": "paragraph",
+   "text": "Local guided trips are a good way to explore the area without needing extensive marine navigation experience."
+  },
+  {
+   "type": "fact",
+   "label": "Best for",
+   "text": "Short coastal paddling trips."
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "text": "4. Gulf Islands"
+  },
+  {
+   "type": "figure",
+   "src": "/prototype/media/articles/acc0fb5935.webp",
+   "w": 1200,
+   "h": 800,
+   "alt": "Silhouette of a solo kayaker paddling past a small forested island at golden sunset"
+  },
+  {
+   "type": "paragraph",
+   "text": "The Gulf Islands offer quiet coves, marine parks and attractive shorelines."
+  },
+  {
+   "type": "paragraph",
+   "text": "Some channels have strong tidal currents and busy boat traffic, so route selection is important."
+  },
+  {
+   "type": "fact",
+   "label": "Best for",
+   "text": "Island hopping and coastal kayaking with appropriate skills."
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "text": "5. Victoria and Oak Bay"
+  },
+  {
+   "type": "figure",
+   "src": "/prototype/media/articles/5e1f6c153d.webp",
+   "w": 1200,
+   "h": 801,
+   "alt": "View from a yellow kayak bow looking across blue harbor water toward Victoria buildings"
+  },
+  {
+   "type": "paragraph",
+   "text": "Visitors can enjoy guided kayaking around Victoria and nearby coastal communities."
+  },
+  {
+   "type": "paragraph",
+   "text": "Choose protected waters suitable for the day's conditions."
+  },
+  {
+   "type": "fact",
+   "label": "Best for",
+   "text": "Short kayaking experiences during a city holiday."
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "text": "6. Discovery Islands"
+  },
+  {
+   "type": "paragraph",
+   "text": "The Discovery Islands near Campbell River offer mountain scenery, forested shorelines and abundant marine wildlife."
+  },
+  {
+   "type": "paragraph",
+   "text": "Strong tidal currents in some passages require careful preparation and local knowledge."
+  },
+  {
+   "type": "fact",
+   "label": "Best for",
+   "text": "Guided wildlife and wilderness kayaking."
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "text": "7. Johnstone Strait"
+  },
+  {
+   "type": "figure",
+   "src": "/prototype/media/articles/828caabfe4.webp",
+   "w": 1200,
+   "h": 701,
+   "alt": "Group of kayakers floating on calm green water near a whale spouting in Johnstone Strait"
+  },
+  {
+   "type": "paragraph",
+   "text": "Johnstone Strait is known for its marine environment and opportunities to observe wildlife, including whales."
+  },
+  {
+   "type": "paragraph",
+   "text": "Multi-day guided kayaking trips are popular in the area."
+  },
+  {
+   "type": "fact",
+   "label": "Best for",
+   "text": "Experienced or guided wilderness paddlers."
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "text": "8. Desolation Sound"
+  },
+  {
+   "type": "figure",
+   "src": "/prototype/media/articles/a48f0d4bff.webp",
+   "w": 1200,
+   "h": 800,
+   "alt": "Bow of a sea kayak pointing across rippled water toward a low glowing sunset"
+  },
+  {
+   "type": "paragraph",
+   "text": "Desolation Sound is a scenic kayaking destination with protected coves, mountain views and remote coastal campsites."
+  },
+  {
+   "type": "fact",
+   "label": "Best for",
+   "text": "Multi-day coastal kayaking and wilderness holidays."
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "text": "9. Vancouver"
+  },
+  {
+   "type": "figure",
+   "src": "/prototype/media/articles/6d5705fa03.webp",
+   "w": 1200,
+   "h": 900,
+   "alt": "Two paddlers in a white tandem kayak crossing sunlit blue water with forested shore"
+  },
+  {
+   "type": "paragraph",
+   "text": "Kayaking in False Creek and around Deep Cove provides convenient access to paddling experiences from the city."
+  },
+  {
+   "type": "paragraph",
+   "text": "Boat traffic, wind and changing conditions still require attention."
+  },
+  {
+   "type": "fact",
+   "label": "Best for",
+   "text": "Short paddles and visitors staying on the mainland."
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "text": "10. Okanagan Valley"
+  },
+  {
+   "type": "figure",
+   "src": "/prototype/media/articles/8f284e0508.webp",
+   "w": 1200,
+   "h": 799,
+   "alt": "Three kayaks paddling along bright blue lake water beside dry rocky Okanagan hills"
+  },
+  {
+   "type": "paragraph",
+   "text": "Okanagan Lake, Kalamalka Lake and other regional lakes offer recreational kayaking."
+  },
+  {
+   "type": "paragraph",
+   "text": "Paddling can be combined with beach days, cycling and vineyard visits."
+  },
+  {
+   "type": "fact",
+   "label": "Best for",
+   "text": "Lakeside holidays and suitable beginner experiences."
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "text": "11. Whistler"
+  },
+  {
+   "type": "figure",
+   "src": "/prototype/media/articles/e43e849468.webp",
+   "w": 1200,
+   "h": 800,
+   "alt": "Solo kayaker gliding through sunlit morning mist rising off dark calm water near evergreens"
+  },
+  {
+   "type": "paragraph",
+   "text": "Whistler offers lake and river paddling opportunities around its valley."
+  },
+  {
+   "type": "paragraph",
+   "text": "Alta Lake is a popular starting point for recreational kayaking."
+  },
+  {
+   "type": "fact",
+   "label": "Best for",
+   "text": "Mountain holidays and short freshwater paddles."
+  },
+  {
+   "type": "heading",
+   "level": 3,
+   "text": "12. Bowron Lake Provincial Park"
+  },
+  {
+   "type": "figure",
+   "src": "/prototype/media/articles/44418693ce.webp",
+   "w": 1200,
+   "h": 772,
+   "alt": "Kayaker paddling across a broad misty mountain lake framed by steep forested slopes"
+  },
+  {
+   "type": "paragraph",
+   "text": "The Bowron Lake Canoe Circuit is a famous wilderness paddling route involving lakes, waterways and portages."
+  },
+  {
+   "type": "paragraph",
+   "text": "The full circuit is generally completed over several days. Kayakers should consider the challenges of transporting kayaks and equipment between lakes."
+  },
+  {
+   "type": "fact",
+   "label": "Best for",
+   "text": "Experienced multi-day wilderness paddlers."
+  },
+  {
+   "type": "figure",
+   "src": "/prototype/media/articles/7eaf449652.webp",
+   "w": 1200,
+   "h": 799,
+   "alt": "Two kayaks paddling across calm blue lake water viewed from a rocky sunlit shore"
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "Best Time for Kayaking in BC"
+  },
+  {
+   "type": "table",
+   "head": [
+    "Season",
+    "General conditions"
+   ],
+   "rows": [
+    [
+     "Spring",
+     "Cooler weather and fewer visitors"
+    ],
+    [
+     "Summer",
+     "Popular paddling season with longer daylight hours"
+    ],
+    [
+     "Early fall",
+     "Quieter destinations and suitable conditions on some days"
+    ],
+    [
+     "Winter",
+     "Cold water and challenging weather; generally for suitably experienced paddlers"
+    ]
+   ]
+  },
+  {
+   "type": "paragraph",
+   "text": "June through September is a popular period for kayaking, but safe conditions depend on wind, currents, water temperature and local forecasts."
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "Guided Kayaking vs. Independent Kayaking"
+  },
+  {
+   "type": "table",
+   "head": [
+    "Consideration",
+    "Guided kayaking",
+    "Independent kayaking"
+   ],
+   "rows": [
+    [
+     "Experience required",
+     "Often suitable for beginners",
+     "Appropriate paddling and rescue skills needed"
+    ],
+    [
+     "Equipment",
+     "Frequently provided",
+     "Bring or rent suitable equipment"
+    ],
+    [
+     "Navigation",
+     "Managed by the guide",
+     "Your responsibility"
+    ],
+    [
+     "Safety planning",
+     "Supported by the operator",
+     "Your responsibility"
+    ],
+    [
+     "Trip flexibility",
+     "Set itinerary",
+     "More control over suitable routes"
+    ]
+   ]
+  },
+  {
+   "type": "paragraph",
+   "text": "For first-time sea kayakers, a guided trip is usually a sensible choice."
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "How Long Are Kayaking Trips?"
+  },
+  {
+   "type": "paragraph",
+   "text": "Short guided trips may last two to three hours. Half-day and full-day tours allow more time to explore surrounding islands and coastlines."
+  },
+  {
+   "type": "paragraph",
+   "text": "Multi-day trips can last several nights and may involve camping in remote locations."
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "Can You See Wildlife While Kayaking in BC?"
+  },
+  {
+   "type": "paragraph",
+   "text": "Yes. Paddlers may encounter harbor seals, sea lions, otters, seabirds, bald eagles and occasionally whales."
+  },
+  {
+   "type": "paragraph",
+   "text": "Do not approach, surround or follow marine mammals. Follow current legal viewing distances and move away when required."
+  },
+  {
+   "type": "paragraph",
+   "text": "Wildlife sightings are never guaranteed."
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "What Equipment Do You Need for Kayaking?"
+  },
+  {
+   "type": "figure",
+   "src": "/prototype/media/articles/47d2ac8379.webp",
+   "w": 1200,
+   "h": 800,
+   "alt": "View past a kayak bow toward a second paddler gliding over glassy twilight water"
+  },
+  {
+   "type": "paragraph",
+   "text": "Essential equipment includes a properly fitted flotation device, suitable paddle, clothing for cold-water immersion, communication equipment, navigation tools, first aid supplies and legally required boating safety equipment."
+  },
+  {
+   "type": "paragraph",
+   "text": "Sea kayaking may require a spray skirt, bilge pump, paddle float and equipment for assisted or self-rescue."
+  },
+  {
+   "type": "paragraph",
+   "text": "Choose equipment based on your route and skill level."
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "Kayaking Safety in British Columbia"
+  },
+  {
+   "type": "paragraph",
+   "text": "The ocean and many inland lakes remain cold even during summer."
+  },
+  {
+   "type": "paragraph",
+   "text": "Check marine weather forecasts, tides, currents and wind before paddling. Stay close to suitable landing areas when learning, and avoid busy shipping channels or exposed crossings without the necessary experience."
+  },
+  {
+   "type": "paragraph",
+   "text": "Wear a flotation device throughout your trip and learn appropriate rescue techniques."
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "Where to Stay for Kayaking in BC"
+  },
+  {
+   "type": "paragraph",
+   "text": "Tofino, Ucluelet, Sidney and Campbell River are popular coastal kayaking bases."
+  },
+  {
+   "type": "paragraph",
+   "text": "For freshwater kayaking, choose accommodation close to lakes in the Okanagan or Whistler."
+  },
+  {
+   "type": "paragraph",
+   "text": "Look for easy access to launch sites, guide departure points and equipment storage."
+  },
+  {
+   "type": "heading",
+   "level": 2,
+   "text": "Related Travel Guides"
+  },
+  {
+   "type": "list",
+   "items": [
+    "Kayaking in Tofino",
+    "Best Kayaking Destinations on Vancouver Island",
+    "Wildlife Watching in British Columbia",
+    "Wild West Coast Journey, 7-Day Itinerary"
+   ]
+  }
+ ],
+ "faqs": [
+  {
+   "question": "Where is the best kayaking in BC?",
+   "answer": "The Broken Group Islands, Clayoquot Sound, Gulf Islands and Desolation Sound are popular sea kayaking destinations."
+  },
+  {
+   "question": "Is kayaking suitable for beginners?",
+   "answer": "Yes. Sheltered lakes and guided coastal kayaking trips are good starting points when conditions are suitable."
+  },
+  {
+   "question": "Can you kayak with whales in BC?",
+   "answer": "Whales may be encountered during coastal kayaking, but paddlers must respect current marine mammal viewing regulations and avoid approaching them."
+  },
+  {
+   "question": "Do you need a license to kayak in BC?",
+   "answer": "A recreational kayak generally does not require a boating license, but legally required safety equipment and park permits may apply."
+  },
+  {
+   "question": "Can you rent kayaks in BC?",
+   "answer": "Yes. Rentals are available in many coastal towns, lakeside communities and resort areas."
+  },
+  {
+   "question": "Is sea kayaking safe in BC?",
+   "answer": "It can be enjoyed safely with suitable training, equipment and favorable conditions. Cold water, strong currents and changing weather must be taken seriously."
+  },
+  {
+   "question": "What should I wear when kayaking in BC?",
+   "answer": "Wear clothing suitable for immersion in the water, not just the air temperature. Your guide or rental operator can advise on appropriate equipment."
+  }
+ ],
+ "related": []
+}
