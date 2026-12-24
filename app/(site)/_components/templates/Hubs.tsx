@@ -1,18 +1,21 @@
 /* Lists over the records: every guide by place, every town by region, and a region of the mainland. */
-import Image from "next/image";
-import Link from "next/link";
-import { DestinationCard } from "../../../../ds/components/Cards";
 import { StayBand } from "../../../../ds/components/Content";
-import { Grid, Section, SectionHeader } from "../../../../ds/components/Section";
+import { Section, SectionHeader } from "../../../../ds/components/Section";
+import { Opening } from "../../../../ds/explore/Opening";
 import { SectionTabs } from "../../../../ds/components/SectionTabs";
-import { activityPhotos, allItineraries, allTowns, getDestination, getGuide, getTown, guidesFor, regions, townsIn } from "../../_lib/content";
+import { activityPhotos, allItineraries, allTowns, getDestination, getGuide, getTown, guidesFor, local, townsIn } from "../../_lib/content";
+import { tabName } from "../../_lib/catalog";
+import { crowdsOf, placeStops, townStop, type Leg } from "../../_lib/explore";
+import { islandFrame } from "../../_lib/island";
 import type { Destination } from "../../_lib/model";
 import { trail } from "../../_lib/nav";
 import { STAYS_URL, route, staysIn } from "../../_lib/urls";
-import { Actions, StayStrip, inPlace, placeName, stayAt } from "../Booking";
+import { Around } from "../Around";
+import { Actions, inPlace, placeName, stayAt } from "../Booking";
 import { Crumbs } from "../PageNav";
-import { More, PhotoTiles, TripCards, guideTile } from "../Parts";
-import { AERIAL } from "./Province";
+import { More, Pair, PhotoTiles, TripCards, guideTile } from "../Parts";
+import { AERIAL, BC_SAYS } from "./Province";
+import { says } from "./TownPages";
 
 const crumb = (label: string) => [{ label: "British Columbia", href: route.home() }, { label }];
 
@@ -23,9 +26,13 @@ export function GuidesHub() {
     <>
       <Crumbs items={crumb("Travel guides")} />
       <Section className="pt-6 pb-8">
-        <div className="flex flex-col gap-4">
-          <h1 className="text-display">Travel guides</h1>
-          <p className="max-w-lede text-neutral-600">Where to go, when to come, how to get there and where to eat, written place by place.</p>
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-14">
+          <div className="flex flex-col justify-center gap-4">
+            <h1 className="text-display">Travel guides</h1>
+            <p className="max-w-lede text-neutral-600">Where to go, when to come, how to get there and where to eat, written place by place.</p>
+            <Actions items={[{ label: "Book a stay", href: STAYS_URL, external: true }, { label: "Itineraries", href: route.itineraries() }]} />
+          </div>
+          <Pair photos={[local("/prototype/media/sooke/image28.jpg", getDestination("sooke")!.hero!.alt), AERIAL]} />
         </div>
       </Section>
       <SectionTabs label="Travel guides by place" tabs={places.map((x) => ({ id: x.d.id, label: x.d.name }))} />
@@ -43,38 +50,38 @@ export function GuidesHub() {
   );
 }
 
-function TownCards({ towns }: { towns: Destination[] }) {
-  return (
-    <Grid cols={towns.length < 3 || towns.length === 4 ? 2 : 3}>
-      {towns.map((t) => (
-        <li key={t.id}>
-          <DestinationCard photo={t.hero!} title={t.name} text={t.summary} href={route.destination(t)} />
-        </li>
-      ))}
-    </Grid>
-  );
-}
+/* Every town, region by region: the island's as its own page groups them (Sam), then the mainland and the Kootenays. */
+const everywhere = (): Leg[] => {
+  const vi = route.destination(getDestination("vancouver-island")!), hub = (id: string) => route.destination(getDestination(id)!);
+  const island = islandFrame().regions.map((r) => {
+    const ids = townsIn("vancouver-island").filter((t) => r.towns.some((x) => x.href === route.destination(t))).sort((x, y) => r.towns.findIndex((t) => t.name === x.name) - r.towns.findIndex((t) => t.name === y.name)).map((t) => t.id);
+    const place = r.id === "west-coast" ? "West Coast" : `${r.name} Island`;
+    return { id: r.id, tab: place, name: `Vancouver Island: ${r.id === "west-coast" ? "the west coast" : `the ${r.name.toLowerCase()}`}`, stops: ids.map((id) => townStop(id)), of: ids.slice(0, 2), more: { label: "See the whole island", href: `${vi}#map` } };
+  });
+  return [
+    ...island,
+    { id: "vancouver", tab: "Vancouver", name: "Vancouver", text: getTown("vancouver")!.summary, stops: placeStops("vancouver", 4), of: ["vancouver"], more: { label: "Explore Vancouver", href: hub("vancouver") } },
+    { id: "whistler", tab: "Whistler and Squamish", name: "Whistler and Squamish", stops: [townStop("whistler"), townStop("squamish")], of: ["whistler", "squamish"], max: 9.4, more: { label: "Explore the Mainland", href: hub("mainland") } },
+    { id: "okanagan", tab: "Okanagan", name: "Okanagan", text: getTown("okanagan")!.summary, stops: placeStops("okanagan", 4), of: ["okanagan"], more: { label: "Explore the Okanagan", href: hub("okanagan") } },
+    { id: "kootenay-rockies", tab: "Kootenay Rockies", name: "Kootenay Rockies", text: getDestination("kootenay-rockies")!.summary, stops: [townStop("nelson"), ...placeStops("nelson", 3)], of: ["nelson"], max: 9.4, more: { label: "Explore the Kootenay Rockies", href: hub("kootenay-rockies") } },
+  ];
+};
 
 export function DestinationsHub() {
   return (
     <>
       <Crumbs items={crumb("Destinations")} />
       <Section className="pt-6 pb-8">
-        <div className="flex flex-col gap-4">
-          <h1 className="text-display">Destinations</h1>
-          <p className="max-w-lede text-neutral-600">British Columbia by region and the towns in each.</p>
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-14">
+          <div className="flex flex-col justify-center gap-4">
+            <h1 className="text-display">Destinations</h1>
+            <p className="max-w-lede text-neutral-900">British Columbia by region and the towns in each. The map follows as you read; select a town to see where it is.</p>
+            <Actions items={[{ label: "Book a stay", href: STAYS_URL, external: true }, { label: "Itineraries", href: route.itineraries() }]} />
+          </div>
+          <Pair photos={[AERIAL, local("/prototype/media/squamish/image1.jpg", "Howe Sound seen from a rocky viewpoint")]} />
         </div>
       </Section>
-      <SectionTabs label="Regions" tabs={regions().map((r) => ({ id: r.id, label: r.name }))} />
-      {regions().map((r, i) => (
-        <Section key={r.id} id={r.id} ground={i % 2 ? "sunken" : "paper"}>
-          <div className="mb-9">
-            <SectionHeader heading={r.name} lede={r.summary} align="start" />
-          </div>
-          <TownCards towns={townsIn(r.id)} />
-          <More href={route.destination(r)}>{`Explore ${r.name === "The Mainland" ? "the Mainland" : placeName(r.name)}`}</More>
-        </Section>
-      ))}
+      <Around legs={everywhere()} stays={getDestination("bc")!} />
       <StayBand heading="Looking for somewhere to stay?" lede="Vacation rentals, cabins and beautiful places to stay across British Columbia with ArcTrips Stays." photo={AERIAL} href={staysIn("bc")} cta="Find a stay" />
     </>
   );
@@ -83,40 +90,25 @@ export function DestinationsHub() {
 export function RegionPage({ region }: { region: Destination }) {
   const towns = townsIn(region.id), ids = new Set(towns.map((t) => t.id)), name = region.name === "The Mainland" ? "the Mainland" : region.name;
   const trips = allItineraries().filter((i) => i.towns.some((t) => ids.has(t))).slice(0, 6), guides = towns.flatMap((t) => guidesFor(t.id)), wide = guides.length ? guides : ["best-places-to-visit-in-british-columbia", "visiting-bc-without-a-car", "renting-a-car-in-bc", "what-to-pack-for-a-bc-road-trip"].flatMap((s) => getGuide(s) ?? []);
-  const lead = towns.filter((t) => t.hero).slice(0, 4);
+  /* What is best in each month, one activity from every town before a second from any. */
+  const turns = Array.from({ length: 8 }, (_, i) => towns.flatMap((t) => t.activities.slice(i, i + 1).map((ta) => ({ t, ta })))).flat();
+  const seen = new Set<string>();
+  const tiles = turns.flatMap(({ t, ta }) => {
+    const all = activityPhotos(ta), photo = [...all.slice(2), ...all].find((p) => !seen.has(p.src)) ?? (seen.has(t.hero!.src) ? undefined : t.hero);
+    if (!photo || !ta.best.length) return [];
+    seen.add(photo.src);
+    return [{ id: `${t.id}-${ta.activity}`, name: `${tabName(ta.activity, ta.name)} ${inPlace(t.name)}`, best: ta.best, good: ta.good, photo: { src: photo.src, alt: photo.alt }, href: route.activity(t.id, ta.activity) }];
+  });
+  const legs: Leg[] = towns.map((t) => ({ id: t.id, tab: t.name, name: t.name, text: t.summary, stops: placeStops(t.id, 5), of: [t.id], more: { label: `Explore ${placeName(t.name)}`, href: route.destination(t) } }));
   return (
     <>
       <Crumbs items={trail(region.id)} />
-      <section className="lm-open mx-auto w-full max-w-wrap px-gutter">
-        <div className="lm-intro">
-          <h1 className="text-display">{region.name}</h1>
-          <p className="max-w-[44ch] text-neutral-900">{region.standfirst}</p>
-          <Actions items={[{ label: "Book a stay", href: STAYS_URL, external: true }, { label: "Itineraries", href: "#plan" }]} />
-        </div>
-        {lead.length > 1 ? (
-          <div className={`lm-tiles lm-n${lead.length}`}>
-            {lead.map((t) => (
-              <Link key={t.id} href={route.destination(t)} className="lm-tile">
-                <Image src={t.hero!.src} alt={t.hero!.alt} fill priority sizes="(min-width: 1080px) 340px, 50vw" />
-                <span>{t.name}</span>
-              </Link>
-            ))}
-          </div>
-        ) : (
-          <div className="relative min-h-90 overflow-hidden rounded-card bg-neutral-100">
-            <Image src={region.hero!.src} alt={region.hero!.alt} fill priority sizes="(min-width: 1080px) 680px, 100vw" className="object-cover" />
-          </div>
-        )}
-      </section>
-      <Section id="towns" ground="sunken">
-        <div className="mb-9">
-          <SectionHeader heading={`Towns ${inPlace(name)}`} lede={region.summary} align="start" />
-        </div>
-        <TownCards towns={towns} />
-        <div className="mt-12 [&>aside]:mb-0">
-          <StayStrip town={{ id: "bc", name }} />
-        </div>
-      </Section>
+      <Opening crowds={crowdsOf(towns)} says={towns.length === 1 ? says(towns[0]) : BC_SAYS} tiles={tiles}>
+        <h1 className="text-display">{region.name}</h1>
+        <p className="max-w-[44ch] text-body text-neutral-900">{region.standfirst}</p>
+        <Actions items={[{ label: "Book a stay", href: STAYS_URL, external: true }, { label: "Itineraries", href: route.itineraries() }]} />
+      </Opening>
+      <Around id="towns" heading={`Find your way around ${placeName(name)}`} legs={legs} stays={{ id: "bc", name }} where={{ label: "All destinations", href: route.destinationsHub() }} />
       {trips.length ? (
         <Section id="plan">
           <div className="mb-9">

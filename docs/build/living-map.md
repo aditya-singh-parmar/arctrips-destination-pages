@@ -31,7 +31,8 @@ Anything not listed here is not added.
 | Town | Crumbs; h1, line, busy-months curve; activity photo tiles; Find your way around (tabs, list, map, stay strip midway, Where to eat last); Discover (longer intro, at a glance, photos); When to go (four seasons); Getting there; Itineraries; Travel guides; Questions; Nearby; Stay band |
 | Activity | Crumbs; h1, line, booking buttons, two photos; list with map, grouped by subheading, facts on their own lines; Tips; Related guides; Questions; Stay band |
 | Vancouver Island | h1, line; framed map with towns on the right; Discover and at a glance; What to do cards (the magazine's tall cards); Itineraries; Seasons; Getting there; Travel guides; Questions; Stay band |
-| British Columbia | As today, restyled: regions, experiences, seasons, itineraries, guides, questions, stays |
+| British Columbia (home) | As a town (D-51): h1, line, month curve and photo tiles; Find your way around (regions, list, map); Get to know; What do you love to do; Seasons; Getting there; Itineraries; Guides; Questions; Stay band |
+| Destinations, regions | Title with photos or the month opening; the list with the map, a section per region or town; Stay band |
 | Experience | Title, line, photo, buttons; article with its own photos; species as photo cards; related places as links at the end; Questions; Stay band |
 | Guide | Title, line, photo, stay button; article with its own photos, contents list; stay button midway and at the end; related guides |
 | Itineraries | Title, line, photo; four filters (Destination, Interest, Duration, Pace); cards with place, days, name |
@@ -121,3 +122,10 @@ Anything not listed here is not added.
 - Rejected with a reason: captions under paired photos (approved design); reordering Tofino (owner chose Sam's order); Canadian spelling (US English is the rule); a different header highlight on plan pages; shortening Herm's own copy.
 - Found by using the site rather than by review: missing small photos in the Destinations panel and an unstyled map card. Both fixed, the first with a test.
 - Not available in the material: a photo of Wolf in the Fog, links for tour operators, positions for a dozen places (they are listed without a pin).
+
+## Correction, 2026-12-24 (D-51)
+
+- The plan kept the home page "as today, restyled", so it shipped without the living map, and the reviews measured it against the plan instead of the approved design. The owner caught it on the live site.
+- Rebuilt as the living map: British Columbia, Destinations, The Mainland, Kootenay Rockies. Month opening added: Vancouver Island, both Experiences indexes.
+- Gemini compared the home page with the approved Tofino page twice and said FAIL both times. First round: text side by side under the photo pairs and mixed rows, both fixed. Second round: its top finding misread the screenshot (tab and map both showed Vancouver), but the map now moves sooner; a map frame still loading; rows near Nelson without photos, because the material has none.
+- `scripts/qa-runtime.mjs` now fails any destination page without the map.

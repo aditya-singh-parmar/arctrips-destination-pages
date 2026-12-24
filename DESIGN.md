@@ -11,6 +11,7 @@ Scope: every page of this site. Tokens in `ds/styles.css`, components in `ds/com
 | Three styles a section | A section uses at most three type styles. Controls (buttons, tabs, nav, breadcrumb, badges) are chrome and do not count. |
 | One primary action a screen | Everything else is secondary, quiet or a link. |
 | Never a dead end | Every page ends on a way forward: the stay band, a fishing link, or email capture. |
+| One design for every destination page | The province (home), Destinations, regions and towns share the month opening or a title with photos, and the list with the map beside it (`Around.tsx`, `Explorer`). A section of that list is two photos side by side, then its places in one column of rows (D-51). |
 | One column of words | Text and links run in one column. Only photographs sit side by side, never full width (D-44, D-49). |
 | Two clicks | Every page is at most two clicks from any other. There is no search (D-42). |
 | Herm's content | Sections, order and copy follow Herm's articles and notes. Design law overrides: no eyebrows or uppercase labels, no italics, no em dashes. |

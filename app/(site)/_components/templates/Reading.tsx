@@ -6,15 +6,19 @@ import { DestinationCard } from "../../../../ds/components/Cards";
 import { EmptyState, StayBand } from "../../../../ds/components/Content";
 import { Section, SectionHeader } from "../../../../ds/components/Section";
 import type { Photo } from "../../../../ds/cx";
+import { Opening as MonthOpening } from "../../../../ds/explore/Opening";
 import { activityById } from "../../_lib/catalog";
-import { allArticles, allTowns, getDestination, getTown, guidesFor } from "../../_lib/content";
-import { SCOPE_NAME, tiles, type Scope } from "../../_lib/experiences";
+import { allArticles, allTowns, getDestination, getTown, guidesFor, townsIn } from "../../_lib/content";
+import { SCOPE_NAME, openingTiles, tiles, type Scope } from "../../_lib/experiences";
+import { crowdsOf } from "../../_lib/explore";
 import type { Article, Destination } from "../../_lib/model";
 import { trail } from "../../_lib/nav";
 import { route, staysIn } from "../../_lib/urls";
 import { Actions, BookingPath, Soon, StayStrip, charter, stay } from "../Booking";
 import { Crumbs } from "../PageNav";
 import { Pair, PhotoTiles, Questions, guideTile } from "../Parts";
+import { BC_SAYS } from "./Province";
+import { ISLAND_SAYS } from "./VancouverIsland";
 import type { Crumb } from "../../../../ds/components/Navigation";
 
 const titles = (blocks: readonly ArticleBlock[], level: number) => blocks.flatMap((b) => (b.type === "heading" && b.level === level ? [b.text] : []));
@@ -130,17 +134,17 @@ export function ExperiencesPage({ scope }: { scope: Scope }) {
   return (
     <>
       <Crumbs items={crumbs(scope)} />
-      <Section className="pt-6 pb-10">
-        <div className="flex flex-col gap-4">
+      <MonthOpening crowds={crowdsOf(scope === "bc" ? allTowns() : townsIn(scope))} says={scope === "bc" ? BC_SAYS : ISLAND_SAYS} tiles={openingTiles(scope)}>
           <h1 className="text-display">{`Experiences ${scope === "bc" ? "in British Columbia" : "on Vancouver Island"}`}</h1>
           <p className="max-w-lede text-neutral-600">{scope === "bc" ? "Discover exciting activities and experiences across British Columbia." : "From ocean adventures to mountain trails, discover activities for every kind of traveler."}</p>
-        </div>
-      </Section>
-      <Section flush="top">
+          <Actions items={[stay(place)]} />
+      </MonthOpening>
+      <Section className="border-t border-neutral-150 pt-10">
+        <h2 className="mb-9 text-heading">Every experience</h2>
         <ul className="grid grid-cols-1 gap-x-6 gap-y-11 sm:grid-cols-2 lg:grid-cols-3">
           {tiles(scope).map((t) => (
             <li key={t.id}>
-              <DestinationCard level={2} photo={t.photo} title={t.name} meta={`Best ${t.when.replace("All year", "all year")}`} text={t.article?.dek} href={route.experience(scope, t.id)} cta={`Explore ${t.name.toLowerCase()}`} aspect="aspect-4/3" />
+              <DestinationCard photo={t.article?.hero ?? t.photo} title={t.name} meta={`Best ${t.when.replace("All year", "all year")}`} text={t.article?.dek} href={route.experience(scope, t.id)} cta={`Explore ${t.name.toLowerCase()}`} aspect="aspect-4/3" />
             </li>
           ))}
         </ul>
