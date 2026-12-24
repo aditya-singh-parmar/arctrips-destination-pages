@@ -59,7 +59,7 @@ Anything not listed here is not added.
 | 16 | Things to do, plan and best time pages | H32, H39 | built; Gemini 2 rounds, its month claims did not hold, weak tiles changed |
 | 17 | Remove what the new site no longer uses; rewrite `DESIGN.md` | D-41 | done |
 | 18 | Whole-site check: links, widths, accessibility, speed, metadata | all | done: 646 page loads without a problem, 104 old URLs answer, axe clean on 24 page types at 375 and 1440, Lighthouse accessibility, best practices and SEO 100, performance 81 to 88 on a phone |
-| 19 | Go live and check the live URL | all | open |
+| 19 | Go live and check the live URL | all | done: live 2026-12-24 (pull request 45); the live URL passes the same 646 page loads, 104 old URLs and walk-through |
 
 ## Sam (S) and Herm (H) requests
 
