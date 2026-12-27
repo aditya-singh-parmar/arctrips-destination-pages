@@ -15,7 +15,7 @@ const MOVED: Record<string, string> = {
 };
 
 const nextConfig: NextConfig = {
-  allowedDevOrigins: ["192.168.0.3", "localhost"],
+  allowedDevOrigins: ["localhost"],
 
   /* The month a page opens on until the browser sets the reader's own (ds/explore/Opening.tsx). */
   env: { NEXT_PUBLIC_BUILD_MONTH: String(new Date().getMonth() + 1) },
